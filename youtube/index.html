@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- INTERNAL WIDGET HOST (2026-12-04, Andy: widget-only, no standalone page):
+     this file exists purely to serve the Workbench embed — a direct visit
+     bounces to the Workbench, and crawlers are told to stay out. -->
+<meta name="robots" content="noindex,nofollow">
+<script>if (!/[?&]embed=1/.test(location.search)) location.replace('/workbench/');</script>
+<title>YouTube Focus Player — Watch Any Video on Your Workbench | TomatoTimers</title>
+<link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+<meta name="description" content="Free YouTube focus player: pin any YouTube video to your TomatoTimers workbench — lofi streams, rain ambience, lectures. Curated default included, changeable anytime. No sign-up.">
+<meta name="keywords" content="youtube focus player, lofi stream widget, study with me video, pomodoro youtube, workbench youtube block">
+<meta name="robots" content="index, follow">
+<meta name="author" content="TomatoTimers">
+<link rel="canonical" href="https://www.tomatotimers.com/youtube/">
+<link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/youtube/">
+<link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/youtube/">
+<meta property="og:title" content="YouTube Focus Player — Watch Any Video on Your Workbench | TomatoTimers">
+<meta property="og:description" content="Pin any YouTube video to your focus workbench — lofi streams, rain ambience, lectures. Curated default included, changeable anytime. No sign-up.">
+<meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<meta property="og:url" content="https://www.tomatotimers.com/youtube/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Focus Player — Pin Any Video to Your Workbench">
+<meta name="twitter:description" content="Free YouTube focus player for your TomatoTimers workbench. Curated default included, changeable anytime. No sign-up.">
+<meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YouTube Focus Player — Pin Any Video to Your Workbench | TomatoTimers",
+  "url": "https://www.tomatotimers.com/youtube/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free YouTube focus player that lives on your TomatoTimers workbench. It ships with a curated lofi focus stream and you can swap in any YouTube video — paste a link and it stays yours, saved in this browser only. No sign-up, no account."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomodoro Timer",
+      "item": "https://www.tomatotimers.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "YouTube Focus Player",
+      "item": "https://www.tomatotimers.com/youtube/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What video does the widget start with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every new YouTube block starts with our curated lofi focus stream. It is just a starting point — swap in any video you like and the widget keeps your choice from then on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I change the video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the small pencil button on the widget, paste any YouTube link (watch, share or shorts links all work), and save. The widget reloads with your video and remembers it — even the start offset in links like t=90 is kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my video choice saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this browser's local storage, as part of your workbench layout. Nothing is uploaded, there is no account, and removing the widget removes its saved video with it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a video not playing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some creators disable embedding, and a few videos are region-locked — those show a notice inside the player. If that happens, pick another video. Also note the player only starts when you press play; browsers block autoplay with sound."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWPJH9V4X"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXWPJH9V4X', {
+        'page_path': window.location.pathname
+        });
+</script>
+    <script>window.TT_TECHNIQUE = 'youtube';</script>
+    <script src="/assets/js/tt-events.js?v=1.0"></script>
+<link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf2e9;
+    --panel: #FFFFFF;
+    --text: #58240E;
+    --muted: #8C5A3E;
+    --accent: #DE4B3A;
+    --border: #E2D0AF;
+    --input-bg: #FFFDF8;
+  }
+  body.theme-dark {
+    --bg: #14100c;
+    --panel: #1f1813;
+    --text: #E8D9B8;
+    --muted: #A98F6F;
+    --accent: #E0A458;
+    --border: #3a2d20;
+    --input-bg: #14100c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Baloo Tammudu", "Trebuchet MS", sans-serif;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- standalone page chrome (hidden in embed) ---------- */
+  #chrome { max-width: 900px; margin: 0 auto; padding: 28px 20px 40px; }
+  .crumb { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .crumb a { text-decoration: none; }
+  #chrome h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+  .page-player { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+  .page-player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; display: block; }
+  .page-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .page-actions input {
+    flex: 1 1 260px; min-width: 0; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+  }
+  .page-actions button {
+    font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--border);
+    background: var(--panel); color: var(--accent); border-radius: 10px; padding: 9px 16px;
+  }
+  .page-actions button:hover { background: var(--bg); }
+  .page-actions .saved-note { color: var(--muted); font-size: 14px; }
+  .about { margin-top: 34px; }
+  .about h2 { font-size: 22px; margin: 26px 0 6px; }
+  .about p, .about li { color: var(--muted); font-size: 16px; line-height: 1.55; }
+  footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 14px; padding-bottom: 10px; }
+
+  /* ---------- embed widget face ---------- */
+  html.tt-embed, html.tt-embed body { height: 100%; overflow: hidden; }
+  html.tt-embed body { min-height: 0; }
+  html.tt-embed #chrome { display: none; }
+  .wb-root { display: none; }
+  html.tt-embed .wb-root {
+    display: flex; position: relative; width: 100%; height: 100%;
+    background: var(--panel); border-radius: 16px; overflow: hidden;
+  }
+  .wb-video { position: relative; background: #000; flex: 0 0 auto; }
+  .wb-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .wb-side {
+    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: center; gap: 6px; padding: 0 14px;
+  }
+  .wb-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+  .wb-brand svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  .wb-title { font-size: 16px; line-height: 1.2; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wb-hint { font-size: 12px; color: var(--muted); line-height: 1.25; }
+
+  .wb-edit {
+    position: absolute; top: 8px; right: 8px; z-index: 5;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--panel); color: var(--accent); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .wb-edit:hover { background: var(--bg); }
+  .wb-edit svg { width: 16px; height: 16px; }
+
+  /* change-video panel (covers the widget) */
+  .wb-panel {
+    position: absolute; inset: 0; z-index: 10; display: none;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .wb-panel.open { display: flex; }
+  .wb-card { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 10px; }
+  .wb-card label { font-size: 13px; color: var(--muted); }
+  .wb-card input {
+    width: 100%; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .wb-card input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .wb-row { display: flex; gap: 10px; }
+  .wb-row button {
+    flex: 1 1 0; font: inherit; font-size: 15px; cursor: pointer; border-radius: 10px; padding: 9px 12px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--accent);
+  }
+  .wb-row button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .wb-err { display: none; font-size: 13px; color: var(--accent); }
+  .wb-err.show { display: block; }
+
+  /* size layouts — M (6×2·320) and L (9×3·480) are video-first: the player
+     fills the frame at 16:9 with ~12–15px margins, no caption row (the video
+     shows its own title; the side panel would only add dead space) */
+  /* S = 3×1 · 276×160 — video-first like M/L: 16:9 player ~272×153 centered,
+     no side column, ✎ floats on the edge (Andy's "simple edit icon is enough") */
+  html.tt-embed-s .wb-video { width: 272px; height: 153px; border-radius: 10px; }
+  html.tt-embed-s .wb-side { display: none; }
+  html.tt-embed-m .wb-root, html.tt-embed-l .wb-root { flex-direction: column; align-items: center; justify-content: center; }
+  html.tt-embed-m .wb-video, html.tt-embed-l .wb-video { border-radius: 12px; overflow: hidden; }
+  html.tt-embed-m .wb-video { width: 524px; height: 295px; }
+  html.tt-embed-l .wb-video { width: 800px; height: 450px; }
+  html.tt-embed-m .wb-side, html.tt-embed-l .wb-side { display: none; }
+  html.tt-embed-s .wb-card { gap: 6px; }
+  html.tt-embed-s .wb-card label { display: none; }
+  html.tt-embed-s .wb-card input { padding: 7px 10px; font-size: 13px; }
+  html.tt-embed-s .wb-row button { padding: 6px 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div id="chrome">
+  <div class="crumb"><a href="/">TomatoTimers</a> · <a href="/workbench/">Workbench</a> · YouTube Focus Player</div>
+  <h1>YouTube Focus Player</h1>
+  <p class="lede">Pin any YouTube video to your focus workbench — lofi streams, rain ambience, a lecture, whatever keeps you company. It ships with our curated lofi stream; make it yours in one click.</p>
+
+  <div class="page-player">
+    <iframe id="pageFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  <div class="page-actions">
+    <input id="pageUrl" type="text" inputmode="url" placeholder="Paste any YouTube link to make it yours…" aria-label="YouTube link">
+    <button id="pageSave" type="button">Save video</button>
+    <span class="saved-note" id="pageSaved" hidden>✓ Saved — reloads with your video</span>
+  </div>
+
+  <div class="about">
+    <h2>What video does the widget start with?</h2>
+    <p>Every new YouTube block starts with our curated lofi focus stream. It is just a starting point — swap in any video you like and the widget keeps your choice from then on.</p>
+    <h2>How do I change the video?</h2>
+    <p>Click the small pencil button on the widget, paste any YouTube link (watch, share or shorts links all work), and save. The widget reloads with your video and remembers it — even the start offset in links like t=90 is kept.</p>
+    <h2>Where is my video choice saved?</h2>
+    <p>In this browser's local storage, as part of your workbench layout. Nothing is uploaded, there is no account, and removing the widget removes its saved video with it.</p>
+    <h2>Why is a video not playing?</h2>
+    <p>Some creators disable embedding, and a few videos are region-locked — those show a notice inside the player. If that happens, pick another video. Also note the player only starts when you press play; browsers block autoplay with sound.</p>
+  </div>
+
+  <footer>
+    TomatoTimers · Free &amp; no sign-up — your video choice stays in this browser until you clear it.
+  </footer>
+</div>
+
+<div class="wb-root" id="wbRoot">
+  <div class="wb-video" id="wbVideo"></div>
+  <div class="wb-side">
+    <div class="wb-brand">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.5 12 3.5 12 3.5s-4.6 0-7.8.4c-.4.1-1.4.1-2.3 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.4 7.6.4s4.6 0 7.8-.4c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.8 15.1V8.4l6.3 3.4-6.3 3.3z"/></svg>
+      <span>YouTube</span>
+    </div>
+    <div class="wb-title" id="wbTitle">Focus stream</div>
+    <div class="wb-hint">Press play in the video · ✎ to swap it</div>
+  </div>
+  <button class="wb-edit" id="wbEdit" type="button" title="Change video" aria-label="Change video">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  </button>
+  <div class="wb-panel" id="wbPanel" role="dialog" aria-label="Change video">
+    <div class="wb-card">
+      <label for="wbUrl">Paste any YouTube link</label>
+      <input id="wbUrl" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…">
+      <div class="wb-err" id="wbErr">That doesn't look like a YouTube link — try again.</div>
+      <div class="wb-row">
+        <button type="button" id="wbCancel">Cancel</button>
+        <button type="button" class="primary" id="wbSave">Save video</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var EMBED = /[?&]embed=1/.test(location.search);
+
+  /* theme: shared house key, light default */
+  try {
+    var th = localStorage.getItem('tt_theme_v1') || localStorage.getItem('site-theme') || localStorage.getItem('tt_theme');
+    if (th === 'dark') document.body.classList.add('theme-dark');
+  } catch (e) {}
+
+  /* live theme sync: board/settings flips reach us via the storage event */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'tt_theme_v1') return;
+    document.body.classList.toggle('theme-dark', e.newValue === 'dark');
+  });
+
+  if (EMBED) {
+    var qs = new URLSearchParams(location.search);
+    var size = (qs.get('size') || 'm').toLowerCase();
+    document.documentElement.classList.add('tt-embed', 'tt-embed-' + (size === 's' || size === 'l' ? size : 'm'));
+  }
+
+  /* ---- video id resolution ----
+     New blocks: curated default. User-saved binding rides the ?v= param as
+     "id@start" (the board persists it from tt-block-config). */
+  var DEFAULT_ID = '6u2QZ5R6Bok', DEFAULT_START = 321;
+  var STANDALONE_KEY = 'tt_yt_page_v1';
+
+  function parseBinding(str) {
+    if (!str) return null;
+    var m = String(str).match(/^([A-Za-z0-9_-]{6,20})(?:@(\d{1,6}))?$/);
+    return m ? { id: m[1], start: m[2] ? parseInt(m[2], 10) : 0 } : null;
+  }
+  function parseLink(str) {
+    if (!str) return null;
+    str = String(str).trim();
+    var id = null, start = 0;
+    var m;
+    if ((m = str.match(/^[A-Za-z0-9_-]{11}$/))) id = m[0];
+    else if ((m = str.match(/[?&]v=([A-Za-z0-9_-]{11})/))) id = m[1];
+    else if ((m = str.match(/youtu\.be\/([A-Za-z0-9_-]{11})/))) id = m[1];
+    else if ((m = str.match(/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/))) id = m[1];
+    if (!id) return null;
+    if ((m = str.match(/[?&]t=(\d+)s?/))) start = parseInt(m[1], 10);
+    else if ((m = str.match(/[?&]start=(\d+)/))) start = parseInt(m[1], 10);
+    return { id: id, start: start || 0 };
+  }
+  function embedSrc(v) {
+    return 'https://www.youtube-nocookie.com/embed/' + v.id +
+      '?rel=0' + (v.start ? '&start=' + v.start : '');
+  }
+
+  var current;
+  if (EMBED) {
+    var bound = parseBinding(new URLSearchParams(location.search).get('v'));
+    current = bound || { id: DEFAULT_ID, start: DEFAULT_START };
+  } else {
+    var saved = null;
+    try { saved = parseBinding(localStorage.getItem(STANDALONE_KEY)); } catch (e) {}
+    current = saved || { id: DEFAULT_ID, start: DEFAULT_START };
+  }
+
+  if (window.TTEvent && !EMBED) {
+    try { TTEvent('tool_open', { tool: 'youtube', source: 'page' }); } catch (e) {}
+  }
+
+  if (!EMBED) {
+    /* ---------- standalone ---------- */
+    document.getElementById('pageFrame').src = embedSrc(current);
+    var inp = document.getElementById('pageUrl'),
+        btn = document.getElementById('pageSave'),
+        note = document.getElementById('pageSaved');
+    function savePage() {
+      var v = parseLink(inp.value);
+      if (!v) { inp.focus(); inp.style.outline = '2px solid var(--accent)'; setTimeout(function(){ inp.style.outline=''; }, 1600); return; }
+      try { localStorage.setItem(STANDALONE_KEY, v.id + '@' + v.start); } catch (e) {}
+      document.getElementById('pageFrame').src = embedSrc(v);
+      inp.value = '';
+      note.hidden = false;
+      setTimeout(function () { note.hidden = true; }, 2600);
+      if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'youtube', source: 'page_change' }); } catch (e) {} }
+    }
+    btn.addEventListener('click', savePage);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') savePage(); });
+    return;
+  }
+
+  /* ---------- embed widget ---------- */
+  var frame = document.createElement('iframe');
+  frame.title = 'YouTube video player';
+  frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+  frame.setAttribute('allowfullscreen', '');
+  frame.src = embedSrc(current);
+  document.getElementById('wbVideo').appendChild(frame);
+
+  var panel = document.getElementById('wbPanel'),
+      urlIn = document.getElementById('wbUrl'),
+      err = document.getElementById('wbErr');
+  document.getElementById('wbEdit').addEventListener('click', function () {
+    err.classList.remove('show');
+    urlIn.value = '';
+    panel.classList.add('open');
+    urlIn.focus();
+  });
+  document.getElementById('wbCancel').addEventListener('click', function () { panel.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') panel.classList.remove('open'); });
+  function saveWb() {
+    var v = parseLink(urlIn.value);
+    if (!v) { err.classList.add('show'); urlIn.focus(); return; }
+    var value = v.id + '@' + v.start;
+    try { window.parent.postMessage({ tt: 'tt-block-config', block: 'yt', key: 'v', value: value }, '*'); } catch (e) {}
+    var q = new URLSearchParams(location.search); q.set('v', value);
+    location.search = q.toString();
+    if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'youtube', source: 'workbench_widget' }); } catch (e) {} }
+  }
+  document.getElementById('wbSave').addEventListener('click', saveWb);
+  urlIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveWb(); });
+})();
+</script>
+</body>
+</html>

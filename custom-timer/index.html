@@ -255,7 +255,7 @@ html.tt-embed-m #secName { font-size: 20px; }
 html.tt-embed-m .energy-wrap#barWrap { width: 100%; max-width: 440px; margin: 0; }
 html.tt-embed-m .energy-bar { height: 14px; }
 html.tt-embed-m .energy-label { font-size: 13px; margin-bottom: 3px; }
-html.tt-embed-m .digits { font-size: 96px; line-height: 1; margin-top: 0; }
+html.tt-embed-m .digits { font-size: 96px; line-height: 1; margin-top: 24px; }   /* Andy 2026-12-02: push the timer down — the top cluster read top-heavy */
 html.tt-embed-m .controls { margin: 0; gap: 14px; }
 html.tt-embed-m .cbtn { width: 54px; height: 54px; }
 html.tt-embed-m .cbtn svg { width: 22px; height: 22px; }
@@ -263,18 +263,35 @@ html.tt-embed-m .extend-wrap { margin: 0; }
 html.tt-embed-m .extend-wrap .mini-btn { font-size: 13px; padding: 7px 16px 5px; }
 html.tt-embed-m .ambience-row { margin: 0; }
 
-/* ── LARGE = 9x4 (828x640) horizontal workspace ── */
-html.tt-embed-l .stage { padding: 12px 28px; gap: 4px; justify-content: space-evenly; }
-html.tt-embed-l .mascot-vid { width: 220px; height: 220px; }
+/* ── LARGE = 9x4 (828x640) horizontal workspace ──
+   Budget (Andy's 2026-12-02 fix): content must fit 640 EXACTLY — the old
+   stack (220 video + 134 digits + full-size extend pill) ran 28px over and
+   the ambience pill painted past the frame edge. Now: 180 video, 124 digits,
+   slim extend pill, and an explicit digits margin-top so the bar ink never
+   touches the Baloo glyph boxes (line-height 1 rides high). */
+html.tt-embed-l .stage { padding: 12px 28px; gap: 6px; justify-content: space-evenly; }
+html.tt-embed-l .mascot-vid { width: 180px; height: 180px; }
 html.tt-embed-l .sec-label { font-size: 17px; gap: 12px; margin: 0; flex-wrap: nowrap; }
 html.tt-embed-l #secName { font-size: 22px; }
 html.tt-embed-l .energy-wrap#barWrap { width: 100%; max-width: 620px; margin: 0; }
-html.tt-embed-l .energy-bar { height: 16px; }
+html.tt-embed-l .energy-bar { height: 14px; }
 html.tt-embed-l .energy-label { font-size: 14px; margin-bottom: 3px; }
-html.tt-embed-l .digits { font-size: 134px; line-height: 1; margin-top: 0; }
+html.tt-embed-l .digits { font-size: 124px; line-height: 1; margin-top: 8px; }
 html.tt-embed-l .controls { margin: 0; gap: 16px; }
 html.tt-embed-l .extend-wrap { margin: 0; }
+html.tt-embed-l .extend-wrap .mini-btn { font-size: 12.5px; padding: 5px 14px 3px; }
 html.tt-embed-l .ambience-row { margin: 0; }
+
+/* autoplay-blocked fallback duck (see the resilience script at end of body):
+   Safari can block the muted video inside a widget iframe, and a blocked
+   <video> renders NOTHING — swap in a static duck instead of the blank box. */
+html.tt-embed .ct-fallback-img {
+  display: none; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); width: 74%; height: 74%; object-fit: contain;
+}
+html.tt-embed.mascot-fallback-on .mascot-wrap { position: relative; }
+html.tt-embed.mascot-fallback-on .mascot-vid { visibility: hidden; }
+html.tt-embed.mascot-fallback-on .ct-fallback-img { display: block; }
 
 /* "+" build button — empty-profile state only (script adds .tt-embed-empty) */
 html.tt-embed .tt-embed-plus { display: none; }
@@ -645,6 +662,9 @@ html.tt-embed-empty .tt-embed-plus:hover { background: var(--accent); color: #ff
   }
   function saved() { try { return localStorage.getItem(THEME_KEY) || localStorage.getItem('site-theme') || 'light'; } catch (e) { return 'light'; } }
   apply(saved());
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
   document.addEventListener('DOMContentLoaded', function () {
     apply(saved());
     var sel = document.getElementById('theme-select');
@@ -658,6 +678,13 @@ html.tt-embed-empty .tt-embed-plus:hover { background: var(--accent); color: #ff
             
 <base target="_blank">
 <base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -704,7 +731,7 @@ html.tt-embed-empty .tt-embed-plus:hover { background: var(--accent); color: #ff
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">How It Works</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Other Rhythm</button>
     </div>
     <div class="button-row">
@@ -2060,5 +2087,43 @@ window.addEventListener('load', function () {
     }
 });
 </script>
+
+<script>
+/* Autoplay resilience (EMBED ONLY): Safari can block the muted mascot video
+   inside a widget iframe (per-site Auto-Play setting / Low Power Mode) — a
+   blocked <video> renders NOTHING, not even a first frame, leaving a blank
+   box where the duck should be. If the visible video isn't playing shortly
+   after load, swap in a static duck and retry play() on EVERY pointerdown
+   while blocked (a {once} retry can be burned by an early tap that is still
+   blocked); swap back the moment 'playing' fires. Same pattern as the
+   ambience deck + flowtime fallbacks. offsetWidth picks the theme-visible
+   video (light/dark are display-swapped). */
+if (/[?&]embed=1/.test(location.search)) {
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+            var wrap = document.querySelector('.mascot-wrap');
+            if (!wrap || !wrap.offsetParent) return;
+            var vids = [document.getElementById('mascot'), document.querySelector('.mascot-dark')]
+                .filter(function (v) { return v && v.offsetWidth > 0; });
+            if (!vids.length || !vids[0].paused) return;
+            var fb = document.createElement('img');
+            fb.className = 'ct-fallback-img';
+            fb.src = '/assets/images/icons/duck-plain.png';
+            fb.alt = '';
+            wrap.appendChild(fb);
+            document.documentElement.classList.add('mascot-fallback-on');
+            document.addEventListener('pointerdown', function () {
+                if (!document.documentElement.classList.contains('mascot-fallback-on')) return;
+                vids.forEach(function (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
+            });
+            [document.getElementById('mascot'), document.querySelector('.mascot-dark')].forEach(function (v) {
+                if (v) v.addEventListener('playing', function () {
+                    document.documentElement.classList.remove('mascot-fallback-on');
+                });
+            });
+        }, 1200);
+    });
+}
+</script>
 </body>
-</html> 
+</html>

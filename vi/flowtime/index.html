@@ -1131,6 +1131,13 @@ html.theme-dark .ft-log-band { background: #1f1813; }
 <link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/flowtime/">
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/flowtime/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/flowtime/">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -1205,7 +1212,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">Flowtime là gì?</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Nhịp Điệu Khác</button>
     </div>
     <div class="button-row">
@@ -1712,7 +1719,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Quảng Cáo Ở Đây 🎯</a>
   </div>
     <div>Phát hiện lỗi?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Gửi email cho tôi</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();}})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">sao chép</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">sao chép</button>
     </div>
   <div class="foot-note">Miễn phí &amp; không cần đăng ký — danh sách, ngân hàng và nhật ký của bạn lưu trong trình duyệt này cho đến khi bạn xóa.</div>
 </footer>
@@ -2356,7 +2363,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         setTimeout(function(){ try{ node.src.disconnect(); node.gain.disconnect(); }catch(e){} }, 80);
         delete activeNodes[id];
     }
-    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); }
+    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); _nodesMode = null; }
 
     function applyPreset(slot) {
         let presets;
@@ -2542,10 +2549,12 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         else if (mode === 'Long Break') slot = s.longBreak;
         if (slot === '0' || !slot) { stopAll(); clearPresetLabel(); return; }
         applyPreset(parseInt(slot));
+        _nodesMode = mode;   // MODE-SWITCH FIX: live nodes now belong to THIS section
     }
 
     // ---- State Control ----
     let _lastPresetName = '';
+    let _nodesMode = null; // MODE-SWITCH FIX (2026-12-01): which section the live sound nodes belong to
 
     function startAmbience() {
         playForCurrentMode();  // nodes always play; volume 0 = silent, not stopped
@@ -2581,10 +2590,15 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
             if (running && !_wasRunning) {
                 _wasRunning = true;
                 _lastMode = mode;
-                if (audioCtx && audioCtx.state === 'suspended' && Object.keys(activeNodes).length > 0) {
-                    resumeAmbience();
+                // RESUME-FIRST (2026-12-01): sound nodes exist = we were playing —
+                // always resume, never restart from zero (ctx.state raced with
+                // the async suspend() promise and re-firing applyPreset restarted
+                // the sounds mid-play). resume() on a running ctx is a no-op.
+                if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === mode) {
+                    resumeAmbience();   // same section — just unpause the suspended nodes
                 } else {
-                    startAmbience();
+                    stopAll();
+                    playForCurrentMode();   // section changed while paused — rebuild for THIS section
                 }
             }
             if (!running && _wasRunning) {

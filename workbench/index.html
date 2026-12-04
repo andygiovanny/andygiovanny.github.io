@@ -143,16 +143,6 @@
   html.theme-dark .theme-select {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23A98B6F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
   }
-  #lang-select { padding-left: 30px; }
-  .lang-globe {
-    color: var(--muted);
-    /* size in CSS, not just width/height attributes — attributes alone have
-       proven unreliable across browsers/zoom states, and an unsized svg
-       renders at viewBox size (24px) and lands on top of the label text */
-    width: 16px; height: 16px; display: block;
-    position: absolute; left: 9px; top: 50%;
-    transform: translateY(-50%); pointer-events: none;
-  }
   .header-nav { display: flex; gap: 8px; flex-wrap: wrap; }
   .button-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .button-style {
@@ -169,7 +159,7 @@
 
   /* ---------- board bar ---------- */
   .board-bar {
-    max-width: 1044px; margin: 26px auto 12px; padding: 0 4px;
+    max-width: 1044px; margin: 26px auto 18px; padding: 0 4px;
     display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .board-bar h1 { font-size: 30px; margin: 0; line-height: 1.1; }
@@ -189,9 +179,10 @@
   .btn-add svg { width: 16px; height: 16px; fill: currentColor; }
 
   /* ---------- board canvas ---------- */
-  .board-scroll { overflow-x: auto; padding: 4px 0 30px; }
-  /* editing gets breathing room so the banner never crowds the top row (Andy's call 2026-11-27) */
-  body.wb-editing .board-scroll { padding-top: 16px; }
+  .board-scroll { overflow-x: auto; padding: 8px 0 30px; }
+  /* editing gets breathing room so the banner never crowds the top row (Andy's call 2026-11-27);
+     base mode gets the same rhythm — 18+8 = 26px, was 12+4 = 16px which read as zero (Andy's call 2026-12-02) */
+  body.wb-editing .board-scroll { padding-top: 18px; }
   #board {
     position: relative;
     width: 1044px; margin: 0 auto;
@@ -234,6 +225,11 @@
   body.wb-editing .tile-card { box-shadow: 0 5px 16px rgba(0,0,0,.16); animation: wb-jiggle 0.28s ease-in-out infinite alternate; }
   @keyframes wb-jiggle { from { transform: rotate(-.35deg); } to { transform: rotate(.35deg); } }
   body.wb-editing .tile.dragging .tile-card, body.wb-editing .tile.rm-armed .tile-card { animation: none; }
+  /* spawn-at-cursor placement (2026-12-01): a freshly added tile pops in under
+     the cursor with a held look (no jiggle, lifted shadow + slight scale) */
+  body.wb-editing .tile.wb-spawn .tile-card { animation: none; box-shadow: 0 14px 34px rgba(0,0,0,.28); transform: scale(1.02); }
+  body.wb-editing .tile.wb-spawn { animation: wb-spawn-pop .2s cubic-bezier(.2,.9,.35,1.35); }
+  @keyframes wb-spawn-pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   body.wb-editing .tile iframe { pointer-events: none; }
   body.wb-editing .tile .native-fill { pointer-events: none; } /* edit mode: content inert so the whole tile drags */
 
@@ -287,6 +283,31 @@
   .note-dot.sel { border-color: #4A2C1A; transform: scale(1.18); }
   .note-s .note-colors { left: 7px; right: 7px; bottom: 5px; gap: 5px; }
   .note-s .note-dot { width: 9px; height: 9px; border-width: 1.5px; }
+  /* note font sizing (2026-12-04, Andy: WELCOME headline note): 3 steps
+     S/M/L — house finite-states rule; persists per note as b.z (absent or
+     1 = the legacy size, so existing notes are untouched) */
+  .note-s.note-fs-0 textarea { font-size: 10px; }
+  .note-s.note-fs-2 textarea { font-size: 19px; }
+  .note-m.note-fs-0 textarea { font-size: 11.5px; }
+  .note-m.note-fs-2 textarea { font-size: 23px; }
+  .note-l.note-fs-0 textarea { font-size: 12px; }
+  .note-l.note-fs-2 textarea { font-size: 24px; }
+  /* A−/A+ pair — fades in on hover/focus so tiles stay chrome-free */
+  .note-fs {
+    position: absolute; top: 5px; right: 6px; z-index: 2;
+    display: flex; gap: 3px; opacity: 0; transition: opacity .12s;
+  }
+  .native-fill.note:hover .note-fs, .native-fill.note:focus-within .note-fs { opacity: 1; }
+  .note-fs button {
+    width: 18px; height: 18px; border-radius: 9px; padding: 0; cursor: pointer;
+    border: none; background: rgba(74, 44, 26, .18); color: #4A2C1A;
+    font-family: 'Baloo Tammudu', sans-serif; font-size: 10.5px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .note-fs button:hover { background: rgba(74, 44, 26, .32); }
+  .note-fs button.off { opacity: .32; pointer-events: none; }
+  .note-auto .note-fs button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+  .note-auto .note-fs button:hover { color: var(--accent); border-color: var(--accent); }
   /* next task chip — live from tt_tasks_v1 */
   .native-fill.next { gap: 8px; justify-content: flex-start; padding: 0 12px; cursor: default; }
   .next .next-check {
@@ -386,6 +407,75 @@
   }
   .sheet-close:hover { color: var(--accent); border-color: var(--accent); }
   .sheet-body { overflow-y: auto; padding: 0 14px 22px; -webkit-overflow-scrolling: touch; }
+  /* picker search (2026-11-30, Andy: "gonna be a lot of widget going forward") */
+  .sheet-search {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 14px 8px; padding: 0 10px;
+    background: var(--input); border: 1px solid var(--border); border-radius: 10px;
+    flex: 0 0 auto;
+  }
+  .sheet-search svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--muted); }
+  .sheet-search input {
+    flex: 1 1 auto; min-width: 0; border: none; background: transparent;
+    font: inherit; font-size: 14px; color: var(--text); padding: 8px 0 6px;
+  }
+  .sheet-search input:focus { outline: none; }
+  .sheet-search:focus-within { border-color: var(--accent); }
+  .sheet-search input::placeholder { color: var(--muted); opacity: .8; }
+  .sheet-no-results {
+    display: none; text-align: center; color: var(--muted);
+    font-size: 14px; padding: 26px 12px;
+  }
+  .sheet-no-results.show { display: block; }
+
+  /* estimate-zero board dialog (Option B, 2026-12-01): a widget iframe can
+     never paint outside its own box, so the "estimate reached" prompt from
+     any timer widget renders HERE, over the board */
+  .ez-overlay {
+    position: fixed; inset: 0; z-index: 80; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(88, 36, 14, .28); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .ez-overlay.open { display: flex; }
+  .ez-box {
+    width: min(420px, calc(100vw - 40px));
+    background: var(--panel); border: 2px solid var(--accent); border-radius: 18px;
+    box-shadow: 0 12px 44px rgba(88, 36, 14, .30);
+    padding: 20px 22px 16px; text-align: center;
+  }
+  .ez-title { font-family: 'Baloo Tammudu', sans-serif; font-size: 20px; color: var(--text); margin-bottom: 6px; }
+  .ez-text { font-size: 14.5px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+  .ez-text b { color: var(--text); }
+  .ez-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+  .ez-row input {
+    width: 76px; text-align: center; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--input); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px 5px;
+  }
+  .ez-row input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .ez-unit { font-size: 13.5px; color: var(--muted); }
+  .ez-btn {
+    font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    border: none; border-radius: 50px; padding: 8px 16px 6px;
+  }
+  .ez-btn.ez-add { background: var(--accent); color: #fff; }
+  .ez-btn.ez-add:hover { filter: brightness(.92); }
+  .ez-btn.ez-done { background: var(--panel2); color: var(--muted); border: 1px solid var(--border); }
+  .ez-btn.ez-done:hover { color: var(--accent); border-color: var(--accent); }
+  .ez-later {
+    background: none; border: none; cursor: pointer; font: inherit;
+    font-size: 13.5px; color: var(--muted); text-decoration: underline; padding: 4px 8px;
+  }
+  .ez-later:hover { color: var(--accent); }
+
+  /* 52-17 break board dialog (2026-12-02): same shell as ez — the widget
+     posts tt-5217-break and the board owns this dialog while the sprint
+     timer keeps ticking inside the widget */
+  .brk-time {
+    font-family: 'Baloo Tammudu', sans-serif; font-size: 44px; line-height: 1.1;
+    color: var(--accent); margin: 2px 0 8px;
+  }
+  .brk-idea { font-size: 15px; color: var(--text); line-height: 1.45; margin-bottom: 4px; font-weight: 600; }
+  .brk-hint { font-size: 13px !important; margin-bottom: 12px !important; }
 
   /* iOS-style preview grid — every card shows the real widget live */
   .sheet-group-label {
@@ -425,7 +515,12 @@
   .pv-box iframe { border: 0; display: block; transform-origin: top left; background: var(--panel); }
   .pv-native { transform-origin: top left; background: var(--panel); overflow: hidden; border-radius: 10px; }
   .pv-add {
-    position: absolute; top: 6px; right: 6px; z-index: 2;
+    /* z-index above the card's click-catcher (::after z3) + the soundscape
+       select (z4); translateZ(0) forces its OWN compositing layer — headed
+       Safari paints transformed iframes above plain siblings, so without it
+       the scaled preview covers the plus on wide L cards (2026-12-02) */
+    position: absolute; top: 6px; right: 6px; z-index: 5;
+    transform: translateZ(0);
     width: 22px; height: 22px; border-radius: 12px;
     background: var(--accent); color: #fff;
     display: flex; align-items: center; justify-content: center;
@@ -463,7 +558,7 @@
   /* ---------- board switcher (multi-board, iOS-style) ---------- */
   .bs-row {
     display: flex; align-items: center; gap: 16px;
-    width: 1044px; margin: 0 auto; padding: 12px 2px 0;
+    width: 1044px; margin: 0 auto; padding: 12px 2px 10px;
   }
   .bs-row .board-switch {
     display: flex; align-items: center; justify-content: flex-start; gap: 10px;
@@ -538,7 +633,54 @@
     opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
     font-family: 'Baloo Tammudu', sans-serif;
   }
-  .wb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .wb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  .wb-toast-act {
+    margin-left: 12px; padding: 2px 12px 0;
+    border: 1px solid var(--accent); border-radius: 8px;
+    background: transparent; color: var(--accent);
+    font-family: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  .wb-toast-act:hover { background: var(--accent); color: #fff; }
+
+  /* ---------- welcome / How It Works modal (Andy's note) ---------- */
+  #welcomeModal {
+    position: fixed; inset: 0; z-index: 200; display: flex;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(30, 12, 4, .45);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  #welcomeModal[hidden] { display: none; }
+  .welcome-card {
+    position: relative; max-width: 470px; width: 100%; max-height: 86vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(40, 16, 6, .35);
+    padding: 26px 28px 22px; text-align: center;
+  }
+  .welcome-duck {
+    width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
+    background: var(--panel2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+  }
+  .welcome-duck img { width: 82%; height: 82%; object-fit: contain; }
+  .welcome-title { font-size: 24px; line-height: 1.2; color: var(--text); }
+  .welcome-from { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 2px 0 12px; }
+  .welcome-body { text-align: left; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .welcome-body p { margin: 0 0 10px; }
+  .welcome-sign { text-align: left; color: var(--muted); margin-top: 2px; }
+  .welcome-go {
+    margin-top: 14px; padding: 8px 26px 5px; cursor: pointer;
+    font-family: inherit; font-size: 15px; color: #fff;
+    background: var(--accent); border: none; border-radius: 10px;
+    box-shadow: 0 2px 0 rgba(88, 36, 14, .25);
+  }
+  .welcome-go:hover { filter: brightness(1.07); }
+  .welcome-x {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; border-radius: 50%; background: transparent; color: var(--muted);
+    font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .welcome-x:hover { background: var(--panel2); color: var(--text); }
 
   /* ---------- universal timer settings sheet ---------- */
   .set-overlay {
@@ -651,12 +793,7 @@
       <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
     </a>
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><span style="position:relative; display:inline-block;">
-    <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4h3.02a8.02 8.02 0 0 1-4.22 5.4z"/></svg>
-    <select id="lang-select" class="theme-select" aria-label="Choose language">
-      <option value="/workbench/" selected>English</option>
-    </select>
-    </span>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
     <select id="theme-select" class="theme-select" aria-label="Choose site theme">
       <option value="light">Light Theme</option>
       <option value="dark">Dark Theme</option>
@@ -665,8 +802,7 @@
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">How It Works</button>
-      <button type="button" class="button-style" id="nav-add">Add Widget</button>
+      <button type="button" class="button-style" onclick="ttOpenWelcome()">How It Works</button>
     </div>
     <div class="button-row">
       <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
@@ -705,6 +841,53 @@
 </div>
 <div class="wb-toast" id="wb-toast" role="status"></div>
 
+<!-- estimate-zero dialog: any timer widget whose task estimate hits zero
+     posts tt-est-zero; the board owns this dialog and replies to the widget -->
+<div class="ez-overlay" id="ez-overlay" role="dialog" aria-modal="true" aria-label="Estimate reached">
+  <div class="ez-box">
+    <div class="ez-title baloo">Estimate reached</div>
+    <div class="ez-text" id="ez-text"></div>
+    <div class="ez-row">
+      <input type="number" id="ez-min" min="1" max="600" step="1" placeholder="25" aria-label="Extra minutes">
+      <span class="ez-unit">min</span>
+      <button type="button" class="ez-btn ez-add" id="ez-add">Add time &amp; resume</button>
+    </div>
+    <div class="ez-row">
+      <button type="button" class="ez-btn ez-done" id="ez-done">Mark task done</button>
+      <button type="button" class="ez-later" id="ez-later">Later</button>
+    </div>
+  </div>
+</div>
+
+<!-- 52-17 break dialog: a 52/17 widget posts tt-5217-break when a sprint
+     ends; the board owns this dialog and replies extend/skip to the widget -->
+<div class="ez-overlay" id="brk-overlay" role="dialog" aria-modal="true" aria-label="Break time">
+  <div class="ez-box">
+    <div class="ez-title baloo">☕ Break — walk away from the screen</div>
+    <div class="brk-idea" id="brk-idea"></div>
+    <div class="brk-time" id="brk-time">17:00</div>
+    <div class="ez-text brk-hint">unplug — the break is part of the method</div>
+    <div class="ez-row">
+      <button type="button" class="ez-btn ez-add" id="brk-extend">Extend +5m</button>
+      <button type="button" class="ez-btn ez-done" id="brk-skip">Skip break</button>
+    </div>
+  </div>
+</div>
+
+<!-- 20-20-20 eye-break dialog: a 20-20-20 widget posts tt-2020-window when
+     an eye break starts; the board owns this dialog and replies extend/skip -->
+<div class="ez-overlay" id="win-overlay" role="dialog" aria-modal="true" aria-label="Eye break">
+  <div class="ez-box">
+    <div class="ez-title baloo">👀 Look outside — 20 seconds</div>
+    <div class="brk-time" id="win-count">20</div>
+    <div class="ez-text brk-hint">find the farthest point · blink slowly · shoulders down</div>
+    <div class="ez-row">
+      <button type="button" class="ez-btn ez-add" id="win-extend">Extend +1m</button>
+      <button type="button" class="ez-btn ez-done" id="win-skip">Skip ✕</button>
+    </div>
+  </div>
+</div>
+
 <div class="board-scroll">
   <div id="board">
     <div id="empty">
@@ -725,6 +908,10 @@
   <div class="sheet-head">
     <h2 class="baloo">Add Widget</h2>
     <button type="button" class="sheet-close" id="sheet-close" aria-label="Close">×</button>
+  </div>
+  <div class="sheet-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input type="text" id="sheet-search" placeholder="Search widgets — timer, note, spotify…" aria-label="Search widgets" autocomplete="off">
   </div>
   <div class="sheet-body" id="sheet-body"></div>
 </div>
@@ -792,7 +979,7 @@
         <input type="number" id="st-f20-w" class="st-input" min="1" max="180" step="1">
         <label class="st-label" for="st-f20-b">BREAK (SECONDS)</label>
         <input type="number" id="st-f20-b" class="st-input" min="5" max="300" step="5">
-        <label class="st-label" for="st-f20-z">SNOOZE (SECONDS)</label>
+        <label class="st-label" for="st-f20-z">EXTEND AMOUNT (SECONDS)</label>
         <input type="number" id="st-f20-z" class="st-input" min="10" max="600" step="10">
         <hr class="st-hr">
         <div class="st-section">🔔 Notification Sound</div>
@@ -874,13 +1061,69 @@
     <a href="https://www.tomatotimers.com/20-20-20-rule/">20-20-20 Rule</a>
     <a href="https://www.tomatotimers.com/flowtime/">Flowtime</a>
     <a href="https://www.tomatotimers.com/custom-timer/">Custom Timer</a>
-    <a href="https://www.tomatotimers.com/ambience/">Ambience Studio</a>
-    <a href="https://www.tomatotimers.com/stats/">Stats</a>
-    <a href="https://www.tomatotimers.com/days-until/">Days Until</a>
-    <a href="https://www.tomatotimers.com/streaks/">Streaks</a>
   </div>
   <p class="f-note">TomatoTimers — free focus tools. No sign-up. Saved on your device.</p>
 </div>
+
+<!-- Welcome / How It Works modal — Andy's note. First visit only (auto),
+     reopenable any time via the How It Works button. -->
+<div id="welcomeModal" hidden>
+  <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <button type="button" class="welcome-x" id="welcomeX" aria-label="Close">×</button>
+    <div class="welcome-duck"><img src="/assets/images/icons/duck-monocle.png" alt="TomatoTimers duck"></div>
+    <div class="welcome-title baloo" id="welcomeTitle">Welcome to your Workbench!</div>
+    <div class="welcome-from">A quick note from Andy, the maker</div>
+    <div class="welcome-body">
+      <p>Hi everyone!</p>
+      <p>Workbench is an idea I've had for a while: what if you could build your own set of tools, arranged around your own workflow? I got the inspiration from a phone home screen — you customize it with widgets and icons so it works exactly the way you want. Workbench is the same concept: every timer and tool is now a widget, and you can arrange them into personal boards — as many boards as you like, one for each kind of task.</p>
+      <p>And this is just the start. I can add all kinds of cool widgets — Spotify and YouTube are already in, with more coming in the future. Hope you all like it — there's plenty more going forward!</p>
+      <p id="welcomeExample">I've set up an <b>Example Board</b> for you — poke it, rearrange it, break it. Your own board is the empty one right next to it.</p>
+      <p class="welcome-sign">— Andy</p>
+    </div>
+    <button type="button" class="welcome-go" id="welcomeGo">Let's go!</button>
+  </div>
+</div>
+<script>
+/* Welcome modal logic. Flag write-once on SHOW (absent = first visit): the
+   auto-popup appears exactly once; the How It Works button reopens it freely. */
+(function () {
+  var KEY = 'tt_workbench_welcome_v1';
+  var m = document.getElementById('welcomeModal');
+  var shown = false;
+  function open() {
+    m.hidden = false;
+    /* the Example Board line only applies when one actually exists — old
+       users (pre-seed) reopening via How It Works must not see it */
+    var ex = document.getElementById('welcomeExample');
+    if (ex) {
+      var has = false;
+      try {
+        var b = JSON.parse(localStorage.getItem('tt_workbench_boards_v1') || 'null');
+        has = !!(b && b.list && b.list.some(function (bd) { return bd.name === 'Example Board'; }));
+      } catch (e) {}
+      ex.style.display = has ? '' : 'none';
+    }
+    if (!shown) {
+      shown = true;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+  }
+  function close() { m.hidden = true; }
+  window.ttOpenWelcome = open;
+  document.getElementById('welcomeGo').addEventListener('click', close);
+  document.getElementById('welcomeX').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); }); /* backdrop */
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  var seen = null;
+  try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (seen === null) setTimeout(function () {
+    /* re-check at FIRE time (not parse time): lets a flag written during
+       boot suppress the auto-popup — probes seed it; manual reopen via
+       ttOpenWelcome is unaffected (it calls open() directly) */
+    try { if (localStorage.getItem(KEY) === null) open(); } catch (e) { open(); }
+  }, 700); /* let the board paint first */
+})();
+</script>
 
 <script>
 /* ═══════════ Workbench board engine ═══════════
@@ -942,13 +1185,15 @@
     def('ft-' + s, 'Flowtime Timer · ' + S, spec, dims, span, '../flowtime/index.html?embed=1&size=' + s, 'ft');
     def('ct-' + s, 'Custom Timer · ' + S, spec, dims, span, '../custom-timer/index.html?embed=1&size=' + s, 'ct');
     def('adeck-' + s, 'Studio Deck · ' + S, spec, dims, span, '../ambience/index.html?embed=1&app=deck&size=' + s, 'adeck');
+    def('dino-' + s, 'Dino Run · ' + S, spec, dims, span, '../dino/index.html?embed=1&size=' + s, 'dino');
   });
   /* native filler blocks (2026-11-27, Andy's gap-fillers) — iframe-free,
      rendered by NATIVE[<native>] straight into the tile card, so they cost
      ~zero performance vs a full widget page. Sizes map to the real grid
      holes: 2-col band beside an L (2×8 tall), 2/3-col half-row slivers,
      2×1H chips, 2×2H/3×2H squares. b carries per-tile data as JSON
-     (duck: {art}, note: {t,c}); clock/next need none. */
+     (duck: {art}, note: {t,c,z}; clock/next need none. note z = font
+     step 0|S, 1|M default, 2|L). */
   def('duck-s', 'Duck Pal · Chip', '2×½ · 180×80', [180, 80], [2, 1], null, 'duck', null, 'duck');
   def('duck-m', 'Duck Pal · Square', '2×1 · 180×160', [180, 160], [2, 2], null, 'duck', null, 'duck');
   def('note-s', 'Sticky Note · Mini', '2×½ · 180×80', [180, 80], [2, 1], null, 'note', null, 'note');
@@ -1002,6 +1247,26 @@
   def('sk-cal', 'Streak Calendar', '9×4 · 828×640', [828, 640], [9, 8],
     '../streaks/index.html?embed=1&app=cal');
 
+  /* youtube focus player — b carries "id@start"; absent = curated default */
+  def('yt-s', 'YouTube Player · S', '3×1 · 276×160', [276, 160], [3, 2],
+    function (b) { return '../youtube/index.html?embed=1&size=s' + (b ? '&v=' + encodeURIComponent(b) : ''); },
+    null, 'v');
+  def('yt-m', 'YouTube Player · M', '6×2 · 564×320', [564, 320], [6, 4],
+    function (b) { return '../youtube/index.html?embed=1&size=m' + (b ? '&v=' + encodeURIComponent(b) : ''); },
+    null, 'v');
+  def('yt-l', 'YouTube Player · L', '9×3 · 828×480', [828, 480], [9, 6],
+    function (b) { return '../youtube/index.html?embed=1&size=l' + (b ? '&v=' + encodeURIComponent(b) : ''); },
+    null, 'v');
+
+  /* spotify player — b carries "type:id"; absent = BLANK prompt face
+     (Andy's call 2026-11-30: no curated default, user pastes own link) */
+  def('sp-s', 'Spotify Bar · S', '5×1 · 468×160', [468, 160], [5, 2],
+    function (b) { return '../spotify/index.html?embed=1&size=s' + (b ? '&pl=' + encodeURIComponent(b) : ''); },
+    null, 'pl');
+  def('sp-l', 'Spotify Player · L', '6×3 · 564×480', [564, 480], [6, 6],
+    function (b) { return '../spotify/index.html?embed=1&size=l' + (b ? '&pl=' + encodeURIComponent(b) : ''); },
+    null, 'pl');
+
   var SOUNDS = [
     ['rain', 'Rain'], ['thunder', 'Thunder'], ['wind', 'Wind'], ['campfire', 'Campfire'],
     ['waves', 'Ocean Waves'], ['cafe', 'Coffee Shop'], ['birds', 'Seagull'], ['night', 'Mountain Night'],
@@ -1023,7 +1288,10 @@
     { name: 'Ambience Studio', kinds: ['amb-tile', 'amb-mixer', 'adeck-s', 'adeck-m', 'adeck-l'], soundPick: true },
     { name: 'Stats', kinds: ['st-pin', 'st-bars', 'st-donut', 'st-rhythm', 'st-heat', 'st-records'] },
     { name: 'Days Until', kinds: ['du-pin-s', 'du-pin-m', 'du-strip'] },
-    { name: 'Streaks', kinds: ['sk-pin', 'sk-cal'] }
+    { name: 'Streaks', kinds: ['sk-pin', 'sk-cal'] },
+    { name: 'YouTube', kinds: ['yt-s', 'yt-m', 'yt-l'] },
+    { name: 'Spotify', kinds: ['sp-s', 'sp-l'] },
+    { name: 'Fun', kinds: ['dino-s', 'dino-m', 'dino-l'] }
   ];
 
   function resolveDef(item) {
@@ -1034,14 +1302,15 @@
   }
   /* ---------- native filler block renderers ----------
      Iframe-free blocks drawn straight into the tile card. b carries per-tile
-     data as JSON: duck {art}, note {t,c}; clock/next need none.
+     data as JSON: duck {art}, note {t,c,z}; clock/next need none.
      opts.preview = static picker render (no intervals, no listeners). */
   var MASCOT_ARTS = ['duck-plain', 'duck-tomato', 'duck-sunglasses', 'cat-maestro',
     'duck-explorer', 'duck-santa', 'duck-safari', 'duck-sport',
     'duck-strawhat', 'duck-sprout', 'duck-astronaut', 'duck-crying',
     'duck-monocle', 'duck-angry', 'duck-school', 'duck-headphones']
-    .map(function (m) { return 'img:' + m; })
-    .concat(['🍅', '☕', '🌱', '🎧', '📚', '🏃']);
+    .map(function (m) { return 'img:' + m; });
+  /* emoji choices removed 2026-11-30 on Andy's call — images only; a stale
+     emoji binding falls back to the default duck (indexOf miss → first img) */
   var NOTE_COLORS = ['#F6D56B', '#F5A3B7', '#A8D0F0', '#B8D8A0', '#F2B880', '#C9B2E8'];
   var CLK_DOWS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var CLK_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1053,19 +1322,27 @@
     duck: function (card, it, d, tileEl, opts) {
       var dat = nativeData(it);
       var art = dat.art || 'img:duck-tomato';
+      /* stale bindings (e.g. removed emoji choices) fall back to the default */
+      if (MASCOT_ARTS.indexOf(art) === -1) art = 'img:duck-tomato';
       var wrap = document.createElement('div');
       wrap.className = 'native-fill duck ' + d.kind;
-      if (art.indexOf('img:') === 0) {
-        var img = document.createElement('img');
-        img.src = '/assets/images/icons/' + art.slice(4) + '.png';
-        img.alt = '';
-        wrap.appendChild(img);
-      } else {
-        var e = document.createElement('span');
-        e.className = 'duck-e';
-        e.textContent = art;
-        wrap.appendChild(e);
+      /* paint the art node in place — clicking must NOT call render()
+         (that reloads every widget iframe and restarts running timers) */
+      function paintArt(a) {
+        wrap.textContent = '';
+        if (a.indexOf('img:') === 0) {
+          var img = document.createElement('img');
+          img.src = '/assets/images/icons/' + a.slice(4) + '.png';
+          img.alt = '';
+          wrap.appendChild(img);
+        } else {
+          var e = document.createElement('span');
+          e.className = 'duck-e';
+          e.textContent = a;
+          wrap.appendChild(e);
+        }
       }
+      paintArt(art);
       if (!opts.preview) {
         wrap.title = 'Click to change the pal';
         wrap.addEventListener('click', function () {
@@ -1073,7 +1350,7 @@
           var cur = nativeData(it).art || 'img:duck-tomato';
           var next = MASCOT_ARTS[(MASCOT_ARTS.indexOf(cur) + 1 + MASCOT_ARTS.length) % MASCOT_ARTS.length];
           setNativeData(it, { art: next });
-          render();
+          paintArt(next);
         });
       }
       card.appendChild(wrap);
@@ -1083,8 +1360,10 @@
       var dat = nativeData(it);
       var isAuto = dat.c === undefined || dat.c === null || dat.c === 'auto';
       var ci = isAuto ? -1 : (typeof dat.c === 'number' && NOTE_COLORS[dat.c] ? dat.c : 0);
+      /* font step: absent/1 = legacy size; clamped 0..2 (S/M/L) */
+      var zi = (typeof dat.z === 'number' && isFinite(dat.z)) ? Math.max(0, Math.min(2, Math.round(dat.z))) : 1;
       var wrap = document.createElement('div');
-      wrap.className = 'native-fill note ' + d.kind;
+      wrap.className = 'native-fill note ' + d.kind + ' note-fs-' + zi;
       if (isAuto) wrap.classList.add('note-auto');
       else wrap.style.background = NOTE_COLORS[ci];
       var ta = document.createElement('textarea');
@@ -1122,6 +1401,38 @@
         dotRow.appendChild(b);
       });
       wrap.appendChild(dotRow);
+      /* A−/A+ font steps — hover-reveal, persists as b.z; paint in place
+         (never render(): that would reload every widget iframe) */
+      if (!opts.preview) {
+        var fsRow = document.createElement('div');
+        fsRow.className = 'note-fs';
+        var fsBtns = [];
+        function paintFs(z) {
+          wrap.classList.remove('note-fs-0', 'note-fs-1', 'note-fs-2');
+          wrap.classList.add('note-fs-' + z);
+          fsBtns[0].classList.toggle('off', z === 0);
+          fsBtns[1].classList.toggle('off', z === 2);
+        }
+        [['A−', -1, 'Smaller text'], ['A+', 1, 'Bigger text']].forEach(function (cfg) {
+          var fb = document.createElement('button');
+          fb.type = 'button';
+          fb.textContent = cfg[0];
+          fb.title = cfg[2];
+          fb.setAttribute('aria-label', cfg[2]);
+          fb.addEventListener('click', function () {
+            var cur = nativeData(it);
+            var z = (typeof cur.z === 'number' && isFinite(cur.z)) ? Math.max(0, Math.min(2, Math.round(cur.z))) : 1;
+            z = Math.max(0, Math.min(2, z + cfg[1]));
+            cur.z = z;
+            setNativeData(it, cur);
+            paintFs(z);
+          });
+          fsRow.appendChild(fb);
+          fsBtns.push(fb);
+        });
+        paintFs(zi);
+        wrap.appendChild(fsRow);
+      }
       if (!opts.preview) {
         var deb = null;
         ta.addEventListener('input', function () {
@@ -1332,6 +1643,32 @@
           save();
         }
       }
+      if (!raw && !old) {
+        /* first-ever visit: seed a populated Example Board next to the empty
+           My Board and land on it (Andy's onboarding call 2026-12-04).
+           WRITE-ONCE (house rule 7b): runs only when BOTH keys are absent —
+           deleting the Example Board never re-seeds it.
+           LAYOUT = Andy's own mockup (2026-12-04): center pomodoro M, left
+           column rain/wind soundscape tiles + YouTube, right column duck
+           chip + clock + pink WELCOME note (z:2 large). */
+        boards = {
+          current: 2,
+          list: [
+            { id: 1, name: 'My Board', v: 1, seq: 1, items: [] },
+            { id: 2, name: 'Example Board', v: 1, seq: 8, items: [
+              { id: 1, kind: 'pomo', s: 'm', c: 3, r: 0, b: null },
+              { id: 2, kind: 'amb-tile', c: 0, r: 0, b: 'rain' },
+              { id: 3, kind: 'amb-tile', c: 0, r: 2, b: 'wind' },
+              { id: 4, kind: 'yt-s', c: 0, r: 4, b: null },
+              { id: 5, kind: 'duck', s: 's', c: 9, r: 0, b: null },
+              { id: 6, kind: 'clock-q', c: 9, r: 1, b: null },
+              { id: 7, kind: 'note', s: 'l', c: 9, r: 3, b: '{"t":"WELCOME!!\\nGo make your own board :)","c":1,"z":2}' }
+            ] }
+          ]
+        };
+        state = boards.list[1];
+        save();
+      }
     } catch (e) {}
   }
 
@@ -1340,8 +1677,27 @@
   var countEl = document.getElementById('bs-count-wrap');
   var toastEl = document.getElementById('wb-toast');
   var toastT = null;
-  function toast(msg) {
-    toastEl.textContent = msg;
+  var toastActBtn = null;
+  function toast(msg, actionLabel, replyTarget) {
+    /* plain-text only (no HTML) — actionLabel + replyTarget add an action
+       button that replies tt-toast-reply to the asking widget frame */
+    toastEl.textContent = '';
+    var sp = document.createElement('span');
+    sp.textContent = msg;
+    toastEl.appendChild(sp);
+    if (toastActBtn) { toastActBtn.remove(); toastActBtn = null; }
+    if (actionLabel && replyTarget) {
+      toastActBtn = document.createElement('button');
+      toastActBtn.type = 'button';
+      toastActBtn.className = 'wb-toast-act';
+      toastActBtn.textContent = actionLabel;
+      toastActBtn.addEventListener('click', function () {
+        try { replyTarget.postMessage({ tt: 'tt-toast-reply' }, '*'); } catch (e) {}
+        toastEl.classList.remove('show');
+        if (toastT) clearTimeout(toastT);
+      });
+      toastEl.appendChild(toastActBtn);
+    }
     toastEl.classList.add('show');
     if (toastT) clearTimeout(toastT);
     toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 4200);
@@ -1447,6 +1803,24 @@
     }
     var bottom = placed.reduce(function (m, p) { return Math.max(m, p.r + p.span[1]); }, 0);
     return { c: 0, r: bottom };
+  }
+  /* Nearest free cell to a given origin (Manhattan distance, top-left
+     tie-break) — used by the add-placement snap-home when the user drops
+     without dragging. `ignore` (an item) is excluded from the occupancy
+     check — the placed widget itself sits at the origin. */
+  function nearestFree(w, h, fromC, fromR, ignore) {
+    var placed = withSpans().filter(function (p) { return p.it !== ignore; });
+    var best = null, bestD = Infinity;
+    for (var r = 0; r < 400; r++) {
+      for (var c = 0; c <= COLS - w; c++) {
+        var cand = { c: c, r: r, span: [w, h] };
+        if (placed.some(function (p) { return overlaps(cand, p); })) continue;
+        var dist = Math.abs(c - fromC) + Math.abs(r - fromR);
+        if (dist < bestD) { bestD = dist; best = { c: c, r: r }; }
+        if (dist === 0) return best;
+      }
+    }
+    return best || firstFree(w, h);
   }
   function nudgeDown(item, ignoreId) {
     var guard = 0;
@@ -1677,7 +2051,7 @@
       el.appendChild(sz);
     }
 
-    attachDrag(el, it, d);
+    el._ttDrag = attachDrag(el, it, d);
     return el;
   }
 
@@ -1715,6 +2089,9 @@
     }
     function move(x, y) {
       if (!active) return;
+      /* editing can vanish mid-gesture (Esc during the add-placement lift):
+         bail out instead of dragging while not editing */
+      if (!document.body.classList.contains('wb-editing')) { active = false; el.classList.remove('dragging'); return; }
       if (x === lastX && y === lastY) return; /* duplicate from the other path */
       lastX = x; lastY = y;
       var dx = x - startPX, dy = y - startPY;
@@ -1769,6 +2146,9 @@
     document.addEventListener('pointercancel', up);
     document.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY); });
     document.addEventListener('mouseup', up);
+    /* handle for the iOS-style add placement (see addWidget): down() arms the
+       drag without a press, up() commits — the closure does the real work */
+    return { down: down, up: up, hasMoved: function () { return moved; } };
   }
 
   /* ---------- size cycling ---------- */
@@ -1789,7 +2169,7 @@
   }
 
   /* ---------- add / remove ---------- */
-  function addWidget(kind, bind) {
+  function addWidget(kind, bind, atX, atY) {
     var d = KINDS[kind];
     if (!d) return;
     var it = {
@@ -1799,11 +2179,54 @@
       c: 0, r: 0, b: bind || null
     };
     var dd = resolveDef(it);
-    var pos = firstFree(dd.span[0], dd.span[1]);
-    it.c = pos.c; it.r = pos.r;
+    /* spawn-at-cursor: the tile materializes where the cursor is (Figma paste
+       pattern) so there is no jump-cut from the landing slot to the cursor.
+       Keyboard adds (no coords) keep the first-free top-left landing. */
+    if (typeof atX === 'number' && typeof atY === 'number') {
+      var brd = board.getBoundingClientRect();
+      var wPx = dd.span[0] * PITCH - 12, hPx = dd.span[1] * HPITCH - 8;
+      var sc = Math.round((atX - brd.left - wPx / 2) / PITCH);
+      var sr = Math.round((atY - brd.top - hPx / 2) / HPITCH);
+      it.c = Math.max(0, Math.min(COLS - dd.span[0], sc));
+      it.r = Math.max(0, sr);
+    } else {
+      var pos = firstFree(dd.span[0], dd.span[1]);
+      it.c = pos.c; it.r = pos.r;
+    }
     state.items.push(it);
     save();
     render();
+    /* iOS-style placement handoff: the new tile lifts and follows the cursor;
+       the next click drops it. Reuses the tile's own drag closure — down()
+       arms it without a press, hover moves drag with live snap, and a capture-
+       phase pointerdown ends the placement BEFORE that press can start a
+       normal drag on the just-placed tile. */
+    setEditing(true);
+    var newEl = board.querySelector('.tile[data-id="' + it.id + '"]');
+    if (newEl && newEl._ttDrag) {
+      newEl.classList.add('wb-spawn'); /* pop-in + held look until the drop */
+      var rc = newEl.getBoundingClientRect();
+      newEl._ttDrag.down(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      var endPlace = function (e) {
+        document.removeEventListener('pointerdown', endPlace, true);
+        newEl._ttDrag.up();
+        var wasDragged = newEl._ttDrag.hasMoved();
+        newEl.classList.remove('wb-spawn');
+        if (!wasDragged) {
+          /* snap home: click-without-dragging drops at the NEAREST free slot —
+             the tile visibly "finds its place" (spawn may overlap). The CSS
+             top/left transition animates the move. */
+          var home = nearestFree(dd.span[0], dd.span[1], it.c, it.r, it);
+          it.c = home.c; it.r = home.r;
+          save();
+          settleBoard();
+        }
+        /* the drop press landed on the fresh tile — swallow it so it can't
+           start a NEW drag on the just-placed widget */
+        if (e && e.target && e.target.closest && e.target.closest('.tile') === newEl) e.stopPropagation();
+      };
+      document.addEventListener('pointerdown', endPlace, true);
+    }
     /* soft cap (Andy's call): never blocks, just nudges once past the
        comfort zone — jank scales with live iframes per board */
     if (state.items.length === SOFT_CAP + 1) {
@@ -1829,9 +2252,92 @@
   /* ---------- picker sheet ---------- */
   var sheet = document.getElementById('sheet');
   var sheetBody = document.getElementById('sheet-body');
+  var sheetSearch = document.getElementById('sheet-search');
+  var sheetGroups = []; /* [{label, grid, name}] — refs for the search filter */
+  var sheetNoResults = null;
+
+  /* ---------- persistent picker previews (2026-12-02, Andy: "previews load
+     slow every time I add a widget") — build the sheet ONCE and keep it in
+     the DOM; closing only hides it (transform/visibility, NOT display:none,
+     so mounted preview iframes stay loaded) and reopening is instant.
+     Lazy mount is still throttled (PV_MAX concurrent loads — an unthrottled
+     burst of ~10 full pages froze the picker). Memory cap: a preview that
+     scrolls PV_FAR px beyond the viewport while the sheet is OPEN is unloaded
+     (about:blank) and re-observed, so a full scroll-through of 50 cards can't
+     keep 50 pages alive. Releases are gated on the sheet being open —
+     closing the sheet hides every card, which would otherwise fire the far
+     observer and unload everything (defeating the whole point). ---------- */
+  var pvQueue = [], pvActive = 0, PV_MAX = 3;
+  var pvNearObs = null;
+  function sheetLive() { return document.body.classList.contains('sheet-open'); }
+  function pvPump() {
+    while (pvActive < PV_MAX && pvQueue.length) {
+      var qf = pvQueue.shift();
+      if (!qf || qf.dataset.loaded) continue;
+      pvActive++;
+      qf.addEventListener('load', function () { pvActive--; pvPump(); }, { once: true });
+      qf.src = qf.getAttribute('data-src');
+      qf.dataset.loaded = '1';
+    }
+  }
+  function pvRelease(f) {
+    f.src = 'about:blank';            /* never src='' — resolves to the current page */
+    delete f.dataset.loaded;
+    pvNearObs.observe(f);             /* eligible to mount again when near */
+  }
+  pvNearObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && !en.target.dataset.loaded) { pvQueue.push(en.target); pvNearObs.unobserve(en.target); }
+    });
+    pvPump();
+  }, { root: sheetBody, rootMargin: '250px' });
+  /* far-release via scroll handler, NOT a negative-margin observer: a
+     rootMargin:-500 box is EMPTY on short sheets (mobile 82vh < 1000px),
+     which would release every frame the moment it's observed (mount/release
+     thrash). Manual distance check: 600px > 250px mount margin = no flap. */
+  var pvScrollT = null, pvHoldUntil = 0;
+  sheetBody.addEventListener('scroll', function () {
+    if (pvScrollT) return;
+    pvScrollT = setTimeout(function () {
+      pvScrollT = null;
+      if (!sheetLive()) return; /* closing hides every card — don't unload on close */
+      if (Date.now() < pvHoldUntil) return; /* reopen scroll-reset must not unload the surviving previews */
+      var sb = sheetBody.getBoundingClientRect();
+      document.querySelectorAll('.pv-box iframe').forEach(function (f) {
+        if (!f.dataset.loaded) return;
+        var card = f.closest('.pv-card');
+        var r = (card || f).getBoundingClientRect();
+        if (r.bottom < sb.top - 600 || r.top > sb.bottom + 600) { pvRelease(f); }
+      });
+    }, 250);
+  });
+
+  var sheetBuilt = false;
+  function pvKick() {
+    /* IntersectionObserver's initial report is unreliable for frames added
+       while the sheet is still hidden (WebKit: reports not-intersecting and
+       never re-fires on the visibility flip — mounts stalled until the first
+       scroll). Explicitly queue what's in view on open instead. */
+    var sb = sheetBody.getBoundingClientRect();
+    document.querySelectorAll('.pv-box iframe').forEach(function (f) {
+      if (f.dataset.loaded || pvQueue.indexOf(f) !== -1) return;
+      var card = f.closest('.pv-card');
+      var r = (card || f).getBoundingClientRect();
+      if (r.bottom > sb.top - 250 && r.top < sb.bottom + 250) { pvQueue.push(f); }
+    });
+    pvPump();
+  }
   function openSheet() {
-    buildSheet();
+    if (!sheetBuilt) { buildSheet(); sheetBuilt = true; }
+    else { sheetSearch.value = ''; applySheetFilter(''); sheetBody.scrollTop = 0; }
     document.body.classList.add('sheet-open');
+    pvHoldUntil = Date.now() + 900; /* cover the reopen scroll-reset only — far-release resumes right after */
+    /* search-first picker (Andy's call): keyboard lands in the field on open */
+    setTimeout(function () { sheetSearch.focus(); }, 90);
+    pvKick();
+    /* first-open layout is garbage at click time (fresh grid + Baloo webfont
+       not settled — cards measured ~930px low); re-kick once it settles */
+    setTimeout(pvKick, 120);
   }
   function closeSheet() {
     document.body.classList.remove('sheet-open');
@@ -1841,37 +2347,48 @@
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
   document.getElementById('btn-add').addEventListener('click', openSheet);
-  document.getElementById('nav-add').addEventListener('click', openSheet);
   document.getElementById('empty-add').addEventListener('click', openSheet);
   document.getElementById('sheet-close').addEventListener('click', closeSheet);
   document.getElementById('sheet-backdrop').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeSheet(); setEditing(false); }
+    if (e.key === 'Escape') {
+      if (ezActive) { ezResolve('dismiss'); return; }
+      if (brkActive && brkOverlay.classList.contains('open')) { brkHide(); return; }
+      if (winActive && winOverlay.classList.contains('open')) { winHide(); return; }
+      closeSheet(); setEditing(false);
+    }
   });
+
+  /* picker search filter — matches card label + group name; a query that
+     hits a group name shows that whole group; empty query shows everything */
+  function applySheetFilter(raw) {
+    var q = String(raw || '').trim().toLowerCase();
+    var total = 0;
+    sheetGroups.forEach(function (g) {
+      var hitGroup = q && g.name.indexOf(q) !== -1;
+      var shown = 0;
+      Array.prototype.forEach.call(g.grid.children, function (card) {
+        var show = !q || hitGroup || (card.dataset.q || '').indexOf(q) !== -1;
+        card.style.display = show ? '' : 'none';
+        if (show) shown++;
+      });
+      g.label.style.display = shown ? '' : 'none';
+      g.grid.style.display = shown ? '' : 'none';
+      total += shown;
+    });
+    if (sheetNoResults) sheetNoResults.classList.toggle('show', q && !total);
+    if (q) sheetBody.scrollTop = 0;
+  }
+  sheetSearch.addEventListener('input', function () { applySheetFilter(sheetSearch.value); });
 
   var PLUS_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>';
   function buildSheet() {
     sheetBody.innerHTML = '';
-    /* lazy-load each card's live iframe as it scrolls near the viewport,
-       throttled: at most PV_MAX iframes load at once, the rest queue —
-       an unthrottled mount burst (~10 full pages) froze Andy's picker */
-    var pvQueue = [], pvActive = 0, PV_MAX = 3;
-    function pvPump() {
-      while (pvActive < PV_MAX && pvQueue.length) {
-        var qf = pvQueue.shift();
-        if (!qf || qf.src) continue;
-        pvActive++;
-        qf.addEventListener('load', function () { pvActive--; pvPump(); }, { once: true });
-        qf.src = qf.getAttribute('data-src');
-      }
-    }
-    var pvObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var f = en.target;
-        if (en.isIntersecting && !f.src) { pvQueue.push(f); pvObserver.unobserve(f); }
-      });
-      pvPump();
-    }, { root: sheetBody, rootMargin: '250px' });
+    sheetGroups = [];
+    sheetNoResults = document.createElement('div');
+    sheetNoResults.className = 'sheet-no-results';
+    sheetNoResults.textContent = 'No widgets match — try another word.';
+    sheetBody.appendChild(sheetNoResults);
 
     GROUPS.forEach(function (g) {
       var label = document.createElement('div');
@@ -1881,6 +2398,7 @@
       var grid = document.createElement('div');
       grid.className = 'sheet-grid';
       sheetBody.appendChild(grid);
+      sheetGroups.push({ label: label, grid: grid, name: g.name.toLowerCase() });
       g.kinds.forEach(function (k) {
         var d = KINDS[k];
         if (!d) return;
@@ -1889,6 +2407,7 @@
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
         card.setAttribute('aria-label', 'Add ' + d.label + ' to board');
+        card.dataset.q = (d.label + ' ' + g.name).toLowerCase(); /* search haystack */
         var stage = document.createElement('div');
         stage.className = 'pv-stage';
         var box = document.createElement('div');
@@ -1936,7 +2455,7 @@
           selS.addEventListener('change', function () {
             var url = buildUrl(d, { b: selS.value });
             f.setAttribute('data-src', url);
-            if (f.src) f.src = url;
+            if (f.src) { f.src = url; f.dataset.loaded = '1'; }   /* loaded flag: keep the lazy machinery in sync (a released frame has src='about:blank' = truthy) */
           });
           meta.appendChild(selS);
         }
@@ -1954,16 +2473,17 @@
         grid.appendChild(card);
         /* measure only once the card is in the DOM (detached clientWidth = 0) */
         fit();
-        if (!d.native) pvObserver.observe(f); /* native previews are static — nothing to lazy-load */
+        if (!d.native) pvNearObs.observe(f); /* native previews are static — nothing to lazy-load */
         /* the handlers MUST be dead while the sheet is closed — the card can
            hold focus after closeSheet() and a stray Space/Enter would
            otherwise add the widget again from a hidden sheet */
-        function sheetLive() { return document.body.classList.contains('sheet-open'); }
-        function add() {
+        function add(e) {
           if (!sheetLive()) return;
-          addWidget(k, selS ? selS.value : null);
-          closeSheet();
-          setEditing(true); /* land in edit mode so the new tile can be dragged right away */
+          /* click adds spawn the tile AT THE CURSOR; keyboard adds (Enter/
+             Space) have no coords -> first-free landing slot */
+          var isClick = e && e.type === 'click';
+          addWidget(k, selS ? selS.value : null, isClick ? e.clientX : undefined, isClick ? e.clientY : undefined);
+          closeSheet(); /* setEditing + tile lift happen inside addWidget */
         }
         card.addEventListener('click', add);
         card.addEventListener('keydown', function (e) {
@@ -1971,6 +2491,7 @@
         });
       });
     });
+    applySheetFilter(''); /* fresh sheet = everything visible */
   }
 
   /* ---------- widget → board protocols ----------
@@ -1979,8 +2500,204 @@
   var TOOL_PAGES = {
     'days-until': '../days-until/index.html',
     'streaks': '../streaks/index.html',
-    'stats': '../stats/index.html'
+    'stats': '../stats/index.html',
+    'youtube': '../youtube/index.html',
+    'spotify': '../spotify/index.html',
+    'dino': '../dino/index.html'
   };
+
+  /* ---------- estimate-zero board dialog (Option B, 2026-12-01) ----------
+     Any timer widget posts tt-est-zero when a task estimate drains to 0
+     (the widget has already paused its own timer). The board owns the
+     dialog — a widget iframe can never paint outside its own box — and
+     replies tt-est-zero-reply straight back to that frame. Queue: multiple
+     widgets could hit zero at once; one dialog at a time. */
+  var ezOverlay = document.getElementById('ez-overlay'),
+      ezText = document.getElementById('ez-text'),
+      ezMin = document.getElementById('ez-min');
+  var ezQueue = [], ezActive = null;
+  function ezShowNext() {
+    if (ezActive || !ezQueue.length) return;
+    ezActive = ezQueue.shift();
+    ezText.textContent = 'Estimate reached for “' + ezActive.title + '”. The timer is paused — add more time, or mark the task done.';
+    ezMin.value = '';
+    ezOverlay.classList.add('open');
+    setTimeout(function () { ezMin.focus(); }, 80);
+  }
+  function ezResolve(action) {
+    var it = ezActive;
+    if (!it) return;
+    var mins = parseInt(ezMin.value, 10);
+    if (action === 'add' && !(mins > 0)) {
+      ezMin.focus();
+      ezMin.style.outline = '2px solid var(--accent)';
+      setTimeout(function () { ezMin.style.outline = ''; }, 1600);
+      return;
+    }
+    ezActive = null;
+    ezOverlay.classList.remove('open');
+    try {
+      it.win.postMessage({ tt: 'tt-est-zero-reply', id: it.id, action: action, ms: action === 'add' ? mins * 60000 : 0 }, '*');
+    } catch (e) {}
+    setTimeout(ezShowNext, 220);
+  }
+  document.getElementById('ez-add').addEventListener('click', function () { ezResolve('add'); });
+  document.getElementById('ez-done').addEventListener('click', function () { ezResolve('done'); });
+  document.getElementById('ez-later').addEventListener('click', function () { ezResolve('dismiss'); });
+  ezMin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ezResolve('add'); } });
+  ezOverlay.addEventListener('pointerdown', function (e) { if (e.target === ezOverlay) ezResolve('dismiss'); });
+
+  /* ---------- 52-17 break board dialog (2026-12-02) ----------
+     A 52/17 widget posts tt-5217-break when a sprint ends (the break timer
+     keeps ticking inside the widget — its digits stay visible). The board
+     owns this dialog: Extend/Skip reply tt-5217-break-reply straight back
+     to that frame. The countdown here is display-only, synced by the
+     widget's open/sync messages. Queue: two widgets can break at once. */
+  var brkOverlay = document.getElementById('brk-overlay'),
+      brkIdea = document.getElementById('brk-idea'),
+      brkTime = document.getElementById('brk-time');
+  var brkQueue = [], brkActive = null;
+  function brkFmt(s) { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function brkGone(win) { /* widget tile removed mid-break → drop its entry */
+    try { var fe = win && win.frameElement; return !fe || !fe.isConnected; } catch (e) { return true; }
+  }
+  function brkPaint() { if (brkActive) brkTime.textContent = brkFmt(brkActive.left); }
+  function brkShowNext() {
+    if (brkActive || !brkQueue.length) return;
+    brkActive = brkQueue.shift();
+    if (brkGone(brkActive.win)) { brkActive = null; brkShowNext(); return; }
+    brkIdea.textContent = brkActive.idea || '';
+    brkPaint();
+    /* Extend label follows the configured amount (default 5 min) — a stale
+       default label here was Andy's 2026-12-02 bug */
+    try {
+      var c = JSON.parse(localStorage.getItem('tt_5217_minutes_v1') || 'null');
+      var m = (c && c.extendMin > 0) ? c.extendMin : 5;
+      document.getElementById('brk-extend').textContent = 'Extend +' + m + 'm';
+    } catch (e) {}
+    brkOverlay.classList.add('open');
+  }
+  function brkClose() {
+    brkActive = null;
+    brkOverlay.classList.remove('open');
+    setTimeout(brkShowNext, 220);
+  }
+  function brkHide() { /* backdrop/Escape: hide only — the break keeps running */
+    brkOverlay.classList.remove('open');
+  }
+  function brkHandle(win, d) {
+    if (d.phase === 'open') {
+      /* re-open from the same widget = replace, not queue a duplicate */
+      brkQueue = brkQueue.filter(function (q) { return q.win !== win; });
+      if (brkActive && brkActive.win === win) {
+        brkActive.left = +d.left || 0; brkActive.idea = String(d.idea || '').slice(0, 140);
+        brkIdea.textContent = brkActive.idea; brkPaint();
+        brkOverlay.classList.add('open');
+      } else {
+        brkQueue.push({ win: win, left: +d.left || 0, idea: String(d.idea || '').slice(0, 140) });
+        brkShowNext();
+      }
+    } else if (d.phase === 'close') {
+      if (brkActive && brkActive.win === win) brkClose();
+      else brkQueue = brkQueue.filter(function (q) { return q.win !== win; });
+    } else if (d.phase === 'sync') {
+      if (brkActive && brkActive.win === win) { brkActive.left = +d.left || 0; brkPaint(); }
+    } else if (d.phase === 'idea') {
+      if (brkActive && brkActive.win === win) { brkActive.idea = String(d.idea || '').slice(0, 140); brkIdea.textContent = brkActive.idea; }
+    }
+  }
+  setInterval(function () {
+    /* display-only countdown; the widget's own tick is the source of truth.
+       Also reaps entries whose widget tile was removed mid-break. */
+    if (brkActive) {
+      if (brkGone(brkActive.win)) { brkClose(); return; }
+      if (brkActive.left > 0) { brkActive.left--; brkPaint(); }
+    }
+    if (brkQueue.length && brkQueue.some(function (q) { return brkGone(q.win); })) {
+      brkQueue = brkQueue.filter(function (q) { return !brkGone(q.win); });
+    }
+  }, 1000);
+  document.getElementById('brk-extend').addEventListener('click', function () {
+    if (!brkActive) return;
+    try { brkActive.win.postMessage({ tt: 'tt-5217-break-reply', action: 'extend' }, '*'); } catch (e) {}
+    /* dialog STAYS open — the widget's sync message bumps the countdown */
+  });
+  document.getElementById('brk-skip').addEventListener('click', function () {
+    if (!brkActive) return;
+    try { brkActive.win.postMessage({ tt: 'tt-5217-break-reply', action: 'skip' }, '*'); } catch (e) {}
+    brkClose();   /* the widget also posts close via skipBreak — either path is fine */
+  });
+  brkOverlay.addEventListener('pointerdown', function (e) { if (e.target === brkOverlay) brkHide(); });
+
+  /* ---------- 20-20-20 eye-break board dialog (2026-12-02) ----------
+     A 20-20-20 widget posts tt-2020-window when an eye break starts. Same
+     pattern as the 52-17 dialog: display-only countdown, Extend/Skip reply
+     straight back to the frame, queue for two widgets breaking at once. */
+  var winOverlay = document.getElementById('win-overlay'),
+      winCount = document.getElementById('win-count');
+  var winQueue = [], winActive = null;
+  function winShowNext() {
+    if (winActive || !winQueue.length) return;
+    winActive = winQueue.shift();
+    if (brkGone(winActive.win)) { winActive = null; winShowNext(); return; }
+    winCount.textContent = Math.max(0, Math.round(winActive.left));
+    /* Extend label follows the configured amount (default 60s) */
+    try {
+      var c = JSON.parse(localStorage.getItem('tt_2020_settings_v1') || 'null');
+      var s = (c && c.snoozeSec > 0) ? Math.round(c.snoozeSec) : 60;
+      var m = s / 60;
+      document.getElementById('win-extend').textContent = 'Extend +' + (Number.isInteger(m) ? m + 'm' : s + 's');
+    } catch (e) {}
+    winOverlay.classList.add('open');
+  }
+  function winClose() {
+    winActive = null;
+    winOverlay.classList.remove('open');
+    setTimeout(winShowNext, 220);
+  }
+  function winHide() { winOverlay.classList.remove('open'); }
+  function winHandle(win, d) {
+    if (d.phase === 'open') {
+      winQueue = winQueue.filter(function (q) { return q.win !== win; });
+      if (winActive && winActive.win === win) {
+        winActive.left = +d.left || 0;
+        winCount.textContent = Math.max(0, Math.round(winActive.left));
+        winOverlay.classList.add('open');
+      } else {
+        winQueue.push({ win: win, left: +d.left || 0 });
+        winShowNext();
+      }
+    } else if (d.phase === 'close') {
+      if (winActive && winActive.win === win) winClose();
+      else winQueue = winQueue.filter(function (q) { return q.win !== win; });
+    } else if (d.phase === 'sync') {
+      /* Extend bumped the widget's break clock — follow it (dialog stays open) */
+      if (winActive && winActive.win === win) {
+        winActive.left = +d.left || 0;
+        winCount.textContent = Math.max(0, Math.round(winActive.left));
+      }
+    }
+  }
+  setInterval(function () {
+    if (winActive) {
+      if (brkGone(winActive.win)) { winClose(); return; }
+      if (winActive.left > 0) { winActive.left--; winCount.textContent = Math.max(0, Math.round(winActive.left)); }
+    }
+    if (winQueue.length && winQueue.some(function (q) { return brkGone(q.win); })) {
+      winQueue = winQueue.filter(function (q) { return !brkGone(q.win); });
+    }
+  }, 1000);
+  document.getElementById('win-extend').addEventListener('click', function () {
+    if (!winActive) return;
+    try { winActive.win.postMessage({ tt: 'tt-2020-window-reply', action: 'extend' }, '*'); } catch (e) {}
+    /* dialog STAYS open — the widget's sync message bumps the countdown */
+  });
+  document.getElementById('win-skip').addEventListener('click', function () {
+    if (!winActive) return;
+    try { winActive.win.postMessage({ tt: 'tt-2020-window-reply', action: 'skip' }, '*'); } catch (e) {}
+    winClose();   /* the widget also posts close via skipBreak — either path is fine */
+  });
+  winOverlay.addEventListener('pointerdown', function (e) { if (e.target === winOverlay) winHide(); });
   window.addEventListener('message', function (e) {
     try {
       var d = e.data;
@@ -2004,6 +2721,20 @@
         if (e.source) e.source.postMessage({ tt: 'tt-settings-ack' }, '*');
         var tmap = { custom: 'ct', pomo: 'pomo', '52-17': 'f52', '20-20-20': 'f20', flowtime: 'ft' };
         openSettings(tmap[d.technique] || 'ct');
+      } else if (d.tt === 'tt-est-zero' && e.source) {
+        /* timer widget's task estimate drained to 0 — board-level dialog */
+        ezQueue.push({ win: e.source, id: String(d.id || ''), title: String(d.title || 'Untitled task').slice(0, 80) });
+        ezShowNext();
+      } else if (d.tt === 'tt-5217-break' && e.source) {
+        /* 52/17 widget break lifecycle — board-level dialog */
+        brkHandle(e.source, d);
+      } else if (d.tt === 'tt-2020-window' && e.source) {
+        /* 20-20-20 widget eye-break lifecycle — board-level dialog */
+        winHandle(e.source, d);
+      } else if (d.tt === 'tt-toast' && e.source) {
+        /* widget toast (e.g. task-deleted undo) — clipped inside the iframe,
+           so the BOARD shows it and replies when its action button is clicked */
+        toast(String(d.msg || '').slice(0, 120), d.action ? String(d.action).slice(0, 20) : null, e.source);
       }
     } catch (err) {}
   });

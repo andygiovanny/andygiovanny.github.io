@@ -1067,6 +1067,9 @@ body.theme-classic .lang-globe { color: #c65e5e; }
     if (sel) sel.value = theme;
   }
   apply(saved());   // before first paint — no flash
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
   document.addEventListener('DOMContentLoaded', function () {
     apply(saved());
     var sel = document.getElementById('theme-select');
@@ -1201,6 +1204,13 @@ html.tt-embed-l .ring-wrap svg { width: 80px; height: 80px; }
 html.tt-embed-l .ring-num { font-size: 24px; }
 </style>
 <base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -1281,7 +1291,7 @@ html.tt-embed-l .ring-num { font-size: 24px; }
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">What is 20-20-20?</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Other Rhythm</button>
     </div>
     <div class="button-row">
@@ -1575,7 +1585,7 @@ html.tt-embed-l .ring-num { font-size: 24px; }
     <input type="number" id="ct_work" class="ct-input" min="1" max="180" step="1" value="20">
     <label class="ct-label" for="ct_break">BREAK (SECONDS)</label>
     <input type="number" id="ct_break" class="ct-input" min="5" max="300" step="5" value="20">
-    <label class="ct-label" for="ct_snooze">SNOOZE (SECONDS)</label>
+    <label class="ct-label" for="ct_snooze">EXTEND AMOUNT (SECONDS)</label>
     <input type="number" id="ct_snooze" class="ct-input" min="10" max="600" step="10" value="60">
 
     <hr class="ct-divider">
@@ -1629,7 +1639,7 @@ html.tt-embed-l .ring-num { font-size: 24px; }
       </div>
       <div class="break-hint">find the farthest point · blink slowly · shoulders down</div>
       <div class="break-actions">
-        <button class="mini-btn" id="snoozeBtn">😴 Snooze 1m</button>
+        <button class="mini-btn" id="snoozeBtn">Extend +1m</button>
         <button class="mini-btn" id="skipBreakBtn">Skip ✕</button>
       </div>
     </div>
@@ -1723,7 +1733,7 @@ html.tt-embed-l .ring-num { font-size: 24px; }
     <p>Yes — it's the standard advice for tired, dry, or blurry screen eyes. Symptoms of computer vision syndrome (dry eyes, headaches, blurred vision, neck tension) build up quietly over long focus sessions, and regular 20-second distance breaks are the simplest proven counter. This eye break timer makes the habit stick: the mascot wilts as your eyes tire, the window break forces a real pause, and the whole thing loops forever with nothing to configure. No accounts, no stats, no tracking — just open the page and rest your eyes.</p>
     <h2>How to use this 20-20-20 eye timer</h2>
     <p>⌨️ <strong>Keyboard shortcuts:</strong> <strong>Space</strong> — play / pause &nbsp;·&nbsp; <strong>→</strong> — skip to the break.</p>
-    <p>Press play and work. The tomato's energy bar drains over 20 minutes — when the window opens, look at the farthest point you can see until the ring finishes, blink slowly, drop your shoulders. Snooze once if you're mid-thought; skip if you must, but your eyes keep the tired. Need a different rhythm? The <strong>Custom Timer</strong> button lets you set your own work, break, and snooze lengths. Pair it with the to-do list above to give each 20-minute push a target, or add background sound from the <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer">Ambience Studio</a>.</p>
+    <p>Press play and work. The tomato's energy bar drains over 20 minutes — when the window opens, look at the farthest point you can see until the ring finishes, blink slowly, drop your shoulders. Extend once if you're mid-thought; skip if you must, but your eyes keep the tired. Need a different rhythm? The <strong>Custom Timer</strong> button lets you set your own work, break, and extend amounts. Pair it with the to-do list above to give each 20-minute push a target, or add background sound from the <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer">Ambience Studio</a>.</p>
   </div>
 
 <style>
@@ -1818,7 +1828,7 @@ html.tt-embed-l .ring-num { font-size: 24px; }
   </div>
          <div>
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();}})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
   <div class="foot-note">Free &amp; no sign-up — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
 </footer>
@@ -1836,8 +1846,8 @@ try {
   }
 } catch (e) {}
 
-var mode = 'idle';            // idle | work | break | snooze
-var left = WORK_S, breakLeft = BREAK_S, snoozeLeft = SNOOZE_S;
+var mode = 'idle';            // idle | work | break
+var left = WORK_S, breakLeft = BREAK_S;
 var hp = 100;
 var timer = null;             // exactly ONE interval, ever
 
@@ -1928,7 +1938,7 @@ function paintFace() {
 /* ── HUD ── */
 function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function paint() {
-  var shown = mode === 'break' ? fmt(breakLeft) : mode === 'snooze' ? fmt(snoozeLeft) : fmt(left);
+  var shown = mode === 'break' ? fmt(breakLeft) : fmt(left);
   $('digits').textContent = shown;
   document.title = mode === 'idle' ? DEFAULT_TITLE
     : mode === 'break' ? '(' + shown + ') Eye break — look 20 feet away'
@@ -1950,13 +1960,22 @@ function tick() {
   } else if (mode === 'break') {
     breakLeft--;
     $('ringNum').textContent = breakLeft;
-    $('ring').style.strokeDashoffset = 264 * (1 - breakLeft / BREAK_S);
+    /* re-base the ring when the break has been extended past its base
+       length — otherwise the extra minutes wrap the dash pattern */
+    var ringTotal = Math.max(BREAK_S, breakLeft);
+    $('ring').style.strokeDashoffset = 264 * (1 - breakLeft / ringTotal);
     if (breakLeft <= 0) completeBreak();
-  } else if (mode === 'snooze') {
-    snoozeLeft--;
-    if (snoozeLeft <= 0) openBreak();
   }
   paint();
+}
+/* ── Workbench embed (2026-12-02): the window overlay can never paint
+   outside the widget iframe, so in embed mode it lives on the BOARD — we
+   post open/close/sync and the board replies tt-2020-window-reply
+   {action:'extend'|'skip'}. Standalone keeps the in-page overlay. ── */
+var WB_EMBED_WIN = /[?&]embed=1/.test(location.search) && window.parent && window.parent !== window;
+function postWin(o) {
+  if (!WB_EMBED_WIN) return;
+  try { window.parent.postMessage(Object.assign({ tt: 'tt-2020-window' }, o), '*'); } catch (e) {}
 }
 function openBreak() {
   stopTimer();
@@ -1964,13 +1983,14 @@ function openBreak() {
   mode = 'break'; breakLeft = BREAK_S;
   $('ringNum').textContent = BREAK_S;
   $('ring').style.strokeDashoffset = 0;
-  winStartFx();
-  $('windowOverlay').classList.add('open');
+  if (WB_EMBED_WIN) postWin({ phase: 'open', left: breakLeft });
+  else { winStartFx(); $('windowOverlay').classList.add('open'); }
   runTimer();
   paint();
 }
 function completeBreak() {
   winStopFx(); $('windowOverlay').classList.remove('open');
+  postWin({ phase: 'close' });
   playEyeChime();
   hp = 100;
   toast('👀 nice — energy restored');
@@ -1980,26 +2000,42 @@ function completeBreak() {
 }
 function skipBreak() {
   winStopFx(); $('windowOverlay').classList.remove('open');
+  postWin({ phase: 'close' });
   toast('skipped — your eyes keep the tired 😔');
   mode = 'work'; left = WORK_S;
   runTimer();
   paint();
 }
-function snooze() {
-  winStopFx(); $('windowOverlay').classList.remove('open');
-  mode = 'snooze'; snoozeLeft = SNOOZE_S;
-  toast('snoozed 1 minute');
+function extendBreak() {
+  /* Andy's call (2026-12-02): the old "Snooze" closed the popup and re-prompted
+     the break a minute later — useless. Extend keeps the break RUNNING and
+     adds the configured amount (default 60s). Read LIVE so a settings change
+     applies even to a widget iframe loaded before the change. */
+  var ex = liveSnoozeSec();
+  breakLeft += ex;
+  postWin({ phase: 'sync', left: breakLeft });   /* board countdown follows */
+  $('ringNum').textContent = breakLeft;
+  var _em = Math.round(ex / 60);
+  toast('+' + (ex % 60 === 0 ? (_em === 1 ? '1 min' : _em + ' min') : ex + 's') + ' — but then look away!');
   paint();
+}
+function liveSnoozeSec() {
+  try {
+    var c = JSON.parse(localStorage.getItem('tt_2020_settings_v1') || 'null');
+    if (c && c.snoozeSec > 0) return Math.round(c.snoozeSec);
+  } catch (e) {}
+  return SNOOZE_S;
 }
 
 /* ── controls ── */
 $('playBtn').onclick = () => {
-  if (mode === 'break' || mode === 'snooze') return;
+  if (mode === 'break') return;
   if (mode === 'idle') { mode = 'work'; left = WORK_S; }
   if (timer) { stopTimer(); } else { runTimer(); }   // toggle pause
   paint();
 };
 $('resetBtn').onclick = () => {
+  if (mode === 'break') postWin({ phase: 'close' });
   stopTimer(); mode = 'idle'; left = WORK_S; hp = 100;
   winStopFx(); $('windowOverlay').classList.remove('open'); paint();
 };
@@ -2009,7 +2045,14 @@ $('skipBtn').onclick = () => {
     if (!timer) runTimer();
   }
 };
-$('snoozeBtn').onclick = snooze;
+$('snoozeBtn').onclick = extendBreak;
+/* button label follows the configured extend amount (default 60s) */
+function paintExtendBtn() {
+  var ex = liveSnoozeSec();
+  var m = ex / 60;
+  $('snoozeBtn').textContent = 'Extend +' + (Number.isInteger(m) ? m + 'm' : ex + 's');
+}
+paintExtendBtn();
 $('skipBreakBtn').onclick = skipBreak;
 
 /* ── keyboard shortcuts (same as custom-timer): Space = play/pause, → = skip ── */
@@ -2030,6 +2073,13 @@ function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
 }
+/* workbench rule (2026-12-02): plain widget toasts are board-level — a
+   notification pill inside a 160px iframe swallows the whole widget */
+var _wbPlainToast = toast;
+toast = function (msg) {
+  if (WB_EMBED_WIN) { try { window.parent.postMessage({ tt: 'tt-toast', msg: msg }, '*'); } catch (e) {} return; }
+  _wbPlainToast(msg);
+};
 
 /* ── notification chime (this timer's slot: 'eye' in the shared map) ── */
 /* Synthesized fallback beep — used when the chime mp3 can't load
@@ -2084,7 +2134,7 @@ paint();
 
 /* hook for the task manager: begin (or resume) a 20-min work session */
 window.startWork = function () {
-  if (mode === 'break' || mode === 'snooze') return;
+  if (mode === 'break') return;
   if (mode === 'idle') { mode = 'work'; left = WORK_S; }
   if (!timer) runTimer();
   paint();
@@ -2165,7 +2215,8 @@ window.startWork = function () {
     var snoozeSec = Math.min(600, Math.max(10, parseFloat(document.getElementById('ct_snooze').value) || 60));
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ workMin: workMin, breakSec: breakSec, snoozeSec: snoozeSec })); } catch (e) {}
     WORK_S = Math.round(workMin * 60); BREAK_S = Math.round(breakSec); SNOOZE_S = Math.round(snoozeSec);
-    if (!timer) { left = WORK_S; breakLeft = BREAK_S; snoozeLeft = SNOOZE_S; }   // apply now if idle
+    if (!timer) { left = WORK_S; breakLeft = BREAK_S; }   // apply now if idle
+    paintExtendBtn();
     var n = parseInt(document.getElementById('ct_notify').value) || 1;
     try {
       var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
@@ -2286,7 +2337,7 @@ window.startWork = function () {
         setTimeout(function(){ try{ node.src.disconnect(); node.gain.disconnect(); }catch(e){} }, 80);
         delete activeNodes[id];
     }
-    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); }
+    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); _nodesMode = null; }
 
     function applyPreset(slot) {
         let presets;
@@ -2473,10 +2524,12 @@ window.startWork = function () {
         else if (mode === 'Long Break') slot = s.longBreak;
         if (slot === '0' || !slot) { stopAll(); clearPresetLabel(); return; }
         applyPreset(parseInt(slot));
+        _nodesMode = mode;   // MODE-SWITCH FIX: live nodes now belong to THIS section
     }
 
     // ---- State Control ----
     let _lastPresetName = '';
+    let _nodesMode = null; // MODE-SWITCH FIX (2026-12-01): which section the live sound nodes belong to
 
     function startAmbience() {
         playForCurrentMode();  // nodes always play; volume 0 = silent, not stopped
@@ -2500,7 +2553,7 @@ window.startWork = function () {
 
     // ---- Main Poller: watches the eye-timer's globals ----
     // running = the engine's interval handle is non-null (it nulls on stop).
-    // mode    = 'work' | 'break' | 'snooze' | 'idle' (global var).
+    // mode    = 'work' | 'break' | 'idle' (global var).
     let _wasRunning = false;
     let _lastMode = detectMode();
 
@@ -2512,10 +2565,15 @@ window.startWork = function () {
             if (running && !_wasRunning) {
                 _wasRunning = true;
                 _lastMode = mode;
-                if (audioCtx && audioCtx.state === 'suspended' && Object.keys(activeNodes).length > 0) {
-                    resumeAmbience();
+                // RESUME-FIRST (2026-12-01): sound nodes exist = we were playing —
+                // always resume, never restart from zero (ctx.state raced with
+                // the async suspend() promise and re-firing applyPreset restarted
+                // the sounds mid-play). resume() on a running ctx is a no-op.
+                if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === mode) {
+                    resumeAmbience();   // same section — just unpause the suspended nodes
                 } else {
-                    startAmbience();
+                    stopAll();
+                    playForCurrentMode();   // section changed while paused — rebuild for THIS section
                 }
             }
             if (!running && _wasRunning) {
@@ -3061,6 +3119,11 @@ window.startWork = function () {
         state.activeId = id;
         zeroPromptFor = null;
         save(); render();
+        // WORKBENCH RULE (2026-12-01): in a widget, Start only ACTIVATES the
+        // task — never startWork() here (a hidden running timer in this
+        // iframe starts its own ambience = double sound with the timer
+        // widget the user actually plays). Standalone keeps start-on-activate.
+        if (WB_EMBED) return;
         // Begin (or resume) a 20-minute work session for this task.
         if (typeof window.startWork === 'function') window.startWork();
     }
@@ -3077,6 +3140,55 @@ window.startWork = function () {
     function hideZeroOverlay() {
         if (zeroOverlayEl) zeroOverlayEl.classList.add('d-none');
     }
+
+    /* ── EMBED PROTOCOL (2026-12-01, Option B): a widget iframe can never
+       paint outside its own box, so in embed mode the estimate-zero dialog
+       lives on the BOARD. We post tt-est-zero up; the board replies
+       tt-est-zero-reply {id, action:'add'|'done'|'dismiss', ms?} straight to
+       this frame. Standalone keeps the in-page overlay. ── */
+    var WB_EMBED = /[?&]embed=1/.test(location.search);
+    function notifyZeroTask(task) {
+        if (WB_EMBED && window.parent && window.parent !== window) {
+            try {
+                window.parent.postMessage({ tt: 'tt-est-zero', id: task.id, title: task.title }, '*');
+                return;
+            } catch (e) {}
+        }
+        showZeroOverlay(task);
+    }
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.tt !== 'tt-est-zero-reply') return;
+        var task = d.id ? getTask(d.id) : null;
+        if (!task) return;
+        if (d.action === 'add' && d.ms > 0) {
+            task.estMs = d.ms;
+            task._zeroPrompted = false;
+            zeroPromptFor = null;
+            save(); render();
+            resumeIfPaused();
+        } else if (d.action === 'done') {
+            task.done = true;
+            state.activeId = null;
+            zeroPromptFor = null;
+            save(); render();
+            /* timer stays paused (same as the overlay's Mark done) */
+        } else {
+            /* dismiss: keep the pause, consume the prompt */
+            zeroPromptFor = null;
+        }
+    });
+
+    /* board-hosted eye-break dialog (2026-12-02) — the board's Extend/Skip
+       buttons reply here; we run the page's own functions so the engine +
+       GA4 wraps stay identical. */
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.tt !== 'tt-2020-window-reply') return;
+        if (typeof mode === 'undefined' || mode !== 'break') return;
+        if (d.action === 'extend' && typeof extendBreak === 'function') extendBreak();
+        else if (d.action === 'skip' && typeof skipBreak === 'function') skipBreak();
+    });
 
     function wireZeroOverlay() {
         zeroOverlayEl = document.getElementById('tm_zero_overlay');
@@ -3158,7 +3270,7 @@ window.startWork = function () {
                 window.stopTimer();
             }
             render();
-            showZeroOverlay(t);
+            notifyZeroTask(t);
             return;
         }
         // persist roughly every 15s of drain, not every second

@@ -1064,6 +1064,9 @@ body.theme-classic .lang-globe { color: #c65e5e; }
     if (sel) sel.value = theme;
   }
   apply(saved());   // before first paint — no flash
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
   document.addEventListener('DOMContentLoaded', function () {
     apply(saved());
     var sel = document.getElementById('theme-select');
@@ -1211,6 +1214,13 @@ html.tt-embed-l .break-panel { max-width: 420px; margin-top: 6px; }
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -1291,7 +1301,7 @@ html.tt-embed-l .break-panel { max-width: 420px; margin-top: 6px; }
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">What is 52/17?</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Other Rhythm</button>
     </div>
     <div class="button-row">
@@ -1797,7 +1807,7 @@ html.tt-embed-l .break-panel { max-width: 420px; margin-top: 6px; }
   </div>
        <div>
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();}})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
   <div class="foot-note">Free &amp; no sign-up — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
 </footer>
@@ -1933,18 +1943,30 @@ function tick() {
   }
   paint();
 }
+/* ── Workbench embed (2026-12-02): the break panel can never paint outside
+   the widget iframe, so in embed mode it lives on the BOARD — we post the
+   break state up (open/sync/idea/close) and the board replies
+   tt-5217-break-reply {action:'extend'|'skip'}. Standalone keeps the
+   in-page panel. ── */
+var WB_EMBED_BRK = /[?&]embed=1/.test(location.search) && window.parent && window.parent !== window;
+function postBrk(o) {
+  if (!WB_EMBED_BRK) return;
+  try { window.parent.postMessage(Object.assign({ tt: 'tt-5217-break' }, o), '*'); } catch (e) {}
+}
 function openBreak() {
   stopTimer();
   playEyeChime();
   logSprint();                       // a 52-minute sprint just landed
   mode = 'break'; breakLeft = BREAK_S;
   ideaStart();                       // rotating unplug suggestions
-  $('breakPanel').classList.add('open');
+  if (WB_EMBED_BRK) postBrk({ phase: 'open', left: breakLeft, idea: $('breakIdea').textContent });
+  else $('breakPanel').classList.add('open');
   runTimer();
   paint();
 }
 function completeBreak() {
   ideaStop(); $('breakPanel').classList.remove('open');
+  postBrk({ phase: 'close' });
   playEyeChime();
   hp = 100;
   toast('⚡ recovered — next sprint starts now');
@@ -1954,17 +1976,41 @@ function completeBreak() {
 }
 function skipBreak() {
   ideaStop(); $('breakPanel').classList.remove('open');
+  postBrk({ phase: 'close' });
   toast('skipped — no judgment, but the break IS the method 😔');
   hp = 100;
   mode = 'work'; left = WORK_S;
   runTimer();
   paint();
 }
+/* the configured extend amount, read LIVE (a widget iframe loaded before the
+   settings change would otherwise use a stale boot-time EXTEND_S — the label
+   and the click must always agree, Andy 2026-12-02) */
+function liveExtendSec() {
+  try {
+    var c = JSON.parse(localStorage.getItem('tt_5217_minutes_v1') || 'null');
+    if (c && c.extendMin > 0) return Math.round(c.extendMin * 60);
+  } catch (e) {}
+  return EXTEND_S;
+}
+function fmtExt(sec) {
+  var m = sec / 60;
+  if (Number.isInteger(m)) return m === 1 ? '1 minute' : m + ' minutes';
+  return sec + ' seconds';
+}
+/* break-panel button label follows the configured amount */
+function paintExtendBtn() {
+  var m = liveExtendSec() / 60;
+  $('snoozeBtn').textContent = 'Extend +' + (Number.isInteger(m) ? m + 'm' : liveExtendSec() + 's');
+}
 function extendBreak() {
-  breakLeft += EXTEND_S;
-  toast('+5 minutes — but then walk away!');
+  var ex = liveExtendSec();
+  breakLeft += ex;
+  postBrk({ phase: 'sync', left: breakLeft });   // board countdown follows the extension
+  toast('+' + fmtExt(ex) + ' — but then walk away!');
   paint();
 }
+paintExtendBtn();
 
 /* ── controls ── */
 $('playBtn').onclick = () => {
@@ -1974,6 +2020,7 @@ $('playBtn').onclick = () => {
   paint();
 };
 $('resetBtn').onclick = () => {
+  if (mode === 'break') postBrk({ phase: 'close' });
   stopTimer(); mode = 'idle'; left = WORK_S; hp = 100;
   ideaStop(); $('breakPanel').classList.remove('open'); paint();
 };
@@ -2004,6 +2051,13 @@ function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
 }
+/* workbench rule (2026-12-02): plain widget toasts are board-level — a
+   notification pill inside a 160px iframe swallows the whole widget */
+var _wbPlainToast = toast;
+toast = function (msg) {
+  if (WB_EMBED_BRK) { try { window.parent.postMessage({ tt: 'tt-toast', msg: msg }, '*'); } catch (e) {} return; }
+  _wbPlainToast(msg);
+};
 
 /* ── notification chime (this timer's slot: 't5217' in the shared map) ── */
 /* Synthesized fallback beep — used when the chime mp3 can't load
@@ -2076,6 +2130,7 @@ function ideaStart() {
   ideaTimer = setInterval(function () {
     ideaIdx = (ideaIdx + 1) % BREAK_IDEAS.length;
     $('breakIdea').textContent = BREAK_IDEAS[ideaIdx];
+    if (mode === 'break') postBrk({ phase: 'idea', idea: BREAK_IDEAS[ideaIdx] });   // board dialog follows the rotation
   }, 45000);
 }
 function ideaStop() { if (ideaTimer) { clearInterval(ideaTimer); ideaTimer = null; } }
@@ -2253,6 +2308,7 @@ window.startWork = function () {
     var extendMin = Math.min(60, Math.max(1, parseFloat(document.getElementById('ct_snooze').value) || 5));
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ workMin: workMin, breakMin: breakMin, extendMin: extendMin })); } catch (e) {}
     WORK_S = Math.round(workMin * 60); BREAK_S = Math.round(breakMin * 60); EXTEND_S = Math.round(extendMin * 60);
+    paintExtendBtn();
     if (!timer) { left = WORK_S; breakLeft = BREAK_S; }   // apply now if idle
     var n = parseInt(document.getElementById('ct_notify').value) || 1;
     try {
@@ -2375,7 +2431,7 @@ window.startWork = function () {
         setTimeout(function(){ try{ node.src.disconnect(); node.gain.disconnect(); }catch(e){} }, 80);
         delete activeNodes[id];
     }
-    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); }
+    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); _nodesMode = null; }
 
     function applyPreset(slot) {
         let presets;
@@ -2562,10 +2618,12 @@ window.startWork = function () {
         else if (mode === 'Long Break') slot = s.longBreak;
         if (slot === '0' || !slot) { stopAll(); clearPresetLabel(); return; }
         applyPreset(parseInt(slot));
+        _nodesMode = mode;   // MODE-SWITCH FIX: live nodes now belong to THIS section
     }
 
     // ---- State Control ----
     let _lastPresetName = '';
+    let _nodesMode = null; // MODE-SWITCH FIX (2026-12-01): which section the live sound nodes belong to
 
     function startAmbience() {
         playForCurrentMode();  // nodes always play; volume 0 = silent, not stopped
@@ -2601,10 +2659,15 @@ window.startWork = function () {
             if (running && !_wasRunning) {
                 _wasRunning = true;
                 _lastMode = mode;
-                if (audioCtx && audioCtx.state === 'suspended' && Object.keys(activeNodes).length > 0) {
-                    resumeAmbience();
+                // RESUME-FIRST (2026-12-01): sound nodes exist = we were playing —
+                // always resume, never restart from zero (ctx.state raced with
+                // the async suspend() promise and re-firing applyPreset restarted
+                // the sounds mid-play). resume() on a running ctx is a no-op.
+                if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === mode) {
+                    resumeAmbience();   // same section — just unpause the suspended nodes
                 } else {
-                    startAmbience();
+                    stopAll();
+                    playForCurrentMode();   // section changed while paused — rebuild for THIS section
                 }
             }
             if (!running && _wasRunning) {
@@ -3150,6 +3213,11 @@ window.startWork = function () {
         state.activeId = id;
         zeroPromptFor = null;
         save(); render();
+        // WORKBENCH RULE (2026-12-01): in a widget, Start only ACTIVATES the
+        // task — never startWork() here (a hidden running timer in this
+        // iframe starts its own ambience = double sound with the timer
+        // widget the user actually plays). Standalone keeps start-on-activate.
+        if (WB_EMBED) return;
         // Begin (or resume) a 20-minute work session for this task.
         if (typeof window.startWork === 'function') window.startWork();
     }
@@ -3166,6 +3234,55 @@ window.startWork = function () {
     function hideZeroOverlay() {
         if (zeroOverlayEl) zeroOverlayEl.classList.add('d-none');
     }
+
+    /* ── EMBED PROTOCOL (2026-12-01, Option B): a widget iframe can never
+       paint outside its own box, so in embed mode the estimate-zero dialog
+       lives on the BOARD. We post tt-est-zero up; the board replies
+       tt-est-zero-reply {id, action:'add'|'done'|'dismiss', ms?} straight to
+       this frame. Standalone keeps the in-page overlay. ── */
+    var WB_EMBED = /[?&]embed=1/.test(location.search);
+    function notifyZeroTask(task) {
+        if (WB_EMBED && window.parent && window.parent !== window) {
+            try {
+                window.parent.postMessage({ tt: 'tt-est-zero', id: task.id, title: task.title }, '*');
+                return;
+            } catch (e) {}
+        }
+        showZeroOverlay(task);
+    }
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.tt !== 'tt-est-zero-reply') return;
+        var task = d.id ? getTask(d.id) : null;
+        if (!task) return;
+        if (d.action === 'add' && d.ms > 0) {
+            task.estMs = d.ms;
+            task._zeroPrompted = false;
+            zeroPromptFor = null;
+            save(); render();
+            resumeIfPaused();
+        } else if (d.action === 'done') {
+            task.done = true;
+            state.activeId = null;
+            zeroPromptFor = null;
+            save(); render();
+            /* timer stays paused (same as the overlay's Mark done) */
+        } else {
+            /* dismiss: keep the pause, consume the prompt */
+            zeroPromptFor = null;
+        }
+    });
+
+    /* board-hosted break dialog (2026-12-02) — the board's Extend/Skip
+       buttons reply here; we run the page's own functions so the engine +
+       GA4 wraps stay identical. */
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.tt !== 'tt-5217-break-reply') return;
+        if (typeof mode === 'undefined' || mode !== 'break') return;
+        if (d.action === 'extend' && typeof extendBreak === 'function') extendBreak();
+        else if (d.action === 'skip' && typeof skipBreak === 'function') skipBreak();
+    });
 
     function wireZeroOverlay() {
         zeroOverlayEl = document.getElementById('tm_zero_overlay');
@@ -3247,7 +3364,7 @@ window.startWork = function () {
                 window.stopTimer();
             }
             render();
-            showZeroOverlay(t);
+            notifyZeroTask(t);
             return;
         }
         // persist roughly every 15s of drain, not every second

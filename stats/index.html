@@ -483,6 +483,9 @@
   }
   function saved() { try { return localStorage.getItem(THEME_KEY) || localStorage.getItem('site-theme') || 'light'; } catch (e) { return 'light'; } }
   apply(saved());
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
   document.addEventListener('DOMContentLoaded', function () {
     apply(saved());
     var sel = document.getElementById('theme-select');
@@ -611,20 +614,34 @@ html.tt-embed-l .wb-panel .empty-note { margin: auto; }
   html.tt-embed-m .wb-panel .hm-legend { margin-top: 4px; }
 }
 
-/* l — records & streaks: WIDE-SHORT 9x2 (828x320) — no dead bands */html.tt-embed-l .wb-panel { padding: 10px 14px; }
+/* l — records & streaks: WIDE-SHORT 9x2 (828x320) — no dead bands */
+/* BUDGET (measured live 2026-12-03): frame 320 = root pad 24 → 296 avail;
+   title Baloo line-box 29 + grid 214 + foot 32+6 = 285 content → 13px OVER
+   (grid clipped inside the panel, footer hanging off the frame). Fix:
+   compact title (line-height 1.1), rows 8→6px padding, gap 6→5,
+   foot margin 6→4 → ~271 total, 25px slack. */
+html.tt-embed-l .wb-panel { padding: 10px 14px; }
+html.tt-embed-l .wb-panel .panel-title { font-size: 12px; line-height: 1.1; margin: 0 0 3px; }
 html.tt-embed-l .wb-panel .rec-grid { flex: 1; min-height: 0; grid-template-columns: 190px 1fr; gap: 12px; }
 html.tt-embed-l .wb-panel .rec-streak { justify-content: center; }
 html.tt-embed-l .wb-panel .rec-flame img { height: 48px; width: 48px; }
 html.tt-embed-l .wb-panel .rec-streak-num { font-size: 26px; }
 html.tt-embed-l .wb-panel .rec-streak-lbl { font-size: 12px; margin-top: 0; }
 html.tt-embed-l .wb-panel .rec-streak-sub { font-size: 10.5px; }
-html.tt-embed-l .wb-panel .rec-list { justify-content: center; gap: 6px; }
-html.tt-embed-l .wb-panel .rec-row { padding: 8px 12px; }
+html.tt-embed-l .wb-panel .rec-list { justify-content: center; gap: 5px; }
+html.tt-embed-l .wb-panel .rec-row { padding: 6px 12px; }
 html.tt-embed-l .wb-panel .rec-row .rec-name { font-size: 12.5px; }
 html.tt-embed-l .wb-panel .rec-row .rec-val { font-size: 14px; }
 html.tt-embed-l .wb-panel .rec-row .rec-val small { display: inline; margin-left: 6px; font-size: 10.5px; }
-html.tt-embed-l .wb-foot { margin-top: 6px; }
+html.tt-embed-l .wb-foot { margin-top: 4px; }
 </style>
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -670,7 +687,7 @@ html.tt-embed-l .wb-foot { margin-top: 6px; }
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">How It Works</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers</button>
     </div>
     <div class="button-row">
@@ -1617,6 +1634,7 @@ function __wbMkRoot() {
 }
 function __wbBind(value) { /* tell the board + reload bound */
   try { window.parent.postMessage({ tt: 'tt-block-config', block: __WB_SIZE === 'pin' ? 'statspin' : 'statschart', key: 'statPin', value: value }, '*'); } catch (e) {}
+  if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'stats', source: 'workbench_widget' }); } catch (e) {} }
   var q = new URLSearchParams(location.search);
   q.set('pin', value);
   location.search = q.toString();
@@ -1652,6 +1670,15 @@ function __wbBlank(repicking) {
   s1.className = 'wb-sel';
   var s2 = document.createElement('select');
   s2.className = 'wb-sel';
+  /* Placeholder first (disabled+selected) in BOTH selects: with the old
+     pre-set defaults ('focus'/'week' or 'donut'/'week'), a user who wanted
+     exactly the default combo fired NO change event and the widget looked
+     dead. Same trap as the days-until/streaks pin pickers (2026-11-30). */
+  var ph1 = document.createElement('option'); ph1.value = '';
+  ph1.textContent = __WB_SIZE === 'pin' ? 'Pick a stat…' : 'Pick a chart…';
+  ph1.disabled = true; ph1.selected = true; s1.appendChild(ph1);
+  var ph2 = document.createElement('option'); ph2.value = ''; ph2.textContent = 'Pick a period…';
+  ph2.disabled = true; ph2.selected = true; s2.appendChild(ph2);
   if (__WB_SIZE === 'pin') {
     Object.keys(__WB_METRICS).forEach(function (k) {
       var o = document.createElement('option'); o.value = k; o.textContent = __WB_METRICS[k].name; s1.appendChild(o);
@@ -1659,7 +1686,6 @@ function __wbBlank(repicking) {
     Object.keys(__WB_SEGS).forEach(function (k) {
       var o = document.createElement('option'); o.value = k; o.textContent = __WB_SEGS[k]; s2.appendChild(o);
     });
-    s1.value = 'focus'; s2.value = 'week';
   } else {
     Object.keys(__WB_CHARTS).forEach(function (k) {
       var o = document.createElement('option'); o.value = k; o.textContent = __WB_CHARTS[k].name; s1.appendChild(o);
@@ -1667,7 +1693,6 @@ function __wbBlank(repicking) {
     Object.keys(__WB_SEGS).forEach(function (k) {
       var o = document.createElement('option'); o.value = k; o.textContent = __WB_SEGS[k]; s2.appendChild(o);
     });
-    s1.value = 'donut'; s2.value = 'week';
   }
   row.appendChild(s1); row.appendChild(s2);
   bl.appendChild(row);
@@ -1677,17 +1702,16 @@ function __wbBlank(repicking) {
   bl.appendChild(note);
   __wbRoot.appendChild(bl);
   function maybeBind() {
-    if (__WB_SIZE === 'pin') __wbBind(s1.value + ':' + s2.value);
-    else if (__WB_CHARTS[s1.value].segs) __wbBind(s1.value + ':' + s2.value);
+    if (!s1.value) return;
+    if (__WB_SIZE === 'pin') { if (!s2.value) return; __wbBind(s1.value + ':' + s2.value); }
+    else if (__WB_CHARTS[s1.value].segs) { if (!s2.value) return; __wbBind(s1.value + ':' + s2.value); }
     else __wbBind(s1.value);
   }
   s1.addEventListener('change', maybeBind);
-  s2.addEventListener('change', function () {
-    if (__WB_SIZE === 'pin') __wbBind(s1.value + ':' + s2.value);
-  });
-  s2.style.display = (__WB_SIZE !== 'pin' && !__WB_CHARTS[s1.value].segs) ? 'none' : '';
+  s2.addEventListener('change', maybeBind);
+  s2.style.display = (__WB_SIZE !== 'pin' && (!s1.value || !__WB_CHARTS[s1.value].segs)) ? 'none' : '';
   s1.addEventListener('change', function () {
-    s2.style.display = (__WB_SIZE !== 'pin' && !__WB_CHARTS[s1.value].segs) ? 'none' : '';
+    s2.style.display = (__WB_SIZE !== 'pin' && (!s1.value || !__WB_CHARTS[s1.value].segs)) ? 'none' : '';
   });
   if (repicking) __wbGear();
 }

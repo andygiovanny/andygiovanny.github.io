@@ -1118,6 +1118,9 @@ html.theme-dark .ft-log-band { background: #1f1813; }
     if (sel) sel.value = theme;
   }
   apply(saved());   // before first paint — no flash
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
   document.addEventListener('DOMContentLoaded', function () {
     apply(saved());
     var sel = document.getElementById('theme-select');
@@ -1241,8 +1244,26 @@ html.tt-embed-l .ft-bank { font-size: 15px; padding: 6px 22px 3px; margin: 0 aut
 html.tt-embed-l .digits { font-size: 134px; line-height: 1; margin-top: 6px; }
 html.tt-embed-l .controls { margin-top: 0; gap: 16px; }
 html.tt-embed-l .ambience-master-pill { margin-top: 2px; }
+
+/* autoplay-blocked fallback duck (see the resilience block in the engine
+   script): Safari can block the muted video inside a widget iframe, and a
+   blocked <video> renders NOTHING — swap in a static duck instead of the
+   blank cream box. */
+html.tt-embed #duckFallbackImg {
+  display: none; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); width: 74%; height: 74%; object-fit: contain;
+}
+html.tt-embed.mascot-fallback-on #duckVideo { visibility: hidden; }
+html.tt-embed.mascot-fallback-on #duckFallbackImg { display: block; }
 </style>
     <script>if(!/[?&]embed=1/.test(location.search))document.write('<script src="https://apis.google.com/js/platform.js"><\/script>');</script> <!-- YT Subs button --><base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -1321,7 +1342,7 @@ html.tt-embed-l .ambience-master-pill { margin-top: 2px; }
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">What is Flowtime?</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Other Rhythm</button>
     </div>
     <div class="button-row">
@@ -1829,7 +1850,7 @@ html.tt-embed-l .ambience-master-pill { margin-top: 2px; }
   </div>
     <div>
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();}})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
   <div class="foot-note">Free &amp; no sign-up — your list, bank and log stay in this browser until you clear them.</div>
 </footer>
@@ -1932,6 +1953,15 @@ function toast(msg) {
   var t = $('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2400);
 }
+/* workbench rule (2026-12-02): plain widget toasts are board-level — a
+   notification pill inside a 160px iframe swallows the whole widget */
+var _wbPlainToast = toast;
+toast = function (msg) {
+  if (/[?&]embed=1/.test(location.search) && window.parent && window.parent !== window) {
+    try { window.parent.postMessage({ tt: 'tt-toast', msg: msg }, '*'); } catch (e) {} return;
+  }
+  _wbPlainToast(msg);
+};
 function saveBank() { try { localStorage.setItem(BANK_KEY, String(bankMs)); } catch (e) {} }
 function addToBank(ms) {
   var room = BANK_CAP_MS - bankMs;
@@ -2024,6 +2054,33 @@ new MutationObserver(function () { setDuckVideo(); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 setInterval(function () { if (duckVideo.error) setDuckVideo(); }, 2000);
 setDuckVideo();
+
+/* autoplay resilience (EMBED ONLY): Safari can block the muted duck video
+   inside a widget iframe (per-site Auto-Play setting / Low Power Mode) — a
+   blocked <video> renders NOTHING, not even a first frame, leaving a blank
+   cream box at L. If it isn't playing shortly after load, swap in a static
+   duck and retry play() on EVERY pointerdown while blocked (a {once} retry
+   can be burned by an early tap that is still blocked); swap back the moment
+   'playing' fires. Same pattern as the ambience deck fallback. */
+if (/[?&]embed=1/.test(location.search) && duckVideo) {
+  setTimeout(function () {
+    if (!duckVideo.paused || !duckVideo.offsetParent) return; /* playing, or duck hidden (S/M) */
+    var fb = document.createElement('img');
+    fb.id = 'duckFallbackImg';
+    fb.src = '/assets/images/icons/duck-plain.png';
+    fb.alt = '';
+    duckVideo.parentNode.appendChild(fb);
+    document.documentElement.classList.add('mascot-fallback-on');
+    document.addEventListener('pointerdown', function () {
+      if (!document.documentElement.classList.contains('mascot-fallback-on')) return;
+      var pr = duckVideo.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    });
+    duckVideo.addEventListener('playing', function () {
+      document.documentElement.classList.remove('mascot-fallback-on');
+    });
+  }, 1200);
+}
 
 /* ---------- session log ---------- */
 function saveLog() { try { localStorage.setItem(LOG_KEY, JSON.stringify(logArr.slice(-50))); } catch (e) {} }
@@ -2473,7 +2530,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         setTimeout(function(){ try{ node.src.disconnect(); node.gain.disconnect(); }catch(e){} }, 80);
         delete activeNodes[id];
     }
-    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); }
+    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); _nodesMode = null; }
 
     function applyPreset(slot) {
         let presets;
@@ -2660,10 +2717,12 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         else if (mode === 'Long Break') slot = s.longBreak;
         if (slot === '0' || !slot) { stopAll(); clearPresetLabel(); return; }
         applyPreset(parseInt(slot));
+        _nodesMode = mode;   // MODE-SWITCH FIX: live nodes now belong to THIS section
     }
 
     // ---- State Control ----
     let _lastPresetName = '';
+    let _nodesMode = null; // MODE-SWITCH FIX (2026-12-01): which section the live sound nodes belong to
 
     function startAmbience() {
         playForCurrentMode();  // nodes always play; volume 0 = silent, not stopped
@@ -2699,10 +2758,15 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
             if (running && !_wasRunning) {
                 _wasRunning = true;
                 _lastMode = mode;
-                if (audioCtx && audioCtx.state === 'suspended' && Object.keys(activeNodes).length > 0) {
-                    resumeAmbience();
+                // RESUME-FIRST (2026-12-01): sound nodes exist = we were playing —
+                // always resume, never restart from zero (ctx.state raced with
+                // the async suspend() promise and re-firing applyPreset restarted
+                // the sounds mid-play). resume() on a running ctx is a no-op.
+                if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === mode) {
+                    resumeAmbience();   // same section — just unpause the suspended nodes
                 } else {
-                    startAmbience();
+                    stopAll();
+                    playForCurrentMode();   // section changed while paused — rebuild for THIS section
                 }
             }
             if (!running && _wasRunning) {
@@ -3247,6 +3311,11 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         state.activeId = id;
         zeroPromptFor = null;
         save(); render();
+        // WORKBENCH RULE (2026-12-01): in a widget, Start only ACTIVATES the
+        // task — never startWork() here (a hidden running timer in this
+        // iframe starts its own ambience = double sound with the timer
+        // widget the user actually plays). Standalone keeps start-on-activate.
+        if (WB_EMBED) return;
         // Begin (or resume) a 20-minute work session for this task.
         if (typeof window.startWork === 'function') window.startWork();
     }
@@ -3263,6 +3332,44 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
     function hideZeroOverlay() {
         if (zeroOverlayEl) zeroOverlayEl.classList.add('d-none');
     }
+
+    /* ── EMBED PROTOCOL (2026-12-01, Option B): a widget iframe can never
+       paint outside its own box, so in embed mode the estimate-zero dialog
+       lives on the BOARD. We post tt-est-zero up; the board replies
+       tt-est-zero-reply {id, action:'add'|'done'|'dismiss', ms?} straight to
+       this frame. Standalone keeps the in-page overlay. ── */
+    var WB_EMBED = /[?&]embed=1/.test(location.search);
+    function notifyZeroTask(task) {
+        if (WB_EMBED && window.parent && window.parent !== window) {
+            try {
+                window.parent.postMessage({ tt: 'tt-est-zero', id: task.id, title: task.title }, '*');
+                return;
+            } catch (e) {}
+        }
+        showZeroOverlay(task);
+    }
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.tt !== 'tt-est-zero-reply') return;
+        var task = d.id ? getTask(d.id) : null;
+        if (!task) return;
+        if (d.action === 'add' && d.ms > 0) {
+            task.estMs = d.ms;
+            task._zeroPrompted = false;
+            zeroPromptFor = null;
+            save(); render();
+            resumeIfPaused();
+        } else if (d.action === 'done') {
+            task.done = true;
+            state.activeId = null;
+            zeroPromptFor = null;
+            save(); render();
+            /* timer stays paused (same as the overlay's Mark done) */
+        } else {
+            /* dismiss: keep the pause, consume the prompt */
+            zeroPromptFor = null;
+        }
+    });
 
     function wireZeroOverlay() {
         zeroOverlayEl = document.getElementById('tm_zero_overlay');
@@ -3344,7 +3451,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
                 window.stopTimer();
             }
             render();
-            showZeroOverlay(t);
+            notifyZeroTask(t);
             return;
         }
         // persist roughly every 15s of drain, not every second

@@ -629,6 +629,49 @@
             color: var(--text-muted);
         }
 
+        /* armed state: pill flips to accent border and shows a live m:ss
+           countdown in place of the input — the feedback that it's running */
+        .sleep-timer-pill.armed {
+            border: 1.5px solid var(--accent-tomato);
+            transition: border-color 0.2s ease;
+            cursor: pointer; /* armed pill = tap anywhere to cancel */
+        }
+        .sleep-timer-pill.armed:hover .sleep-count {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .sleep-count {
+            display: none;
+            min-width: 56px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-tomato);
+        }
+        .sleep-timer-pill.armed .sleep-count { display: inline-block; }
+        .sleep-timer-pill.armed .sleep-input,
+        .sleep-timer-pill.armed .sleep-unit { display: none; }
+
+        /* auto-off toast — page + deck widgets share it */
+        .tt-sleep-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(8px);
+            background: var(--text-brown);
+            color: #FAF5EB;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 99;
+        }
+        .tt-sleep-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
         .master-vol-group {
             background-color: #FFFFFF;
             border: none;
@@ -1020,6 +1063,9 @@
     }
     body.theme-dark .sleep-input:focus,
     body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent-tomato); }
+    body.theme-dark .sleep-timer-pill.armed { border-color: var(--accent-tomato); }
+    body.theme-dark .sleep-count { color: #E0A458; }
+    body.theme-dark .tt-sleep-toast { background: #E8D9B8; color: #1f1813; }
 
     body.theme-dark .sound-item {
         background-color: #1f1813;
@@ -1226,6 +1272,7 @@ body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D
 .tt-amb-deck-m .tt-amb-bar { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .tt-amb-deck-m .sleep-timer-pill { margin: 0; padding: 6px 14px; font-size: 13px; }
 .tt-amb-deck-m .sleep-input { width: 48px; font-size: 13px; }
+.tt-amb-deck-m .sleep-count { min-width: 48px; font-size: 13px; }
 .tt-amb-deck-m .master-vol-group { width: 180px; margin: 0; padding: 6px 14px; }
 /* ── LARGE = 9×4 (828×640): pills | hero | bottom(controls | sleep+vol) ── */
 .tt-amb-deck-l { flex-direction: column; padding: 18px 24px; gap: 14px; }
@@ -1241,7 +1288,25 @@ body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D
 .tt-amb-deck-l .tt-amb-bar .master-vol-group { margin: 0; }
 .tt-amb-deck-l .sleep-timer-pill { margin: 0; }
 .tt-amb-deck-l .master-vol-group { width: 240px; margin: 0; }
+/* autoplay-blocked fallback duck (see the deck builder script) — absolutely
+   centered over the hero box: in deck-S the hidden video still occupies flex
+   space and squeezes a flex-item SVG to 0 width */
+.tt-amb-deck.mascot-fallback-on .mascot-video { visibility: hidden; }
+.tt-amb-deck.mascot-fallback-on .mascot-img-box { position: relative; }
+.tt-amb-deck.mascot-fallback-on #mascotFallbackSvg {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+}
+.tt-amb-deck-s #mascotFallbackSvg { width: 104px; height: 104px; }
+.tt-amb-deck-m #mascotFallbackSvg { width: 190px; height: 190px; }
+.tt-amb-deck-l #mascotFallbackSvg { width: 230px; height: 230px; }
 </style>
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 <script>
@@ -1286,6 +1351,16 @@ body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D
       swapLogo(theme);
       swapVideo(theme);
       try { localStorage.setItem('tt_theme_v1', theme); } catch (e) {}
+    });
+    /* live theme sync from board/settings flips — the storage event reaches
+       every same-origin iframe except the one that wrote the key */
+    window.addEventListener('storage', function (e) {
+      if (e.key !== 'tt_theme_v1') return;
+      var t = (e.newValue === 'dark') ? 'dark' : 'light';
+      document.body.classList.toggle('theme-dark', t === 'dark');
+      swapLogo(t);
+      swapVideo(t);
+      sel.value = t;
     });
   });
 </script>
@@ -1357,7 +1432,7 @@ body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D
                                 <option value="light">Light Theme</option>
                                 <option value="dark">Dark Theme</option>
                             </select></div>
-                        <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Custom Ambience </button><button type="button" class="pill-btn" id="howItWorksBtn">How It Works?</button><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timers</button></div></div>
+                        <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Custom Ambience </button><a href="https://www.tomatotimers.com/workbench/" target="_self" class="pill-btn" style="text-decoration:none;">My Workbench</a><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timers</button></div></div>
                     </div>
 
                  <div class="mode-pills-row">
@@ -1425,10 +1500,11 @@ body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D
                     </div>
 
                     <div class="hero-toolbar">
-                        <div class="sleep-timer-pill">
+                        <div class="sleep-timer-pill" id="sleepPill">
                             <span>🌙 Auto-Off:</span>
                             <input type="number" class="sleep-input" id="sleepInput" placeholder="Off" min="0">
-                            <span class="sleep-unit">mins</span>
+                            <span class="sleep-unit" id="sleepUnit">mins</span>
+                            <span class="sleep-count" id="sleepCount"></span>
                         </div>
 
                        <div class="master-vol-group">
@@ -2250,31 +2326,80 @@ body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D
     });
 
     let sleepTimerTimeout = null;
+    let sleepTickInterval = null;
+    let sleepEndsAt = 0;
     const sleepInput = document.getElementById('sleepInput');
+    const sleepPill = document.getElementById('sleepPill');
+    const sleepCount = document.getElementById('sleepCount');
+
+    function fmtSleepLeft(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function sleepDisarm() {
+        if (sleepTimerTimeout) clearTimeout(sleepTimerTimeout);
+        if (sleepTickInterval) clearInterval(sleepTickInterval);
+        sleepTimerTimeout = sleepTickInterval = null;
+        sleepPill.classList.remove('armed');
+        sleepPill.title = '';
+        sleepCount.textContent = '';
+    }
+
+    let sleepToastT = null;
+    function showSleepToast(msg) {
+        let t = document.getElementById('ttSleepToast');
+        if (!t) {
+            t = document.createElement('div');
+            t.id = 'ttSleepToast';
+            t.className = 'tt-sleep-toast';
+            document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        requestAnimationFrame(() => t.classList.add('show'));
+        clearTimeout(sleepToastT);
+        sleepToastT = setTimeout(() => t.classList.remove('show'), 3200);
+    }
 
     sleepInput.addEventListener('change', () => {
         let mins = parseInt(sleepInput.value);
         if (isNaN(mins) || mins <= 0) {
             sleepInput.value = '';
-            if (sleepTimerTimeout) clearTimeout(sleepTimerTimeout);
+            sleepDisarm();
             return;
         }
 
-        if (sleepTimerTimeout) clearTimeout(sleepTimerTimeout);
+        sleepDisarm();
+
+        /* armed state: accent border + live countdown in the pill (UX feedback) */
+        sleepEndsAt = Date.now() + mins * 60 * 1000;
+        sleepCount.textContent = fmtSleepLeft(mins * 60 * 1000);
+        sleepPill.classList.add('armed');
+        sleepPill.title = 'Tap to cancel auto-off';
+        sleepTickInterval = setInterval(() => {
+            sleepCount.textContent = fmtSleepLeft(sleepEndsAt - Date.now());
+        }, 1000);
 
         sleepTimerTimeout = setTimeout(() => {
             document.getElementById('clearAllBtn').click();
             sleepInput.value = '';
+            sleepDisarm();
+            showSleepToast('Auto-off — sounds stopped 🌙');
         }, mins * 60 * 1000);
+    });
+
+    /* armed pill = the cancel control (the input is hidden in this state) */
+    sleepPill.addEventListener('click', () => {
+        if (!sleepPill.classList.contains('armed')) return;
+        sleepInput.value = '';
+        sleepDisarm();
+        showSleepToast('Auto-off cancelled');
     });
 
     /* ─── How It Works Modal ─── */
     const howItWorksModal = document.getElementById('howItWorksModal');
-
-    document.getElementById('howItWorksBtn').addEventListener('click', () => {
-        const content = document.getElementById('ambience-content');
-        if (content) content.scrollIntoView({behavior: 'smooth'});
-    });
+    /* (the How It Works nav pill became the My Workbench link, 2026-12-04 —
+       the "How It Works?" scroll was redundant with the explainer on-page) */
 
 
 
@@ -2484,6 +2609,39 @@ window.addEventListener('DOMContentLoaded', function () {
         deck.appendChild(controls);
         deck.appendChild(bar());
     }
+    /* autoplay resilience: Safari can block the muted hero video inside a
+       widget iframe (Low Power Mode / per-site auto-play settings) — the
+       element then renders NOTHING, not even a first frame, and the deck
+       shows a blank cream box. If the video isn't playing shortly after
+       load, show the inline fallback duck instead and retry on the first
+       tap anywhere on the deck; swap back to the video the moment it
+       actually starts. LOOKUP IS LAZY (inside the timeout): in embed mode
+       the hero's video/svg nodes materialize AFTER DOMContentLoaded, so
+       querying them at build time finds nothing. */
+    setTimeout(function () {
+        var heroVideo = document.getElementById('mascotVideo');
+        var heroFb = document.getElementById('mascotFallbackSvg');
+        if (!heroVideo || !heroFb) return;
+        function showHeroFallback(on) {
+            deck.classList.toggle('mascot-fallback-on', on);
+            heroFb.style.display = on ? 'block' : 'none';
+            heroVideo.style.visibility = on ? 'hidden' : '';
+        }
+        if (heroVideo.paused) {
+            showHeroFallback(true);
+            /* NOT once:true — an early tap (play button, pill, volume) while
+               still blocked would burn the single retry and leave the deck
+               permanently on the fallback. Retry on EVERY tap while the
+               fallback is showing; the playing listener below swaps back. */
+            deck.addEventListener('pointerdown', function () {
+                if (!deck.classList.contains('mascot-fallback-on')) return;
+                var pr = heroVideo.play();
+                if (pr && pr.catch) pr.catch(function () {});
+            });
+        }
+        heroVideo.addEventListener('playing', function () { showHeroFallback(false); });
+    }, 1200);
+
     document.body.appendChild(deck);
 });
 </script>

@@ -161,7 +161,11 @@ html.tt-embed .wb-root { width: 100vw; height: 100vh; box-sizing: border-box; di
 /* shared bits */
 html.tt-embed .wb-icon { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; background: var(--panel2); border: 1px solid var(--border); }
 html.tt-embed .wb-icon img { width: 82%; height: 82%; object-fit: contain; }
-html.tt-embed .wb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+html.tt-embed .wb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25;
+    /* emoji (👋 etc.) fall back to a taller font and poke ABOVE Baloo's line
+       box — overflow:hidden was shaving the wave off. Pad the clip box and
+       cancel with negative margin so layout doesn't move. */
+    padding: 0.18em 0 0.08em; margin: -0.18em 0 -0.08em; }
 html.tt-embed .wb-count { display: flex; align-items: baseline; white-space: nowrap; line-height: 1.2; }
 html.tt-embed .wb-count .cd-days small { font-size: .62em; margin-left: 2px; }
 html.tt-embed .wb-count .cd-clock:not(:empty)::before { content: '\00B7'; margin: 0 5px; color: var(--muted); }
@@ -200,6 +204,28 @@ html.tt-embed-strip .wb-icon { width: 30px; height: 30px; }
 html.tt-embed-strip .wb-name { font-size: 11px; }
 html.tt-embed-strip .wb-count .cd-days { font-size: 13px; }
 html.tt-embed-strip .wb-count .cd-clock { font-size: 10px; color: var(--muted); }
+
+/* STRIP FEW-MODE (2026-12-03): 1-2 countdowns = the small wb-item card floats
+   in a sea of empty strip. Few-mode grows the items to fill the 468px frame
+   with a layout WAY bigger than the pin-m (276px) card. 3+ = normal row. */
+html.tt-embed-strip .wb-strip.wb-few .wb-item { flex: 1 1 0; min-width: 0; max-width: none; justify-content: center; gap: 14px; }
+/* 1 countdown = hero: owns the whole strip */
+html.tt-embed-strip .wb-strip.wb-n1 .wb-icon { width: 84px; height: 84px; }
+html.tt-embed-strip .wb-strip.wb-n1 .wb-name { font-size: 16px; }
+html.tt-embed-strip .wb-strip.wb-n1 .wb-count .cd-days { font-size: 42px; }
+html.tt-embed-strip .wb-strip.wb-n1 .wb-count .cd-clock { font-size: 15px; }
+html.tt-embed-strip .wb-strip.wb-n1 .wb-date { font-size: 13px; margin-top: 2px; }
+/* 2 countdowns = large pair: COLUMN mini-heroes (icon above, centered) — the
+   horizontal row clipped the countdown clock at ~123px info width, stacked
+   gets ~200px so everything stays big AND fully visible */
+html.tt-embed-strip .wb-strip.wb-n2 .wb-item { flex-direction: column; gap: 1px; padding: 6px 10px; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-icon { width: 48px; height: 48px; margin-bottom: 3px; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-info { flex: 0 1 auto; min-width: 0; text-align: center; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-name { font-size: 12px; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-count { justify-content: center; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-count .cd-days { font-size: 28px; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-count .cd-clock { font-size: 11px; }
+html.tt-embed-strip .wb-strip.wb-n2 .wb-date { font-size: 10px; }
 
 /* blank picker + empty states */
 html.tt-embed .wb-blank { width: 100%; text-align: center; padding: 12px; box-sizing: border-box; }
@@ -456,6 +482,9 @@ html.tt-embed .wb-plus svg { width: 18px; height: 18px; fill: currentColor; disp
   }
   function saved() { try { return localStorage.getItem(THEME_KEY) || localStorage.getItem('site-theme') || 'light'; } catch (e) { return 'light'; } }
   apply(saved());
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
   document.addEventListener('DOMContentLoaded', function () {
     apply(saved());
     var sel = document.getElementById('theme-select');
@@ -468,6 +497,13 @@ html.tt-embed .wb-plus svg { width: 18px; height: 18px; fill: currentColor; disp
 </script>
 <base target="_blank">
 <base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 
@@ -513,7 +549,7 @@ html.tt-embed .wb-plus svg { width: 18px; height: 18px; fill: currentColor; disp
   </div>
   <div class="header-nav">
     <div class="button-row">
-      <button type="button" class="button-style" onclick="document.getElementById('explainer').scrollIntoView({behavior:'smooth'})">How It Works</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers</button>
     </div>
     <div class="button-row">
@@ -1342,13 +1378,21 @@ if (document.documentElement.classList.contains('tt-embed')) {
       var bl = document.createElement('div'); bl.className = 'wb-blank';
       var lb = document.createElement('div'); lb.className = 'wb-blank-label'; lb.textContent = 'Track a countdown'; bl.appendChild(lb);
       var sel = document.createElement('select'); sel.className = 'wb-sel'; sel.setAttribute('aria-label', 'Pick a countdown');
+      /* Placeholder first, disabled+selected: without it the FIRST option is
+         pre-selected, so picking it fires NO change event and the widget
+         looks dead (Andy's "click it and nothing happens" — worst case: a
+         fresh user has exactly ONE countdown, the seeded demo). */
+      var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Pick a countdown…';
+      ph.disabled = true; ph.selected = true; sel.appendChild(ph);
       __nearest().forEach(function (c) {
         var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o);
       });
       bl.appendChild(sel);
       sel.addEventListener('change', function () {
         var id = sel.value;
+        if (!id) return;
         try { window.parent.postMessage({ tt: 'tt-block-config', block: 'dayspin', key: 'countdownId', value: id }, '*'); } catch (e) {}
+        if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'days_until', source: 'workbench_widget' }); } catch (e) {} }
         var q = new URLSearchParams(location.search); q.set('pin', id);
         location.search = q.toString();
       });
@@ -1357,7 +1401,9 @@ if (document.documentElement.classList.contains('tt-embed')) {
   } else if (!store.countdowns.length) { __none(); }
   else {
     var row = document.createElement('div'); row.className = 'wb-strip'; __box.appendChild(row);
-    __nearest().forEach(function (c) { __pinCard(row, c, 'wb-item'); });
+    var __cds = __nearest();
+    if (__cds.length <= 2) row.classList.add('wb-few', 'wb-n' + __cds.length); /* few-mode: grow to fill */
+    __cds.forEach(function (c) { __pinCard(row, c, 'wb-item'); });
   }
 }
 } catch (e) {}
