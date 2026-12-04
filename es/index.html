@@ -1227,6 +1227,13 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
     
     
@@ -1269,8 +1276,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
  <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 text-right button-align">
     <div class="button-row">
-        <button type="button" class="btn button-style rounded-pill"
-                onclick="document.getElementById('pomodoro-guide').scrollIntoView({behavior:'smooth'})">¿Qué es el Temporizador Pomodoro?</button>
+        <a href="https://www.tomatotimers.com/workbench/" target="_self" class="btn button-style rounded-pill">My Workbench</a>
         <button type="button" class="btn button-style rounded-pill"
                 onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Otros Ritmos</button>
     </div>
@@ -2449,7 +2455,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: #DE4B3A; text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Anuncia Aquí 🎯</a>
     </div>
      <div>¿Encontraste un error?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Envíame un email</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();}})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copiar</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copiar</button>
     </div>
   <div class="foot-note">Gratis y sin registro — cada pestaña guarda su propio registro de sesión; tu lista de tareas permanece en este navegador hasta que la borres.</div>
 </footer>
@@ -2581,7 +2587,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         setTimeout(function(){ try{ node.src.disconnect(); node.gain.disconnect(); }catch(e){} }, 80);
         delete activeNodes[id];
     }
-    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); }
+    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); _nodesMode = null; }
 
     function applyPreset(slot) {
         let presets;
@@ -2772,10 +2778,12 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         else if (mode === 'Long Break') slot = s.longBreak;
         if (slot === '0' || !slot) { stopAll(); clearPresetLabel(); return; }
         applyPreset(parseInt(slot));
+        _nodesMode = mode;   // MODE-SWITCH FIX: live nodes now belong to THIS section
     }
 
     // ---- State Control ----
     let _lastPresetName = '';
+    let _nodesMode = null; // MODE-SWITCH FIX (2026-12-01): which section the live sound nodes belong to
 
     function startAmbience() {
         playForCurrentMode();  // nodes always play; volume 0 = silent, not stopped
@@ -2784,6 +2792,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         if (audioCtx && audioCtx.state === 'running') {
             audioCtx.suspend();
         }
+        _pauseStamp = Date.now(); // PAUSE-RACE FIX: stop the poller treating a late queued decrement as "just started"
         clearPresetLabel();
     }
     function resumeAmbience() {
@@ -2808,6 +2817,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     let _lastMode = detectMode();
     let _lastRt = (typeof window.remainingTime === 'number') ? window.remainingTime : null;
     let _lastTickAt = 0;
+    let _pauseStamp = 0; // PAUSE-RACE FIX: swallows the decrement queued before clearInterval that lands right after a pause
     let _lastStep = window.isLoopClicked ? (window.loopCounter | 0) : -1;
 
     setInterval(function() {
@@ -2820,7 +2830,9 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
             if (rt !== _lastRt) {
                 var _delta = (_lastRt == null) ? 0 : (_lastRt - rt);
-                if (_delta > 400 && _delta < 5200) {
+                if (_pauseStamp && (now - _pauseStamp) < 1600) {
+                    // swallow decrement queued before clearInterval that lands right after a pause
+                } else if (_delta > 400 && _delta < 5200) {
                     _lastTickAt = now;   // genuine ~1s decrement(s) -> timer is ticking
                 } else if (typeof rt === 'number' && rt % 60000 === 0) {
                     _lastTickAt = 0;     // one-shot reset to a round-minute value
@@ -2830,7 +2842,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
             // ticking = a genuine ~1s decrement was seen very recently.
             // Mode-button resets land on round-minute values with non-tick deltas,
             // so they clear the stamp immediately instead of looking like a tick.
-            var ticking = _lastTickAt > 0 && (now - _lastTickAt) < 1800;
+            var ticking = _lastTickAt > 0 && (now - _lastTickAt) < 4000;
 
             var loopStepped = (step !== _lastStep) && step >= 0 && step < len;
             var loopEnded   = window.isLoopClicked && step >= len; // final Long Break finished
@@ -2865,10 +2877,19 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
             if (isRunning && !_wasRunning) {
                 _wasRunning = true;
                 _lastMode = mode;
-                if (audioCtx && audioCtx.state === 'suspended' && Object.keys(activeNodes).length > 0) {
-                    resumeAmbience();
+                // RESUME-FIRST (2026-12-01): if sound nodes exist we were already
+                // playing — always just resume, never restart from zero. The old
+                // ctx.state==='suspended' check raced with the async suspend()
+                // promise: a tick hiccup made the poller briefly think the timer
+                // paused, and by the next tick suspend hadn't landed yet, so the
+                // fresh-start branch ran applyPreset again — the sounds restarted
+                // mid-play ("plays, then plays again"). resume() on a running ctx
+                // is a harmless no-op, so this is safe for every state.
+                if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === mode) {
+                    resumeAmbience();   // same section — just unpause the suspended nodes
                 } else {
-                    startAmbience();
+                    stopAll();
+                    playForCurrentMode();   // section changed while paused — rebuild for THIS section
                 }
             }
 
@@ -2987,7 +3008,16 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
                 if (!_wasRunning) {
                     _wasRunning = true;
                     _lastMode = detectMode();
-                    startAmbience();
+                    // RESUME-FIRST (2026-12-01): nodes alive = the ambience was
+                    // merely suspended by the pause — resume it, never restart
+                    // from zero (this instant path unconditionally re-applied the
+                    // preset and replayed the sounds after pause → play).
+                    if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === detectMode()) {
+                        resumeAmbience();
+                    } else {
+                        stopAll();
+                        playForCurrentMode();
+                    }
                 }
             }
         }, 0);
@@ -3148,9 +3178,10 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
     var _lastRt = (typeof window.remainingTime === 'number') ? window.remainingTime : null;
     var _lastTickAt = 0;
+    var _pauseStamp = 0; // PAUSE-RACE FIX: swallows the decrement queued before clearInterval that lands right after a pause
 
     function isRunning() {
-        return _lastTickAt > 0 && (Date.now() - _lastTickAt) < 1800 && (window.remainingTime || 0) > 0;
+        return _lastTickAt > 0 && (Date.now() - _lastTickAt) < 4000 && (window.remainingTime || 0) > 0;
     }
     window.ttControlsIsRunning = isRunning;   // used by the ambience instant-response listener
 
@@ -3164,7 +3195,8 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         var rt = window.remainingTime;
         if (rt !== _lastRt) {
             var d = (_lastRt == null) ? 0 : (_lastRt - rt);
-            if (d > 400 && d < 5200) _lastTickAt = Date.now();                    // genuine ~1s tick
+            if (_pauseStamp && (Date.now() - _pauseStamp) < 1600) { /* swallow decrement queued before clearInterval */ }
+            else if (d > 400 && d < 5200) _lastTickAt = Date.now();                    // genuine ~1s tick
             else if (typeof rt === 'number' && rt % 60000 === 0) _lastTickAt = 0; // reset to round minute
             _lastRt = rt;
         }
@@ -3174,9 +3206,11 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     playBtn.addEventListener('click', function () {
         if (isRunning()) {
             _lastTickAt = 0;
+            _pauseStamp = Date.now();
             onStopTimer();
         } else {
             _lastTickAt = Date.now();   // hold until real ticks take over
+            _pauseStamp = 0;
             onPlayClick();
         }
         render();
@@ -3184,6 +3218,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
     if (resetBtn) resetBtn.addEventListener('click', function () {
         _lastTickAt = 0;
+        _pauseStamp = Date.now();
         onResetTimer();
         render();
     });

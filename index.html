@@ -98,6 +98,7 @@
 /* Language memory: if the visitor picked a language before, go straight to it. */
 (function () {
   try {
+    if (/[?&]embed=1/.test(location.search)) return; /* workbench embeds never redirect */
     var l = localStorage.getItem('tt_lang');
     if (!l || l === 'en') return;
     var p = location.pathname;
@@ -455,10 +456,10 @@
     <link rel="stylesheet" href="assets/css/style.css?v=1.0">
     <link rel="stylesheet" href="assets/css/animate.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.3/moment.js"></script>
-    <script src="https://apis.google.com/js/platform.js"></script> <!-- YT Subs button -->
+    <!-- Embed slim-gate: popper/bootstrap/moment/platform never run inside
+         workbench widgets (no modal, no +1 button at widget size).
+         document.write keeps the parse order identical to the old tags. -->
+    <script>if(!/[?&]embed=1/.test(location.search)){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"><\/script><script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"><\/script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.3/moment.js"><\/script><script src="https://apis.google.com/js/platform.js"><\/script>');}</script>
 
    
     <!-- Google tag (gtag.js) -->
@@ -473,6 +474,381 @@
     </script>
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="assets/js/tt-events.js?v=1.0"></script>
+    <script>
+    /* Workbench embed mode: ?embed=1&size=s|m|l — flags <html> so the CSS
+       below can strip page chrome; the page then lives as a block on the
+       workbench board. Optional &app=tasks swaps the timer for the to-do
+       list (same localStorage — board and page stay in sync).
+       Spec: AGENTS.md "Workbench". */
+    (function () {
+        try {
+            var p = new URLSearchParams(location.search);
+            if (p.get('embed') !== '1') return;
+            var r = document.documentElement;
+            r.classList.add('tt-embed');
+            var s = p.get('size');
+            if (s === 's' || s === 'm' || s === 'l') r.classList.add('tt-embed-' + s);
+            if (p.get('app') === 'tasks') r.classList.add('tt-embed-tasks');
+        } catch (e) {}
+    })();
+    </script>
+    <script>
+    /* SMALL widget chrome (embed-s TIMER only — tasks mode skips this): a
+       "Now playing" dropdown that mirrors the mode pills (both directions —
+       dropdown→pill on change, pill→dropdown live), and the ambience pill
+       collapsed to an icon button at the end of the control row. DOM must
+       exist, so wait. */
+    window.addEventListener('DOMContentLoaded', function () {
+        if (!document.documentElement.classList.contains('tt-embed-s')) return;
+        if (document.documentElement.classList.contains('tt-embed-tasks')) return;
+        var MODES = [
+            ['focus', 'pomodoro_timer_button', 'Pomodoro'],
+            ['short', 'short_break_timer_button', 'Short Break'],
+            ['long',  'long_break_timer_button',  'Long Break'],
+            ['loop',  'loop_timer_button',        'Loop']
+        ];
+        function currentMode() {
+            if (window.isShortCliked === true) return 'short';
+            if (window.isLongClicked === true) return 'long';
+            if (typeof isLoopClicked !== 'undefined' && isLoopClicked === true) return 'loop';
+            return 'focus';
+        }
+        var core = document.getElementById('tt-widget-core');
+        if (!core) return;
+        var col = core.querySelector('.row > .col-12');
+        var digitsWrap = col && col.querySelector('.w-100.p-1');
+        if (!col || !digitsWrap) return;
+
+        /* 4 compact mode buttons above the countdown (mirror the real pills:
+           click → real pill click; active state follows the live mode) */
+        var LABELS = { focus: 'Pomodoro', short: 'Short', long: 'Long', loop: 'Loop' };
+        var np = document.createElement('div');
+        np.id = 'tt-nowplaying';
+        var btns = {};
+        MODES.forEach(function (m) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tt-mode-btn';
+            b.textContent = LABELS[m[0]] || m[2];
+            b.setAttribute('aria-label', m[2]);
+            b.addEventListener('click', function () {
+                var real = document.getElementById(m[1]);
+                if (real) real.click();
+                setTimeout(sync, 60);
+            });
+            btns[m[0]] = b;
+            np.appendChild(b);
+        });
+        digitsWrap.insertBefore(np, digitsWrap.firstChild);
+
+        function sync() {
+            var cur = currentMode();
+            MODES.forEach(function (m) {
+                if (btns[m[0]]) btns[m[0]].classList.toggle('active', m[0] === cur);
+            });
+        }
+        setInterval(sync, 1000);   /* cheap mirror of the mode pills */
+
+        /* control row (reset/play/skip + ambience icon) stacks UNDER the
+           countdown inside the right-hand column */
+        var ctrl = col.querySelector('.ctrl-row');
+        var pill = document.getElementById('ambienceMasterPill');
+        if (ctrl && pill) ctrl.appendChild(pill);
+        if (ctrl) digitsWrap.appendChild(ctrl);
+        sync();
+    });
+    </script>
+    <script>
+    /* TASKS SMALL + MEDIUM widget chrome (embed-s|m + tasks only): wraps
+       the add form and the cards in a single full-width column (the CSS
+       stacks them — add box top, task rows below, list flex-grows). */
+    window.addEventListener('DOMContentLoaded', function () {
+        var root = document.documentElement;
+        if (!root.classList.contains('tt-embed-tasks')) return;
+        if (!root.classList.contains('tt-embed-s') && !root.classList.contains('tt-embed-m')) return;
+        var mgr = document.getElementById('task_manager');
+        if (!mgr) return;
+        var col = document.createElement('div');
+        col.className = 'tt-tasks-col';
+        col.appendChild(document.getElementById('tm_add_form'));
+        col.appendChild(document.getElementById('tm_cards'));
+        mgr.insertBefore(col, mgr.firstChild);
+    });
+    </script>
+    <style>
+    /* ===== Workbench embed mode =====
+       Size classes only SHOW/HIDE sections — the timer engine keeps running
+       at every size (AGENTS.md: "nothing is destroyed, only hidden"). */
+    html.tt-embed #yt-promo,
+    html.tt-embed .header-background > .container > .row.p-2 > .col-lg-4,
+    html.tt-embed .header-background > .container > .row.p-2 > .col-lg-8,
+    html.tt-embed .header-background .theme-toggle-wrapper,
+    html.tt-embed .bsa-side-ad { display: none !important; }
+    /* everything after the header-background block (tasks, videos, SEO text,
+       cards, modals, footer). display:none does NOT stop the scripts below
+       from running — the timer engine keeps working. */
+    html.tt-embed .header-background ~ * { display: none !important; }
+
+    /* Pins NEVER appear inside widgets — on the workbench they are their own
+       separate unlimited blocks (Andy's call), not part of the timer. */
+    html.tt-embed .pin-host { display: none !important; }
+
+    /* SMALL + MEDIUM: phase buttons become a compact 2×2 grid */
+    html.tt-embed-s .mode-tabs,
+    html.tt-embed-m .mode-tabs {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        max-width: 420px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    html.tt-embed-s .mode-tabs .btn,
+    html.tt-embed-m .mode-tabs .btn { margin-right: 0 !important; }
+
+    /* SMALL — Spotify-mini-player bar (560 × 160):
+       mascot art | "Now playing" dropdown + countdown | play/skip + ambience
+       icon. The mode pills are replaced by the dropdown (built by the head
+       script below); the ambience pill collapses to a mute/unmute icon. */
+    html.tt-embed-s .mode-tabs { display: none !important; }
+    html.tt-embed-s .header-background { display: flex; flex-direction: column; justify-content: center; }
+    html.tt-embed-s #tt-widget-core .row > .col-12 {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        justify-content: center !important;
+        align-items: center;
+        gap: 8px 10px;
+        padding-top: 0 !important;
+        /* the mascot SVG carries ~33px of transparent space on its left —
+           shift the group left so the ARTWORK's gaps match both sides
+           (tuned for the 468px frame: 23px visual margins each side) */
+        padding-right: 50px;
+    }
+    html.tt-embed-s #tt-mascot-wrap {
+        order: 1; min-height: 0 !important; margin: 0;
+        width: 150px !important; flex: 0 0 150px;
+    }
+    html.tt-embed-s .tomato-cartoon { max-height: 150px !important; }
+    html.tt-embed-s #tt-widget-core .row > .col-12 > .w-100.p-1 {
+        order: 2; width: auto !important; flex: 0 0 auto; justify-content: center;
+        min-width: 264px; align-items: flex-start !important; text-align: left;
+    }
+    html.tt-embed-s #tt-nowplaying {
+        display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap;
+        gap: 8px; width: 100%; margin-bottom: 10px;
+    }
+    html.tt-embed-s .tt-mode-btn {
+        font-family: 'Baloo Tammudu', cursive; text-transform: uppercase;
+        font-size: 10px; line-height: 1; white-space: nowrap;
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 5px 11px 2px; border-radius: 50rem; cursor: pointer;
+        background: #fff; color: #8e552b;
+        border: 1px solid #E2D0AF;
+        box-shadow: 0 2px 6px rgba(88, 36, 14, 0.06);
+        transition: color 0.2s ease, border-color 0.2s ease;
+        outline: none;   /* plain button (no Bootstrap .btn) — kill the UA focus ring */
+    }
+    html.tt-embed-s .tt-mode-btn:focus { outline: none; box-shadow: 0 2px 6px rgba(88, 36, 14, 0.06); }
+    /* same red hover as the real mode pills; active keeps the red
+       text/border (no fill) so the current mode is still readable */
+    html.tt-embed-s .tt-mode-btn:hover,
+    html.tt-embed-s .tt-mode-btn.active { color: #DE4B3A; border-color: #DE4B3A; }
+    html.tt-embed-s body.theme-dark .tt-mode-btn { background: #2a2018; color: #E8D9B8; border: 1px solid #3a2d20; box-shadow: none; }
+    html.tt-embed-s body.theme-dark .tt-mode-btn:hover,
+    html.tt-embed-s body.theme-dark .tt-mode-btn.active { color: #E0A458; border-color: #E0A458; }
+    html.tt-embed-s body.duck-theme .tt-mode-btn,
+    html.tt-embed-s body.theme-classic .tt-mode-btn { background: #feece5; color: #c65e5e; }
+    html.tt-embed-s body.duck-theme .tt-mode-btn:hover { background: #fbc8b6; color: #c65e5e; }
+    /* the display font's ink sits high in its line box (≈29px above the
+       baseline, 1px below) — shift it down so the visual gaps above and
+       below the countdown match (measured live: 14px vs 39px before) */
+    html.tt-embed-s .timer-time { font-size: 250%; margin: 0; line-height: 1.05; transform: translateY(8px); }
+    html.tt-embed-s .timer-time-set { display: none !important; }
+    /* control row sits under the countdown inside the same column */
+    html.tt-embed-s .ctrl-row { gap: 12px; margin-top: 6px; margin-bottom: 10px; justify-content: flex-start; }
+    /* card look — rounded corners, page background transparent behind them
+       so the workbench board shows through at the corners */
+    html.tt-embed-s .header-background { border-radius: 16px; }
+    html.tt-embed-s, html.tt-embed-s body { background: transparent; }
+    html.tt-embed-s .cbtn { width: 46px; height: 46px; }
+    html.tt-embed-s .cbtn svg { width: 20px; height: 20px; }
+    /* ambience pill → round icon button matching the other controls */
+    html.tt-embed-s .ambience-master-pill {
+        width: 46px; height: 46px; flex: 0 0 46px;
+        border-radius: 50%; border: 2px solid rgba(93,64,55,.28);
+        background: transparent; padding: 0; gap: 0; margin: 0;
+        display: flex; align-items: center; justify-content: center;
+    }
+    html.tt-embed-s body.theme-dark .ambience-master-pill { border-color: rgba(232,217,184,.3); }
+    html.tt-embed-s .ambience-master-pill input,
+    html.tt-embed-s .ambience-master-pill select { display: none !important; }
+    html.tt-embed-s .ambience-master-pill svg { width: 21px; height: 21px; cursor: pointer; }
+    html.tt-embed-s .tm-active-line { display: none !important; }
+
+    /* MEDIUM — vertical workspace (564px), content fills the frame */
+    html.tt-embed-m .header-background { display: flex; flex-direction: column; justify-content: center; border-radius: 16px; }
+    html.tt-embed-m, html.tt-embed-m body { background: transparent; }
+    html.tt-embed-m .mode-tabs {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        max-width: 480px;
+        margin: 10px auto 0 !important;
+    }
+    html.tt-embed-m .mode-tabs .btn { margin-right: 0 !important; padding: 10px 0; font-size: 15px; }
+    html.tt-embed-m #tt-mascot-wrap { min-height: 0 !important; margin: 14px 0 4px; }
+    html.tt-embed-m .tomato-cartoon { max-height: 220px !important; }
+    html.tt-embed-m .timer-time { font-size: 420%; margin: 12px 0 0; }
+    html.tt-embed-m .ctrl-row { gap: 16px; margin-top: 14px; }
+    html.tt-embed-m .cbtn { width: 60px; height: 60px; }
+    html.tt-embed-m .cbtn svg { width: 26px; height: 26px; }
+    html.tt-embed-m .ambience-master-pill { margin-top: 22px; margin-bottom: 14px; padding: 14px 22px; gap: 14px; }
+    html.tt-embed-m .ambience-master-pill svg { width: 24px; height: 24px; }
+    html.tt-embed-m #ambienceVolSlider { width: 170px; }
+    html.tt-embed-m .tm-active-line { display: none !important; }
+
+    /* LARGE = 9×3 (828×480) — horizontal workspace: 4 pills across the top,
+       mascot beside the big digits, controls + ambience along the bottom */
+    html.tt-embed-l .header-background { display: flex; flex-direction: column; justify-content: center; border-radius: 16px; }
+    html.tt-embed-l, html.tt-embed-l body { background: transparent; }
+    html.tt-embed-l .mode-tabs { width: 100%; max-width: none; gap: 10px; margin: 0 !important; }
+    html.tt-embed-l .mode-tabs .button-style-1 { padding: 10px 0 6px; font-size: 15px; margin-right: 0 !important; }
+    /* middle band: duck centered above the big digits, full-width rows */
+    html.tt-embed-l #tt-widget-core .row > .col-12 {
+        flex-direction: row !important; flex-wrap: wrap;
+        align-items: center; justify-content: center !important; gap: 16px 24px;
+    }
+    html.tt-embed-l #tt-mascot-wrap { order: 1; flex: 1 1 100%; min-height: 0 !important; margin: 0; }
+    html.tt-embed-l .tomato-cartoon { max-height: 260px !important; }
+    html.tt-embed-l #tt-widget-core .row > .col-12 > .w-100.p-1 {
+        order: 2; flex: 1 1 100%; width: auto !important;
+        display: flex; align-items: center; justify-content: center; padding: 0 !important;
+    }
+    html.tt-embed-l .timer-time { font-size: 640%; margin: 0; }
+    html.tt-embed-l .timer-time-set { display: none !important; }
+    html.tt-embed-l .ctrl-row { order: 3; flex: 1 1 100%; justify-content: center; gap: 18px; margin-top: 0; }
+    html.tt-embed-l .cbtn { width: 56px; height: 56px; }
+    html.tt-embed-l .cbtn svg { width: 24px; height: 24px; }
+    /* ambience wrapper is the 4th div child of the column (mascot wrap,
+       digits wrap, ctrl-row, then the centred ambience wrapper) */
+    html.tt-embed-l #tt-widget-core .row > .col-12 > div:nth-of-type(4) {
+        order: 4; flex: 1 1 100%; margin-top: 0;
+        display: flex; justify-content: center;   /* kills the anonymous
+            whitespace line box that was strutting the pill 14px down */
+    }
+    html.tt-embed-l .ambience-master-pill { margin: 0; padding: 12px 22px; gap: 14px; }
+    html.tt-embed-l #ambienceVolSlider { width: 220px; }
+    html.tt-embed-l .tm-active-line { display: none !important; }
+
+    /* TASKS app (?embed=1&app=tasks&size=l|m|s) — the to-do list as a
+       workbench block. Same tt_tasks_v1 localStorage as the main page:
+       add here, see it on the timer page instantly, and vice versa.
+       The header (timer) is hidden but keeps running; nothing is
+       destroyed, only hidden. */
+    html.tt-embed-tasks .header-background { display: none !important; }
+    html.tt-embed-tasks .todo-background {
+        display: flex !important; flex-direction: column; justify-content: center;
+        min-height: 100vh; background: transparent !important; padding: 0 !important;
+    }
+    html.tt-embed-tasks .todo-background > .container { max-width: none !important; }
+    html.tt-embed-tasks .todo-list-min-height { min-height: 0 !important; }
+    html.tt-embed-tasks #tm_add_form { display: flex; gap: 8px; align-items: center; margin-bottom: 0; flex-wrap: nowrap !important; }
+    html.tt-embed-tasks #tm_done_cards { max-height: 76px; overflow-y: auto; }
+    html.tt-embed-tasks .tm-section-title { margin: 0 0 10px; }
+    html.tt-embed-tasks .tm-cards { margin-top: 10px; }
+
+    /* TASKS — L = 9×4 (828×640): the full list at full size, all features.
+       Same footprint as the timer Large. */
+    html.tt-embed-tasks.tt-embed-l .todo-background { padding: 24px !important; justify-content: flex-start !important; height: 100vh; min-height: 0 !important; box-sizing: border-box; }
+    html.tt-embed-tasks.tt-embed-l .tm-section-title { font-size: 25px; margin-bottom: 14px; }
+    html.tt-embed-tasks.tt-embed-l #tm_add_form { margin-bottom: 6px; }
+    html.tt-embed-tasks.tt-embed-l .tm-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+    /* TASKS — M = 6×4 (564×640): a full-feature port of
+       L in a tall column (Andy's call 2026-11-18: "don't cut features, add
+       vertical height, align top" / M = "slightly shorter large"). (S is
+       the wide-short pin bar — see its own block below.) */
+    html.tt-embed-tasks.tt-embed-s .todo-background,
+    html.tt-embed-tasks.tt-embed-m .todo-background { padding: 16px !important; justify-content: flex-start !important; height: 100vh; min-height: 0 !important; box-sizing: border-box; }
+    html.tt-embed-tasks.tt-embed-m .todo-background { padding: 20px !important; }
+    html.tt-embed-tasks.tt-embed-s .tm-section-title,
+    html.tt-embed-tasks.tt-embed-m .tm-section-title { font-size: 19px; margin: 0 0 10px; }
+    html.tt-embed-tasks.tt-embed-m .tm-section-title { font-size: 22px; }
+    html.tt-embed-tasks.tt-embed-s .tt-tasks-col,
+    html.tt-embed-tasks.tt-embed-m .tt-tasks-col { display: block; min-width: 0; }
+    html.tt-embed-tasks.tt-embed-s .tt-tasks-col #tm_add_form,
+    html.tt-embed-tasks.tt-embed-m .tt-tasks-col #tm_add_form { margin: 0 0 10px; flex-wrap: wrap !important; }
+    html.tt-embed-tasks.tt-embed-s .tm-input,
+    html.tt-embed-tasks.tt-embed-m .tm-input { padding: 7px 12px; font-size: 13px; }
+    html.tt-embed-tasks.tt-embed-s .tm-add-btn,
+    html.tt-embed-tasks.tt-embed-m .tm-add-btn { padding: 6px 14px !important; font-size: 12.5px !important; }
+    html.tt-embed-tasks.tt-embed-s .tt-tasks-col #tm_cards,
+    html.tt-embed-tasks.tt-embed-m .tt-tasks-col #tm_cards { margin: 0; flex: 1; min-height: 0; }
+    /* stretch the list into the frame's empty bottom band (Andy's call
+       2026-11-18 "use the space below it, extend"): cards grow to fill,
+       toolbar sits at the bottom, scroll only when genuinely full */
+    html.tt-embed-tasks.tt-embed-s .todo-background > .container,
+    html.tt-embed-tasks.tt-embed-m .todo-background > .container,
+    html.tt-embed-tasks.tt-embed-l .todo-background > .container { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    html.tt-embed-tasks.tt-embed-s .todo-background .row,
+    html.tt-embed-tasks.tt-embed-s .todo-background .col-12,
+    html.tt-embed-tasks.tt-embed-m .todo-background .row,
+    html.tt-embed-tasks.tt-embed-m .todo-background .col-12,
+    html.tt-embed-tasks.tt-embed-l .todo-background .row,
+    html.tt-embed-tasks.tt-embed-l .todo-background .col-12 { display: contents; }
+    html.tt-embed-tasks.tt-embed-s #task_manager,
+    html.tt-embed-tasks.tt-embed-m #task_manager,
+    html.tt-embed-tasks.tt-embed-l #task_manager { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    html.tt-embed-tasks.tt-embed-s .tt-tasks-col,
+    html.tt-embed-tasks.tt-embed-m .tt-tasks-col,
+    html.tt-embed-tasks.tt-embed-l .tt-tasks-col { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    html.tt-embed-tasks.tt-embed-s .tm-cards,
+    html.tt-embed-tasks.tt-embed-m .tm-cards,
+    html.tt-embed-tasks.tt-embed-l .tm-cards { overflow-y: auto; }
+    html.tt-embed-tasks.tt-embed-s #tm_done_cards,
+    html.tt-embed-tasks.tt-embed-m #tm_done_cards { max-height: 90px; overflow-y: auto; }
+    html.tt-embed-tasks.tt-embed-s .tm-card,
+    html.tt-embed-tasks.tt-embed-m .tm-card { padding: 8px 10px 8px 12px; }
+    /* 2-line card rows (Andy's call 2026-11-18): line 1 = title only,
+       line 2 = estimate / start / done / delete, then notes-subtasks */
+    html.tt-embed-tasks.tt-embed-s .tm-card-top,
+    html.tt-embed-tasks.tt-embed-m .tm-card-top { flex-wrap: wrap; row-gap: 4px; }
+    html.tt-embed-tasks.tt-embed-s .tm-title,
+    html.tt-embed-tasks.tt-embed-m .tm-title { flex: 1 1 100%; }
+
+    /* TASKS — S is now the WIDE-SHORT pin bar (5×1, 468×160 — same class as
+       the timer S); the rules above were written for the retired tall
+       360×640 shape and overflow a 160px frame. Pin design: title + a
+       single-line quick-add. Swatches, estimate, the list itself and the
+       toolbar live in M/L (or the main page) — there is no room at pin
+       height. */
+    /* exact-fit budget for 160px frame (12px vertical padding -> 136px):
+       title ~21 + form ~30 + status ~19 + 2 pin rows ~34 = ~104px centered */
+    html.tt-embed-tasks.tt-embed-s .todo-background { padding: 12px 16px !important; justify-content: center !important; }
+    html.tt-embed-tasks.tt-embed-s .tm-section-title { font-size: 13px; margin: 0 0 5px; line-height: 1.2; }
+    html.tt-embed-tasks.tt-embed-s .tm-color-picker { display: none !important; }
+    html.tt-embed-tasks.tt-embed-s #tm_add_form { flex-wrap: nowrap !important; margin: 0; gap: 8px; }
+    html.tt-embed-tasks.tt-embed-s #tm_add_title { flex: 1 1 auto; min-width: 0; }
+    html.tt-embed-tasks.tt-embed-s .tm-input { padding: 5px 10px; font-size: 12.5px; }
+    html.tt-embed-tasks.tt-embed-s .tm-estimate-input { display: none; }
+    html.tt-embed-tasks.tt-embed-s .tm-add-btn { padding: 5px 14px !important; font-size: 12.5px !important; flex: 0 0 auto; }
+    html.tt-embed-tasks.tt-embed-s .tm-pin-status { display: block; margin: 5px 2px 0; font-size: 11px; }
+    html.tt-embed-tasks.tt-embed-s .tm-pin-tasks { display: block; margin: 3px 2px 0; }
+    html.tt-embed-tasks.tt-embed-s .tm-pin-task { font-size: 11.5px; gap: 6px; }
+    html.tt-embed-tasks.tt-embed-s .tm-pin-task + .tm-pin-task { margin-top: 2px; }
+    html.tt-embed-tasks.tt-embed-s .tm-pin-check { width: 13px; height: 13px; }
+    html.tt-embed-tasks.tt-embed-s #tm_cards,
+    html.tt-embed-tasks.tt-embed-s #tm_done_wrap,
+    html.tt-embed-tasks.tt-embed-s .tm-toolbar { display: none !important; }
+
+    /* never show scrollbars inside the widget frame */
+    html.tt-embed-s, html.tt-embed-m, html.tt-embed-l { overflow: hidden; }
+    /* fill the whole iframe with the theme background — .header-background
+       wraps all widget content and already carries the theme-aware color,
+       so stretching it kills the white band under short content */
+    html.tt-embed, html.tt-embed body { height: 100%; }
+    html.tt-embed .header-background { min-height: 100vh; }
+    </style>
     
    
     <meta name="p:domain_verify" content="053c080ea19a4c94a9952e38b15615e3"/>
@@ -582,6 +958,10 @@
     }
 
     window.ttApplyTheme = applyTheme;
+
+    /* live theme sync: a flip in the board/settings iframe reaches us through
+       the storage event (fires in every same-origin document but the writer) */
+    window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) applyTheme(e.newValue); });
 
     document.addEventListener('DOMContentLoaded', function () {
       applyTheme(getSavedTheme() || 'light');
@@ -925,6 +1305,24 @@
     margin-bottom: 8px;
 }
 .tm-toolbar { display: flex; justify-content: space-between; margin-top: 14px; }
+/* glance line for the S pin widget — hidden everywhere except the S embed
+   (see the tt-embed-tasks.tt-embed-s block in the widget CSS) */
+.tm-pin-status { display: none; margin: 8px 2px 0; font-size: 12px; color: rgba(140,90,62,.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-pin-status strong { color: #58240E; }
+/* slim clickable task rows for the S pin widget — hidden everywhere
+   except the S embed (see the tt-embed-tasks.tt-embed-s widget CSS) */
+.tm-pin-tasks { display: none; margin: 5px 2px 0; min-width: 0; }
+.tm-pin-task { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #58240E; min-width: 0; }
+.tm-pin-task + .tm-pin-task { margin-top: 3px; }
+.tm-pin-check { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 9px; border: 2px solid rgba(140,90,62,.4); background: #fff; cursor: pointer; padding: 0; }
+.tm-pin-check:hover { border-color: #DE4B3A; }
+.tm-pin-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* dark theme (Tier 2 audit 2026-11-27): the pin status/titles were hardcoded
+   light-theme browns (#58240E on #fff) — unreadable on the dark panel */
+body.theme-dark .tm-pin-status { color: rgba(169,143,111,.8); }
+body.theme-dark .tm-pin-status strong { color: #E8D9B8; }
+body.theme-dark .tm-pin-task { color: #E8D9B8; }
+body.theme-dark .tm-pin-check { background: #2a2018; border-color: rgba(169,143,111,.55); }
 .tm-tool-btn {
     background: none;
     border: none;
@@ -1238,6 +1636,13 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
     
     
@@ -1282,9 +1687,8 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
  <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 text-right button-align">
     <div class="button-row">
-        <button type="button" class="btn button-style rounded-pill"
-                onclick="document.getElementById('pomodoro-guide').scrollIntoView({behavior:'smooth'})">What is Pomodoro Timer?
-        </button>
+        <a href="https://www.tomatotimers.com/workbench/" target="_self" class="btn button-style rounded-pill">My Workbench
+        </a>
         <button type="button" class="btn button-style rounded-pill"
                 onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Other Rhythm
         </button>
@@ -1574,7 +1978,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
           
           
-<div class="container mt-1" style="position: relative;">
+<div class="container mt-1" id="tt-widget-core" style="position: relative;">
     <div class="tm-zero-overlay d-none" id="tm_zero_overlay" role="alertdialog" aria-live="assertive">
         <div class="tm-zero-box">
             <div class="tm-zero-text" id="tm_zero_text"></div>
@@ -1588,7 +1992,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     <div class="row justify-content-center">
         <div class="col-12 col-lg-7 text-center d-flex flex-column align-items-center justify-content-start pt-1">
             
-            <div style="min-height: 250px;" class="w-100 d-flex align-items-center justify-content-center">
+            <div style="min-height: 250px;" class="w-100 d-flex align-items-center justify-content-center" id="tt-mascot-wrap">
                 <img src="assets/images/tomato-cartoon.svg" class="tomato-cartoon" id="tomato-cartoon" style="max-height: 300px; width: auto; margin: 0 auto;">
             </div>
 
@@ -1674,6 +2078,8 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
                         <input type="text" id="tm_add_estimate" class="tm-input tm-estimate-input" placeholder="est time" maxlength="12" aria-label="Estimated time (optional)">
                         <button type="submit" class="to-do-button btn rounded-pill tm-add-btn">Add</button>
                     </form>
+                    <div id="tm_pin_status" class="tm-pin-status" aria-live="polite"></div>
+                    <div id="tm_pin_tasks" class="tm-pin-tasks"></div>
                     <div id="tm_cards" class="tm-cards"></div>
                     <div id="tm_done_wrap" class="tm-done-wrap d-none">
                         <div class="tm-done-header">Done <span id="tm_done_count"></span></div>
@@ -1713,7 +2119,23 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
 <div class="video-grid-wrapper">
   <div class="video-grid">
-    
+
+                    <a
+          class="video-card"
+          href="https://youtu.be/t7vHf_pH-nI"
+          target="_blank"
+          rel="noopener"
+        >
+          <video
+            data-src="/assets/gifs/cafe.mp4"
+            aria-label="Cozy Cafe Study With Me Pomodoro Lofi Beats Timer"
+            muted
+            loop
+            playsinline
+            preload="none"
+          ></video>
+        </a>
+
                     <a
           class="video-card"
           href="https://youtu.be/zKWmAhtYq-o"
@@ -2512,8 +2934,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     });
 })();
 </script>
-<script src="assets/js/jquery-confirm/dist/jquery-confirm.min.js"></script>
-<script type="text/javascript" src="https://s7.addthis.com/js/300/addthis_widget.js#pubid=ra-59bf5fb7954a0abb"></script>
+<script>if(!/[?&]embed=1/.test(location.search)){document.write('<script src="assets/js/jquery-confirm/dist/jquery-confirm.min.js"><\/script><script type="text/javascript" src="https://s7.addthis.com/js/300/addthis_widget.js#pubid=ra-59bf5fb7954a0abb"><\/script>');}</script>
     
       <footer style="margin-top: 40px; text-align: center; color: #8C5A3E; font-size: 15px; font-weight: 400; padding-bottom: 25px; width: 100%;">
     <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px;">
@@ -2525,7 +2946,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     </div>
      <div>
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();}})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
   <div class="foot-note">Free &amp; no sign-up — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
 </footer>
@@ -2594,7 +3015,8 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         { id:'classroom', file:'ambience/audio/classroom.ogg' },
         { id:'lofi1', file:'ambience/audio/lofi1.ogg' },
         { id:'lofi2', file:'ambience/audio/lofi2.ogg' },
-        { id:'lofi3', file:'ambience/audio/lofi3.ogg' },
+        { id:'lofi3', file:'ambience/audio/lofi3.ogg' },
+
         { id:'jazz1', file:'ambience/audio/jazz1.ogg' },
         { id:'jazz2', file:'ambience/audio/jazz2.ogg' },
         { id:'jazz3', file:'ambience/audio/jazz3.ogg' },
@@ -2656,7 +3078,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         setTimeout(function(){ try{ node.src.disconnect(); node.gain.disconnect(); }catch(e){} }, 80);
         delete activeNodes[id];
     }
-    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); }
+    function stopAll() { Object.keys(activeNodes).forEach(function(id){ stopSound(id); }); _nodesMode = null; }
 
     function applyPreset(slot) {
         let presets;
@@ -2847,10 +3269,12 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         else if (mode === 'Long Break') slot = s.longBreak;
         if (slot === '0' || !slot) { stopAll(); clearPresetLabel(); return; }
         applyPreset(parseInt(slot));
+        _nodesMode = mode;   // MODE-SWITCH FIX: live nodes now belong to THIS section
     }
 
     // ---- State Control ----
     let _lastPresetName = '';
+    let _nodesMode = null; // MODE-SWITCH FIX (2026-12-01): which section the live sound nodes belong to
 
     function startAmbience() {
         playForCurrentMode();  // nodes always play; volume 0 = silent, not stopped
@@ -2859,6 +3283,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         if (audioCtx && audioCtx.state === 'running') {
             audioCtx.suspend();
         }
+        _pauseStamp = Date.now(); // PAUSE-RACE FIX: stop the poller treating a late queued decrement as "just started"
         clearPresetLabel();
     }
     function resumeAmbience() {
@@ -2883,6 +3308,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     let _lastMode = detectMode();
     let _lastRt = (typeof window.remainingTime === 'number') ? window.remainingTime : null;
     let _lastTickAt = 0;
+    let _pauseStamp = 0; // PAUSE-RACE FIX: swallows the decrement queued before clearInterval that lands right after a pause
     let _lastStep = window.isLoopClicked ? (window.loopCounter | 0) : -1;
 
     setInterval(function() {
@@ -2895,7 +3321,9 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
             if (rt !== _lastRt) {
                 var _delta = (_lastRt == null) ? 0 : (_lastRt - rt);
-                if (_delta > 400 && _delta < 5200) {
+                if (_pauseStamp && (now - _pauseStamp) < 1600) {
+                    // swallow decrement queued before clearInterval that lands right after a pause
+                } else if (_delta > 400 && _delta < 5200) {
                     _lastTickAt = now;   // genuine ~1s decrement(s) -> timer is ticking
                 } else if (typeof rt === 'number' && rt % 60000 === 0) {
                     _lastTickAt = 0;     // one-shot reset to a round-minute value
@@ -2905,7 +3333,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
             // ticking = a genuine ~1s decrement was seen very recently.
             // Mode-button resets land on round-minute values with non-tick deltas,
             // so they clear the stamp immediately instead of looking like a tick.
-            var ticking = _lastTickAt > 0 && (now - _lastTickAt) < 1800;
+            var ticking = _lastTickAt > 0 && (now - _lastTickAt) < 4000;
 
             var loopStepped = (step !== _lastStep) && step >= 0 && step < len;
             var loopEnded   = window.isLoopClicked && step >= len; // final Long Break finished
@@ -2940,10 +3368,19 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
             if (isRunning && !_wasRunning) {
                 _wasRunning = true;
                 _lastMode = mode;
-                if (audioCtx && audioCtx.state === 'suspended' && Object.keys(activeNodes).length > 0) {
-                    resumeAmbience();
+                // RESUME-FIRST (2026-12-01): if sound nodes exist we were already
+                // playing — always just resume, never restart from zero. The old
+                // ctx.state==='suspended' check raced with the async suspend()
+                // promise: a tick hiccup made the poller briefly think the timer
+                // paused, and by the next tick suspend hadn't landed yet, so the
+                // fresh-start branch ran applyPreset again — the sounds restarted
+                // mid-play ("plays, then plays again"). audioCtx.resume() on a
+                // running ctx is a harmless no-op, so this is safe for every state.
+                if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === mode) {
+                    resumeAmbience();   // same section — just unpause the suspended nodes
                 } else {
-                    startAmbience();
+                    stopAll();
+                    playForCurrentMode();   // section changed while paused — rebuild for THIS section
                 }
             }
 
@@ -3062,7 +3499,16 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
                 if (!_wasRunning) {
                     _wasRunning = true;
                     _lastMode = detectMode();
-                    startAmbience();
+                    // RESUME-FIRST (2026-12-01): nodes alive = the ambience was
+                    // merely suspended by the pause — resume it, never restart
+                    // from zero (this instant path unconditionally re-applied the
+                    // preset and replayed the sounds after pause → play).
+                    if (audioCtx && Object.keys(activeNodes).length > 0 && _nodesMode === detectMode()) {
+                        resumeAmbience();
+                    } else {
+                        stopAll();
+                        playForCurrentMode();
+                    }
                 }
             }
         }, 0);
@@ -3223,9 +3669,10 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
     var _lastRt = (typeof window.remainingTime === 'number') ? window.remainingTime : null;
     var _lastTickAt = 0;
+    var _pauseStamp = 0; // PAUSE-RACE FIX: swallows the decrement queued before clearInterval that lands right after a pause
 
     function isRunning() {
-        return _lastTickAt > 0 && (Date.now() - _lastTickAt) < 1800 && (window.remainingTime || 0) > 0;
+        return _lastTickAt > 0 && (Date.now() - _lastTickAt) < 4000 && (window.remainingTime || 0) > 0;
     }
     window.ttControlsIsRunning = isRunning;   // used by the ambience instant-response listener
 
@@ -3239,7 +3686,8 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         var rt = window.remainingTime;
         if (rt !== _lastRt) {
             var d = (_lastRt == null) ? 0 : (_lastRt - rt);
-            if (d > 400 && d < 5200) _lastTickAt = Date.now();                    // genuine ~1s tick
+            if (_pauseStamp && (Date.now() - _pauseStamp) < 1600) { /* swallow decrement queued before clearInterval */ }
+            else if (d > 400 && d < 5200) _lastTickAt = Date.now();                    // genuine ~1s tick
             else if (typeof rt === 'number' && rt % 60000 === 0) _lastTickAt = 0; // reset to round minute
             _lastRt = rt;
         }
@@ -3249,9 +3697,11 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     playBtn.addEventListener('click', function () {
         if (isRunning()) {
             _lastTickAt = 0;
+            _pauseStamp = Date.now();
             onStopTimer();
         } else {
             _lastTickAt = Date.now();   // hold until real ticks take over
+            _pauseStamp = 0;
             onPlayClick();
         }
         render();
@@ -3259,6 +3709,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
     if (resetBtn) resetBtn.addEventListener('click', function () {
         _lastTickAt = 0;
+        _pauseStamp = Date.now();
         onResetTimer();
         render();
     });
@@ -3451,7 +3902,48 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         doneCardsEl.innerHTML = '';
         done.forEach(function (t) { doneCardsEl.appendChild(renderCard(t)); });
 
+        renderPinStatus(queued, done);
         renderActiveLine();
+    }
+
+    function renderPinStatus(queued, done) {
+        var el = document.getElementById('tm_pin_status');
+        var rowsEl = document.getElementById('tm_pin_tasks');
+        if (!el || !rowsEl) return;
+        el.innerHTML = '';
+        rowsEl.innerHTML = '';
+        var MAX = 2;
+        if (!queued.length && !done.length) {
+            el.textContent = 'No tasks yet — add one above.';
+            return;
+        }
+        var b = document.createElement('strong');
+        b.textContent = queued.length + (queued.length === 1 ? ' open task' : ' open tasks');
+        el.appendChild(b);
+        if (!queued.length) {
+            el.appendChild(document.createTextNode(' · all ' + done.length + ' done ✔'));
+            return;
+        }
+        if (queued.length > MAX) {
+            el.appendChild(document.createTextNode(' · +' + (queued.length - MAX) + ' more'));
+        }
+        queued.slice(0, MAX).forEach(function (t) {
+            var row = document.createElement('div');
+            row.className = 'tm-pin-task';
+            var chk = document.createElement('button');
+            chk.type = 'button';
+            chk.className = 'tm-pin-check';
+            chk.title = 'Mark done';
+            chk.setAttribute('aria-label', 'Mark "' + t.title + '" done');
+            chk.addEventListener('click', function () { toggleDone(t.id); });
+            var span = document.createElement('span');
+            span.className = 'tm-pin-title';
+            span.textContent = t.title;
+            span.title = t.title;
+            row.appendChild(chk);
+            row.appendChild(span);
+            rowsEl.appendChild(row);
+        });
     }
 
     function renderCard(task) {
@@ -3782,6 +4274,13 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         state.activeId = id;
         zeroPromptFor = null;
         save(); render();
+        // WORKBENCH RULE (2026-12-01): in a widget, Start only ACTIVATES the
+        // task — it must never start this iframe's (hidden) timer, or this
+        // widget claims the task-clock and starts its own ambience, and the
+        // user ends up with two widgets playing the same preset ("double
+        // sound" after Start-in-tasks + play-on-timer). Press play on a
+        // timer widget; the estimate drains there.
+        if (WB_EMBED) return;
         // Same loop-session kick the old Start button used.
         if (typeof onLoopTimer === 'function') onLoopTimer();
         if (typeof onStartTimer === 'function') onStartTimer();
@@ -3799,6 +4298,51 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
     function hideZeroOverlay() {
         if (zeroOverlayEl) zeroOverlayEl.classList.add('d-none');
     }
+
+    /* ── EMBED PROTOCOL (2026-12-01, Option B): a widget iframe can never
+       paint outside its own box, so in embed mode the estimate-zero dialog
+       lives on the BOARD. We post tt-est-zero up; the board replies
+       tt-est-zero-reply {id, action:'add'|'done'|'dismiss', ms?} straight to
+       this frame. Standalone keeps the in-page overlay. ── */
+    var WB_EMBED = /[?&]embed=1/.test(location.search);
+    function notifyZeroTask(task) {
+        if (WB_EMBED && window.parent && window.parent !== window) {
+            try {
+                window.parent.postMessage({ tt: 'tt-est-zero', id: task.id, title: task.title }, '*');
+                return;
+            } catch (e) {}
+        }
+        showZeroOverlay(task);
+    }
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d) return;
+        if (d.tt === 'tt-toast-reply') {
+            /* the board toast's action button was clicked — run our pending action */
+            if (_toastAction) { var _f = _toastAction; _toastAction = null; _f(); }
+            return;
+        }
+        if (d.tt !== 'tt-est-zero-reply') return;
+        var task = d.id ? getTask(d.id) : null;
+        if (!task) return;
+        if (d.action === 'add' && d.ms > 0) {
+            task.estMs = d.ms;
+            task._zeroPrompted = false;
+            zeroPromptFor = null;
+            save(); render();
+            resumeIfPaused();
+        } else if (d.action === 'done') {
+            task.done = true;
+            if (window.ttStats) window.ttStats.recordTask('pomodoro', Date.now());
+            state.activeId = null;
+            zeroPromptFor = null;
+            save(); render();
+            /* timer stays paused (same as the overlay's Mark done) */
+        } else {
+            /* dismiss: keep the pause, consume the prompt */
+            zeroPromptFor = null;
+        }
+    });
 
     function wireZeroOverlay() {
         zeroOverlayEl = document.getElementById('tm_zero_overlay');
@@ -3855,13 +4399,69 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
         activeLineEl.innerHTML = html;
     }
 
+    // ---------- task-clock ownership: earliest running timer counts ----------
+    // On the workbench several timer widgets can run pomodoros at once, but
+    // the active task's estimate must drain exactly once. Every drain-eligible
+    // widget heartbeats a claim into this shared key; the FRESH claim with the
+    // oldest start time owns the drain. Claims go stale ~1s after a widget
+    // pauses/closes, so ownership passes automatically with no sticky locks.
+    // Standalone pages have a single widget, so it always owns and behavior
+    // is unchanged.
+    var CLOCK_KEY = 'tt_task_clock_v1';
+    var myClockId = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+    function readClaims() {
+        try {
+            var m = JSON.parse(localStorage.getItem(CLOCK_KEY) || '{}');
+            return (m && typeof m === 'object') ? m : {};
+        } catch (e) { return {}; }
+    }
+    function writeClaims(m) {
+        try { localStorage.setItem(CLOCK_KEY, JSON.stringify(m)); } catch (e) {}
+    }
+    function syncClaim() {
+        var now = Date.now();
+        var claims = readClaims();
+        Object.keys(claims).forEach(function (k) {
+            var c = claims[k];
+            if (!c || typeof c.ts !== 'number' || now - c.ts > 10000) delete claims[k]; // dead widget
+        });
+        var mine = claims[myClockId];
+        if (!mine) mine = { startedAt: now, nonce: Math.random() };
+        mine.ts = now;
+        claims[myClockId] = mine;
+        writeClaims(claims);
+    }
+    function dropClaim() {
+        var claims = readClaims();
+        if (claims[myClockId]) { delete claims[myClockId]; writeClaims(claims); }
+    }
+    function ownsTaskClock() {
+        var now = Date.now();
+        var claims = readClaims();
+        var bestId = null, bestStart = Infinity, bestNonce = Infinity;
+        Object.keys(claims).forEach(function (k) {
+            var c = claims[k];
+            if (!c || typeof c.ts !== 'number' || typeof c.startedAt !== 'number') return;
+            if (now - c.ts > 3500) return;   // stale: paused / closed / throttled
+            if (c.startedAt < bestStart ||
+                (c.startedAt === bestStart && (c.nonce || 0) < bestNonce)) {
+                bestId = k; bestStart = c.startedAt; bestNonce = c.nonce || 0;
+            }
+        });
+        return bestId === myClockId;
+    }
+    window.addEventListener('pagehide', dropClaim);
+
     // ---------- drain: rides tomato.js's own 1-second ticks ----------
     // decrementTimer only fires while the countdown interval is alive,
     // so pause automatically stops the drain and play resumes it.
     function tick() {
+        if (!window.isPomClicked) return;   // breaks never drain; claim stales out on pause
         var t = state.activeId ? getTask(state.activeId) : null;
         if (!t || t.done || !t.estMs) return;
-        if (!window.isPomClicked) return;   // breaks never drain
+        syncClaim();
+        if (!ownsTaskClock()) return;   // another timer widget started first -> it counts
 
         t.estMs = Math.max(0, t.estMs - 1000);
 
@@ -3881,7 +4481,7 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
                 onStopTimer();
             }
             render();
-            showZeroOverlay(t);
+            notifyZeroTask(t);
             return;
         }
         // persist roughly every 15s of drain, not every second
@@ -3900,7 +4500,19 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
 
     // ---------- toast (undo) ----------
     var toastEl = null;
+    var _toastAction = null; /* embed mode: pending action waiting for the board's tt-toast-reply */
     function showToast(msg, actionLabel, actionFn) {
+        /* EMBED: a toast is position:fixed INSIDE the iframe — clipped by the
+           widget frame and its button unreachable. The BOARD shows it instead
+           (2026-12-02); the action runs when the board replies. The undo
+           toast is a singleton, so one pending action slot is enough. */
+        if (typeof WB_EMBED !== 'undefined' && WB_EMBED && window.parent && window.parent !== window) {
+            try { window.parent.postMessage({ tt: 'tt-toast', msg: msg, action: actionLabel || null }, '*'); } catch (e) {}
+            _toastAction = actionFn || null;
+            clearTimeout(undoTimer);
+            undoTimer = setTimeout(function () { _toastAction = null; undoBuffer = null; }, 6000);
+            return;
+        }
         if (!toastEl) {
             toastEl = document.createElement('div');
             toastEl.className = 'tm-toast';
@@ -4016,6 +4628,16 @@ body.theme-classic .tm-active-line .tm-est-left { color: #FFD9CF; }
             showToast('List cleared', null, null);
         });
     }
+
+    // Live-sync across widgets/pages sharing the task list (workbench):
+    // when another widget saves, reload here. Skipped while a field has
+    // focus so an in-progress edit isn't ripped out from under the user.
+    // (Storage events never fire in the tab that wrote, so no self-clobber.)
+    window.addEventListener('storage', function (e) {
+        if (e.key !== STORE_KEY) return;
+        if (cardsEl.querySelector('input:focus, textarea:focus')) return;
+        load(); render();
+    });
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

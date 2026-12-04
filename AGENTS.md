@@ -93,6 +93,14 @@
    custom dimension BEFORE launch, because data only flows from registration
    onward. Translations inherit the wiring automatically when built from a
    wired EN master — never ship a translated page without it.
+10. **Free-forever is a standing product rule (Andy's call, 2026-11-19).** All
+    features stay free for everyone — no freemium, no paywall, no locked
+    features. Loyalty/retention is the monetization strategy; revenue comes
+    from ads (current: BuySellAds Optimize MA — managed Prebid+AdX stack in
+    our own GAM account, no lock-in; do NOT re-propose migrating to
+    Mediavine/Journey/Raptive/Ezoic without a concrete performance complaint)
+    and later free ad-supported apps. Tip-jar/sponsor slots are acceptable
+    someday; feature tiers are not. Never suggest gating functionality.
 
 ## Repo structure
 
@@ -149,6 +157,459 @@
 - New video cards go ON TOP of the video grid (first card), never appended
   at the bottom — newest content leads the stack.
 
+## Workbench (IN PROGRESS — batches 1–3 built: embed S/M/L + tasks widgets + ambience tiles + tool widgets; **BOARD (batch 3) built 2026-11-25**)
+
+Andy's concept: a blank page where users stack timers + tools like
+Lego/Notion ("for customer loyalty — a page purely theirs"). Design
+decisions agreed with Andy, do NOT re-litigate without him:
+
+- **Embedding: Option A — iframes with stripped embed mode.** Each timer
+  page supports `?embed=1` which removes nav, ads (ads MUST NOT appear in
+  embeds), footer, and page chrome. Option B (refactoring timers into
+  reusable components) was rejected for now — iframes are isolated (two
+  timers can't break each other) and GA4 events still flow from inside them
+  with the correct `technique` param.
+- **Why it's feasible:** all 5 timers are self-contained pages; all tools
+  already share data via localStorage (`tt_*` keys) so a streaks block shows
+  the SAME streaks as the streaks page — no sync layer, no server, no login.
+  The pinned widgets (days-until / streaks / stats) are already proto-blocks.
+- **THE BOARD = `workbench/index.html`** (BUILT 2026-11-25, batch 3 — Andy's
+  iOS design: "board itself clean, grid invisible but locked; picker like iOS
+  groups widgets by their apps → group by our subfolder pages; popup/sheet,
+  board stays clean"). CLEAN CANVAS: tiles carry no chrome in normal mode;
+  the snap grid shows only as faint dots WHILE EDITING. Placement =
+  `{id, kind, s, c, r, b}` in `tt_workbench_layout_v1` (c = col 0–11,
+  r = half-row, b = optional binding). GRID MATH: 84px col + 12px gutter
+  (pitch 96, content 1140 fixed/centered, wider windows get empty margins);
+  vertical half-units 80px tile + 8px gap (pitch 88) — full row = 2 halves
+  (160+16). TILE = exact widget px centered in its span box (L/records 828
+  sits centered in the 852 span; days compact 184 overhangs the 180 span by
+  2px into each gutter — intentional, gutters are empty). COLLISION: drop
+  nudges DOWN to first free slot (iOS-style); new widgets land at first-free
+  top-left scan. PICKER: iOS sheet (centered modal ≥700px, bottom sheet
+  below; grabber, backdrop blur) grouped by site page — 9 groups, 34 rows,
+  spec text `5×1 · 468×160` per row, red ⊕; the soundscape-tile row carries
+  an inline 28-sound select (a <select> inside a <button> is invalid HTML —
+  rows are role=button divs with select stopPropagation). EDIT = jiggle mode
+  (Edit/Done button; Esc exits): tiles lift + wobble, iframes pointer-events
+  none, drag = live snap on pointer events, red − badge arms a 2.6s
+  "Remove" confirm, corner size pill cycles S→M→L for fam widgets
+  (pomo/tasks/f52/f20/ft/ct/adeck — stored as `{kind: fam, s}`). PROTOCOLS:
+  the board answers its widgets itself (preview-page stand-in is for the
+  preview only) — `tt-block-config` persists b + reloads the iframe;
+  `tt-open-tool` opens the tool page; `tt-open-settings` acks
+  `tt-settings-ack` + opens custom-timer standalone (the universal settings
+  control replaces this). GA: workbench_widget_add / _remove / _resize
+  (tool/mode/source — all registered params). Page facts: EN-only lang
+  select, NO tt_lang redirect (translations don't exist — adding one later
+  needs the guard), full SEO set incl FAQPage matching the visible About
+  section, GA4 tags + TT_TECHNIQUE 'workbench' + tt-events.js, NO ads (tool
+  page). Verified: `_work/test-board.html` ALL PASS (tile geometry vs span
+  math, snap origins, iframe sizes/urls, edit badges, sheet groups/rows,
+  add→persist, size cycle src change, drag +192px snap, collision nudge
+  r=15, arm→remove, Escape, reload-restore) + headless screenshots light &
+  dark via `_work/shot-board.html` (seeds a demo layout — the real board is
+  never seeded).
+- **Resizing: SNAP-TO-GRID with 3 size classes per block — NEVER freeform.**
+  Agreed for stability: finite tested states (no infinite edge-case sizes),
+  iframes clip/scrollbar at arbitrary sizes, clean persistence
+  `{block, column, row, size}` that survives zoom (user is at 140%),
+  viewport changes, and collisions are impossible. iOS widgets use the same
+  model.
+- **Size classes (revised 2026-11-18: finer grid — Andy wanted smaller
+  blocks, SUPERSEDES the 4-column spec):**
+  - Grid: **11 columns × 160px row units, 1044px content — FIXED, never
+    fluid/viewport-stretched** (locked with Andy 2026-11-18; do not re-propose
+    stretching). ROUTE B cut from 12 cols/1140px on 2026-11-26 (Andy's call:
+    zero ad-fill loss, nothing under the ads) — pitch stays 96 so every widget
+    tile is untouched; 1044 + the two 160px ad lanes (170px each incl. margin)
+    fits inside 1400px with 8px to spare, so the board never sits under the
+    side ads at any viewport where they fire. Columns stay 84px for everyone;
+    wider windows just center the board with empty margins. Rows unlimited
+    downward (page scrolls). COST LOCKED WITH ANDY: M+M no longer fits side
+    by side (564+564 > 1044); existing 12-col boards self-migrate on first
+    load via `clampToGrid()` in workbench/index.html (right-edge widgets
+    clamp left, collisions nudge down iOS-style, saved back once).
+    **Half-rows allowed since 2026-11-24 (Andy: cut the pin in half): a widget
+    may be 80px tall (1 half-row) when its content is single-line minimal —
+    first = days-until pin compact 2×1 (184×80). All multi-content widgets
+    stay 160 tall = 2 half-rows; existing sizes unchanged.**
+  - **COMPACT = 4×1 (360×160) — NEW smaller timer bar** (not built yet):
+    tighter everything — ~90px duck, digits ~150%, mode pills 2×2 or trimmed.
+  - **SMALL = 5×1 (468×160) — horizontal Spotify-style bar** (DESIGN LOCKED
+    with Andy 2026-11-17, WIDTH CUT to 468 on 2026-11-18): left duck art |
+    right column = 4 compact mode pills (Pomodoro/Short/Long/Loop, styled
+    exactly like the main page's .button-style-1 pills — Baloo uppercase,
+    white, #E2D0AF border, red hover; active = red TEXT + border, no fill,
+    mirrored live both ways) → countdown → reset/play/skip +
+    ambience as a round icon button (the pill collapsed to icon-only). All
+    bespoke real sizes, NO zoom/squeeze. Rounded corners (16px) + transparent
+    page bg at the corners so the board shows through (card look). ~23px
+    visual side margins (was 62px at 560). Gotchas learned:
+    (1) the column carries Bootstrap `justify-content-start !important` —
+    embed CSS needs `justify-content: center !important`; (2) the mascot SVG
+    has ~33px transparent space on its left — center by ARTWORK ink, not the
+    img box (padding-right: 50px compensates at 468px frame); (3) Baloo
+    Tammudu ink sits ~29px above / 1px below the baseline — the countdown
+    needs `transform: translateY(8px)` for symmetric visual gaps (verified
+    live); (4) the 160px frame is exact — any margin added below the controls
+    must be paid for by shrinking something above or the column overflows and
+    silently clips (verified: digits 250%, not 280%).
+  - **MEDIUM = 6×4 (564×640) — vertical workspace** (RESIZED to fill the
+    frame 2026-11-18; padding standard applied 2026-11-18, verified live:
+    edges 20px top / 24px bottom, zero overflow): 2×2 phase buttons (15px),
+    mascot 220px, digits 420%, 60px controls, full ambience pill + 170px
+    slider. `.tm-active-line` (active-task text) MUST be hidden at this size
+    — it reserves ~50px of invisible height and skews the centering (same
+    rule as small). Padding mechanics (learned live): the frame is flex-
+    centered, so edge gaps are set by the CONTENT HEIGHT, not margins —
+    shrinking content grows edges automatically (any margin cancels out);
+    growing content past the frame silently overflows downward instead of
+    re-centering. Tune the mascot/digits until scrollHeight == clientHeight,
+    then verify edges ≥ the standard below.
+  - **PADDING STANDARD (all widgets, Andy's rule 2026-11-18):** every widget
+    must have AT LEAST the Small widget's edge padding on all four sides —
+    minimum ~14px (Small = reference: 16px top / 14.5px bottom / ~23px
+    visual sides). Implemented on Medium via mode-tabs margin-top 10px +
+    ambience pill margin-bottom 14px, with content shrunk to fit
+    (mascot 220, digits 420%).
+  - **PIN WIDGETS = 2×1 (180×160)** (or 3×1 = 276×160 for wider pins):
+    countdowns, streaks, stats pins — unlimited count on the board (unlike
+    the 1-per-timer pin limit on normal pages).
+  - **TASKS widgets** (BUILT 2026-11-18): `?embed=1&app=tasks&size=l|m|s` —
+    the to-do list as a workbench block. Same `tt_tasks_v1` localStorage as
+    the main page (board and timer page stay in sync for free). The timer
+    header is hidden but keeps running; nothing destroyed, only hidden.
+    - L = 9×4 (828×640): the FULL list at full size — colors, estimates,
+      notes/subtasks, done section, toolbar. Same footprint as the timer
+      Large. List scrolls internally past 430px.
+    - M = 6×4 (564×640): "slightly shorter large" (Andy's call 2026-11-18 —
+      the first 564-wide "Large" was really a Medium; M was cut, then BROUGHT
+      BACK same day): the FULL feature set in a 564-wide column, sharing the
+      S rule set (one grouped S+M selector block): same flex chain, same
+      2-line cards, same done section + toolbar; only padding (20px) and
+      title (22px) scale up. The S builder script must also run for M (guard
+      = tasks + s|m). Verified live: 640/640 no overflow, order
+      title→form→cards→done→toolbar, 20px symmetric edges, every feature
+      present (colors/est/start/notes/done/toolbar).
+    - S = 4×4 (360×640): FULL-FEATURE port of L in a narrow tall column
+      (Andy's call 2026-11-18: "don't cut features, add vertical height,
+      align top"). Colors, estimates, start, delete, notes/subtasks, done
+      section, toolbar — everything. Form wraps to 2 rows (picker row +
+      input row). Top-aligned, list scrolls internally past 300px.
+      NOTE the S builder wraps form+cards in .tt-tasks-col and must
+      insertBefore(firstChild) — appendChild would land the list BELOW the
+      done section and toolbar. S cards are 2-line rows (Andy's call
+      2026-11-18): `.tm-card-top {flex-wrap:wrap}` + `.tm-title
+      {flex:1 1 100%}` — line 1 title, line 2 controls. The list area
+      flex-grows to fill the frame's bottom band ("use the space below it,
+      extend" — Andy): `.todo-background` needs `height:100vh` (min-height
+      does NOT constrain flex shrink), and the Bootstrap `.row`/`.col-12`
+      wrappers must be `display:contents` — a stretched flex item refuses
+      to shrink below its content and silently overflows the frame.
+    Gotchas: (1) `#tm_add_form` wraps at narrow widths via a media query —
+    force `flex-wrap: nowrap` in embed mode or the form eats 2 rows; (2) hide
+    the S card's delete button via `.tm-card-top .tm-icon-btn:last-child`
+    (it stays last even with Start hidden); (3) give S titles
+    `nowrap + ellipsis` or two-line titles blow the 160px frame.
+  - **TASK CLOCK (multi-timer ownership) — BUILT 2026-11-23, EN `index.html`
+    only.** On the workbench several timer widgets can run pomodoros at once,
+    but the active task's estimate (`tt_tasks_v1`) must drain exactly once.
+    Rule Andy locked: the EARLIEST-STARTED running pomodoro widget owns the
+    drain; non-owners keep ticking visually and count nothing (no UI signal —
+    "logically this is probably not common"). Mechanism: each drain-eligible
+    widget heartbeats a claim `{startedAt, nonce, ts}` into shared
+    `tt_task_clock_v1` on every tomato.js tick; fresh claims (<3.5 s) compete,
+    oldest `startedAt` wins (nonce breaks same-ms ties), stale entries (>10 s)
+    get pruned, `pagehide` drops the widget's claim. NO sticky locks — pausing
+    the owner hands ownership to the next-oldest running widget automatically
+    (claim stales within ~3.5 s). Same-page single-timer behavior unchanged
+    (sole widget always owns). Verified live with `_work/test-taskclock.html`:
+    exactly 1 s/s drain across two widgets + clean handover after pause
+    (ground truth = per-tick drain counters; localStorage saves only land on
+    exact 15000-multiples, so point samples are save-aliased — a double drain
+    NEVER hits a 15000 multiple, a single drain always does).
+  - **AMBIENCE TILE = 3×1 (276×160) — ONE size only** (BUILT 2026-11-23,
+    Batch A; Andy's call: tiles don't need S/M/L — "does S not fit?" — the
+    tile's only job is on/off, volume belongs to the Preset Mixer block).
+    `ambience/index.html?embed=1&app=tile&sound=<id>` — one soundscape per
+    block: icon + name + play/pause (Space works when iframe focused).
+    Implementation: head flag script sets `__ttTileMode`/`__ttTileSound` +
+    `tt-embed-amb-tile` class; embed CSS hides all body children except
+    `.tt-amb-tile` (bespoke UI built by a DOMContentLoaded script at end of
+    body, reusing the studio engine's `SOUNDS`/`startSound`/`stopSound` in
+    scope). Gotchas: (1) the studio's Space handler must early-return in
+    tile mode or it toggles all hidden sounds — the tile script owns Space;
+    (2) the upfront preload loop must buffer ONLY the tile's sound
+    (`__ttTileMode` branch) or every tile iframe downloads all ~5 MB of
+    audio; (3) case-insensitive sound-id match (ids are mixed-case:
+    'Train', 'Airplane', 'Metro'…). Verified live: 160/160 no overflow,
+    page chrome fully hidden, play→state/flip + only rain.ogg fetched,
+    normal studio untouched (28 tiles, 19 non-lazy oggs preloaded).
+    Fires `ambience_opened` with source 'workbench_tile'.
+  - **PRESET MIXER = 6×4 (564×640) — ONE size only** (BUILT 2026-11-23,
+    Batch B): `ambience/index.html?embed=1&app=mixer` — the studio's own
+    "Customize Presets" modal IS the block. Zero editor-logic duplication:
+    the mixer CSS shows `#presetsModal` as a static flex card (body children
+    rule hides everything else; modal is a DIRECT body child — verified),
+    and the engine's DOMContentLoaded adds 'open' + `renderPresetEditor(1)`.
+    Gotchas: (1) EVERY close path must be guarded with `__ttMixerMode` —
+    overlay-click, Escape, and the × button (hidden by CSS but still
+    wired) would otherwise blank the block; (2) NO auto-preview on load —
+    DOMContentLoaded has no user gesture, the first slider drag / slot switch
+    starts the AudioContext; (3) preload loop must skip ALL buffering in
+    mixer mode (previews lazy-fetch through startSound) or the board would
+    download ~5 MB per mixer; (4) save fires `ambience_preset_saved` with
+    source 'workbench_mixer'|'studio' + preset name (registered params
+    only). Verified live (`_work/test-mixer.html`): 536×612 card in a real
+    640 frame, 28 scrollable rows, save/reset round-trip on
+    `tt_ambience_presets_v1`, Esc/overlay cannot close, tile + normal studio
+    regressions clean. NOTE: gtag queues dataLayer entries arguments-style
+    (`{0:'event',1:name,2:params}`) — filter `e[1]`, not `e.event`, in probes.
+  - **STUDIO DECK = S 5×1 (468×160) / M 6×4 (564×640) / L 9×4 (828×640)**
+    (BUILT 2026-11-23, Batch C): `ambience/index.html?embed=1&app=deck&size=s|m|l`
+    — the studio's whole control deck (4 preset pills, mascot video, play/
+    reset, auto-off, master volume) as a workbench block in the pomodoro
+    widget format. KEY IMPLEMENTATION: the builder MOVES the studio's REAL
+    elements into a per-size container (appendChild keeps every bound
+    listener + inline onclick + theme styling + GA4 autowire) — zero
+    re-wiring, engine stays alive hidden. Layouts: S = hero | column(2×2
+    pills, controls+vol) — pills are 2×2 because ambience preset names are
+    long AND user-renamable (nowrap+ellipsis, flex/grid shrink); auto-off
+    stays behind (hidden) at S. M = pills | hero(flex-fill) | controls |
+    sleep+vol bar. L = pills | hero(max 660) | bottom row(controls |
+    sleep+vol). Gotchas: (1) top-level `const SOUNDS` is global-LEXICAL,
+    NOT window.SOUNDS — probe via `iframe.contentWindow.eval('SOUNDS')`;
+    (2) applyPreset already STARTS playback, so a play click right after a
+    preset is a PAUSE — don't misread the icon swap as a bug; (3) deck
+    follows the user's saved theme like the studio (card uses
+    var(--bg-hero); dark verified incl. the night-graded video cut); (4)
+    GA4 `ambience_opened` source = 'workbench_deck' in deck mode.
+    Verified live (`_work/test-deck.html` + `test-deck-regression.html`):
+    all 3 sizes exact grid, engine control (play auto-activates rain,
+    presets apply), GA4 source correct, tile + mixer + studio + dark-theme
+    regressions clean.
+  - **LARGE = 9×4 (828×640) — horizontal workspace** (BUILT 2026-11-18 after
+    Andy asked to bring Large back — was previously cut; duck-ABOVE-digits
+    layout, Andy's call — it's the site's identity and lets the digits go
+    bigger; frame RAISED 480→640 same session because a 220px duck didn't
+    read as "Large" — the half-row alternative 560 breaks the 160px row
+    snap, one full extra row keeps the board math clean): 4 mode pills in one
+    row stretched across the top, duck (260px — bigger than Medium's 220, it
+    must read as "Large") centered above the big digits (640%, full-width
+    rows), controls row + full ambience pill along the bottom. All internal
+    gaps an even 16px; verified live: 34px symmetric top/bottom edges, zero
+    overflow.
+    Gotchas: (1) flex `order` only works on items that HAVE an order —
+    anything left at default order 0 jumps AHEAD of ordered items, so every
+    reordered child needs an explicit order; (2) the ambience wrapper is
+    `div:nth-of-type(4)` of the column — the zero-overlay lives OUTSIDE
+    `.col-12` (direct child of #tt-widget-core), don't count it; (3) the
+    ambience wrapper needs `display:flex` (a bare whitespace text node was
+    strutting the pill 14px down via an anonymous line box) AND the pill
+    itself carries a base `margin-top` that must be zeroed at this size —
+    mystery gaps in this layout are usually one of those two.
+  - Widths combine in many ways: 2 small (936+gut) ≈ wide+small, 3 compact =
+    1 small+pin, 1 medium = small+compact+pin = 1140px; heights snap to the
+    160px unit, holes fill with pins (iOS model).
+  - Widget UI is its OWN design per size (real font sizes/element sizes) —
+    NEVER zoom/squeeze the page. The widget frame = neutral title bar
+    (no fake OS window chrome — Andy is on Windows).
+- **52-17 WIDGETS = S 5x1 / M 6x4 / L 9x4** (BUILT 2026-11-23, batch: port
+  to other timers 1/4): `52-17/index.html?embed=1&size=s|m|l` — the 52/17
+  sprint engine (page-global functions, own IIFE — NOT tomato.js) with the
+  pomodoro widget formats. Identity elements KEPT per Andy: the ⚡ sprint
+  energy bar + the sprint cycle strip (bars+dots, "N sprints this session")
+  on ALL sizes (added to S in the polish pass — Andy: "there is still
+  space"). S = CSS grid: 76px mascot | energy micro-bar (8px, 9px
+  micro-label kept — Andy wanted the meter text visible) + digits
+  (48px) + cycle strip (240px, sess-history hidden) |
+  controls HORIZONTAL right (40px buttons in a row, vertically
+  centered); stats line padded 5px off the strip. M digits 96px / L 134px
+  (Andy's "huge timer" feedback). S break panel
+  restyled as a compact absolute tag (title ellipsis + actions, ~71px —
+  Baloo line-height gotchas: 11px font needs line-height 1.2-1.3 or the tag
+  double-height Baloo boxes). Ambience pill kept at M/L, dropped at S.
+  Gotchas learned live: (1) hide `.tm-active-line` in ALL embed sizes — the
+  empty aria-live line reserves ~31px invisible height (same as the pomodoro
+  widget); (2) `html.tt-embed { overflow: hidden }` — the absolutely-
+  positioned S break tag nudges scrollHeight +5px and would grow a scrollbar
+  in the exact-fit frame; (3) skip-to-break sets `left = 1` and opens the
+  panel on the NEXT tick — a synchronous click-check reads false, wait 2s;
+  (4) `#vignette` is position:fixed inset:0 — MUST be hidden in embed or it
+  covers the widget; (5) the empty ambience wrapper div's 4px margin creates
+  an IMPLICIT 2nd grid row at S (stage grew 160→164px) — hide it with
+  `.stage > div:has(> .ambience-master-pill) { display:none }` (a :not-chain
+  version hides digits/controls — do NOT use it); (6)
+  `html.tt-embed .break-panel.open { animation:none }` — CSS animations
+  freeze mid-frame in throttled iframes and skew geometry probes; (7) S
+  toast anchored TOP (`bottom:auto; top:4px`) — a hidden toast's
+  translateY(80px) grows scrollHeight. Break flow verified live in-widget: sprint → break
+  countdown → skip break → back to work, sprint logged. Normal page
+  regression-verified (no embed param = unchanged).
+- **20-20-20 WIDGETS = S 5x1 / M 6x4 / L 9x4** (BUILT 2026-11-23, batch:
+  port to other timers 2/4): `20-20-20-rule/index.html?embed=1&size=s|m|l`
+  — the eye-break timer (page-global engine, own IIFE) in the 52-17
+  widget formats. Identity elements KEPT at every size: the tomato energy
+  bar (9px micro-label at S — Andy) + the wilting mascot. NO cycle strip
+  on this technique (nothing to port). The break UX is the page's own #windowOverlay (fixed inset:0 +
+  window card with win-art flipbook + ring), NOT a .break-panel — the
+  port rules differ: `.stage ~ *` hides it so it needs
+  `html.tt-embed #windowOverlay { display:flex !important }` (closed state
+  stays visibility:hidden via base CSS), and `transition:none` or the
+  throttled-iframe freeze skews probes. S = compact tag bottom-left (title
+  + 24px ring + actions, win-art/hint dropped); M card 307x581 (window
+  width min(340px,84vw,48vh), ring 72px); L card ~358x~610 (width
+  min(360px,56vh), ring 80px) — always size the card by HEIGHT
+  (art is aspect-ratio:1 square + ~270px break-ui), width alone lets it
+  exceed the 640 frame. Verified live (`_work/test-202020-embed.html`):
+  160/640/640 exact-fit, skip→window opens at all sizes, skip-break
+  closes, normal page untouched.
+- **FLOWTIME WIDGETS = S 5x1 / M 6x4 / L 9x4** (BUILT 2026-11-23, batch:
+  port to other timers 3/4): `flowtime/index.html?embed=1&size=s|m|l`
+  — Andy's spec: S/M carry ONLY the essentials (the screenshot
+  part: work bar, break-earned bar, break bank chip, digits, controls
+  — no duck, too much UI to compress); L = the FULL stage WITH
+  the duck video (280px, 16:9). NO break overlay on this technique ——
+  the BREAK button switches mode (fire→cool) and the duck naps.
+  Gotchas learned live: (1) flowtime has TWO .energy-wrap siblings and
+  NO ids on the wraps — target them with `:has(#workBar)` and
+  `:has(#breakFill)`; nth-of-type counts ALL div siblings, not the
+  class; (2) in a grid, auto-placed items fill the 1fr rows first —
+  pin EVERY item to an explicit grid-area or bars spill into the flex
+  rows; (3) .mascot-wrap has min-height:232px — the common
+  `html.tt-embed .mascot-wrap { min-height:0 }` release is mandatory
+  (L overflowed by 135px without it); (4) S fits at digits 40px + 3px
+  row-gaps (44px + 4px left a ghost 6px overflow — Baloo line
+  boxes ride high); (5) L drops the ft-phase hint (the duck carries
+  the state) and runs zeroed margins — duck + 2 bars + bank +
+  134px digits + controls + ambience = 640 exactly. S polish (Andy):
+  bars max-width 300px (not full-bleed), stage side padding 20px,
+  break bank as PLAIN TEXT (pill container removed). BREAK only fires
+  when break time is banked (engine rule, works in-widget). Verified
+  live (`_work/test-flowtime-embed.html`): 160/640/640 exact-fit,
+  play ticks, normal page regression clean. Preview page gained a
+  Flowtime row.
+- **STREAKS WIDGETS = PIN 3×1 half-row (276×80) / CAL 9×4 (828×640)** (BUILT 2026-11-24, second TOOL widgets — Andy's model: "large = calendar, small = pinned one", no Medium): `streaks/index.html?embed=1&app=pin[&pin=<id>]` and `?embed=1&app=cal`. PIN WIDENED to 3 cols same evening (Andys call: name truncated + the 🔥 emoji rendered as tofu at 2 cols) — flame is an inline SVG, not emoji. PIN = one streak + **tap-to-check-in round button** (accent when today is checked; count-up streaks hide it) — blank pin = picker → posts `tt-block-config` block `streakspin` key `streakId` + self-reloads. CAL = streak list (the page's own `#chips` MOVED into a left pane, restyled vertical, per-row mark buttons injected by WRAPPING `renderAll` — engine rebuilds chips every render, so buttons re-sync inside the wrapper) + month calendar (page's own `#calWrap` moved into the right pane; `grid-auto-rows:1fr` fills the 640px height) + an "＋ Add streak" footer button (`tt-open-tool`) — a "Check in today" footer button was built then REMOVED the same night (Andy: the per-row checkmarks do the same job, and the toast confirms every toggle). KEY IMPLEMENTATION (same house pattern as days-until): builder INSIDE the engine IIFE after the boot `renderAll()`; cal mode reuses engine DOM instead of duplicating calendar logic. GOTCHAS: (1) this page wraps content in `.stage` — hide it in the chrome rule or ~300px of stray content overflows the frame (the chips/calWrap survive because they are MOVED OUT before paint); (2) the page has a `.sr-only` h1 + header `#lang-select` FIRST in DOM — tests must query `select.wb-sel`, not `select`; (3) mark buttons must be re-SYNCED (not re-created) inside the renderAll wrapper or they stack. Empty store → "No streaks yet" + round "+" (`tt-open-tool` tool `streaks`, 600ms ack fallback, TTEvent tool_open source workbench_widget). Preview: additive demo streaks (s_demo1 Morning run checkin gaps 2,5 / s_demo2 Read 20 pages gaps 1,3 / s_demo3 No sugar countup) + listener branches streakspin/streaks. Verified live (`_work/test-streaks-embed.html`): pin 184×80 exact, mark toggle 2→1→2 days, blank pick→bind→render, cal 828×640 exact with 42 cells + 5 chips + 4 row marks, today-btn undo/redo round-trip, normal page regression clean (0 embed classes).
+- **BOARD CHROME POLISH (Andy's four asks, done 2026-11-26):** (1) board-switcher pills + the ＋ board button LEFT-aligned (`.bs-row .board-switch { justify-content: flex-start }` — they were centered; the row is the same 1140px centered box as `#board` so the pill edge now sits flush with the board edge). (2) The rename pencil is a BARE glyph — no chip circle (new `.bs-act.bs-ren` modifier on the ✎ button: transparent bg, `border-radius:0`; the × delete keeps its 21px circle). (3) "N widgets" + "Clear board" aligned by BASELINE, not box-center (`.bs-count-wrap { align-items: baseline }` — the button text is Baloo whose ink rides high in its line box, so centering the boxes put the count text visibly ABOVE the button text; verified ink centers within 1px). (4) Language-picker globe — ROOT CAUSE (found by reproducing in Playwright WebKit, 2026-11-26): **WebKit/Safari IGNORES author `padding-left` on native `<select>` elements**, so the label text began at the select's left edge and the absolutely-positioned globe (correctly 16px) landed on top of "English". Chromium applies the padding, which is why it looked fine there. Fix: `-webkit-appearance:none; appearance:none` on `.theme-select` (padding then applies) + a custom SVG chevron data-URI (light `#8C5A3E` / dark `#A98B6F` via `html.theme-dark`) at `right 9px center` with `padding-right:26px`; globe moved to `left:9px`, `#lang-select` gets `padding-left:30px` in CSS. The earlier "size the globe in CSS" change is kept as belt-and-braces. Verified identical in Chromium AND WebKit, light+dark (`_work/shot/shot.js` now takes an engine arg: `node shot.js light 100 webkit`). CORRECTION (same day, Andy checked real Safari): the other pages' pickers are FINE in Safari — no batch job needed. Their `.theme-select` is the heavily-styled pill (Baloo 15px, 2px border, radius 50px, bg-image chevron), which Safari treats as custom and honors the padding; the workbench's lightly-styled select kept Safari's NATIVE rendering, which drops author padding (Playwright WebKit reproduces the drop on BOTH styles — real Safari is the decider, trust Andy's screenshot over the probe). The workbench fix (appearance:none + custom chevron) forces the custom treatment and is verified in Chromium + Playwright WebKit, light+dark. Also noted: Andy's Safari may serve the stale pre-fix page — hard reload needed (Cmd+Option+E then Cmd+R). Bisect harness kept at `_work/shot/bisect.html`. Verified headless Chromium at 140% zoom, light+dark, geometry + screenshots (`_work/shot/shot.js`; harness needs `node workbench/_work/shot/shot.js <light|dark> <zoom>` — node_modules preinstalled there; seed uses the `tt_workbench_boards_v1` key with kind 'pomo').
+- **JANK FIXES 1+2 (Andy's jank list, fixed 2026-11-26, Light):** (1) BOARD OPS EXIT EDIT MODE — switching/adding/deleting a board used to leave `body.wb-editing` on invisibly, so every widget stayed asleep (`pointer-events:none`) and felt dead until refresh. `setEditing(false)` now runs in the three switcher handlers (pill click, bs-add, delete). (2) GHOST WIDGET — a clicked picker card kept keyboard focus after `closeSheet()`, and its Enter/Space handler stayed live on the hidden sheet, so a later Space (timer habit) added the widget again from nowhere. Fix: `closeSheet()` blurs the active element AND the card handlers early-return unless `body.sheet-open` (`sheetLive()` guard in `add()`). Verified with `_work/shot/jank-probe.js`: Space-after-add stays 1 widget (was 2), board add/switch/delete all leave editing=false, Enter-on-card with the sheet open still adds, delete auto-exits edit mode. DEFERRED, Andy's call: the board is 1140 vs the timer pages' 1090 container — he plans to monetize the workbench. RE-GRID ATTEMPTED AND REVERTED same day: shrinking columns 84→80 (board 1092) made the 468px small-widget card 20px WIDER than its 5-col span (448px) → 8px visual overlap between adjacent tiles (screenshot `_work/shot/regrid-check.png`). The tile-fit algebra PINS pitch ≥ 96: span(5) ≥ 468 with content 12P−g ≤ 1092 forces 7P ≤ 624 (P ≤ 89.1, negative gutter) — twelve 468px-5-spans CANNOT fit under ~1123. Widget tile sizes are baked into every embed page, so tiles can't shrink. Only remaining narrower-grid option: 11 columns at pitch 96 (content 1032, clears the 1400px ad lane) — but loses M+M side-by-side (needs 12 cols) and existing boards with right-side widgets would need a load-time nudge migration. Decision moved to BSA-integration time: (a) ads from 1500px (tiny fill loss in the 1400–1500 band), (b) ads from 1400 accepting edge overlap like the timer pages already tolerate at 1400–1480, or (c) the 11-col board. Workbench currently has NO ads so nothing is blocked today. The `?dummyads=` black-box visualization block was added for Andy and REMOVED again after the decision round.
+  - **ROUTE B SHIPPED (2026-11-26, Light, Andy: "let's try it"):** board is now 11 cols / 1044px (CONTENT_W = 11·84 + 10·12 = 1044 — NOT 1032; an arithmetic slip there was caught by the geometry probe before delivery: a hardcoded CSS width 12px narrower than CONTENT_W lets the rightmost column hang outside the board box). Changes: `COLS 12→11`, four CSS widths → 1044px (board-bar, #board, .bs-row, edit-banner), header comment; `clampToGrid()` added — runs in `load()` for both the boards-store branch and the old single-board migration, clamps `c` to `COLS − span`, nudges collisions down (same rule as drop), persists via `save()` so it runs ONCE. Ad tags/slots/cutoff untouched — fills identical to the timer subfolder pages. Verified: `routeb-check.js` (seeded 12-col layout: L c3→2 + pushed below, M c6→5, S c7→6, zero overlaps, tile right edges ≤ 1044, no horizontal scroll), `jank-probe.js` still green (Space stays 1 widget, board ops exit edit), `routeb-shot.js` at 1400px webkit+chromium light/dark: fake 160×600s at left:10/right:10, board x=178 right=1222, 8px clear of both lanes, `routeb-light-webkit.png` etc. in `_work/shot/`. Andy's PC (>1500px) unaffected; the 1400–1500px band now sees the board clear the ads instead of sitting under them.
+  - **EDIT-DRAG FIX (2026-11-26, Light, Andy: "so hard to drag, cursor doesn't change, very specific spot"):** drag now runs on a DUAL input path — pointer events AND a plain mouse-event fallback (mousedown/mousemove/mouseup on document level) drive the same state, deduped by clientX/Y so browsers firing both never double-step. Reason: headed Safari can stall `setPointerCapture` move streams on heavy boards; the mouse path is bulletproof there. Also: (a) `cursor: grab` now set explicitly on `.tile .tile-card` too (Safari reports the child's cursor over the card surface, so the tile-level rule didn't show on the card area); (b) `clampToGrid()` extended to heal PRE-EXISTING overlaps on load (before it only ran when a c-clamp moved something — buried tiles were only grabbable at tiny exposed slivers, literally Andy's "very specific spot"). Verified with `_work/shot/drag-fix-verify.js` in WebKit: real-input drag 0→c3 on a 10-widget board, mouse-ONLY fallback path c6→c4, overlap seed healed to 0 overlaps and saved back, `jank-probe.js` still green. NOTE: `drag-heavy.js`'s earlier "repro" was a TEST BUG (seeded tiles collided → nudged off-screen → clicks hit empty viewport) — not a page bug; superseded by drag-fix-verify.js.
+  - **INVISIBLE-SHEET FIX (2026-11-27, Light, Andy: "can't scroll after adding a widget, fine after refresh"):** ROOT CAUSE of three jank reports at once. On desktop the closed picker sheet was `opacity: 0` but still centered on screen (620px × 82vh, z-index 95) with NO `pointer-events:none`/`visibility:hidden`. Harmless on fresh load (sheet is empty, ~0 height) — but `openSheet()` → `buildSheet()` fills it with preview cards + iframes, and after `closeSheet()` the invisible stack kept eating everything in the page's center band: (a) wheel events scrolled the invisible `.sheet-body` → dead page scroll until refresh; (b) clicks landed on invisible pv-cards → GHOST WIDGETS (jank #2's true root — the blur/sheetLive guards treat the symptom, this kills the cause); (c) tile-center pointer events never reached tiles → Andy's "very specific spot" drag misery (the drag dual-path was treating the same symptom from the tile side). FIX: desktop closed `.sheet` gets `visibility:hidden; pointer-events:none` with `visibility 0s .28s` transition (flip after the close animation); open state restores both with `0s 0s`. Mobile needs nothing (closed sheet translates 105% off-screen). Verified with `_work/shot/scroll-final.js` (fresh-context-per-scenario, real wheel input): sheet open+close 0px→720px, add-widget 720px, edit mode innocent (720px); drag-fix-verify and jank-probe still green. LESSON for probes: synthetic `WheelEvent` dispatch does NOT scroll in WebKit — use `p.mouse.wheel`; and always `scrollTo(0,0)` between scroll measurements (two earlier probes false-"passed"/false-failed on page-bottom traps).
+  - **PICKER CLICK-CATCHER (2026-11-27, Light, Andy: "plus button → hard to add, unresponsive, especially L widgets"):** picker cards show the real widget live in a scaled iframe (`pv-stage`/`pv-box`), and the add handler lives on the card div — but clicks INSIDE an iframe never reach parent-document listeners (hit test: `IFRAME.` at the L preview center; real click added nothing, not even the boards store was created). Only the thin meta strip/stage padding responded, and L previews fill the stage edge-to-edge so almost nothing worked. FIX: `.pv-card` gets `position:relative` + a transparent `::after` click-catcher (`inset:0; z-index:3`) so the WHOLE card is clickable; the soundscape-tile `<select>` gets `position:relative; z-index:4` to stay interactive above it (its stopPropagation handlers already prevent an add). Verified with `_work/shot/picker-click-verify.js`: hit test now `DIV.pv-card`, real click on L preview adds 1 widget, select click adds nothing and keeps the sheet open, Enter-on-focused-card still adds; jank-probe + scroll-final all green. Gotcha: the `.pv-add` plus badge is z-index 2 under the catcher — fine, it's `pointer-events:none` (visual only).
+  - **PUSH-OTHERS DROP + BANNER PADDING (2026-11-27, Light, Andy: "shift it across" + "minimal button cut by the editing sign"):** DROP/RESIZE COLLISION SEMANTICS FLIPPED (Andy's call): the dropped/resized widget KEEPS its exact spot and the widgets underneath SHIFT DOWN to make room (cascading) — the old `nudgeDown` pushed the dropped widget below the stack instead. New `pushOthersDown(item)`: pass 1 pushes everything overlapping the placed widget below its bottom edge; pass 2 resolves sibling collisions (two widgets pushed to the same landing spot push each other apart — WITHOUT pass 2 they deadlock at the same r because the target is always the same `item.r + span`). Strictly-downward moves only → guaranteed termination (guard 800). Swapped into drag `up()` and `cycleSize()`; `nudgeDown` kept for the load-migration only (boards stay put, only the clamped widget moves). BANNER SPACING: `.edit-banner` margin-bottom 0→14px + `body.wb-editing .board-scroll { padding-top: 16px }` → ~30px clear between banner and the top row (was ~4px, cut into pin widgets at 140% zoom). Verified with `_work/shot/push-others-verify.js`: M widget dropped onto a full 3-widget stack keeps c0 r0, stack cascades to r8/10/12, zero overlaps; S→M resize pushes neighbors, zero overlaps; banner gap 30px; jank-probe + scroll-final green. TEST GOTCHA (twice now): seed tiles must be IN THE VIEWPORT or real-input drags click empty space below the fold.
+  - **LIVE PARTING DRAG (2026-11-27, Light, Andy: "shift happen when stacked on top, like iOS — move as a preview first animated"):** the shift-others resolution now runs LIVE during the drag, not just on drop. `previewPush(dragged, c, r)` = non-mutating twin of `pushOthersDown` (same two-pass logic, returns `{id: newR}` for others, measured from SAVED positions so the hole closes when dragged away). `attachDrag` gained `livePreview()` — called on every pointermove, it writes inline `top` to the other tiles (element cache built once per drag; render() never runs mid-drag so refs stay valid). CSS: `body.wb-editing .tile { transition: top/left .2s cubic-bezier(.3,.7,.3,1) }` animates the parting; `.tile.dragging { transition:none }` keeps the held tile tracking raw. On `up()` the last liveMap is committed to state verbatim (drop = pure formality, zero snap) + `pushOthersDown` as a no-op safety + save + render(). Verified with `_work/shot/live-parting-verify.js`: mid-drag stack parts live (r0/2/4 → tops 704/880/1056), drag-away restores 0/176/352, second approach parts again, saved layout == final preview, 0 overlaps; jank-probe + scroll-final green.
+  - **SOFT SETTLE ON DROP (2026-11-27, Light, Andy: "widget re-render every move looks bad"):** drag `up()` now calls `settleBoard()` instead of `render()`. render() destroys every tile and recreates the iframes → all widget pages reloaded on EVERY drop (the flash). `settleBoard()` writes final left/top onto the EXISTING tile nodes (values already match the live preview → no motion), resets drag z-index to 1, recomputes board height from state (grows AND shrinks), toggles the empty state — iframes never touched. Full `render()` kept for add/resize/remove where tile content genuinely changes. Verified with `_work/shot/soft-settle-verify.js`: same iframe DOM nodes survive the drop, 0 load events across two drags, positions/z-index/height correct (736→1088px growing onto a stack, cascade pushes applied); jank-probe + scroll-final green.
+  - **EVENT-ROUTING AUDIT (2026-11-27, Light, proactive after the sheet/picker fixes):** swept every interactive surface on the workbench for the same bug class (hidden elements intercepting events). METHOD: `_work/shot/audit-hit-test.js` hit-tests a grid of viewport points per state and buckets hit targets. RESULTS — all clean: NORMAL = body/board/iframes only; EDIT = tile-cards only; SHEET OPEN = backdrop+sheet only; SHEET CLOSED = identical to NORMAL (yesterday's fix holds); SETTINGS OPEN = set-overlay only. Settings sheet uses `display:none↔flex` (safe pattern); toast/backdrop/pv-add all carry `pointer-events:none` when hidden; days-until/streaks toasts hide OFF-SCREEN (translateY(80px)) so they can't intercept; stats hidden element has the guard. ONE ROBUSTNESS NOTE (not a bug today): `bs-pill` is a `<button>` containing nested `<button>` children (✎ rename / × delete) — invalid HTML, works in current Safari, but the safe shape is a div[role=tab] pill; revisit only if a future Safari breaks it.
+  - **DARK THEME TIER 1 (2026-11-27, Light, Andy: "dark theme is a mess, match the palette of the other subfolder" — the pre-monetization release):** ROOT CAUSE was NOT the palette — it was THREE competing theme keys: `tt_theme_v1` (canonical: main index, 52-17, 20-20-20-rule, flowtime, ambience), `site-theme` (legacy: custom-timer, days-until, stats, streaks), and `tt_theme` (workbench only). The workbench wrote `tt_theme`, so NO widget iframe ever saw the theme — every widget rendered light-on-dark. FIX = unify on `tt_theme_v1`: the workbench theme IIFE (~line 823) reads `tt_theme_v1 || tt_theme` and writes `tt_theme_v1` (plus `theme-classic` class support restored on documentElement); days-until (~line 449), stats (~line 476), streaks (~line 420), custom-timer (~line 638) switched to `THEME_KEY = 'tt_theme_v1'` with the old key kept as fallback read. USER DATA RULE: no key wiped — old keys are fallback-reads so every saved preference survives and is adopted on first load. House dark palette (unchanged, from index.html): bg `#14100c`, panel `#1f1813`/`#2a2018`, border `#3a2d20`, text `#E8D9B8`, muted `#A98F6F`, amber `#E0A458` — the workbench dark vars already matched; no retune needed. STANDING RULE: ALL new pages must use `tt_theme_v1` (same rule class as the embed-guard). VERIFIED: `tasks-dark-debug.js` re-pointed at `tt_theme_v1` → iframe body `theme-dark`, title amber, inputs dark-bg/light-text; `board-theme-shot.js` screenshots dark (chrome + tasks + pomo all properly dark, readable) and light (unchanged); jank-probe (ISSUE 2 `afterSpace:1`, ISSUE 1 editing=false steps) + scroll-final (all 5 scenarios 720px) green after the edits. TIER 2 = full per-widget dark audit at every embed size (Medium) — see next entry.
+  - **DARK THEME TIER 2 (2026-11-27, Medium, Andy's go):** FULL PER-WIDGET DARK AUDIT — every embed URL × dark+light. TOOL: `_work/shot/dark-audit.js` (WebKit) — screenshots all 34 widget faces (5 timers × S/M/L, tasks ×3, amb tile/mixer/deck ×3, days pin s/m/blank/strip, streaks pin/cal, stats pin/bars/donut/heat/rhythm/records) at exact widget px, seeds demo data via addInitScript (`tt_tasks_v1`, `tt_countdowns_v1`, `tt_streaks_v1`, `tt_stats_v1`, `byo_timers`), asserts theme-dark applied, and auto-flags contrast crimes (text/bg luminance ratio < 1.6). RESULT: Tier 1's key fix had already cured 32 of 34 — only TWO real bugs: (1) TASKS-S pin rows — `.tm-pin-status strong` / `.tm-pin-task` were hardcoded `#58240E` (light-theme brown) on the dark panel → unreadable; fixed with `body.theme-dark` overrides in index.html (status #A98F6F-strong #E8D9B8, task #E8D9B8, check bg #2a2018). (2) AMBIENCE TILE — the bespoke `.tt-amb-tile` card was hardcoded cream `#FAF5EB` → glowing light box with unreadable text on a dark board; fixed with `html.tt-embed-amb-tile body.theme-dark` overrides in ambience/index.html (card #1f1813, name #E8D9B8, state #A98F6F). FALSE POSITIVE learned: the scanner flags flowtime's ☕ BREAK in LIGHT (ratio 1.09) — its bg is a gradient, parseRGB sees transparent; visually fine, ignore. RE-RUN: all 34 faces bad=0 dark, light unchanged; jank-probe + scroll-final green; fixed shots eyeball-verified. AUDIT HARNESS is reusable — re-run `node dark-audit.js` after any widget CSS change.
+  - **NATIVE FILLER BLOCKS (2026-11-27, Medium, Andy's gap-fillers: "duck emoji fill, sticky notes multi-size, next task, digital clock — sizes calculated to fit the grid holes"):** FOUR IFRAME-FREE block types rendered straight into the tile card by `NATIVE[<renderer>]` in workbench/index.html — zero page-load cost, so they scale where iframe widgets don't (Andy's perf question: more widgets = worse ONLY for iframe ones; these are exempt). `def()` gained a 9th `native` param; makeTile branches native vs iframe; picker previews render native blocks as static live DOM (no iframe, no lazy-queue). SIZES map to real grid holes (2-col band beside L, half-row slivers): DUCK PAL chip 2×½ + square 2×1 (fam cycles; click tile = next art from the 16 mascot PNGs + 6 emoji, b={art}); STICKY NOTE mini 2×½ / standard 3×1 / TALL 2×8 (640px — eats the whole vertical gap beside an L), colored-paper + dark ink in BOTH themes (paper is paper), tap-to-type textarea (debounced 400ms save), corner dot cycles 6 paper colors, b={t,c}; NEXT TASK chip 2×½ + wide 3×½ (live from tt_tasks_v1, round check completes the task + records via ttstats.js — NOW LOADED on the workbench — and repaints; empty = "All clear ✔"); CLOCK chip 2×½ HH:MM / square 2×1 +date / wide 3×½ HH:MM:SS / tall 2×8 stacked HH MM SS — 4 STANDALONE kinds, NO size badge (a cycle across these shapes would feel random). Per-tile data lives in the item's `b` field as JSON — removing the widget removes its note (iOS-expected). GOTCHAS: (1) native content gets `pointer-events:none` in edit mode or textareas eat the drag start; (1b) the tile-level pointerdown handlers must `preventDefault()` ONLY in edit mode — unconditionally it blocks focus on native content (Andy's "cannot type on the sticky notes"); (1c) `.native-fill` is user-select:none — the note textarea needs its own `user-select:text`; (2) the `storage` event NEVER fires on the document that wrote the key — the chip's own check-off must repaint sibling chips directly (`repaintNextChips()`), the listener only covers iframe writes; (3) clock intervals ride `tileEl._cleanup`, called by render()'s removal loop; (4) probe seeding needs a sessionStorage guard or addInitScript re-seeds on every reload and wipes the very actions being tested; (5) a single dot did NOT read as a color picker (Andy) — the note now shows a visible 6-swatch palette strip along the bottom; (5b) notes gained a THEME-MATCHED default (Andy 2026-11-27): c='auto' → cream `--bg` on light / panel on dark with ink flipping via `.native-fill.note-auto` — the auto swatch is a half-cream/half-dark gradient dot leading the palette (7 swatches total), theme flips are free because the colors are CSS vars (no repaint), paper swatches keep dark ink; SPECIFICITY TRAP: the paper-ink rule `.native-fill.note textarea` (0,2,1) beats `.note-auto textarea` (0,1,1) — theme overrides must carry the full class chain `.native-fill.note-auto textarea` or the ink silently stays dark; (6) the tall sizes shipped at 2×8/640px and were HALVED same-day to 2×4/320px on Andy's call ("cut the vertical space in half, people can put 2 if needed") — note-l and clock-t specs, and `p.fill` in probes does NOT test real focus (Playwright forces it) — keyboard typing needs a real click+type assertion. Verified: `_work/shot/native-verify.js` ALL PASS 23/23 (render/persist/cycle/complete/sync/tick/badge/preview/reload/dark) + jank-probe + scroll-final green + light/dark screenshots (`native-board-*.png`, `native-picker.png`). Picker: new "Board Extras" group LEADS (house newest-on-top rule), 45 cards total. NOT committed.
+  - **ENGINE SMOKE SCAN (2026-11-27, Light, Andy's pre-deep-dive ask: "make sure every widget logic works — task can make task run timer, add notes, timer send sounds, flowtime bar work, everything"):** ONE purpose-built functional probe `_work/shot/engine-smoke.js` (WebKit + http.server :8982) that seeds demo data (task t1 est 120s + activeId, 3s pomo phases, custom profile ct1 2 phases, countdown/streaks/stats stores, `HTMLMediaElement.play` chime hook) and drives the REAL pages end-to-end — 28/28 ALL PASS: pomo claims the task-clock (drain eligibility) + completion chime + phase auto-advance; ≥10s focus + stop records a stats session; tasks add-form / Start sets activeId / notes editor opens + note text persists; 52-17 ticks + skip-to-break panel + skip-back; 20-20-20 window overlay open/close; flowtime workFill grows + digits count up + earned bar renders + BREAK enabled while banked; custom timer phases + skip advance + extend visible; ambience deck master play (pauseIcon swap) + preset 2 applies (cafe+typing active, keeps playing); tile on/off; mixer save persists; streaks check-in toggles; days pin renders; stats pin number. FACTS LEARNED (probe-authoring, NOT site bugs — all 5 first-run failures were wrong selectors/assumptions): (1) ttstats drops sessions < MIN_SESSION_MS 10000 by design — a 3s test phase NEVER records, and a phase that auto-completes mid-window re-arms the recorder on the break, so a stats check needs a LONG phase (60s seed) + explicit stopTimer; (2) the pomo widget embed shows NO task list — .tm-start-btn exists but is invisible; task activation is done from the TASKS widget (shared tt_tasks_v1 activeId), the widget-side signal is the tt_task_clock_v1 claim heartbeat; (3) tasks notes toggle = `.tm-detail-toggle` (opens `.tm-card-detail` with the `.tm-notes` textarea), there is no .tm-notes-toggle; (4) flowtime work bar = `#workFill` (workBar is the container), and the earned bar only jumps at brackets in default mode — seconds of work keep it flat by design; (5) the ambience deck never sets a .playing class or .active on pills — playing state = pauseIcon shown + SOUNDS[].active (top-level const is global-lexical: readable bare inside page-context evaluate, NOT via window.SOUNDS). Old `_work/test-*.html` suites are geometry-only (no verdicts) — engine-smoke.js is the functional companion going forward.
+  - **YOUTUBE FOCUS PLAYER WIDGET (2026-11-30, Medium, Andy's go — first third-party iframe block; passes the Third-Party Widget Rules: official youtube-nocookie embed, zero cost, no key, no backend):** NEW PAGE `youtube/index.html` (EN-only, NO tt_lang redirect — same as workbench; if translations are ever added the embed-guard is needed) with full SEO set (canonical + en/x-default hreflang only, JSON-LD WebApplication+BreadcrumbList+FAQPage matching the visible About section) + GA4 (gtag + TT_TECHNIQUE 'youtube' + tt-events.js; `tool_open` fires ONLY on standalone load and on video-change with tool 'youtube', source 'page'/'workbench_widget' — NOT on every widget load, that would spam an event per board render). THREE SIZES `?embed=1&size=s|m|l[&v=<id@start>]`: S **3×1 276×160** (video 272×153), M **6×2 564×320** (video 524×295), L **9×3 828×480** (video 800×450) — ALL THREE SHRUNK on Andy's call ("trim it, I don't want empty space; simple edit icon on the edge is enough"): 16:9 video can't fill tall frames, so every tile went to the grid size the player actually fills (~2–15px margins, zero dead space) and the brand caption/side column was DROPPED at ALL sizes — just the player + the floating ✎. CURATED DEFAULT: new blocks (no `&v`) play 6u2QZ5R6Bok (Andy's pick — a study-with-me 30/5 pomodoro lofi stream) with start=321; `embedSrc` = youtube-nocookie.com/embed/<id>?rel=0[&start=N]. CHANGE FLOW (Andy's "how can they change the video"): a ✎ circle button top-right of the widget face → in-widget panel (paste link → Save) → parseLink() accepts watch?v= / youtu.be / /embed/ /shorts/ /live/ + keeps the t=/start= offset → posts `tt-block-config {block:'yt', key:'v', value:'id@start'}` + self-reloads with the param (the board's GENERIC tt-block-config handler needs NO changes — it stores item.b and rebuilds the URL); bad links show an inline error, panel stays open. User data rule: the default only applies to blocks with no binding; a changed video lives in the board layout forever, changing the default later only touches new blocks. STANDALONE view: centered player + save-to `tt_yt_page_v1` (NEW key, standalone only — embeds read ONLY the URL param, never this key) + About/FAQ. Workbench: defs yt-s/yt-m/yt-l (function URL from b, bindKey 'v'), new 'YouTube' picker group (after Streaks), 'youtube' added to TOOL_PAGES. Theme: reads tt_theme_v1 (+ legacy fallbacks), dark = house palette. GOTCHAS (all probe-side, site was fine): (1) body min-height:100vh breaks exact-fit probes — embeds need `html.tt-embed body { min-height: 0 }`; (2) **addInitScript RUNS IN EVERY FRAME — a same-origin widget iframe re-runs the seed and a `localStorage.clear()` seed WIPES the parent's freshly-saved board layout; every seed must be `if (window === window.top) …`-guarded** (this cost an hour of "save() doesn't persist" debugging — the write landed, the iframe's clear() deleted it); (3) p.frames() matches BOTH the picker-preview iframe (hidden sheet) and the board tile — take the LAST match / filter by binding param; (4) add() lands in edit mode (iframes asleep) — click Done before interacting with the widget. Verified: `_work/shot/yt-verify.js` ALL PASS 22/22 (3 sizes default+start+exact-fit+✎, panel open, self-reload with &v=, new video+offset plays, bad-link rejection, picker row, add→persist, board binding round-trip b='id@start' + iframe reload, standalone default/save/SEO/GA4, dark theme) + screenshots (`yt-s/m/l-light/dark.png`, `yt-panel.png`, `yt-picker.png`, `yt-page.png`). NOT committed.
+  - **DUCK CLICK NO-RELOAD FIX (2026-11-30, Light, Andy: "does changing the duck refresh everything and stop the timer?"):** YES IT DID — the duck's click handler called `render()` after saving, tearing down EVERY tile and reloading all widget iframes (running timers restarted, YouTube reloaded). The note swatches in the same file already had the right pattern (in-place DOM update + save, no render). FIX: `paintArt()` helper inside the duck renderer — initial paint AND click both swap just the art node (img src / emoji span) inside the existing wrap; `setNativeData` still persists b. RULE for all future native interactions: NEVER call render() from a native click — in-place updates only; render() is for add/resize/remove/drop-settle where tile content genuinely changes. Verified: native-verify gained a seeded pomo iframe tile + a load-event counter — duck click → 0 iframe loads, same DOM node, art cycles + persists (probe counts updated: 12 tiles, 8 size badges, picker 48 cards). ALL PASS.
+  - **HEADER ADD-WIDGET REMOVED (2026-11-30, Light, Andy: "not useful where below it already has one"):** the header-nav "Add Widget" (#nav-add) duplicated the board-bar #btn-add directly below it — removed the header button + its listener. The two remaining add paths: board-bar #btn-add (always visible) and #empty-add (empty state). jank-probe green.
+  - **PICKER SEARCH BAR (2026-11-30, Light, Andy: "can we add some search bar on widget selection? it's gonna be a lot of widget going forward"):** search field pinned between the sheet head and body (`#sheet-search`, inline SVG magnifier, theme vars — dark works free). Live `input` filter: each `.pv-card` carries `data-q` = (label + group name).toLowerCase() at build time; a query matching a GROUP name shows that whole group (e.g. "pomodoro" → all 6), otherwise only matching cards; zero-match groups hide (label + grid), and a rebuilt-per-open `.sheet-no-results` ("No widgets match — try another word.") shows when nothing hits. Sheet opens with the field FOCUSED (search-first picker, setTimeout 90ms so the sheet transition doesn't eat the focus); clearing restores all 50; Esc still closes the sheet (existing document handler); adding from a filtered list works unchanged (card click → addWidget → closeSheet). GOTCHAS: (1) buildSheet's `innerHTML=''` would wipe a static empty-state node — the no-results div is RE-CREATED inside buildSheet instead and kept in a module var; (2) the filter refs live in module-level `sheetGroups` rebuilt per open; (3) hidden cards never intersect → their lazy preview iframes simply never mount until unhidden (filtering actually REDUCES the mount burst). Verified: `_work/shot/sheet-search-verify.js` 6/6 ALL PASS (autofocus + 50 visible, "spotify"→2 cards/1 group, "pomodoro"→group hit 6 cards, no-match empty state, clear restores, add-from-search) + native-verify ALL PASS (card count unchanged at 50 — the no-results div is not a .pv-card) + jank-probe exit 0 + dark screenshot eyeball-verified (`sheet-search-light/dark.png`).
+  - **PIN PICKER PLACEHOLDER FIX (2026-11-30, Light, Andy: "double check why is it not tracking if i click it, is it a bug?"):** REAL BUG, all three blank→pick→bind pickers. A `<select>`'s first option renders PRE-SELECTED, so picking it fires NO `change` event — the pin looked dead. Worst case = a fresh user has exactly ONE countdown (the seeded "👋 Click me!" demo): opening the dropdown and picking it did literally nothing. FIX: prepend a disabled+selected placeholder option ('Pick a countdown…' / 'Pick a streak…' / 'Pick a stat…' + 'Pick a period…') to every picker select, guard the change handlers on empty value, and the stats blank face no longer pre-sets focus:week/donut:week (a user wanting the DEFAULT combo also fired nothing); stats chart binds on chart pick alone when the chart ignores period (bars). Also added the missing GA4 `tool_open` (source 'workbench_widget') on days-until + streaks + stats pin binds — previously only the "＋"/link buttons fired it. Verified: `_work/shot/pin-picker-verify.js` 8/8 ALL PASS (placeholder selected+disabled, single-item pick binds+renders, stats two-step gating, default-combo binds, bars no-period bind). RULE for future pickers: NEVER let a bind-worthy select ship with a pre-selected real option — placeholder first, always.
+  - **ESTIMATE-ZERO BOARD DIALOG — OPTION B (2026-12-01, Medium, Andy's go):** the "Estimate reached for X" prompt (`tm-zero-overlay`) was clipped inside small widget tiles, and an iframe can NEVER paint outside its own box (Option A = cramped in-widget restyle, rejected). Now the dialog lives on the BOARD: all 4 EN task-timer pages (index + 52-17 + flowtime + 20-20-20 — custom-timer has NO task system; translations pending Andy's go per EN-first) swap the tick call `showZeroOverlay(t)` → `notifyZeroTask(t)`, which in embed mode (`/[?&]embed=1/` + real parent frame) posts `{tt:'tt-est-zero', id, title}` to the board and otherwise falls back to the in-page overlay (standalone + preview-page stand-in unchanged — the stand-in acks with action 'dismiss'). Widget listens for `{tt:'tt-est-zero-reply', id, action:'add'|'done'|'dismiss', ms?}`: add = `estMs=d.ms`, clears `_zeroPrompted`/`zeroPromptFor`, save+render+`resumeIfPaused()` (works because the zero-pause path only calls `onStopTimer()` = clearInterval — `isPomClicked` stays true); done = mirrors each page's own overlay Mark-done (index.html also `ttStats.recordTask('pomodoro')`, the other 3 don't — kept per-page); dismiss = pause KEPT, prompt consumed (no re-prompt — `_zeroPrompted` stays set). Board: `#ez-overlay` dialog (theme-var styled, minutes input + Add time & resume / Mark task done / Later), QUEUE design (`ezQueue`/`ezActive` — two widgets can hit zero at once, one dialog at a time, next opens 220ms after resolve), replies via `it.win.postMessage` (the captured `e.source`), blank minutes rejected (red outline, dialog stays), Enter = add, backdrop-pointerdown/Escape = dismiss (Escape branch checks ezActive BEFORE exiting edit mode). Verified: `_work/shot/est-zero-verify.js` 17/17 ALL PASS (board dialog opens + names task, in-widget overlay stays d-none, timer frozen at zero, blank-input reject, add→estMs 600000 + resume, done→done:true + activeId:null + stays paused, later→untouched + no re-open) + engine-smoke 28/28 + native-verify ALL PASS + jank-probe exit 0.
+  - **AMBIENCE RESUME-FIRST FIX (2026-12-01, Light, Andy: "the sounds play then it play again — only happen after that est fix"):** THE DOUBLE-SOUND WAS REAL — caught once live in a probe: one play press, sounds start, then BOTH restart from zero ~2.6s later with no second click. TWO INDEPENDENT RESTART PATHS FOUND: (1) the POLLER's "Timer just started" branch resumed-vs-restarted on `audioCtx.state === 'suspended'`, which RACES the async suspend() promise — a tick hiccup (iframe throttling / boot jank from heavy widgets like YouTube/Spotify decoding) made the watcher briefly think "paused → just started", and suspend hadn't landed yet → startAmbience → applyPreset → stopAll + fresh nodes; (2) the INSTANT-CLICK listener's startish branch called `startAmbience()` UNCONDITIONALLY — pause → play replayed the preset from zero every time (this path was deterministic, the poller one was flaky). NOT the est fix's fault (its code is dormant unless an estimate hits zero and touches no audio) — surfaced because the board got heavier. FIX on all 4 EN timer pages: RESUME-FIRST — whenever sound nodes exist, always `resumeAmbience()` (resume on a running ctx is a no-op, safe in every state), never restart from zero; + widened the index.html tick-stamp window 1800→4000ms (52-17/flowtime/20-20-20 use the robust `!!window.timer` handle signal, no window to widen; custom-timer has a different architecture, untouched). Translations done same day on Andy's "fix it for now": bulk-patched via `_work/shot/patch_translations_resume.py` (exact-string + count assertions, 16 files = 4 langs × 4 timer pages; each main page got poller + instant-listener + 1800→4000 window, sub-pages poller only — same shapes as EN) + verified `_work/shot/resume-fix-translations.js` ALL PASS on id/es/vi (play→2 starts, pause→SUSPEND, play→RESUME+0 new starts). Verified: `_work/shot/resume-fix-verify.js` ALL PASS (play→2 starts once, pause→SUSPEND+0 starts, play→RESUME+ZERO new starts, timer still ticking) + est-zero-verify 17/17 + engine-smoke ALL PASS + double-sound-2 (lazy-preset/task, lazy-preset/no-task, default/task) each exactly-once. DEBUG SCRIPTS kept: double-sound-probe.js (cross-widget stacking proof: separate iframes each play their own copy — stacking two SAME sounds = phasing, expected/by-design), double-sound-2.js, double-sound-3.js, double-sound-4.js, ctx-state-probe.js, resume-fix-verify.js, resume-fix-translations.js, patch_translations_resume.py.
+  - **START-ACTIVATE-ONLY FIX (2026-12-01, Light, Andy: "when I click start on the to-do list, then I click play on the timer widget, there are now 2 sounds"):** ROOT CAUSE: `startTask` on each timer page called the engine's auto-start (`onLoopTimer()/onStartTimer()` on index.html, `window.startWork()` on the 3 sub-pages) IN EVERY CONTEXT — so in a widget, pressing a task's Start both activated the task AND started that widget's timer + ambience, and pressing play on ANOTHER widget then stacked a second copy of the sounds (each iframe plays its own audio — by design, but Start should not secretly start a timer). DECISION (Andy's spec): in a widget, Start ACTIVATES the task ONLY — the drain attaches to whichever widget the user actually presses play on (multi-widget single-drain, task-clock style). FIX: `startTask` in all 4 EN timer pages returns early `if (WB_EMBED)` before the auto-start call; standalone unchanged. EN-ONLY (translations not patched — house rule; port with the next translation batch if Andy wants parity). Verified: `_work/shot/start-activate-verify.js` ALL PASS (Start sets activeId, tasks widget timer NOT started + SILENT 0 audio starts, pomo widget silent before play, pomo starts its ambience once after play, tasks widget still silent after play = single source, pomo owns the drain estMs 585000, STANDALONE Start still auto-starts) + engine-smoke + est-zero-verify green.
+  - **PAUSE-RACE REGRESSION + FIX (2026-12-01, Light — fallout of the 1800→4000 window widening above):** the regression suite caught it: second press of play/pause sometimes froze the timer instead of resuming. MECHANISM: tomato.js's 1-second decrement and the controls script's 300ms poll race — when the pause click lands just after a decrement fired but before the poll observed it, the next poll sees the late decrement as a "genuine tick" and PHANTOM-refreshes `_lastTickAt = Date.now()`; with the widened 4000ms window the widget then believes it's still running and SWALLOWS the immediate resume click (reads it as pause → two stops, timer stays frozen). With the old 1800ms window the phantom stamp expired before a quick resume click — widening the window EXPOSED the race. FIXED with a `_pauseStamp` swallow guard on all 5 main pages (index.html + the 4 translation main pages id/es/pt/vi — sub-pages detect running via the engine's `!!window.timer` handle which nulls on stop, so the race does not exist there): pause/reset set `_pauseStamp = Date.now()`, play clears it, and BOTH polls (controls script + ambience IIFE) ignore tick-deltas for 1600ms after a pause stamp — swallowing the decrement queued before clearInterval. The ambience poll needed the same guard because its phantom "just started" branch would call resume-first → sound returns while paused. Verified: `play2-diag.js` (play→pause→play, was frozen 3/3, now decrements 3/3 — KEPT as the pause-race regression probe; diag variants 2/3/4 deleted), resume-fix-verify ALL PASS, start-activate-verify ALL PASS, est-zero-verify 17/17, engine-smoke ALL PASS, resume-fix-translations ALL PASS (id/es/vi). Bulk-patched via `patch_translations_resume.py --pause-race-only` (exact-string + count assertions, idempotent skip of the already-applied resume-first pairs).
+  - **MODE-SWITCH STUCK-SOUNDS FIX (2026-12-01, Light, Andy: "change to shorts or long break the sounds stuck on the pomodoro sounds"):** REAL BUG, deterministic, ALL 20 timer pages (it lives in the shared ambience IIFE — standalone pages too, he noticed it in the M widget). MECHANISM: clicking Short/Long mid-run STOPS the timer (tomato.js mode handlers clearInterval + reset to a round minute WITHOUT restarting) — the stopish path updates `_lastMode` and suspends, keeping the old section's sound nodes ALIVE. Pressing play then hits resume-first (nodes exist → `resumeAmbience()`) but NOTHING checks the live nodes against the CURRENT section — the mode was already consumed at stop-time, so the poller's mode-change branch (`mode !== _lastMode`) never fires. Result: short break plays the pomodoro preset forever. Repro probe evidence: section switch + play logged only `RESUME` with ZERO new source starts (a real switch builds fresh nodes = +2 STARTs). FIX: new `_nodesMode` tracker — set to `detectMode()` at the end of `playForCurrentMode`, cleared in `stopAll`; resume-first now requires `nodes > 0 && _nodesMode === current mode`, otherwise `stopAll() + playForCurrentMode()` rebuilds for the current section. Applied in BOTH resume-first homes (poller "just started" + the instant click listener, mains only). Verified: `_work/shot/mode-switch-verify.js` ALL PASS (pom 2 starts → short +2 = 4 → long +2 = 6, timer ticking, AND same-mode pause→play still pure RESUME with zero new starts — resume-first NOT regressed) + resume-fix-verify ALL PASS + play2-diag 3/3 + start-activate-verify ALL PASS + est-zero 17/17 + engine-smoke ALL PASS + resume-fix-translations ALL PASS (id/es/vi). Bulk-patched via `_work/shot/patch_mode_switch_fix.py` (exact-string + count assertions; mains get 5 `_nodesMode` sites, subs 4 — subs have no instant listener). HOUSEKEEPING (2026-12-03): the bulk patch scripts rewrote those 16 files as LF, silently nuking their CRLF — every line showed as changed in GitHub Desktop, review impossible. Converted back to CRLF (`perl -pi -e 's/\r?\n$/\r\n/'`) so only the real ~15/47-line changes diff. Lesson: whole-file rewrite scripts must preserve the target's original line endings — check `git show HEAD:<f> | head -c 100` for `\r` before writing.
+  - **iOS-STYLE ADD PLACEMENT (2026-12-01, Light, Andy's go after UX-theory consult):** the theory call for placement-heavy grids = single-add with the arrange step handed to you pre-focused (iOS drops you in jiggle with the widget lifted), NOT batch-add. IMPLEMENTATION (workbench/index.html only, zero new drag machinery): `attachDrag` now returns its closure's `{down, up}` and the tile builder stores it as `el._ttDrag`; `addWidget` ends with a placement handoff — `setEditing(true)` (moved OUT of the picker `add()` closure into addWidget so the keyboard-Enter path gets it too), scroll-into-view if the landing slot is off-screen, then `down(tileCenter)` arms the tile's OWN drag closure with no button held — hover pointermoves drag it with full live snap + iOS parting, and the next real click drops it (Figma paste pattern). The drop is a capture-phase `pointerdown` listener that calls `up()` BEFORE the press can start a normal drag on whatever was clicked, then removes itself. Semantics: click-without-moving = stays at the first-free landing slot; any click while hovering = drop at the snapped spot; Done/Esc still end edit mode. GOTCHAS: (1) `move()` now bails if `wb-editing` vanished mid-gesture (Esc during the lift) — previously an Esc mid-drag left the tile draggable while not editing; (2) the armed placement survives the sheet-close clicks (backdrop/× fire pointerdown → drop-in-place, sensible); (3) the synthetic press must NOT be a dispatched PointerEvent — direct closure calls avoid the pointerup-less hover state and the compat-event double-fire. Verified: `_work/shot/add-handoff-verify.js` ALL PASS 10/10 (auto-edit, lift+hover-follow 480px, click-drop persists c=5/r=2, no-move add keeps (0,0), first widget untouched, Done exits) + native-verify ALL PASS (incl. its own +auto-edit add check) + jank-probe exit 0 (all 3 historical jank issues stay fixed).
+  - **SPAWN-AT-CURSOR + SNAP-HOME (2026-12-01, Light, Andy's go after the motion-handoff consult):** kills the jump-cut between tapping the picker card and positioning. (1) The tile no longer spawns at the first-free slot and teleports to the cursor on the first move — `addWidget(kind, bind, atX, atY)` takes the CLICK's clientX/Y (picker passes them; keyboard Enter/Space pass undefined → first-free fallback) and renders the tile at the grid cell under the cursor from the start. (2) `wb-spawn` class: spring pop (scale .85→1, 200ms, cubic-bezier(.2,.9,.35,1.35)) + held look (jiggle paused, lifted shadow, scale 1.02) until the drop. (3) Snap-home: a drop click WITHOUT a drag snaps to the NEAREST free cell (`nearestFree`, Manhattan distance, top-left tie-break) via the CSS top/left transition — the widget visibly "finds its place"; a dragged drop keeps its spot as before. GOTCHAS: (a) `nearestFree` MUST exclude the placed item itself from the occupancy check (withSpans filter on `p.it !== ignore`) — otherwise its own spawn cell reads as occupied and it slides one cell away even when the cell is free; (b) the drop press landing on the fresh tile must be swallowed (`e.stopPropagation()` in the capture endPlace when `e.target.closest('.tile') === newEl`) or that same press starts a NEW armed drag; (c) the spawn cell math happens BEFORE `setEditing(true)` — edit mode adds 16px top padding to `.board-scroll`, which shifts the board rect between the first add (padding off) and subsequent adds (padding already on); probes must replicate whichever rect was live at THAT add. Verified: `add-handoff-verify.js` ALL PASS 12/12 (formula-exact spawn cells for click #1 (padding off) and #2 (padding on), hover-follow 277px, dragged drop persists, free-cell no-move drop = identity, OVERLAPPING no-move drop snaps exactly 1 cell away, Done exits) + native-verify ALL PASS + jank-probe exit 0.
+  - **PICKER pv-add COMPOSITING FIX (2026-12-02, Light, Andy: "check this picker? why is it covered the plus button? especially on large widget"):** headed Safari paints transformed iframes in their own compositing layer ABOVE plain (untransformed) siblings — the scaled L preview (the 828×640 iframe shrunk to the card) sat above `.pv-add` (z-index 2), so the ＋ on big-tile cards was hidden behind the preview (visible as a red crescent top-right). Headless WebKit NEVER reproduces it — the only repro tool is `_work/shot/diag-headed.js` (headed run). FIX (workbench/index.html): `.pv-add` now `z-index: 5; transform: translateZ(0)` — composited, so it sorts ABOVE the iframe layer; still above the z3 click-catcher and z4 soundscape select, and the plus is `pointer-events:none` so clicks land on the catcher. Verified headed (`picker-l-hover-headed.png`, plus fully on top) + headless (`picker-l-hover.png`) + native-verify ALL PASS.
+  - **UNDO-TOAST BOARD ROUTING (2026-12-02, Light, job 4 of the in-widget popup sweep, Andy's "no notification inside the widget" rule — EN-only per house rule, translations NOT patched):** widget toasts with an action (the tasks "Task deleted / Undo") were trapped inside the 160px iframe where the Undo button was unclickable at S size. PROTOCOL: widget `showToast` embed branch posts `{tt:'tt-toast', msg, action}` to parent and stashes the callback in `_toastAction` (6s timeout clears); board message listener shows its own `#wb-toast` (plain-text span, NO innerHTML) with a new `.wb-toast-act` button (accent border, hover fill; shown state gets `pointer-events:auto` — base is none); clicking the button posts `{tt:'tt-toast-reply'}` back to `e.source`; widget listener (before the est-zero guard) runs and clears the stored callback. `toast()` signature extended to `(msg, actionLabel, replyTarget)` — existing string callers unaffected. Verified: `toast-routing-verify.js` ALL PASS 10/10 (tasks-M delete → board toast "Task deleted"+Undo, widget toast absent, 2→1 tasks, Undo click → back to 2; standalone /index.html regression still shows in-page `.tm-toast`) + native-verify ALL PASS + jank-probe exit 0. Remaining sweep jobs: 20-20-20 eye-break window → board popup (Medium, awaiting Andy's go).
+  - **52-17 BREAK → BOARD DIALOG (2026-12-02, Medium, job 2 of the popup sweep, Andy's go — EN-only per house rule, translations NOT patched):** the in-widget `.break-panel` was unreadable at S and cramped at M/L, and an iframe can never paint outside its box. PROTOCOL `tt-5217-break`: widget posts `{phase:'open', left, idea}` from openBreak (panel NO LONGER opens in embed — the classList.add is behind the `WB_EMBED_BRK` branch), `{phase:'sync', left}` from extendBreak, `{phase:'idea', idea}` from the 45s idea-rotation interval (guarded `mode==='break'`), `{phase:'close'}` from completeBreak/skipBreak/resetBtn (reset only when mode==='break'). Board replies `{tt:'tt-5217-break-reply', action:'extend'|'skip'}` straight to `e.source`; the widget's listener runs the page's OWN extendBreak/skipBreak so the engine + GA4 wraps (timer_skip etc.) fire identically. BOARD: `#brk-overlay` reuses the ez-box shell + new `.brk-time` Baloo countdown + `.brk-idea`; QUEUE (`brkQueue`/`brkActive`, same-open from a widget REPLACES its entry, 220ms between resolves); countdown is DISPLAY-ONLY (1s interval, synced by open/sync — the widget's own tick stays the source of truth and keeps painting the widget digits); Extend keeps the dialog OPEN (sync bumps the clock), Skip closes + the widget's own close message is harmless; backdrop/Escape = `brkHide()` (break keeps running in the widget — Escape branch checks brkActive BEFORE exiting edit mode); safety reaper: entries whose widget tile was REMOVED mid-break (frameElement disconnected) drop on the 1s tick. Verified: `_work/shot/5217-break-verify.js` ALL PASS 15/15 (dialog opens w/ idea + ~17:00, widget panel stays shut, countdown ticks, Extend stays open + bumps +5min, Skip closes + widget back to work mode + timer running; STANDALONE regression: in-page panel opens/extends/skips, no board dialog on the page) + native-verify ALL PASS + jank-probe exit 0 + est-zero-verify ALL PASS + light/dark screenshots (`toastshots/brk-dialog.png`, `brk-dialog-dark.png`).
+  - **20-20-20 EYE-BREAK → BOARD DIALOG (2026-12-02, Medium, job 3 of the popup sweep — the LAST in-widget popup; EN-only per house rule, translations NOT patched):** the eye-break `#windowOverlay` (fixed inset-0 window card + ring + win-art flipbook) was suppressed-but-cramped in widgets and its Snooze/Skip buttons unreachable at S. PROTOCOL `tt-2020-window`: widget posts `{phase:'open', left}` from openBreak (the overlay open + `winStartFx` flipbook are SKIPPED in embed — pointless work for a hidden overlay), `{phase:'close'}` from completeBreak/skipBreak/snooze/resetBtn (reset only when mode==='break'). Board replies `{tt:'tt-2020-window-reply', action:'snooze'|'skip'}` straight to `e.source`; the widget listener runs the page's OWN snooze/skipBreak (engine + GA4 wraps fire identically). BOARD: `#win-overlay` reuses the ez-box shell + `.brk-time` for the big 20s countdown (display-only 1s tick, widget stays source of truth); `winQueue`/`winActive` mirror the brk queue (same-open REPLACES, 220ms between resolves, removed-tile reaper via frameElement.isConnected on the 1s tick, backdrop/Escape = `winHide()` — break keeps running). Snooze closes the dialog (break RE-OPENS the dialog when the 1-min snooze ends — verified). SNOOZE during board-hide: fine, widget handles it. Verified: `_work/shot/2020-window-verify.js` ALL PASS 16/16 (dialog opens ~20s, widget overlay shut, countdown ticks, Snooze closes + mode snooze, dialog re-opens after snooze, Skip closes + back to work + timer running; STANDALONE: in-page overlay opens/snoozes/re-opens/skips, no board dialog on page) + native-verify ALL PASS + jank-probe exit 0 + est-zero-verify ALL PASS + 5217-break-verify 15/15 + toast-routing 10/10 + screenshot `toastshots/win-dialog.png`. POPUP SWEEP COMPLETE: every interactive popup (est-zero, undo toast, 52-17 break, 20-20-20 eye-break) now lives on the board in embed mode; flowtime + custom-timer had none.
+  - **PLAIN WIDGET TOASTS → BOARD (2026-12-02, Light, Andy: "clean this up, it does not look good" — the 52-17 S skip-toast was a full-size white balloon swallowing the whole 160px widget):** job 4 routed only ACTION toasts (tasks Undo); these pages' PLAIN `toast()` (52-17 'skipped/recovered/+5min', 20-20-20 'snoozed/skipped/recovered', flowtime break-bank + settings toasts) still painted in-widget. FIX: each of the 3 EN pages wraps its global `toast` right after the definition — `var _wbPlainToast = toast; toast = function(msg){ if (embed && real parent) { postMessage({tt:'tt-toast', msg}) ; return; } _wbPlainToast(msg); }` — reuses the EXISTING board `tt-toast` branch (no action label → plain text pill, no button). Standalone keeps the in-page toast untouched. GOTCHA: page-specific embed flag names differ per file (WB_EMBED_BRK / WB_EMBED_WIN / inline regex in flowtime). Verified: `_work/shot/plain-toast-routing-verify.js` ALL PASS 8/8 (52-17 skip toast + 20-20-20 snooze toast land on `#wb-toast`, widget toast absent; screenshot `toastshots/plain-toast-5217.png`) + 5217-break 15/15 + 2020-window 16/16 + native-verify ALL PASS + jank-probe exit 0.
+  - **20-20-20 SNOOZE → EXTEND (2026-12-02, Light, Andy: "the extend should extend inside the popup" — the old Snooze was close-popup + 60s snooze mode + FULL re-prompt of the break, with play/skip dead during it = "locked in the UI"):** REPLACED with 52-17-style extend semantics, EN + board dialog together. WIDGET (20-20-20-rule/index.html): `snooze()` deleted, `extendBreak()` = `breakLeft += SNOOZE_S` (the settings-driven `snoozeSec`, default 60 — KEY UNCHANGED, no migration), overlay STAYS open, posts `{phase:'sync', left}` to the board; the `snooze` MODE is gone entirely (tick branch, paint branch, play/startWork guards, `snoozeLeft` var). RING GOTCHA: the progress ring is calibrated to BREAK_S — an extended break re-bases per tick (`ringTotal = max(BREAK_S, breakLeft)`) or the dash pattern wraps. Button label is DYNAMIC (`paintExtendBtn()` at boot + after settings save): "Extend +1m" / "Extend +90s" per the configured amount; settings label SNOOZE → EXTEND AMOUNT (page + board's universal settings sheet, key `snoozeSec` kept); About text updated. BOARD (workbench/index.html): win dialog button 😴 Snooze 1m → "Extend +1m" (static — the board doesn't read the widget's setting), Extend KEEPS the dialog open and the new `sync` phase in `winHandle` bumps `#win-count`; Skip closes as before. NOTE: GA4 never had a snooze event; extend fires none either (skip/complete wraps untouched). Verified: `2020-window-verify.js` rewritten — ALL PASS 16/16 (board: dialog ~20s → Extend stays open + breakLeft 19→78 + countdown follows → Skip → work + timer running; standalone: label check, overlay stays open, breakLeft grows, no board dialog, Skip → work) + plain-toast-routing updated (extend toast "+1 min — but then look away!" on board) ALL PASS 8/8 + native-verify ALL PASS + jank-probe exit 0 + est-zero ALL PASS + 5217 15/15 + engine-smoke ALL PASS + screenshot `toastshots/win-dialog-extend.png`. EN-only per house rule; translations still have old snooze (port with the next batch).
+  - **EXTEND LABELS/STALE-VALUE FIX (2026-12-02, Light, Andy: "default is 5 min, I change it to 1 min — popup still says extend 5 minutes even tho the click updates properly — multiple timers"):** REAL BUG on every extend surface — the LABELS hardcoded the default while the click used the configured value. TWO layers: (1) BOARD DIALOG buttons were static text ("Extend +5 min" / "Extend +1m") — now `brkShowNext`/`winShowNext` read `tt_5217_minutes_v1.extendMin` / `tt_2020_settings_v1.snoozeSec` at every open and format the label (`Extend +Xm` / `Extend +90s`, matching the widget panel button format). (2) WIDGETS cached the value at iframe BOOT, so a settings change never reached a running widget (the universal settings sheet's "every widget follows" promise was false here) — both pages now read LIVE at click time: 52-17 `liveExtendSec()` + `fmtExt()` ("+1 minute" singular handled), panel button "Extend" → dynamic "Extend +5m" via `paintExtendBtn()` (boot + after SaveSet); 20-20-20 `liveSnoozeSec()`, `paintExtendBtn()` switched to the live read. NO key changes (snoozeSec/extendMin kept — no migration). Verified: 5217 probe seeds extendMin:1 — board label "Extend +1m", countdown +1min exactly, toast "+1 minute — but then walk away!" ALL PASS 17/17; 2020 probe seeds snoozeSec:30 — board label "Extend +30s", breakLeft 19→48 ALL PASS 17/17; native-verify ALL PASS + jank-probe exit 0 + engine-smoke ALL PASS. RULE going forward: any duration shown in a label must be read at RENDER time, never hardcoded.
+  - **TASKS-S PIN BAR OVERLAP FIX (2026-12-02, Light, Andy: "it slammed into the box"):** the S tasks widget is the wide-short pin bar (468×160, 5×2 — NOT the retired 360×640 shape; Andy's screenshot was that frame at 2× retina). The compact design existed (index.html embed CSS block "S is now the WIDE-SHORT pin bar") but its numbers were written for a taller frame: title 15px + input padding 7px + status 12px/margin 8 + full-size pin rows stacked to ~180px against ~132px usable → the status line painted ON the form's bottom border and the rows spilled past the frame. FIX: tightened the whole `tt-embed-tasks.tt-embed-s` block to an exact-fit budget — title 13px/line-height 1.2/margin 5, input+Add padding 5px font 12.5, status 11px/margin 5, pin rows 11.5px with 13px checkboxes and 2px gaps, vertical padding 12px (stack ≈104px in 136px, centered). Content unchanged (title + quick-add + status + 2 rows); M/L and dark-theme rules untouched. Verified: exact-size screenshots S/M/L (S clean, M/L byte-identical behavior — formH 132/54 unchanged) + native-verify ALL PASS. Debug script `shot-taskspix.js` kept for future tasks-widget sizing checks.
+  - **SPOTIFY WIDGET (2026-11-30, Medium, Andy's go — second third-party iframe block; passes the Third-Party Widget Rules: official open.spotify.com embed, zero cost, no key, no backend):** NEW PAGE `spotify/index.html` (EN-only, same pattern as youtube/). TWO SIZES `?embed=1&size=s|l[&pl=<type:id>]`: S **5×1 468×160** (Spotify's compact bar renders natively in the 152px iframe — near-perfect fit) and L **6×3 564×480** (Spotify's playlist/album embed is FIXED at 352px tall and snaps to NO grid row — Andy rejected squeezing ("a bit of empty pixel is fine"), so the 556×352 iframe sits centered with calm --bg bands top/bottom). Spotify embed ONLY comes in 152/352 heights — that constraint is why L exists at all. **BLANK DEFAULT (Andy's call, he has no playlist to curate):** a new block has NO binding and NO player iframe — the face IS the link prompt (input + Save; ✎ and Cancel hidden via body.wb-blank; Escape can't close). Binding format b = `type:id` where type ∈ track|album|playlist|episode|show (the embed URL needs the type); parseLink accepts open.spotify.com/<type>/<id> (incl. /intl-xx/ prefixes, ?si= junk) and `spotify:<type>:<id>` URIs. Save → generic tt-block-config {block:'spotify', key:'pl'} + self-reload — board handler untouched. Dark theme → `&theme=0` on the embed (Spotify's own dark player) + house dark palette outside; NOTE: theme param is baked at URL-build time, so a board theme flip leaves a wrong-theme embed until the next binding change (same live-update limitation as every widget). ANONYMOUS SPOTIFY = PREVIEW MODE ("Preview" badge, short snippets) — full playback needs the user signed into Spotify INSIDE the player (free account works); this is documented in the FAQ/About. Workbench: defs sp-s/sp-l (function URL from b, bindKey 'pl', NO fam — the two shapes don't size-cycle), new 'Spotify' picker group LAST after YouTube (50 cards total), 'spotify' in TOOL_PAGES. Standalone: blank empty-state card until first save (tt_spotify_page_v1, embeds never read it), reload restores. Verified: `spotify-verify.js` 25/25 ALL PASS (blank face/exact-fit both sizes/src+bands/save→self-reload/spotify:-URI/episode parse/bad-link reject/picker row/add→persist b=null/save→b='track:id'/iframe reload/standalone blank→save→reload restore/dark+theme=0) + screenshots (`sp-s-blank-light.png`, `sp-s-light.png`, `sp-l-light.png`, `sp-l-dark.png`, `sp-picker.png`, `sp-standalone.png`; live Spotify content renders — real network load in probes works) + native-verify re-green (card count 48→50) + jank-probe exit 0. NOT committed.
+  - **DINO RUN WIDGET (2026-12-04, Medium, Andy's go — first GAME block; house-built, no third party, zero cost):** NEW PAGE `dino/index.html` (EN-only, same shell pattern as youtube/: full SEO set, canonical + en/x-default hreflang, JSON-LD WebApplication+BreadcrumbList+FAQPage matching the visible About section, GA4 gtag + TT_TECHNIQUE 'dino' + tt-events.js, `tool_open` on standalone load only — NOT per widget load). Sprites are HAND-AUTHORED pixel maps (22×22 dino run A/B/stand, 30×12 duck A/B, 18×12 bird up/down, 12×14 + 14×20 cacti, cloud) — the Chromium dino was NOT copied (BSD code, but its sprites/design belong to Google; our own pixel-art look keeps it clean). Canvas engine in one IIFE: dt-based physics, rAF only while running, speed ramp, jump Space/↑/tap + hold ↓ duck (fast-drop in air), cacti+birds, states idle/run/over/paused, IntersectionObserver + visibilitychange AUTO-PAUSE with tap-to-resume (offscreen tiles burn no CPU). Shared high score in ONE key `tt_dino_v1` = {hi:n} — page and all three widget sizes read/write it, so the board and the standalone page share one personal best. THREE SIZES `?embed=1&size=s|m|l`: S 5×1 468×160 (bare canvas, start hint + score overlay only), M 6×4 564×640 + L 9×4 828×640 (title row + canvas card + controls hint row). Theme: canonical tt_theme_v1 + the 2026-12-03 live-sync storage listener + `window.__dinoThemeRefresh` (re-inks the canvas on flip — canvas pixels don't follow CSS vars, the whole frame must be repainted). Workbench: defs dino-s/m/l inside the fam loop (kind 'dino', fam-cycles s→m→l), NEW 'Fun' picker group after Spotify (53 cards total), 'dino' in TOOL_PAGES. GOTCHAS (bitten live): (1) **a canvas element with bitmap attributes (width=css×dpr) and NO CSS size uses the BITMAP as its layout size — the 600×300 world clipped the 468×160 wrap and the S face showed only the hint text, no dino; embeds ALWAYS need `canvas { width:100%; height:100% }`**; (2) transparent canvas pixels counted as dark in the ink probe — assert via a known-ink scan region, not raw pixel census; (3) the builder must append the embed root to body BEFORE constructing anything that measures clientWidth. Verified: `_work/shot/dino-verify.js` ALL PASS 28/28 (exact-fit all 3 sizes, idle boot, chrome hidden, tap→run, jump physics mid -76.6 lands 0, obstacles spawn, forced collision→over, hi 26 saved→tt_dino_v1, tap restarts, pause/resume, M shares hi, standalone boots + 898px canvas + tap→run + spacebar, dark class + light ink) + eyeball `dino-s/m/l-idle.png`, `dino-s-dark.png`, `dino-s-over.png`, `dino-page.png` + battery re-green (native-verify 53-card count updated, jank-probe exit 0, engine-smoke ALL PASS). NOT committed.
+  - **DINO KEYBOARD FOCUS + WELCOME MONOCLE DUCK (2026-12-04, Light, Andy: "Space scrolls the page like arrows; how do we tackle widget shortcuts?"):** ROOT CAUSE of the scroll: dino's `pointerdown` handler called `preventDefault()`, which BLOCKS the iframe's default focus-on-click — so after tap-to-start the game ran but the BOARD page still owned the keyboard, and Space/arrows did their default scroll. FIX = one line in dino/index.html: `window.focus()` inside the canvas pointerdown handler (tap starts AND hands over the keyboard). LESSON (general, applies to any future keyboard widget): **if a widget wants keys, its iframe must own focus; if any handler preventDefaults a pointerdown, add `window.focus()` to the same handler** — and keys only ever reach a widget after the user clicks/taps into it (browser iframe model, no bypass; each widget keeps its own keys, no global shortcut system to avoid key fights). Welcome modal duck swapped `duck-plain.png` → `duck-monocle.png` (Andy: "that's classic"). Verified: `_work/shot/dino-focus-verify.js` ALL PASS 7/7 + `_work/shot/dino-focus-crux.js` (REAL page.keyboard events after the tap: iframe `document.hasFocus()` true, Space jumps dino −75.4, board scrollY 0, ArrowDown 0; forced blur + Space → scrollY 425 = the exact old symptom, proving the fix is the focus handoff) + eyeball `welcome-monocle.png` + battery green (native-verify ALL PASS, jank-probe exit 0). NOT committed.
+  - **DINO WIDGET TRIM + FULL TRANSPARENCY (2026-12-04, Light, Andy: "trim it, no empty space; make the background all transparent"):** ROOT CAUSE of the mixed look: the board tile ALREADY provides the card (`.tile-card` = panel bg + border + 16px radius) and every widget is supposed to be transparent so it shows through — the dino embed painted its OWN solid `body { background: --bg }` on top (solid-on-solid), and M/L added a second inner card around the canvas. FIXES (dino/index.html, embed-gated only — standalone page keeps its solid bg): (1) `html.tt-embed body { background: transparent }`; (2) M/L `.wb-canvas-wrap` dropped its `--panel` bg + border; (3) TRIM: the canvas now FILLS the frame via `flex: 1 1 auto; min-height: 0; width: 100%` (was a fixed 524×360 / 780×330 floating in 640-tall frames = ~190px dead space). GAMEPLAY PRESERVED by matching the engine's logical field to the new canvas aspect: the engine derives `scale = bitmapH/fieldH` and `logicalW = fieldH*cw/ch`, so M's fieldH went 260→390 and L's 260→412 — identical dino size, jump feel and obstacle foresight (verified: jump apex still −107 logical, mid-air read −99.9 @250ms, canvas M 524×537/L 780×524 → scales 1.377/1.272 vs old 1.38/1.27). PROBE GOTCHA (recurring, third time burned by it): **`document.querySelector('canvas')` in the dino page matches the HIDDEN standalone `#gameCanvas` (display:none, clientWidth 0) — always scope to `.wb-canvas-wrap canvas`**; and an OFF-GRID probe seed (L at c6 = 9 cols wide on a 12-col grid → c6–c14) triggers the on-load collision nudge that shoves other tiles down one footprint — the probe then clicked outside the viewport and read "tap does nothing"; real drops can't go off-grid so it's probe-only. Verified: dino-verify ALL PASS 28/28 + `dino-trim-board.js` (3 tiles on real board: bodyBg rgba(0,0,0,0) all 3, canvas fills frame, tile-card shows through, tap→run, jump −99.9) + eyeball `dino-board-trim/running.png` + battery green (native-verify ALL PASS, jank-probe exit 0, engine-smoke ALL PASS). NOT committed.
+  - **WORKBENCH AS CORE FEATURE: NAV SWAP + WIDGET-HOST PAGES INTERNALIZED (2026-12-04, Light, Andy: "link everything, workbench on top of every subfolder; swap the what-is scroll button; the 3 widget pages (dino/youtube/spotify) are clutter as standalone — make them internal; ambience uses its How It Works pill for the workbench button"):** (1) NAV SWAP on 9 EN pages: the header scroll-to-explainer button became `<a href="https://www.tomatotimers.com/workbench/" class="button-style">My Workbench</a>` — index ("What is Pomodoro Timer?"), 52-17, 20-20-20, flowtime, custom-timer, stats, days-until, streaks ("How It Works"), and AMBIENCE where the "How It Works?" nav PILL was swapped (its dormant `howItWorksModal` + JS stay harmlessly in the DOM; the removed `howItWorksBtn` listener was deleted with it — a null getElementById would have thrown). Explainer/FAQ sections stay on every page (SEO content untouched — an anchor button carries no ranking signal, and the pages GAIN a real followed internal link to /workbench/, which previously had ZERO internal links — small SEO win for the core page). Translations NOT touched (EN-first rule — port after Andy approves EN). (2) HOST PAGES INTERNALIZED (dino/youtube/spotify): each head got `<meta name="robots" content="noindex,nofollow">` + `<script>if (!/[?&]embed=1/.test(location.search)) location.replace('/workbench/');</script>` — a direct visit bounces to the Workbench; embeds always carry ?embed=1 so widgets are unaffected; the pages were already orphans (no links anywhere — tt-open-tool is only posted by stats/days-until/streaks pins — and not in sitemap.xml). dino-verify.js standalone assertions rewritten to expect the bounce (24/24). Verified: `navswap-verify.js` ALL PASS 15/15 (3 hosts redirect/embed-stay ×3, 9 pages header link + scroll button gone + explainer intact) + eyeball `navswap-index/ambience/5217.png` + dino-verify 24/24 + battery green (engine-smoke ALL PASS, native-verify ALL PASS, jank-probe exit 0). NOT committed.
+  - **WORKBENCH FIRST-VISIT NUDGE (PULSE GLOW) + TRANSLATION MY WORKBENCH BUTTONS (2026-12-04, Light, Andy: "I want to nudge people to use it — a glow? it disappears after first click? do that pulse thing; keep 'My Workbench' untranslated on translated pages"):** (1) PULSE GLOW on every My Workbench button until the first workbench visit: a head block (style + early script) on all 29 EN+translation pages — `html.tt-wb-nudge` class arms when `tt_workbench_welcome_v1` is ABSENT (that flag writes on the workbench welcome show, so the glow chain is: pulse → click → welcome note → flag → glow dies everywhere, never returns). CSS: `@keyframes tt-wb-nudge` soft 2.2s box-shadow pulse in accent red (rgba(222,75,58,.38) ring), `prefers-reduced-motion:reduce` → static ring instead of pulse, targets `html.tt-wb-nudge a[href*="/workbench/"]` (covers button-style, rounded-pill and ambience pill-btn variants). (2) TRANSLATIONS (id/es/pt/vi × 5 timer pages = 20 files): the scroll-to-explainer button swapped for the same My Workbench anchor, label kept in ENGLISH per Andy. ROLLOUT-SCRIPT LESSONS (all bitten live, in `_work/nudge-rollout.py`): (a) the BLOCK string was written with `.format`-style `{{` escapes but applied via `.replace('{nl}', nl)` — literal DOUBLE BRACES landed in all 29 files, silently killing the CSS (JS survived because `try{{...}}catch(e){{}}` is syntactically valid nested blocks); fixed with scoped perl `s/{{/{/g` between the block markers — **never escape braces unless actually calling .format()**; (b) the `\1` backreference pointed at the LABEL capture, not class — translation buttons got `class="Apa itu 52/17?"`; repaired by mapping file→known class (lang index = `btn button-style rounded-pill`, subfolders = `button-style`); (c) **Path.read_text() runs universal-newline translation → writing back FLATTENED all 20 CRLF translation files** (the 2026-12-03 disaster repeated 24h later); restored with `perl -pi -e 's/\r?\n$/\r\n/'` — use read_bytes/write_bytes or perl for CRLF files, never Path.read_text/write_text. (d) probe note: "127.0.0.1 is NOT approved" pageerror on ALL translation pages is a PRE-EXISTING localhost-only external ad-script domain check — not ours, live site unaffected. Verified: `nudge-verify.js` ALL PASS 9/9 (armed+glowing on EN/ES/ID/VI samples via computed animation-name, calm when flag seeded, flag writes on workbench visit, glow gone after), 20/20 translation pages armed with no NEW JS errors, eyeball `nudge-peak.png` (tasteful warm halo at pulse peak — screenshots at other times catch the off-phase, probe the computed style instead) + battery green (engine-smoke, native-verify, jank-probe exit 0). NOT committed.
+  - **NEW VIDEO CARD: COZY CAFE (2026-12-04, Light):** new YouTube card added ON TOP of the main index video grid (house rule: newest leads). Link https://youtu.be/t7vHf_pH-nI — Inkley Studio "Cozy cafe study session! 45/10 Pomodoro & Lofi". Preview `assets/gifs/cafe.mp4` compressed from Andy's 1.38MB 1080p/4573kbps source to 82.5KB (854×480, CRF 28, audio stripped, +faststart) matching the house preview spec (blueprint.mp4 reference: 854×480 ~192kbps). TOOLING NOTE: no ffmpeg on Andy's Mac — used `imageio-ffmpeg` pip package (static binary inside the managed venv) via `python3 -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`. NOT committed.
+  - **STICKY NOTE FONT SIZING + EXAMPLE BOARD SEED (2026-12-04, Medium, Andy's go — "add font sizing so I can write WELCOME; seed 1 example board to teach users"):** (1) NOTE FONT STEPS: notes now carry `z` in their native `b` JSON (shape: `{t:text, c:color, z:font}` — z absent or 1 = the legacy size, so existing notes are untouched; clamped 0..2). Three steps like the house finite-states rule: S=0.85× / M=1× / L=1.7× of the tile base (note-s 10/12/19px, note-m 11.5/13.5/23px, note-l 12/14/24px) via `note-fs-0/1/2` classes on the wrap. Controls = A−/A+ pair top-right of the note, `opacity 0 → 1` on `.native-fill.note:hover` + `:focus-within` (tiles stay chrome-free), `.off` disables at the ends; clicks `setNativeData(it, cur)` + repaint classes IN PLACE (never render() — that reloads every widget iframe). Picker previews get NO controls (opts.preview). (2) EXAMPLE BOARD SEED in load(): when BOTH `tt_workbench_boards_v1` AND the legacy `tt_workbench_layout_v1` are absent (true first visit, write-once per rule 7b — deleting it never re-seeds), seed TWO boards: empty "My Board" + populated "Example Board" and land on the Example Board (`current: 2`). LAYOUT = Andy's own mockup (2026-12-04 evening, replaces Kimi's first draft): center pomodoro M (c3 r0), left column rain tile (c0 r0) + wind tile (c0 r2) + YouTube S default video (c0 r4), right column duck-s chip (c9 r0) + clock-q (c9 r1) + pink note-l WELCOME z:2 "WELCOME!!\nGo make your own board :)" (c9 r3) — 7 widgets, ids 1–7, seq 8. Tile iframes lazy-mount per viewport so an unopened seeded board costs nothing; seeding fires no GA (not a user add). SEED ITEM SHAPE: fam widgets store `{kind:'pomo', s:'m'}` (fam name + size), single-face defs store full id (`kind:'clock-q'`, `kind:'yt-s'`, `kind:'amb-tile'` — no s), native `b` is a JSON STRING with `\\n` in the JS literal for newlines (a literal newline breaks JSON.parse), amb-tile `b` is a PLAIN sound id string ('rain', not JSON); keep every seed ON-GRID (11 cols: c + span ≤ 11) or the load-time collision nudge repositions it. (3) WELCOME MODAL got one added line pointing at the Example Board ("I've set up an Example Board for you — poke it, rearrange it, break it. Your own board is the empty one right next to it.") — the line hides itself when no board named Example Board exists (old users reopening via How It Works don't see a wrong claim). Verified: `note-font-verify.js` ALL PASS 16/16 (z absent→fs-1, classes+exact font sizes, clamp ends off, hover reveal opacity 0→1, A+ persists z:2+text, in-place repaint, reload restores, picker preview inert) + `seed-verify.js` ALL PASS 14/14 (two boards, current=2, My Board empty/Example 7, switcher+title, 7 tiles, WELCOME note text+newline+fs-2+pink, rain/wind tile bindings, pomo M + yt present, zero overlaps/off-grid, modal line shows, My Board empty-state, delete→reload never re-seeds) + screenshots `seed-example-light/dark.png` + battery re-green (native-verify ALL PASS incl. 53-card count, jank-probe exit 0, engine-smoke ALL PASS). NOT committed.
+  - **BOARD TOP BREATHING ROOM (2026-12-02, Light, Andy: "give this a bit of top padding — too near from the widget to the control above it," screenshot showed the 20-20-20 L tile crammed under the board switcher):** the REAL gap was never inside the widget (its stage has 16px padding) — it was the board chrome. Three tweaks in workbench/index.html: `.bs-row` (board switcher chips) `padding: 12px 2px 0` → `12px 2px 10px` (had ZERO bottom padding); `.board-scroll` `padding-top 4px → 8px`; `.board-bar` `margin-bottom 12px → 18px` (h1 area → chips, same rhythm). Net visual gap chips → first tile: ~8px → 18px normal, ~28px in editing mode (editing banner sits between, unchanged behavior). All spacing is OUTSIDE `#board` — grid math, spawn-at-cursor rects (the padding-on/off state gotcha, now 18px when on), tile geometry untouched. Verified: `pad-gap-verify.js` normal+editing screenshots (18px air, banner intact) + full battery re-green (native-verify, jank-probe, est-zero, 5217-break 17/17, 2020-window 17/17, plain-toast 8/8, toast-routing 10/10, engine-smoke, add-handoff 12/12 — it reads the padding live, no hardcoded 16px). NOT committed.
+  - **FLOWTIME DUCK VIDEO FALLBACK (2026-12-02, Light, Andy's go — same Safari autoplay-block symptom as the deck duck: "video decoration doesnt load"):** flowtime's `<video autoplay muted>` had NO resilience — a blocked play renders a blank cream box at L. PORTED the deck pattern to flowtime/index.html (EMBED-GATED `/[?&]embed=1/`): 1200ms after engine eval, if `duckVideo.paused && duckVideo.offsetParent` (offsetParent guard = duck exists — S/M hide .mascot-wrap and must NOT arm), inject `#duckFallbackImg` (`/assets/images/icons/duck-plain.png`) into `#duckWrap` + `html.mascot-fallback-on` hides the video / shows the img (absolute-centered, 74% contain inside the 280×158 16:9 card, radius+overflow inherited). Retry play() on EVERY pointerdown while the class is set (deck lesson: a `{once}` retry gets burned by an early tap while still blocked); `playing` listener removes the class → video back. Phase/theme swaps unaffected (setDuckVideo untouched). PROBE LESSON (cost one failed run): WebKit's autoplay does NOT route through the overridable `HTMLMediaElement.prototype.play` — stubbing it to reject leaves `paused:false`; a faithful block sim must ALSO keep the element paused (100ms pause guard + rejecting play). Verified: `_work/shot/ft-fallback-verify.js` 8/8 ALL PASS (blocked → class armed + img in wrap + centered + video hidden + 640 exact-fit; unblock+tap → class cleared + video visible + playing; NORMAL → no fallback, video playing; S blocked → stays off; standalone blocked → embed-gate holds) + screenshots (`ft-fallback-blocked.png` clean duck card, `ft-fallback-restored.png`) + engine-smoke ALL PASS + native-verify ALL PASS + jank-probe exit 0. NOT committed. Live-site note for Andy: Safari default allows muted autoplay so most users never see this; the fallback covers the "Never Auto-Play" minority.
+  - **CUSTOM-TIMER L CLEANUP (2026-12-02, Light, Andy's 3-item list + go — L only, S/M next session):** (1) "timer touches the bar": only 4px box gap + Baloo line-box ink riding high → `html.tt-embed-l .digits` font-size 134→124 + explicit `margin-top: 8px` → measured 16px box gap. (2) "elements out of bounds": the L stack was 668px in the 640 frame (`space-evenly` falls back to top-anchor on overflow, ambience pill painted 16px past the frame) → re-budgeted: mascot 220→180, digits 134→124, extend pill slimmed (12.5px font, 5/14/3 padding), bar 16→14, gap 4→6 → 640/640 exact, pill bottom 626. (3) "video missing like usual": same Safari autoplay block, NO fallback existed → ported the deck/flowtime pattern (EMBED-GATED): 1200ms check on the THEME-VISIBLE video (`offsetWidth > 0` picks between the light/dark display-swapped pair — custom-timer-specific gotcha), blocked → `.ct-fallback-img` (`/assets/images/icons/duck-plain.png`, absolute-centered 74% contain in .mascot-wrap) + `html.mascot-fallback-on` hides the video; retry play() on EVERY pointerdown while armed; both videos get a `playing` listener that swaps back. PROBE SEED GOTCHA: ct timers live in `byo_timers` + `byo_current` (NOT byo_profiles_v1 — that key doesn't exist) with shape {id,name,sections:[{name,min}],loop,bar,extend,extendLen}; a wrong-shape seed shows "NaN:NaN"/"+undefined" but does NOT affect layout checks. Verified: `_work/shot/ct-l-verify.js` 9/9 ALL PASS (640/640 exact + 16px bar→digits gap + pill bottom 626 + extend inside frame + video playing no fallback; blocked → armed + img in wrap + video hidden; unblock+tap → cleared + playing; standalone blocked → embed-gate holds) + screenshots (`ct-l-fixed.png`, `ct-l-blocked.png` clean duck card) + engine-smoke ALL PASS + native-verify ALL PASS + jank-probe exit 0 + dark-audit re-run (all 6 ct faces bad=0; ft-*-light flags are the known gradient false positive). NOT committed. PENDING per Andy: same pass on ct S/M.
+  - **CUSTOM-TIMER M DIGITS NUDGE (2026-12-02, Light, Andy: "that 25:00 the timer, can it go down a bit so it's not too top heavy"):** one-line follow-up — `html.tt-embed-m .digits` gained `margin-top: 24px`. Under `space-evenly` the margin mostly comes out of the bar→digits gap (21→43px) while digits→controls tightens (22→18px) → the timer anchors the middle instead of riding the bar. Still 640/640 exact at M (content 319px; running state adds extend-wrap ~48px → 7 gaps ≈ 33px, still fits). L unchanged. Andy's screenshot also showed a stale-render tell (a 67px hole below the digits that does not exist in current code, no fallback duck) — if M still looks wrong after a hard refresh (⌘⇧R), re-investigate. Verified: `ct-m-repro` before/after stack numbers + eyeball screenshot + L regression stack unchanged. NOT committed.
+  - **LIVE THEME SYNC VIA STORAGE EVENT (2026-12-03, Light, Andy: "change light↔dark and the widget stays the old theme — refresh fixes it. Any fix?"):** REAL BUG, all widget iframes: every page read `tt_theme_v1` once at boot and never again, so a board/settings flip only re-painted the board chrome (native blocks already flip free via CSS vars). FIX: a `storage` event listener in ALL 11 EN widget pages re-runs the page's own theme-apply on `e.key === 'tt_theme_v1'` — the event natively reaches every same-origin iframe/document EXCEPT the one that wrote the key, so no wiring, no reload, running timers untouched. PER-PAGE SHAPES: (1) index.html — listener next to `window.ttApplyTheme`, calls `applyTheme(e.newValue)` (applyTheme re-writes the SAME value to localStorage — harmless, no event loop since the value is unchanged... and even a changed value would only re-notify OTHER documents); (2) 52-17 / 20-20-20 / flowtime — identical IIFEs, `apply(e.newValue)` (classic→light per-page rule intact); (3) custom-timer / days-until / streaks / stats — identical remove/add-class IIFEs, same one-liner; (4) ambience — inside the DOMContentLoaded theme wiring (uses swapLogo/swapVideo + sel sync); (5) youtube — body-class toggle only; (6) spotify — body-class toggle PLUS **player rebuild**: `DARK` is re-set, `#wbSpot iframe`/`#pageFrame` src re-assigned via `embedSrc(current)` — this CLEARS the known "Spotify embed theme baked at URL-build time" limitation LIVE (player restarts, unavoidable — fresh iframe); known caveat now only matters if the Spotify PAGE ITSELF isn't open. Translations NOT patched (EN-first house rule). GOTCHAS (probe-side, all bitten live): (a) **the storage event does NOT fire in the document that wrote the key** — a probe that sets localStorage on the SAME page it asserts on passes nothing; flip from the parent frame (board test) or a second same-origin page (standalone test); (b) multi-board store: probes must seed `tt_workbench_boards_v1` = {current, list:[{id,name,v,seq,items}]}, NOT the old `tt_workbench_layout_v1`; (c) `resolveDef` keys KINDS by FULL DEF ID — single-face widgets seed as 'yt-s'/'du-pin-m'/'sk-pin'/'sp-s'/'st-bars', fam widgets as kind 'pomo' + s 'm'; unknown kind = tile silently dropped from render (looked like a lazy-mount bug for a whole debug round); (d) M widgets are 8 half-rows tall — layouts must space r by 8/2 (s) or the on-load collision nudge shoves everything down; (e) tile iframes lazy-mount by viewport band at load — probes need a tall viewport (~3600px for 6 rows of M + 2 rows of S) or the far tiles never mount. Verified: `_work/shot/theme-sync-verify.js` ALL PASS 8/8 (11 iframes mounted, pomo running via window.remainingTime, flip→dark ALL 11 follow, spotify src gains theme=0, timer still ticking after flip, flip→light ALL 11 revert, spotify src clean, standalone spotify rebuild via second-page writer) + battery green (native-verify, jank-probe exit 0, engine-smoke). NOT committed.
+  - **SLEEP AUTO-OFF ARMED STATE (2026-12-03, Light, Andy: "when I type it nothing happens — bad UX?"):** the ambience sleep pill was type-and-pray: a bare setTimeout with zero visual feedback. NOW: arming flips `#sleepPill` to `.armed` (1.5px accent border, 0.2s transition) and SWAPS the input+unit for `#sleepCount`, a live `m:ss` countdown (`fmtSleepLeft` uses Math.CEIL so 4:59→4:58 never jumps a whole second early; 1s interval; deck-M overrides min-width/font-size). Clearing the field (or 0/junk) = `sleepDisarm()` (clears timeout+interval, removes class, restores input). Fire path unchanged in spirit (clicks clearAllBtn) + new `.tt-sleep-toast` (page had NO toast before — created lazily, appended to body, fixed bottom-center, show/hide via class, auto-hide 3.2s, dark inverse colors; inside deck widgets the fixed toast just sits at the tile's own bottom — fine at M/L, and deck-S hides the pill entirely so nothing to arm there). One file: ambience/index.html (pill HTML gained id sleepPill + id sleepUnit + #sleepCount span). LESSON (probe-side): **reading getComputedStyle immediately after a class change that starts a CSS transition returns the FROM value — WebKit interpolates at 0% — wait ~350ms before asserting colors** (this burned a debug round: the dark armed override WAS matching but computed border read #3a2d20 at transition t=0). FOLLOW-UP same day (Andy's "how do I cancel it when it starts counting down?") — TAP-TO-CANCEL: the armed pill IS the cancel control (the input is hidden in that state, so arming had removed every cancel path): `sleepPill` click listener guarded on `.armed` → clears input + disarm + toast 'Auto-off cancelled'; cursor:pointer + hover strikethrough on the countdown + title 'Tap to cancel auto-off' for discoverability. Probe grew to 11/11 (tap-cancel test added). Probe: `sleep-arm-verify.js` ALL PASS 11/11 (arm+swap, tick 5:00→4:58, clear-cancel restore, TAP pill cancels + toast, clock fastForward fire → toast 'Auto-off — sounds stopped 🌙' + auto-hide, dark border #DE4B3A + count #E0A458, deck-M arm + exact 640 + tick) + regressions green (engine-smoke, native-verify, deck-fallback) + eyeball screenshots `sleep-arm-light/dark.png`. NOT committed.
+  - **RECORDS L BOTTOM CUTOFF (2026-12-03, Light, Andy's screenshot: stats "Records & streaks" L widget (st-records, 9×2 = 828×320) — "Open full stats →" footer hangs below the panel, bottom half-clipped by the tile frame):** measured live in the 828×320 WebKit frame: 296px available after root padding vs content title+grid+foot ~285px, and Andy's real board spilled ~15px over. FIX (stats/index.html l-records CSS block, now annotated with a measured BUDGET comment): `.panel-title` 14px→12px + line-height 1.1 + margin-bottom 3px (Baloo's line-box rides ~29px at 14px even at line-height 1 — the "Ballo line-box eats the budget" gotcha again), `.rec-list` gap 6→5, `.rec-row` padding 8px→6px 12px, `.wb-foot` margin-top 6→4 → ~271px content, ~25px slack. Verified: `records-320-fixed.png` (footBtnBottom 305 in the 320 frame, docScroll exactly 320, footer fully visible) + battery green (native-verify, jank-probe exit 0, engine-smoke). NOT committed.
+  - **WELCOME MODAL + LANG PICKER REMOVED (2026-12-03/04, Light, Andy: "remove the language [picker]; How It Works = popup, auto-show first visit only, never again" + his personal message):** workbench/index.html — (1) the language picker is DELETED (globe svg + `#lang-select` one-option select + `#lang-select`/`.lang-globe` CSS); theme select is now alone in the header (translations for the workbench are deferred per my rec — shell-around-EN-iframes argument, logged in the footer entry). (2) NEW `#welcomeModal`: centered card (duck circle, "Welcome to your Workbench!", "A quick note from Andy, the maker", his message cleaned up but tone kept, signed "— Andy", "Let's go!" button + ×), dark-ready via vars, z-index 200 (above sheet 95/toast 120), backdrop-blur + click-outside/Esc close. The "How It Works" button now opens it (`window.ttOpenWelcome`) instead of scrolling to #about (About/FAQ section stays for SEO). FIRST-VISIT AUTO-SHOW: flag `tt_workbench_welcome_v1` write-once on show; the auto timer RE-CHECKS the flag AT FIRE TIME (`setTimeout(function(){ if (getItem(KEY)===null) open(); }, 700)`) — the original parse-time check armed the timer unconditionally, so a flag written during boot (probes) could never suppress it and `open()` ignored the flag entirely. Manual reopen calls open() directly, unaffected by the flag. LESSONS (all bitten live): (a) **probe-mass-patch disaster** — 40+ board probes needed the flag; my perl `\s*$` consumed each goto line's newline and GLUED the following line into my comment (syntax OK in some, silently commented-out code in others — repaired by splitting the glued line back out; `\s*$` eats `\n`, never use it in -pi insertions); (b) **goto+evaluate flag seeding is racy** on heavy pages (est-zero lost the race to the 700ms timer) — page-side fire-time re-check is the robust fix, force-close in the probe is belt-and-braces; (c) **addInitScript arg truthiness bug** — `addInitScript((d)=>{ if(d) set('dark') }, {dark:false})` sets dark ANYWAY because `d` is the whole arg OBJECT (always truthy) — must be `d.dark`; it made both theme screenshots byte-identical dark before discovery. Verified: `_work/shot/welcome-verify.js` ALL PASS 13/13 (delayed auto-open, flag on show, duck, signature, board beneath, Esc/×/backdrop/Let's-go close, button reopen, NO re-show on reload, dark) + eyeball `welcome-auto-light/dark.png` + battery re-green (native-verify, jank-probe exit 0, est-zero 17/17, sheet-search ALL PASS, engine-smoke ALL PASS). Probes re-run from now on must seed `tt_workbench_welcome_v1` (all 40+ patched in place). NOT committed.
+  - **WORKBENCH FOOTER TRIM (2026-12-03, Light, Andy: "just remove ambience studio, days until, stats, and streaks" from the footer):** `workbench/index.html` .f-links now lists the 5 TIMER pages only (pomodoro/52-17/20-20-20/flowtime/custom-timer) — the 4 tool links (ambience/stats/days-until/streaks) removed; tools stay reachable as widgets + picker. f-note unchanged. Andy also asked re: translating the workbench page — my rec: DEFER. The page is a shell around EN widget iframes; a translated shell around EN widgets would be half-hearted, and full translation means per-language widget iframe URLs + 5× the dark-audit/QA surface + per-language JSON-LD FAQ/hreflang — a Medium job for after EN release, id/ pilot first per house rule. NOT committed.
+  - **EMOJI CLIP IN DAYS WIDGET NAMES (2026-12-03, Light, Andy's screenshot: the 👋 in "👋 Click me!" shaved off at the top, all 3 days-until faces):** emoji fall back to a taller font and poke ABOVE Baloo's line box, and `.wb-name { overflow:hidden }` (needed for the nowrap+ellipsis truncation) clipped the wave. FIX: pad the clip box + cancel with negative margin — `padding: .18em 0 .08em; margin: -.18em 0 -.08em` on `html.tt-embed .wb-name` — zero layout movement, ellipsis intact. Verified: exact-fit unchanged (80/160/160 scrollH) + eyeball screenshots `emoji-pin-s/-pin-m/-strip.png` at 2× (full wave in all 3). Same hazard anywhere a Baloo line with `overflow:hidden` can contain user emoji — the pad-and-cancel pattern is the fix.
+  - **DAYS-UNTIL STRIP FEW-MODE (2026-12-03, Light, Andy: "fix that large days until UI — make the duck and text way bigger… way more visible than the medium widget"):** the "All Countdowns" strip (5×1 468×160) rendered every countdown as a small 126–168px wb-item, so with 1-2 countdowns a tiny card floated in a half-empty strip at pin-m sizes. FEW-MODE: the strip builder adds `wb-few wb-n<N>` (N = item count, only when ≤2) and the items become `flex:1 1 0` filling the frame — 1 cd = HERO row (icon 84px, days 42px, clock 15px, date 13px — everything above pin-m's 64/26), 2 cds = COLUMN mini-heroes (icon 48 on top, centered, days 28px) because the horizontal pair CLIPPED the live clock: measured clockRight 470 vs itemRight 458 — the count line `39 days · 23:59:47` needs ~110px but the row layout left only ~123px of info width minus padding, and `.wb-strip { overflow-x:auto }` silently eats the overflow. 3+ = unchanged compact row. All sizes via the existing CSS vars (dark theme free — verified dark shot). Verified: `_work/shot/du-strip-few-verify.js` ALL PASS 19/19 (exact-fit 468×160 at 1/2/3 cds + dark, classes, fill-to-458, font/icon sizes, clock-inside-item assert, ticking, 3-cd stays compact 13px) + eyeball screenshots `du-strip-one/-two/-one-dark.png` + engine-smoke ALL PASS. Gotcha for future strip layouts: measure the CLOCK, not just the item — nowrap count lines clip silently under overflow-x:auto. NOT committed.
+  - **PERSISTENT PICKER (2026-12-02, Medium, Andy: "every time I add a widget it loads the preview slow — is this fixable?"):** the sheet is now built ONCE and kept alive across open/close — previously `buildSheet()` ran per open, destroying and re-creating all 39 preview iframes (each a full real page load). Reopen path in `openSheet`: reset search + `sheetBody.scrollTop=0`, re-show, focus, re-kick. Lazy-mount machinery moved to module scope: `pvQueue`/`pvActive`/`PV_MAX=3`, `pvNearObs` (IntersectionObserver, root=sheetBody, rootMargin '250px', unobserves after queueing), `pvPump()` (throttled src assignment; mount state flag = `f.dataset.loaded`, NOT `f.src` truthiness — the soundPick select handler that sets `f.src` directly must also set the flag), `pvRelease()` sets `f.src='about:blank'` (NEVER `src=''` — that resolves to the current page). MEMORY CAP = far-release on scroll: throttled (250ms) sheetBody scroll listener releases loaded frames whose **CARD** rect (`f.closest('.pv-card')`) is >600px beyond the viewport band. LESSONS LEARNED (all bitten live): (1) WebKit reports GARBAGE iframe rects (e.g. 1215 when the card is at 248) — always measure the card; (2) a `rootMargin:'-500px'` observer box is EMPTY on short sheets (mobile 82vh < 1000px) → instantly releases everything observed (mount/release thrash) — hence the scroll handler, and 600 > 250 mount margin = no flap; (3) the observer's initial report is unreliable for frames added while the sheet is hidden → `pvKick()` explicitly queues in-view cards on open; (4) at click time the fresh grid + Baloo webfont give garbage layout (cards measured ~930px low) → openSheet kicks immediately AND once more at 120ms; (5) reopen resets scrollTop=0 which fires a scroll event that would release all surviving deep previews → `pvHoldUntil = Date.now()+900` gates far-release (also gated on `sheetLive()` — closing hides every card). The top visible band is all NATIVE previews (Board Extras = 11 native cards, no iframes) so `loaded=0` at open is CORRECT; iframes start at the Pomodoro group ~1170px down. Verified: `sheet-persist-verify.js` ALL PASS (open build 50 cards / ambience scroll-in mounts 14 / reopen survives marked=39 loaded=14 / far-release unloads 33 leaving 6 / scroll-back remounts / search filter visible=2 'spotify' / reopen resets / ghost-add Space-guard) + full battery green (native-verify, jank-probe, sheet-search-verify, add-handoff-verify, engine-smoke). NOT committed.
+  - **DUCK EMOJI REMOVED (2026-11-30, Light, Andy: "I dont want any emoji in duck chips and on studio deck all size"):** MASCOT_ARTS in workbench/index.html is now the 16 mascot images ONLY (the `.concat(['🍅','☕','☃️','😌','👀','🏃'])` was deleted) — duck chips (and future fam-widget size badges) cycle images only. STALE-BINDING GUARD: any item whose saved b.art is an emoji (or otherwise not in MASCOT_ARTS) now renders the default `img:duck-tomato` and one click cycles to `img:duck-plain` — no data migration needed, old boards self-heal. Verified: native-verify.js ALL PASS (12 tiles, 8 size badges, 48 picker cards).
+  - **DECK DUCK VIDEO RESILIENCE (2026-11-30, Light, Andy: "on studio deck all size, the duck video is gone?"):** ROOT CAUSE: the video element + play() code were never broken (localhost headless: readyState 4, paused false, first frame rendered) — ANDY'S SAFARI BLOCKS MUTED AUTOPLAY INSIDE THE WIDGET IFRAME, and a blocked <video> renders NOTHING, not even the first frame — so the deck hero showed a blank cream box at all 3 sizes. FIX (in the deck builder's `?embed=1&app=deck` script in ambience/index.html): a lazy `setTimeout(..., 1200)` checks `#mascotVideo.paused`; if blocked → `.tt-amb-deck.mascot-fallback-on` shows the fallback duck SVG (was already in the page) + a `{once:true}` pointerdown on the deck retries `play()` and a `playing` listener swaps back to video. GOTCHAS: (1) the lookup MUST be lazy — in embed mode the hero's video/svg nodes do NOT exist at DOMContentLoaded (builder logs: video=false at DCL, present by window load); (2) addInitScript listeners fire per-frame — same-origin probes must guard `window === window.top`; (3) CSS: in deck-S the hidden video still occupies flex space and flex-shrink squeezed the svg to width 0 even with width:104px — fallback svg is now absolutely centered inside `.mascot-img-box` (position:relative on the box; svg left:50%/top:50%/translate(-50%,-50%), sizes 104/190/230 per S/M/L); (4) FLAW FOUND LIVE SAME DAY (Andy's "doesn't work?" after setting Safari localhost → Allow All Auto-Play): the retry listener was `{once:true}` — an early tap (play button/pill/volume) WHILE STILL BLOCKED burned the single retry and the deck stayed on fallback forever, plus Safari's per-site auto-play change only affects NEW page loads (blocked iframes stay blocked until a reload). FIX: listener now retries on EVERY pointerdown while `mascot-fallback-on` is set (guard inside the handler, no once) — the `playing` listener swaps back regardless. Tell users: after changing the Auto-Play setting, HARD-RELOAD the board. ROOT CAUSE CONFIRMED LIVE (Andy 2026-11-30): he previews via PHOENIX CODE's built-in server — the deck AND the standalone ambience page both lose video there, while the LIVE site (GitHub Pages) plays fine. phcode's static server does not answer HTTP RANGE requests (and may mis-type .mp4); real Safari REQUIRES range support for video (it probes `Range: bytes=0-1`, expects 206 — a 200 full-file response = "unplayable", and even a gesture-initiated play() then fails silently). Playwright WebKit + python http.server forgive missing ranges, which is why all probes passed while his Safari failed — probe engines are MORE lenient than real Safari, so a green probe does NOT prove Safari media works. Production unaffected; phcode preview shows the fallback duck by design. Temp diagnostic label + debug scripts (deck-real-webkit.js, deck-board-click.js, err-trace.js, deck-video-debug.js) REMOVED after confirmation — deck-fallback-verify.js is the kept regression probe. Verified: `deck-fallback-verify.js` DECK FALLBACK ALL PASS (aborts `**/assets/images/ambience*.mp4` + stubs play() to simulate the Safari block — all 3 sizes show fallback + retry-on-tap; normal path still plays video; screenshot deck-fallback-s.png eyeball-verified) + native-verify green. Note: the "127.0.0.1 is NOT approved" console error seen during debugging is a PRE-EXISTING main-page ad-script complaint about localhost, unrelated to widgets.
+- **STATS WIDGETS = PIN 3×1 half-row (276×80) / CHART-M ×4 faces (bars·donut·heatmap at 6×2 564×320, RHYTHM tall at 6×4 564×640 — height-adaptive, one URL) / RECORDS WIDE-SHORT 9×2 (828×320)** (BUILT 2026-11-25, third TOOL widgets — Andy's rule: ONE chart per widget, NO switcher, NO scroll; want more charts → drop more widgets; records CUT from 9×4 to 9×2 same day on Andy's call — "vertical height cut is good": `justify-content:space-between` smeared 3-4 rows across 640px of dead bands; the short face uses a fixed gap + `justify-content:center` on the list + inline `.rec-val small` + compact paddings — all 4 rows + footer fit 320 exactly): `stats/index.html?embed=1&size=pin[&pin=<metric>:<seg>]` / `?embed=1&size=m[&pin=bars|donut|rhythm|heatmap[:seg]]` / `?embed=1&size=l`. PIN = metric×period chip (focus|breaks|tasks|sessions × today|week|month|all — same matrix as the page's "Pinned to your timers", CUSTOM EXCLUDED) with the page's duck icons; blank → picker → `tt-block-config` block `statspin`/`statschart` key `statPin` + self-reload. M = the page's OWN panel MOVED into `.wb-root` (`#bars`/`#donutWrap`/rhythm `#dowBars.closest('.panel')`/`#activityPanel`) so the engine's `render()` keeps painting it — ZERO duplicated chart logic; period pills (Today/Week/Month/All) switch `curSeg` + `render()` locally; `bars` ignores period (always 14d). L = records `.panel` moved + "Open full stats →" (`tt-open-tool` tool `stats`). Pin chip computes from `ttStats.report()` directly and `render` is WRAPPED (`__wbPaintPin`) so storage events repaint it live. GOTCHAS: (1) chrome-hide must include `#explainer`/`#other-rhythm`/`#tools`/`.site-footer` (they made the document 3-4k px tall); (2) pin label+num spans need `display:block`; (3) heatmap `.hm-flex` must stay content-height — its ylabels are `1fr` rows and smear if stretched (fixed 12px rows; `margin:auto 0` centers the band; `.hm-scroll` overflow hidden = fixed window, newest right-aligned, NO user scroll per Andy); (4) donut legend rows wrap at 564px (nowrap + 215px donut); (5) demo seeds can't use the key-absent rule (sessions have no ids) — seed ONLY when the store is completely empty, written through `ttStats.recordSession/recordTask` so caps apply. Empty charts show the page's own empty-notes (`.empty-note { margin:auto }` centers them). Verified: `_work/test-stats-embed.html` 28/28 ALL PASS + headless-Chrome screenshots (`--headless=new --user-data-dir` persistent profile seeded via the harness page). Preview: 30-day demo stats + 8-window Stats row + listener branches `statPin`/`stats`.
+- **DAYS-UNTIL WIDGETS = PIN COMPACT 2×1 (184×80, half-row) / PIN WIDE 3×1 (276×160) / STRIP 5×1 (468×160)** (BUILT 2026-11-24, first TOOL widgets — Andy's blank→pick→bind model; pin layouts REVISED same day: compact = the site's minimal card — icon + name + days-left ONLY, no date; wide = the site's BIG card — icon on the RIGHT, big count + date line; Andy rejected the first version where both pins showed the same info). `days-until/index.html?embed=1&app=pin&size=s|m[&pin=<id>]` and `?embed=1&app=strip`. The pin WITHOUT a valid id renders a picker of the user's countdowns; picking posts `{tt:'tt-block-config', block:'dayspin', key:'countdownId', value}` to the board AND self-reloads with `&pin=` — batch 3's board persists the binding in the layout data (house pattern for ALL pin blocks: streaks/stats pins will pick the same way). Empty store → "No countdowns yet" + round "＋" (posts `tt-open-tool`, 600 ms fallback window.open — the "＋" protocol is now shared with custom-timer). Strip = all countdowns nearest-first. KEY IMPLEMENTATION: the widget builder lives INSIDE the engine IIFE (days-until's engine is IIFE-scoped — a head <script> cannot reach store/paintCard/setIconEl) and registers its cards into the engine's `tickables` so the page's own 1s ticker paints them. Gotchas: (1) `.stage ~ *` catches ANY body-appended widget root — exclude with `:not(.wb-root)`; (2) `#yt-promo` sits BEFORE `.stage` on this page (unlike the timers) — list it explicitly in the chrome-hide rule or it grows a phantom 354px bar; (3) the `tt_lang` head redirect FIRES INSIDE EMBED IFRAMES for anyone with a saved language — guarded with `if (/[?&]embed=1/.test(location.search)) return;` on ALL 9 EN pages (latent bug that would have broken every widget for non-EN users). GA4 `tool_open` on the "＋" (tool 'days_until', source 'workbench_widget'). Preview page: 3 demo countdowns seeded in <head> only when the key is absent + stand-in listener answers tt-block-config/tt-open-tool/tt-open-settings. Verified live (`_work/test-days-embed.html`): exact-fit 160 at all 4 windows, ticking clocks, pick→bind→render round-trip, empty states, top-level "＋" fallback opens the tool, normal page regression clean. Builder/fix scripts: `_work/build_days_widgets.py`, `_work/fix_days_builder.py`, `_work/guard_lang_redirect.py`.
+- **THIRD-PARTY WIDGET RULES (Andy, locked 2026-11-24 — applies to ALL
+  future workbench blocks/plugins, e.g. Spotify/Discord ideas):** (1) ZERO
+  COST — free embeds/APIs only; no paid tiers, no usage-based billing,
+  nothing that can grow a bill. If a service needs an API key, the USER
+  brings their own and it never touches Andy's accounts. (2) NO BACKEND ——
+  the site is static GitHub Pages, every integration runs client-side.
+  Iframe embeds (Spotify embed player) and free no-key APIs (Lanyard for
+  Discord presence) are the only allowed shapes. (3) LOCALLY SAVED ——
+  any user configuration (Discord ID, playlist URL, city for weather) is
+  stored in localStorage, never on a server. (4) FUN-FIRST — these exist
+  so users enjoy the workbench, not as a revenue/cost engine. Candidates
+  passing all four: Spotify embed block, Discord presence via Lanyard,
+  weather, GitHub graph, Lichess puzzle. Anything failing any rule is out.
+- **CUSTOM-TIMER WIDGETS = S 5×1 (468×160) / M 6×4 (564×640) / L 9×4 (828×640)** (BUILT 2026-11-24, batch: port to other timers 4/4 — REVERSES the rejection recorded in the universal-settings bullet below, Andy's go 2026-11-24): `custom-timer/index.html?embed=1&size=s|m|l` — runs ONE saved profile: the current one (`byo_current`) or `&profile=<id>` (id sliced to 40 chars, engine falls back to timers[0] on unknown ids). Building/editing profiles deliberately stays on the standalone page — Andy: complicated setup belongs there, not in the widget; the universal Custom tab (batch 3) edits profiles later and COMPLEMENTS the widget, it does not replace it. The builder auto-opens on first visit when `byo_timers` is empty, so the embed chrome rule (`.stage ~ *`) must keep killing it — verified builderOpen=false at all 3 sizes even with zero profiles. Layouts: S = CSS grid `76px minmax(0,1fr) auto` / mascot 76px video column spanning all rows | phase label (#secName 11px ellipsis 170px + "Phase N of M") + 40px digits left + 8px progress bar spanning to the controls' right edge (label hidden at S) | 40px round controls horizontal right; extend + ambience dropped at S (space). M/L = flex column space-evenly (the flowtime M pattern): M mascot 160 / digits 96 / controls 54, L mascot 220 / digits 134 / controls 64; extend-wrap (engine `.on` while running) + ambience pill kept. Engine untouched — head flag script + scoped CSS only. Verified live (`_work/test-custom-embed.html`, seeded `byo_timers` profile): exact-fit 160/640/640, profile renders ("Deep Work / Phase 1 of 2 / 25:00"), play ticks, skip advances phase, extend appears at M/L, standalone page regression clean. Empty-profile state: the 3 controls hide and ONE round "＋" button asks the host page via postMessage (`{tt:'tt-open-settings', technique:'custom'}`) to open settings — batch 3's board acks (`tt-settings-ack`) and opens the universal settings Custom tab; no ack in 600 ms (or a top-level embed URL) falls back to the standalone page in a new tab.
+- **Universal settings control (Andy's design, locked 2026-11-23, BUILT
+  2026-11-25, batch 3.5):** ONE settings block on the board with a TAB per
+  timer technique — Pomodoro | 52-17 | 20-20-20 | Flowtime | Custom — each
+  tab holds that page's OWN settings form (durations, Notification 1–6
+  chime, ambience preset slots), lifted verbatim from the page's settings
+  modal. Each tab writes to that technique's EXISTING localStorage key, so
+  every widget of that technique on the board follows its tab automatically
+  — zero new sync layer, same trick as the tasks widget sharing
+  `tt_tasks_v1`. Per-technique settings stay independent. Entry points: a
+  "Timer Settings" button next to Add Widget, and the `tt-open-settings`
+  postMessage (custom-timer widget's "+") which acks `tt-settings-ack` and
+  opens the sheet on the asking technique's tab (Custom tab = explainer +
+  link to the standalone builder — profiles are built there, not in a form).
+  SAVE = merge-write the page's key (unknown fields preserved — user data
+  rule) + reload that family's mounted tiles (`&r=` cache-buster on the
+  iframe src; pomo `/index.html`, f52/f20/ft paths; pathname match). The
+  Custom tab saves nothing. Chime map `tt_notify_sounds_v1` slots: main /
+  t5217 / eye / flow (values 1–6, files in /assets/sounds/). Ambience slots
+  `tt_timer_ambience_settings_v1`: pomodoro / shortBreak / longBreak → '0'–
+  '4' (Off + presets, user preset names override the 4 defaults). Flowtime
+  tab carries the FULL tier editor (mode toggle, add/remove tier, Zoe reset,
+  charge-continuously, validation cloned from the page's rs* logic — invalid
+  tiers REFUSE the write, flash the error, keep the sheet open). THE ONE NEW
+  KEY: pomodoro durations were memory-only in tomato.js → `tt_pomo_minutes_v1`
+  {pomodoroMin, shortMin, longMin}; tomato.js reads it at load (absent =
+  classic 25/5/15, never migrates old users) and the page's own SaveSet now
+  writes it. GA4 `tool_open` (tool 'timer_settings', source 'workbench').
+  Verified: `_work/test-settings.html` ALL PASS (40 checks: fill/save/clamp
+  per tab, key-merge integrity, tile reload, tt-open-settings routing,
+  Esc/cancel/backdrop, tomato.js load probe) + board suite re-run ALL PASS
+  (run=13) + screenshots (`_work/shot-settings.html?tab=`, `_work/shots/
+  settings-*.png`). Files: `workbench/index.html`, `assets/js/tomato.js`,
+  `_work/test-settings.html`, `_work/shot-settings.html`. NOT committed.
+  Gotcha: the save button must NOT overwrite a validation-error flash with
+  "Saved ✓" — save fns return false and the sheet stays open.
+- **Embed URL params:** `?embed=1&size=s|m` per block (`size=c` reserved for
+  the Compact class once built).
+- **Persistence:** layout saved to localStorage (per layout), same
+  user-data rules as everything else (Golden Rule 7 — never rename keys,
+  demo seed only when key absent).
+- **Planned batches (re-estimate with Andy before starting):**
+  1. Embed mode + size classes on main pomodoro (pattern prototype) — DONE
+     2026-11-16 (size=s horizontal bar, size=m vertical workspace)
+  2. Roll pattern to the other 4 timers
+  3. Workbench canvas: 12-col × 160px grid + block picker + drag/resize + save/load
+  4. Tool blocks (days-until, streaks, stats, ambience widgets at pin size)
+
 ## Current state
 
 Short summary of where the project stands. Keep it under ~10 lines; details
@@ -166,6 +627,14 @@ belong in the work log below.
   dimensions (technique, phase, from_phase, profile, tool, href, theme, lang,
   source, sound, preset, mode). Any NEW page must include the two script tags
   (TT_TECHNIQUE + tt-events.js) after the gtag config block.
+- **Workbench (2026-11-26):** ALL widget batches done (timers S/M/L ×5,
+  tasks, ambience tile/mixer/deck, days-until, streaks, stats) AND the board
+  itself is now MULTI-BOARD: `workbench/index.html` (clean canvas,
+  invisible snap grid, iOS sheet picker, jiggle edit, named board pills
+  ＋/✎/×, soft cap ~10 live iframes per board as the jank guidance,
+  `tt_workbench_boards_v1` with one-time migration from
+  `tt_workbench_layout_v1`). EN only, uncommitted on development — Andy
+  reviews, then decides on publishing + nav/card links.
 - **custom-timer (English + all 4 translations): DONE** — multi-timer
   profiles with named settings, share links (`#share=`), builder with
   drag-reorder/duplicate/per-phase everything, editable extend length,
@@ -198,6 +667,13 @@ belong in the work log below.
   teach the pin feature on first visit; pin chips on all 25 timer pages.
   sitemap.xml = 40 URLs. Next: Andy reviews id wording, commits on
   `development`, then a Streak Counter card for the Tools sections.
+- **Workbench (IN PROGRESS, EN-only so far):** embed-mode timer widgets S/M/L on all 5 timers (pomodoro
+  2026-11-16/18; 52-17 + 20-20-20 + flowtime + custom-timer 2026-11-23/24), tasks
+  widgets S/M/L (2026-11-18), ambience tiles x28 + Preset Mixer + Studio Deck
+  S/M/L (2026-11-23), task-clock ownership (2026-11-23), days-until pin/strip
+  widgets + blank→pick→bind pattern (2026-11-24). Preview:
+  `_work/embed-preview.html`. Next: batch 3 — board canvas + universal tabbed
+  settings (quote model first).
 - **stats (translations SHIPPED 2026-11-12, EN+id/es/pt/vi):** shared recorder
   `assets/js/ttstats.js` + wired main pomodoro + EN page at `stats/`
   (segments, 14-day chart, donut, rhythm charts, heatmap, records, deltas,
@@ -213,9 +689,324 @@ belong in the work log below.
 
 ## Work log (newest on top)
 
-The running record of progress — this is how a fresh session on ANY machine
-knows what happened without asking the human. Entries must be short: date,
-what changed (file names), what's next.
+- **2026-11-26 (Kimi Work — light, pt 2):** SWITCHER RESTYLE + CLEAR BOARD
+  (Andy's "looks horrible — too squeezed" + "can we make a clear board
+  button?"). (1) Board pills row is now larger (16px text, roomier
+  padding) and centered in a `.bs-row` flex split: pills get `flex:1` and
+  `justify-content:center` so they center regardless of count, while
+  "N widgets · Clear board" sits in a right-aligned `.bs-count-wrap`
+  (previously `margin-left:auto` on the count shoved the pills off-center).
+  (2) CLEAR BOARD button: dashed-outline pill next to the count, rendered
+  only when the current board has widgets; native confirm("Remove all N
+  widgets from …?"); empties `state.items`, saves, re-renders; GA4
+  `workbench_board_clear` (source 'switcher'). Same house pattern as the
+  board ✎/× actions. Files: `workbench/index.html` only. ALL 3 inline
+  scripts parse OK; `_work/test-board.html` re-run ALL PASS (run=21,
+  grep noise is harness source strings in the DOM dump); screenshot
+  eyeballed (`_work/shots/board-switch-v2.png`). THEN RESTYLED same day
+  (Andy's "make it the same as the right button" — the pill look was wrong):
+  all switcher elements now use the page's `.button-style` grammar —
+  8px radius, panel2 bg, 1px border, `0 2px 0` shadow, hover turns accent;
+  active board = solid red like `.btn-add`; the ＋ and Clear board buttons
+  match; only the ✎/× icon badges stay circular. CSS-only, screenshot
+  `board-switch-v3.png`. NOT committed. Next: Andy click-tests, then
+  roadmap item 2 (static-thumbnail picker).
+
+- **2026-11-26 (Kimi Work — MEDIUM):** MULTI-BOARD WORKBENCH BUILT
+  (Andy's roadmap item 1: "interchangeable boards inside the workbench,
+  just like custom-timer's multiple timers" + named boards + soft cap).
+  `workbench/index.html` now stores MULTIPLE boards in
+  `tt_workbench_boards_v1` = `{current, list:[{id, name, v, seq, items}]}`;
+  `state` stays a live ref to the current board's `items` so ALL existing
+  board code is unchanged. ONE-TIME MIGRATION: old `tt_workbench_layout_v1`
+  (if present, and boards key absent) → board #1 named "My Board"; the old
+  key is preserved, never deleted (rollback = delete the boards key).
+  SWITCHER: pill row above the canvas (same 1140 width as the board) —
+  active pill red, carries ✎ rename (native prompt, 30-char cap) and ×
+  delete (native confirm, hidden when only 1 board; deleting the current
+  board switches to the first and re-renders); trailing "＋" pill adds
+  "Board N"; widget count right-aligned per pill (".bs-count"). H1 id
+  `board-title` + `document.title = "<name> — My Workbench"` sync on
+  switch/rename. SOFT CAP = 10: `addWidget()` toasts once at 11 ("This
+  board is getting heavy (11 widgets). Add another board with the ＋ above
+  to keep everything snappy.") — never blocks. EDIT-MODE BANNER: a dashed
+  red card between switcher and canvas explaining jiggle mode ("widgets
+  are asleep until you finish: press Done or Esc") — this fixes Andy's
+  "invisible overlay / can't click" confusion (edit mode was silently
+  doing pointer-events:none). GA: workbench_board_add / _remove
+  (source 'switcher'). Files: `workbench/index.html`, `_work/test-board.html`
+  (suite extended: migration asserts — old key preserved, 6 items/seq 7,
+  "My Board"; pill counts; add→empty "Board 2"; switch→6 tiles intact;
+  prompt-stub rename→"Deep Work"; confirm-stub delete→1 board; × hidden
+  on last board; reload phase). ALL PASS headless (`--virtual-time-budget`,
+  fresh profile ud-mb1, every line incl. edit-banner visible/hidden) + live
+  screenshot eyeball (`_work/shots/board-multiboard.png`). NOT committed.
+  Next: Andy click-tests (make 2–3 boards, confirm only current board's
+  iframes mount, feel the snappiness), then roadmap item 2 = static-
+  thumbnail picker (replace live-iframe preview grid with static thumbs —
+  Andy already endorsed the concept).
+
+- **2026-11-25 (Kimi Work — HIGH):** UNIVERSAL TABBED TIMER SETTINGS BUILT
+  (batch 3.5, Andy's go on Heavy). `workbench/index.html` got a "Timer
+  Settings" button next to Add Widget opening a 5-tab sheet (Pomodoro |
+  52-17 | 20-20-20 | Flowtime | Custom) — each tab a faithful copy of that
+  page's own settings form writing that page's OWN localStorage keys
+  (`tt_5217_minutes_v1`, `tt_2020_settings_v1`, `tt_flow_settings_v1`,
+  chime map `tt_notify_sounds_v1` slots main/t5217/eye/flow, ambience slots
+  `tt_timer_ambience_settings_v1`), merge-writes preserving unknown fields,
+  reload of that family's tiles on save (`&r=` bust). Custom tab = explainer
+  + link to the standalone builder (profiles stay built there). The
+  `tt-open-settings` protocol now opens the sheet on the asking technique's
+  tab (was: ack + open standalone). Flowtime tab carries the full tier
+  editor with the page's validation (invalid tiers refuse the write, flash,
+  sheet stays open). ONE new key: `tt_pomo_minutes_v1` — pomodoro durations
+  were memory-only; tomato.js reads it at load (absent = 25/5/15) and the
+  page's own SaveSet writes it. GA4 tool_open 'timer_settings'. Verified:
+  `_work/test-settings.html` ALL PASS 40/40 (fill/save/clamp per tab, key
+  merge integrity, tile reload, message routing, Esc/cancel, tomato.js load
+  probe reading 45/10/25) + `_work/test-board.html` re-run ALL PASS run=13
+  + headless screenshots of the Pomodoro and Flowtime tabs
+  (`_work/shot-settings.html`, `_work/shots/settings-*.png`). Files:
+  `workbench/index.html`, `assets/js/tomato.js`, `_work/test-settings.html`,
+  `_work/shot-settings.html`. NOT committed. Next: Andy click-tests on the
+  real board (open each tab, save, watch the widgets follow), then the
+  remaining parked items (compact 4×1 timer class, fun widgets under the
+  third-party rules). FONT UNIFICATION (Andy's "I think it's a different
+  font?" — correct): the workbench body was Segoe UI with Baloo only on
+  headings, while the whole site runs Baloo Tammudu as the BASE font
+  (`assets/css/style.css` body rule). Workbench body is now
+  `'Baloo Tammudu', 'Segoe UI', system-ui, sans-serif` — picker specs,
+  sheet labels, FAQ all match the site look; verified by screenshots
+  (`_work/shots/font-*.png`), no clipping at small sizes; CSS-only, board
+  suite unaffected.
+
+- **2026-11-25 (Kimi Work — light):** STATS WIDGET DE-JANK + PILL REMOVAL
+  (Andy's "Today tab can't be selected / just remove Today·Week·Month"). (1)
+  The period pill bar is GONE from the M chart widgets (donut/rhythm/heatmap) —
+  the gear picker is now the single way to change period (one chart per
+  widget, no on-tile switcher; the bound pin seg still drives render(), so
+  donut:all / donut:month etc. keep working via gear re-pick). The
+  "Today can't be selected" was the live-update wrapper throttling
+  storage-event repaints to 1/5s with `today` as the default landing seg —
+  moot now that the pills are gone. Full stats PAGE untouched (pills live
+  only in the embed builder). Removed `.wb-head/.wb-segs/.wb-seg` CSS +
+  builder block; harness assertion flipped to "pills REMOVED". (2) PICKER
+  PREVIEW THROTTLE — opening the sheet used to mount up to ~10 full-page
+  iframes at once (Andy's screenshot: all 34 preview cards blank white on a
+  busy board); preview loads are now queued, max 3 concurrent iframes, next
+  starts on load. Files: `stats/index.html`, `workbench/index.html`,
+  `_work/test-stats-embed.html` (ALL PASS), `_work/test-board.html`
+  re-run ALL PASS run=12, `_work/embed-preview.html` stats v=5→v=6.
+  NOT committed. Next: Andy re-checks on his real board, then the universal
+  tabbed settings (resume on his go).
+
+- **2026-11-25 (Kimi Work — HIGH):** THE BOARD BUILT — `workbench/index.html`,
+  batch 3, Andy's locked iOS design: clean canvas (zero tile chrome in
+  normal mode), INVISIBLE locked snap grid that reveals as faint dots only
+  while editing; iOS sheet picker grouped by site page (9 groups / 34 rows,
+  grid-spec text per row, soundscape-tile row has an inline 28-sound select);
+  jiggle edit mode (Edit/Done, Esc) with live-snap pointer drag, iOS red −
+  → 2.6s "Remove" arm, corner size pill cycling S→M→L on the 7 timer/deck
+  families; placements `{id,kind,s,c,r,b}` in `tt_workbench_layout_v1`;
+  grid pitch 96 (84+12), half-row pitch 88 (80+8), tile = exact widget px
+  centered in its span box; collision = nudge-down; board answers
+  tt-block-config (persists binding, reloads widget) / tt-open-tool /
+  tt-open-settings (ack + opens custom-timer standalone until the universal
+  settings control exists). Full EN SEO set (FAQPage matches the visible
+  About section), GA4 + TT_TECHNIQUE 'workbench', no ads, lang select EN-only
+  with NO tt_lang redirect (translations don't exist yet — add the guard
+  with the first translation). Verified: `_work/test-board.html` ALL PASS
+  (geometry/snap/drag/nudge/cycle/remove/sheet/persistence-reload) + headless
+  screenshots light & dark (`_work/shot-board.html` seeds a demo layout for
+  shots only; the real board is never seeded). Preview page got a "Workbench
+  board" link row. Files: `workbench/index.html` (new), `_work/test-board.html`
+  (new), `_work/shot-board.html` (new), `_work/embed-preview.html`, `AGENTS.md`.
+  NOT committed — Andy reviews first. Next: Andy designs a real board at
+  `/workbench/`, then the follow-up rounds (universal tabbed settings,
+  compact 4x1 timer class, fun widgets under the third-party rules).
+  SAME-DAY REFINEMENT 1 (Andy's first design pass): (1) EVERY tile carries a
+  card frame (`.tile-card` = panel bg + 1px border + 16px radius) so
+  borderless widgets (tasks, S timers) read as cards and the shared column
+  edges are VISIBLE — the "alignment" complaint was really the missing
+  frames; (2) edit discoverability — button renamed "Edit Board" (+tooltip),
+  normal-mode tile hover shows an accent ring (`.tile:hover .tile-card` —
+  parent hover fires through the iframe child; long-press CANNOT work:
+  iframes eat all pointer events in normal mode, edit mode is the only
+  door); (3) PICKER PREVIEW — rows no longer add on tap: tapping selects a
+  row (chevron, `.sel` tint) and the sheet top shows a LIVE scaled preview
+  of the real widget (single iframe, `transform: scale()` to fit a
+  300×230 stage, sound select feeds the amb-tile preview too); adding
+  happens via the "Add to Board" button under the preview. Harness extended
+  (frame computed style, preview src/scale/selection, add-via-preview) —
+  re-run ALL PASS incl. reload-restore; screenshots `v2-*.png`.
+  SAME-DAY REFINEMENT 2 (Andy's design pass): tiles were CENTERED in
+  their spans, so a Large sank 28px below a Small in the same band (the
+  "still not aligned" bug) → `.tile` is now top-left aligned
+  (`align-items/justify-content: flex-start`) so every card edge sits
+  exactly on grid lines; harness gained frame+alignment assertions
+  (offset ≤1px), re-run ALL PASS. The empty-space-beside-a-Large (L = 9
+  of 12 cols, only pins fit beside) is INHERENT to the locked iOS
+  hero-widget model + fixed 1140px board width — explained to Andy, not
+  changed (a wider board or 8-col L would need his explicit spec call).
+  SAME-DAY REFINEMENT 3 (picker redesign, "why do I have to click to see
+  it"): the sheet is now a pure iOS-style PREVIEW GRID — no more list +
+  tap-to-preview-pane. Every widget renders its own LIVE scaled iframe in
+  a card (150px stage, `transform: scale()` fit, name + spec under it,
+  hover shows a floating "+" badge, tap the card = add + close). Cards
+  lazy-load their iframe via IntersectionObserver (root = sheet body,
+  250px margin) so off-screen previews cost nothing — this keeps 34 live
+  widgets affordable. Ambience tile keeps its sound select inside the
+  card (updates data-src / live src). Gotcha recorded: scale MUST be
+  measured after the grid is attached to the DOM (detached clientWidth =
+  0 → NaN style) — grid is appended to the sheet body BEFORE cards are
+  built. Harness phases 6–7 rewritten for the grid (34 cards, data-src,
+  scale >0 and ≤ stage, add-via-card) — ALL PASS run=7; shot `v3-sheet`.
+  SAME-DAY REFINEMENT 4 (tasks-S pin redesign + auto-edit): (1) TASKS S was
+  BROKEN — its embed CSS still assumed the retired tall 360×640 S shape, but
+  the board's S class is now the wide-short 468×160 pin bar (same as the
+  timer S), so everything overflowed/overlapped in 160px. New S block in
+  index.html: title + single-line quick-add only (color swatches, estimate
+  input, list, done-wrap and toolbar hidden — they live in M/L). M/L
+  unchanged and verified at real sizes. (2) Adding a widget from the picker
+  now AUTO-ENTERS edit mode (add() → setEditing(true)) so the new tile can
+  be dragged immediately — Andy's ask. Harness gained the assertion; phase 8
+  toggle made conditional; ALL PASS run=8. Gotcha: headless Chrome caches
+  pages hard per profile — add a cache-buster query param when re-shooting
+  an edited page. REFINEMENT 4b: the S pin got a GLANCE LINE
+  (`#tm_pin_status`, base CSS `display:none`, shown only in the S embed) —
+  "N open tasks · first task title" (or "No tasks yet" / "all N done ✔"),
+  rendered by `renderPinStatus(queued, done)` from `render()`. Andy's
+  board had TWO tasks-S tiles and the pin hid the list entirely; the full
+  list still lives in M/L — S is a quick-add + glance bar by design.
+  Verified: seeded-store pin shot + M regression (pin line hidden, full
+  list intact). REFINEMENT 4c (Andy: "can I see my task on the S one?" —
+  yes): the pin now renders up to 2 REAL clickable task rows
+  (`#tm_pin_tasks` + `.tm-pin-task/.tm-pin-check/.tm-pin-title`, shown
+  only in the S embed) — round checkbox calls the same `toggleDone(id)`
+  as the full list, so checking on the pin updates the board instantly;
+  overflow shows "N open tasks · +X more" in the status line. Fits 160px
+  exactly (verified with 3 open + 1 done: title+form+status+2 rows, no
+  clip). Done tasks stay out of the pin (they're in the M/L done section).
+  REFINEMENT 4d (remove-badge fix): the "−" was a TEXT GLYPH in Baloo
+  Tammudu — its vertical metrics pinned the bar to the TOP of the circle
+  (the misalignment) and the armed pill inherited the glyph box (the black
+  blob). Now an inline SVG dash (site icon convention), `padding: 0`, and
+  the armed pill keeps `height: 24px` with `0 10px` padding — both states
+  verified pixel-clean via forced-state screenshots. House gotcha: the
+  board store requires `{v, seq}` in the seed or items are dropped; and
+  virtual-time screenshots fast-forward the 2.6s disarm — force
+  `.rm-armed` + textContent directly to shoot the armed state. SURGICAL
+  PERF PASS (Andy's "slow and janky" — diagnosed with receipts, not vibes):
+  every widget iframe was dragging a whole website. Fixes: (1) EMBED
+  SLIM-GATE — index.html wraps popper/bootstrap-js/moment/platform.js in one
+  conditional document.write block, jquery-confirm+addthis in another, all
+  skipped when `?embed=1` (moment had ZERO call sites anywhere — dead
+  script; bootstrap JS only serves the full-page modal; addthis is a
+  tracker). 52-17/20-20-20/flowtime/ambience got the same gate for
+  platform.js. CRITICAL: the written `<\/script>` MUST be backslash-escaped
+  or the HTML parser kills the inline block (sed ate the backslash once —
+  verify with a runtime probe, not just node --check). Verified by probe:
+  EMBED → moment/bootstrap/addthis/jconfirm all undefined, jQuery present;
+  FULL → all load. (2) BOARD LAZY-MOUNT — tiles start as data-src and mount
+  when within 600px of the fold (IntersectionObserver); visible tiles mount
+  synchronously so add/cycle UX stays instant (harness caught the async
+  regression — fixed by the sync path). Harness ALL PASS run=11. Env note:
+  hung headless Chrome processes hold the user-data-dir lock and stall the
+  NEXT run for minutes — tasklist for chrome.exe before blaming the page.
+
+- **2026-11-25 (Kimi Work — medium):** STATS WIDGETS on `stats/index.html`
+  (Andy's dashboard model, one chart per widget — NO chart switcher, no
+  scroll: want another chart, drop another widget). Three shapes:
+  PIN 3x1 half-row (276x80) = ONE metric×period chip (Focus/Breaks/Tasks/
+  Sessions × Today/Week/Month/All time — the page's own pin matrix, Custom
+  excluded), duck icon + label + big number, blank→picker bind; M 6x4
+  (564x640) = ONE chart per widget — `pin=bars|donut|rhythm|heatmap[:seg]`
+  — with live period pills (Today/Week/Month/All) on the seg-driven charts;
+  L 9x4 (828x640) = Records & streaks, all-time by definition, "Open full
+  stats →" footer (`tt-open-tool`). KEY IMPLEMENTATION: M/L MOVE the page's
+  own panels (`#bars`/`#donutWrap`/`#rhythm-grid`/`#activityPanel`/
+  records `.panel`) into `.wb-root` — the engine's `render()` keeps painting
+  them (zero duplicated chart logic); the pin chip computes straight from
+  `ttStats.report()` and `render` is WRAPPED so the chip repaints on storage
+  events (live). Binding grammar is shared: `metric:seg` for pins,
+  `chart:seg` for charts (disjoint key spaces) — one `__wbParsePin`.
+  Chrome-hide must list `#explainer`/`#other-rhythm`/`#tools`/`.site-footer`
+  (forgotten at first — they made the iframe document 3000px+ tall).
+  GOTCHAS fixed during visual pass: pin label+number were inline spans on
+  one row (display:block); heatmap `.hm-flex` must NOT flex-grow (ylabels
+  are `1fr` rows — they smeared across the frame; fixed 12px rows +
+  `margin:auto 0` centers the band); donut legend rows wrap (nowrap +
+  smaller donut 215px). Empty states: charts show the page's own
+  empty-notes (centered via `.empty-note { margin:auto }`). Verified
+  headless (`_work/test-stats-embed.html` ALL PASS 28/28: exact fits, 14
+  bars, 24 hour bars, 196 heatmap cells, blank pick→bind round-trip
+  "sessions → 33", pin live-update 22m→1h22m on new data, normal page
+  regression) + headless-Chrome screenshots with a persistent profile
+  (`--headless=new --user-data-dir`, seed via the harness page first).
+  Preview: stats demo seed (30 days, ONLY if the store is completely empty —
+  sessions have no ids so the key-absent rule becomes an empty-store rule,
+  written through `ttStats.recordSession` so caps apply) + 8-window Stats row
+  + listener branches `statPin`/`stats`. Files: `stats/index.html`,
+  `_work/embed-preview.html`, `_work/test-stats-embed.html`, `_work/shots/`.
+  SAME-DAY REVISION 1: records widget cut from 9×4 (828×640) to WIDE-SHORT 9×2
+  (828×320) per Andy — dead bands gone, all 4 rows + footer exact fit.
+  SAME-DAY REVISION 2: chart Ms split by height — bars / per technique /
+  activity now live at 6×2 (564×320, height-adaptive via a
+  `@media (max-height:400px)` block inside the embed CSS — one URL pattern
+  serves both heights); RHYTHM KEEPS the tall 6×4 face per Andy (splitting it
+  into dow/hour widgets was proposed, he said leave it). Harness re-run
+  ALL PASS 28/28 at the new sizes. SAME-DAY REVISION 3: blank pickers
+  overflowed their flex row (`.wb-sel` had `width:100%` — two of them
+  wanted 200% of the row; the M blank hid it at 564 but the 276 pin clipped
+  the period select) → `.wb-blank-row .wb-sel { flex:1 1 0; width:auto }`;
+  pin blank also got compacted (9px label, no note — 80px frame). Headless
+  screenshots of sub-500px windows lie (Chrome clamps min window width —
+  the "clipped" render was a capture artifact; the in-browser measurement
+  is authoritative: 2×112px selects, no overflow).
+  SAME-DAY REVISION 4: pin chip polish per Andy — label+num block
+  `text-align:center` in the space between duck icon and gear, num
+  `white-space:nowrap` + `overflow:visible` (no value can clip/wrap, 20px),
+  gear padding 4→8px right / 6px top (was crowding the corner). Harness
+  re-run ALL PASS 28/28; live measurement: gear right=268 (=276−8), num
+  box 178px no overflow. GOTCHA: Andy still saw the OLD render afterwards —
+  the preview iframes' `?v=N` cache-buster pins the whole document (inline
+  CSS lives in the HTML), so any stats/index.html edit MUST bump v= on all
+  stats iframes in `_work/embed-preview.html` (now v=5). AND the actual
+  "cut" he meant: the UPPERCASE pin label's capitals were clipped on top —
+  `.wb-pin-txt` set `line-height:1.15` (→ an 11.5px box for the 10px
+  label) and `.wb-pin-lbl` keeps `overflow:hidden` for the ellipsis, so the
+  font's ascenders overhung the line box and got sliced at 140% zoom. Fix:
+  label gets its own `line-height:1.5` + `padding-top:2px` (ellipsis
+  retained). Verified: harness re-run ALL PASS 28/28 + 3× headless zoom
+  shows full letterforms.
+  Next: Andy reviews the Stats row at the preview page, then batch 3 (board
+  canvas + universal tabbed settings, quote first).
+
+- **2026-11-24 (Kimi Work, pt 12 — streaks widgets):** BUILT streaks workbench
+  widgets on `streaks/index.html` (Andy's model: L = calendar, S = pinned one,
+  no M): PIN 3x1 half-row (276x80 — widened from 184 after review: name truncation + tofu flame) = one streak + tap-to-check-in; CAL 9x4
+  (828x640) = streak list + month calendar (reuses the page's own #chips +
+  #calWrap moved into panes; renderAll wrapped to re-sync per-row marks).
+  Same house pattern as days-until (flag+CSS in head, builder inside engine
+  IIFE, blank->pick->bind via `tt-block-config` block `streakspin`, "+"
+  via `tt-open-tool`). Gotcha fixed: `.stage` wrapper had to join the
+  chrome-hide list. Verified live (`_work/test-streaks-embed.html`): exact
+  fits, check-in toggles, pick->bind round-trip, today-btn undo/redo, normal
+  page clean. Preview page: streaks demo seed (additive) + row of 3 windows +
+  listener branches. Also today: days-until pin layouts reworked per Andy
+  (compact = minimal site card, wide = big site card icon-right), pin compact
+  moved to the new 80px HALF-ROW grid unit, 10px padding after the pin accent
+  line, preview window labels shortened (title bar was stretching narrow
+  windows → white gap), preview page iframes all `loading="lazy"` (54 full
+  pages were loading at once = the heaviness Andy felt), tasks L widget
+  top-aligned + list grows to fill (was vertically centered with dead bands).
+  AGENTS.md grid spec amended: half-rows (80px) allowed for single-line
+  minimal widgets; 160px widgets = 2 half-rows, sizes unchanged.
+  Files: `streaks/index.html`, `index.html` (tasks L), `days-until/index.html`,
+  `_work/embed-preview.html`, `_work/test-streaks-embed.html`,
+  `_work/build_streaks_widgets.py`, `_work/add_streaks_preview.py`,
+  `_work/log_streaks_widgets.py` (this script). Next: Andy reviews streaks
+  widgets at the preview page, then stats pins or batch 3 (board canvas).
 
 - **2026-11-23 (Kimi Work, pt 6 — light, ON MASTER):** STATS-CARD ART
   REBUILT (Andy's dark-mode report: cream halo box around the mascot on the
@@ -234,46 +1025,191 @@ what changed (file names), what's next.
   correct on both. PORT NEEDED: development still has the old PNG — copy
   over on the next development session.
 
-- **2026-11-23 (Kimi Work, pt 5 — medium, ON MASTER):** LIVE STATS hotfix
-  for the live site. The pin chip and the stats page now count a RUNNING
-  timer in real time instead of only at pause (Andy: "stats feels janky, ran
-  2 minutes and the pin doesn't move"). New live-segment mechanism in shared
-  `assets/js/ttstats.js`: a running timer publishes {timer,kind,startedAt,
-  nonce} to a NEW key `tt_stats_live_v1` (zero existing keys touched),
-  heartbeats every 3 s, entries stale >10 s are ignored, ghosts >30 s pruned
-  — a crashed tab can't pollute the numbers. `report()` + `dailySeries()`
-  add the live elapsed DURATION ONLY; session/task counts still land at
-  finalization — pausing never double-counts (verified: focus total identical
-  across stop, Sessions +1 exactly). `ttstatpins.js`: adaptive re-render
-  (1 s while any timer runs, 30 s idle) + instant refresh on a
-  `ttstats-live-change` CustomEvent; stats page re-renders on live heartbeats
-  throttled to 1/5 s. EN `index.html` wiring publishes liveStart/liveStop on
-  start/pause/pagehide. Cache-buster `?v=1.0` → `?v=1.1` on BOTH shared scripts
-  across ALL 30 pages including them (stale cache silently lacks the live
-  API — caught live when the stats page loaded the old file). Verified live:
-  pin moved 5m → 7m WHILE running, no pause; post-stop total unchanged (final
-  session replaced the partial seamlessly); unit suite 68/68 (7 new live
-  assertions); 15+7 inline scripts node --check OK. Backups
-  `_backups/2026-11-23-live-stats/`. MERGE WATCH-POINT: this v=1.1 bump + live
-  wiring exists only on MASTER's copies; `development` still carries
-  v=1.0 refs — when the workbench branch merges to master, ttstats/ttstatpins
-  refs must end at v=1.1+ or the old cached recorder ships (live wiring would
-  throw on play). Kimi reconciles at merge time — Andy must NOT merge
-  development → master without that pass. NOTE: pt 2–4 of 2026-11-23
-  (workbench: ambience tiles/mixer/deck, task clock) live on DEVELOPMENT
-  only — intentionally unpublished; this entry is master's newest.
-  LESSON: `index.html` has MIXED line endings (stats-wiring block CRLF, rest
-  LF) — Edit can't match multi-line blocks there; use byte-exact python
-  (`_work/wire_live_stats.py`). English-first: live wiring on 52-17/20-20-20/
-  flowtime/custom-timer + translations ports AFTER Andy reviews the EN fix
-  on the live site. Review note: <10 s runs still drop at pause (junk guard)
-  but show live while running.
 
+- **2026-11-24 (Kimi Work, pt 11 — medium):** WORKBENCH — DAYS-UNTIL WIDGETS on EN `days-until/index.html` — the first TOOL blocks and the debut of Andy's blank→pick→bind model: the picker offers ONE generic "Countdown pin", the user drops it, the blank card asks WHICH countdown to track, the board saves the binding. Three shapes: pin compact 2×1 (180×160), pin wide 3×1 (276×160), strip 5×1 (468×160, all countdowns nearest-first). Battle scars: the engine is IIFE-scoped so the builder must live inside the engine IIFE after runTicker() (head scripts see nothing); widget cards ride the engine's own tickables (free 1s painting, zero new timers); `.stage ~ *` killed the body-appended widget root (:not(.wb-root) fix); `#yt-promo` (BEFORE .stage on this page) grew a phantom 354px overflow until explicitly hidden; the `tt_lang` redirect fires inside embed iframes — guarded on all 9 EN pages (index, 52-17, 20-20-20, flowtime, custom-timer, days-until, streaks, stats, ambience) with a one-line embed check before the redirect. Also extended the preview page: demo countdowns seeded in <head> (key-absent rule), Days Until row (4 windows), stand-in board listener now answers tt-block-config (re-points the asking iframe) and tt-open-tool (opens the tool page) alongside the existing tt-open-settings. A completion-push task (manual, disabled) was created and FIRED at the end of this batch — its notification pings Andy's devices; runs of a disabled task are allowed. Verified live end-to-end incl. the preview-page pick→ack→re-point→render chain. Next: streaks pin blocks (same blank→pick→bind pattern), then batch 3 (board canvas + universal settings, quote first).
+
+- **2026-11-24 (Kimi Work, pt 10 — medium):** WORKBENCH — CUSTOM-TIMER WIDGETS S/M/L on EN `custom-timer/index.html` (`?embed=1&size=s|m|l`), port 4/4 — REVERSES the 2026-11-23 rejection (Andy's call: "let's see how you build it"). The widget runs the CURRENT saved profile (`byo_current`; `&profile=<id>` pins another). Build/edit deliberately stays on the standalone page — the builder auto-opens on first visit when `byo_timers` is empty, so the embed chrome rule (`.stage ~ *`) must keep it dead in widgets (verified builderOpen=false at all sizes, zero-profile and seeded). Layouts: S = grid 76px mascot video | phase label + 40px digits + 8px progress bar spanning to the controls' edge | 40px horizontal round controls right; extend + ambience dropped at S. M/L = flex column space-evenly (flowtime pattern): M mascot 160/digits 96/controls 54, L mascot 220/digits 134/controls 64; extend-wrap (`.on` while running, engine-driven) + ambience pill kept. Engine untouched — head flag script + scoped CSS only. Verified live (`_work/test-custom-embed.html` with a seeded `byo_timers` profile): 160/640/640 exact-fit, "Deep Work / Phase 1 of 2 / 25:00" renders, play ticks 25:00→24:58, skip advances to phase 2, extend appears at M/L while running, standalone page regression clean (0 embed classes, header/promo/tasks/`editTimerBtn` intact). Same-day FLOWTIME POLISH (unlogged until now): S bars full-span aligned to the BREAK button edge (20px stage side padding) + break bank as plain text (pill container removed); M content spread space-evenly; M/S BREAK pill `width:auto` fix (the page's `.cbtn{width}` rule was overriding the pill). Preview page gained the Custom Timer row; all preview iframe v= params bumped 6→7 (plain F5 suffices — the Ctrl+F5 ritual is retired). SAME-DAY ADDENDUM — "＋" BUILD BUTTON (Andy's go): in embed mode with ZERO saved profiles the widget's 3 controls hide and ONE round "＋" button remains; click asks the host page via postMessage `{tt:'tt-open-settings', technique:'custom'}` to open settings — batch 3's board answers `tt-settings-ack` and opens the universal settings on the Custom tab; no ack within 600 ms (or a top-level embed URL) falls back to `window.open(location.pathname)` = the standalone page in a new tab. GA4 `tool_open` (tool 'custom_timer_builder', source 'workbench_widget'). `_work/embed-preview.html` carries the stand-in listener (acks + opens the standalone page). Verified live: empty state at S/M/L shows a single 40/54/64 "＋" (hint now 'press ＋ to build one', exact-fit kept), the ack path opened the standalone tab, the top-level fallback opened it instantly, profile-present + standalone-page regressions clean. Custom-timer preview iframes bumped to v=8. Next: batch 3 quote — board canvas + universal tabbed settings incl. the Custom tab (medium-heavy, await Andy's go).
+- **2026-11-23 (Kimi Work, pt 9 — medium):** WORKBENCH — FLOWTIME
+  WIDGETS S/M/L on EN `flowtime/index.html` (`?embed=1&size=s|m|l`),
+  port 3/4. Andy's call on the crowded UI: S/M = essentials only
+  (work bar + break-earned bar + break bank + digits + controls, duck
+  hidden), L = full stage with the duck video. S = grid: digits +
+  horizontal controls on row 2, both 8px meter bars (9px micro-labels)
+  spanning below, bank chip under them. M = duckless vertical column
+  with phase hint + ambience. L = duck 280px + both bars + bank +
+  134px digits + controls + ambience (phase hint dropped), zeroed
+  margins to land 640 exactly. Battle scars in the spec bullet: :has
+  selectors for the twin energy-wraps, explicit grid-areas everywhere
+  (auto-placement spills into 1fr rows), mascot min-height release,
+  S digits 40px over 44 for the Baloo ghost overflow. All 3 sizes
+  verified exact-fit + play flow live; normal page untouched. Preview
+  page gained a Flowtime row. Next: batch 3 (board canvas + universal
+  tabbed settings, medium-heavy — quote model + estimate before
+  building).
+- **2026-11-23 (Kimi Work, pt 8 — medium):** WORKBENCH — 20-20-20
+  WIDGETS S/M/L on EN `20-20-20-rule/index.html` (`?embed=1&size=s|m|l`),
+  port 2/4 of the widget pattern. Same flag script + scoped CSS, engine
+  untouched. S = mascot | digits + energy micro-bar | horizontal controls
+  (52-17 S round-2 layout); M/L = vertical workspace with tomato energy
+  bar + ambience pill; digits M 96px / L 134px. Break = the page's own
+  #windowOverlay: S gets a compact bottom-left tag (title + mini ring +
+  snooze/skip), M/L keep the full window card sized by height (307x581 /
+  ~358x~610, rings 72/80px). Gotcha: `.stage ~ *` chrome-hiding also kills
+  the overlay — restore with `display:flex !important` (base
+  visibility:hidden keeps it inert when closed). Verified live
+  (`_work/test-202020-embed.html`): all 3 sizes exact-fit, break opens /
+  skip-break closes at S + M, normal page regression clean (0 embed
+  classes, defaults intact). Preview page gained a 20/20/20 row. Spec
+  bullet in the Workbench section. Next: flowtime widget port (3/4, same
+  pattern), then batch 3 (board canvas + universal settings).
+- **2026-11-23 (Kimi Work, pt 7 — medium):** WORKBENCH — 52-17 TIMER
+  WIDGETS S/M/L on EN `52-17/index.html` (`?embed=1&size=s|m|l`), the first
+  port of the pomodoro widget pattern to another timer. Head flag script +
+  scoped embed CSS only — engine untouched (chrome hidden via header/pin-row/
+  bsa/`.stage ~ *` rules; `#vignette` fixed-overlay hidden). Energy bar + sprint
+  cycle strip kept on M/L per Andy. POLISH PASS (light, Andy feedback:
+  "huge timer / add the bar + sprint to S / align timer & controls"):
+  S rebuilt as CSS grid WITH the energy micro-bar + cycle strip (label/
+  sess-history hidden). ROUND 2 (Andy S-layout pass): timer ON TOP,
+  all bars BELOW it (5-row 1fr/auto grid, stage height pinned 160px,
+  4px row-gaps). Controls sit in the DIGITS row (right, 40px buttons
+  horizontal); cycle strip + stats SPAN cols 2-4 under the buttons
+  (justify-self:start, track fixed 240px) so "0 sprints / 0m focused"
+  fits ONE line at 10px — inside col 2 alone it wraps. Padding: M
+  digits margin-top 12px, L 20px ("padding above the timer").
+  M digits 128→96px, L 152→134px;
+  `animation:none` on the widget break panel (mid-frame freeze in
+  throttled iframes skewed probes); S toast top-anchored; implicit-grid-row
+  gotcha fixed via `:has(> .ambience-master-pill)` hide. S break panel
+  restyled as compact absolute tag; ambience pill M/L only. Verified live
+  (`_work/test-5217-embed.html`): all 3 sizes exact-fit (160/640/640, no
+  overflow after hiding `.tm-active-line` + overflow guard), break flow
+  works in-widget, normal page unchanged. Preview page gained a 52/17 row.
+  Spec bullet in the Workbench section. Next: 20-20-20-rule and flowtime
+  widget ports (same pattern), then custom-timer assessment.
+
+
+- **2026-11-23 (Kimi Work, pt 5 — medium):** LIVE-STATS HOTFIX PORTED to
+  development (Andy's branch convention: development = sandbox, master =
+  live service; the hotfix was built, verified and COMMITTED ON MASTER
+  first — see master's log for the full entry). Port = byte-identical
+  `assets/js/ttstats.js` + `ttstatpins.js` (verified via `git diff master`
+  = empty), same `index.html` wiring + `?v=1.1` bump on all 30 pages
+  (development's copies were still v=1.0). Keeps development a superset of
+  master so the future development → master merge is conflict-free in
+  these files — the earlier "merge watch-point" note is RESOLVED by this
+  port. Verified on development: shared js identical to master, 68/68 unit
+  tests, 18+7 inline scripts node --check OK, live browser smoke on
+  `index.html` (live segment written on start / cleared on stop, no
+  double-count) + embed mode intact (`tt-embed tt-embed-s`).
+
+
+- **2026-11-23 (Kimi Work, pt 4 — medium):** WORKBENCH BATCH C SHIPPED —
+  STUDIO DECK widgets S/M/L on EN `ambience/index.html`
+  (`?embed=1&app=deck&size=s|m|l`): preset pills + mascot video + play/reset +
+  auto-off + master volume in the pomodoro widget format. Real elements
+  MOVED into per-size containers (listeners/theme/GA4 untouched). S drops
+  auto-off and uses 2×2 pills; deck follows saved light/dark theme incl.
+  night-graded video. GA4 `ambience_opened` source 'workbench_deck'. Preview
+  page has the three deck windows; live tests `_work/test-deck.html` +
+  `test-deck-regression.html` (tile/mixer/studio regressions clean).
+  Ambience workbench set now COMPLETE: 28 tiles + Preset Mixer + Deck S/M/L.
+  Same-day polish from Andy's review: S art zoomed 1.16 + upshifted 4% (the
+  mp4 frame is bottom-heavy), M video capped 430×290, L video capped
+  540×360 + bottom rearranged to the studio layout (controls centered row,
+  auto-off left / volume right full-width bar).
+  Next: port the embed pattern to the other timers (52-17, 20-20-20,
+  flowtime, custom-timer), then the workbench canvas itself.
+
+
+- **2026-11-23 (Kimi Work, pt 3 — medium):** WORKBENCH BATCH B SHIPPED —
+  PRESET MIXER block on EN `ambience/index.html` (`?embed=1&app=mixer`,
+  6×4 = 564×640). The studio's "Customize Presets" modal reused as the
+  block (slot pills, name input, 28 lazy-preview sliders, save/reset) — zero
+  editor-logic duplication; close paths guarded, no auto-preview without a
+  gesture, zero preload, GA4 `ambience_preset_saved` (source
+  'workbench_mixer'|'studio', preset name). Preview page
+  `_work/embed-preview.html` gained the mixer window; live verification in
+  `_work/test-mixer.html` (card geometry, save/reset round-trip on
+  `tt_ambience_presets_v1`, Esc/overlay close-proof, tile + studio
+  regressions). Next: port the embed pattern to the other timers (52-17,
+  20-20-20, flowtime, custom-timer), then the workbench canvas itself.
+
+- **2026-11-23 (Kimi Work, pt 2 — medium):** WORKBENCH — AMBIENCE
+  TILES SHIPPED + TASK CLOCK built. (a) One-soundscape tile embed on EN
+  `ambience/index.html`: `?embed=1&app=tile&sound=<id>` at 3×1 (276×160),
+  bespoke card UI (icon + name + slider + play), studio Space handler yields in
+  tile mode, upfront preload buffers ONLY the tile's own .ogg, case-insensitive
+  sound ids, forced default vol 80 (files are quiet — ~−46 dB at the studio's
+  50%), fires `ambience_opened` source 'workbench_tile'. Preview page
+  `_work/embed-preview.html` shows all 28 tiles (via `_work/fill_ambience_tiles.py`).
+  (b) TASK CLOCK on EN `index.html`: with multiple timer widgets running, only
+  the earliest-started pomodoro drains the active task's estimate — claims in
+  `tt_task_clock_v1`, freshness-based handover, pagehide cleanup; plus a storage
+  listener so tasks widgets live-reload on another widget's save (skips while a
+  field is focused). Verified live (single drain + handover,
+  `_work/test-taskclock.html`). No translations touched (EN-first). Next:
+  Batch B Preset Mixer block (6×4), then port the pattern to the other timers.
+
+The running record of progress — this is how a fresh session on ANY machine
+knows what happened without asking the human. Entries must be short: date,
+what changed (file names), what's next.
+
+- **2026-11-18/19 (Kimi Work):** TASKS MEDIUM widget + monetization strategy
+  session. (a) Tasks M = 6×4 (564×640) built on EN `index.html` — full-feature
+  column sharing the S rule set (grouped S+M CSS selectors; builder script
+  guard extended to `tt-embed-s` OR `tt-embed-m`). Live-verified: 640/640 no
+  overflow, order title→form→cards→done→toolbar, 20px edges, all features
+  present. `_work/embed-preview.html` now shows Tasks L/M/S side by side.
+  Spec updated in the Workbench section. (b) STRATEGY (no code, Andy's data):
+  ads ≈ $700/mo (BSA Optimize MA $397 @ $0.48 + AdSense $307 @ $0.31,
+  ~1.8M impressions, GA4 31K users/75K views, US-led 42% Tier-1). Effective
+  page RPM ≈ $9.30 (30s refresh multiplies impressions — the model works).
+  DECISIONS LOCKED: free-forever — NO freemium/paywall, loyalty-first (Andy);
+  stay on Optimize MA (managed Prebid+AdX stack in own GAM, no lock-in,
+  Net 25) — Mediavine/Journey declined for now (same stack, exclusive,
+  Net 65), Ezoic closed to small sites (250K MAU gate); apps when built =
+  free + ad-supported, no paywall. PARKED ad-hygiene track for when Andy
+  wants it: fold separate AdSense into the one GAM auction, add Optimize
+  sticky/interscroller formats, geo-split RPM report, chase AdSense -28% MoM
+  dip. Path to $3k/mo = traffic (tools/translations) × frequency (workbench)
+  × hygiene. Next: workbench board build (12-col × 160px grid, block picker,
+  drag/snap, `tt_workbench_layout_v1`) — Andy resumes in ~2 days; preview
+  server stopped (restart via `python -m http.server 8791` when resuming).
+
+- **2026-11-16 (Kimi Work, pt 3):** WORKBENCH BATCH 1 DONE — embed mode +
+  size classes on the main pomodoro only (medium model, Andy's go, token-
+  lean execution). `index.html` got: (a) a head script flagging
+  `<html>` with `tt-embed` + `tt-embed-s|m|l` from `?embed=1&size=s|m|l`;
+  (b) an embed CSS block — ALL sizes hide header/yt-promo/side-ads and
+  everything after `#tt-widget-core` (sibling `~ *` rule: tasks, videos,
+  SEO, modals, footer); MEDIUM additionally hides `.mode-tabs` + `.pin-host`;
+  SMALL keeps only digits + play (hides pills, pins, `#tt-mascot-wrap`,
+  reset/skip, `#nextTime`, ambience pill, active-task line); (c) ids
+  `tt-widget-core` (timer container) + `tt-mascot-wrap`. Timer engine
+  untouched — size classes only show/hide. GA4/tt-events unaffected; pages
+  without the param render exactly as before. Pattern verified: node --check
+  OK. **REDESIGN (same session, after Andy rejected zoom-squeeze):** widget
+  UIs are bespoke per size with REAL element sizes — no scaling tricks.
+  SMALL = horizontal Spotify-style bar (560×160, 2×1 grid): 4-across mode
+  tabs + mascot 56px + digits 220% + play button 38px, ambience pill and
+  pins hidden. MEDIUM = vertical workspace (560×640, 2×4 grid): 2×2 mode
+  tabs, mascot 150px, digits 350%, buttons 48px, slider 120px. Pins are
+  NEVER inside timer widgets (separate unlimited 1×1 pin widgets on the
+  board). LARGE size class CUT — it always hogs a full row. Board grid
+  locked: 4 columns × 160px row units, 1140px centered content (same as
+  site container, side ads ≥1400px). All written into the "Workbench" spec
+  section. Next (after refill): roll pattern to 52-17 / 20-20-20 / flowtime /
+  custom-timer / ambience, then the grid board. Andy reviews via
+  `_work/embed-preview.html`.
 - **2026-11-16 (Kimi Work, pt 2):** GA4 events PORTED to all 36 translated
   pages (id/es/pt/vi × 9 pages, light model, Andy's go). Also added Golden
   Rule #9: GA4 analytics mandatory on every new page (include tags +
   TTEvent wiring + registered params only; register new params in GA4 before
-  launch). Andy pushed development → master same day. Each page got the
+  launch). Andy pushed development → master same day. WORKBENCH DESIGNED
+  (not built): see the "Workbench" section — iframe embed mode + snap-to-
+  grid 3 size classes, decisions locked with Andy. Tools updates come first.
+  Each page got the
   `TT_TECHNIQUE` + `/assets/js/tt-events.js` includes (placed right after the
   gtag config `</script>`, same as EN) plus the exact EN event blocks:
   timer_start/complete/skip wraps on the 5 timer pages, task_added +

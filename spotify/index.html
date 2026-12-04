@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- INTERNAL WIDGET HOST (2026-12-04, Andy: widget-only, no standalone page):
+     this file exists purely to serve the Workbench embed — a direct visit
+     bounces to the Workbench, and crawlers are told to stay out. -->
+<meta name="robots" content="noindex,nofollow">
+<script>if (!/[?&]embed=1/.test(location.search)) location.replace('/workbench/');</script>
+<title>Spotify Focus Player — Playlists & Tracks on Your Workbench | TomatoTimers</title>
+<link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+<meta name="description" content="Free Spotify widget for your TomatoTimers workbench: pin a playlist, album, track or podcast episode as a player block. Blank by default — paste any Spotify link to make it yours. No sign-up on our side.">
+<meta name="keywords" content="spotify widget, spotify playlist widget, focus music player, pomodoro spotify, workbench music block">
+<meta name="robots" content="index, follow">
+<meta name="author" content="TomatoTimers">
+<link rel="canonical" href="https://www.tomatotimers.com/spotify/">
+<link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/spotify/">
+<link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/spotify/">
+<meta property="og:title" content="Spotify Focus Player — Playlists & Tracks on Your Workbench | TomatoTimers">
+<meta property="og:description" content="Pin a Spotify playlist, album, track or podcast episode to your focus workbench. Blank by default — paste any Spotify link to make it yours.">
+<meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<meta property="og:url" content="https://www.tomatotimers.com/spotify/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spotify Focus Player — Playlists & Tracks on Your Workbench">
+<meta name="twitter:description" content="Free Spotify widget for your TomatoTimers workbench. Blank by default — paste any Spotify link to make it yours.">
+<meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Spotify Focus Player — Playlists & Tracks on Your Workbench | TomatoTimers",
+  "url": "https://www.tomatotimers.com/spotify/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free Spotify widget that lives on your TomatoTimers workbench. Every block starts blank — paste any Spotify link (playlist, album, track or podcast episode) and the widget keeps your choice, saved in this browser only. No sign-up on our side, no account with us."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomodoro Timer",
+      "item": "https://www.tomatotimers.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Spotify Focus Player",
+      "item": "https://www.tomatotimers.com/spotify/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a new Spotify block start with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing — every new Spotify block starts blank. There is no curated default: paste any Spotify link and the block becomes your player from then on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What links can I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any Spotify share link works: a playlist, an album, a single track, or a podcast episode or show. Use the Share → Copy Link menu in Spotify, paste it into the widget, and save. You can swap it anytime with the small pencil button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my choice saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this browser's local storage, as part of your workbench layout. Nothing is uploaded, there is no account with us, and removing the widget removes its saved link with it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need Spotify Premium?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — the player is Spotify's official free embed. Without a Spotify sign-in you may hear short previews instead of full tracks; sign in inside the player (a free account is enough) for full playback. What can be embedded is up to each content owner."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWPJH9V4X"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXWPJH9V4X', {
+        'page_path': window.location.pathname
+        });
+</script>
+    <script>window.TT_TECHNIQUE = 'spotify';</script>
+    <script src="/assets/js/tt-events.js?v=1.0"></script>
+<link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf2e9;
+    --panel: #FFFFFF;
+    --text: #58240E;
+    --muted: #8C5A3E;
+    --accent: #DE4B3A;
+    --border: #E2D0AF;
+    --input-bg: #FFFDF8;
+    --spotify: #1DB954;
+  }
+  body.theme-dark {
+    --bg: #14100c;
+    --panel: #1f1813;
+    --text: #E8D9B8;
+    --muted: #A98F6F;
+    --accent: #E0A458;
+    --border: #3a2d20;
+    --input-bg: #14100c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Baloo Tammudu", "Trebuchet MS", sans-serif;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- standalone page chrome (hidden in embed) ---------- */
+  #chrome { max-width: 900px; margin: 0 auto; padding: 28px 20px 40px; }
+  .crumb { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .crumb a { text-decoration: none; }
+  #chrome h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+  .page-player { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+  .page-player .page-frame-wrap { width: 100%; }
+  .page-player iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; }
+  .page-empty {
+    display: flex; flex-direction: column; gap: 10px; padding: 26px 18px;
+    border: 1px dashed var(--border); border-radius: 12px; text-align: center;
+    color: var(--muted); font-size: 16px;
+  }
+  .page-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .page-actions input {
+    flex: 1 1 260px; min-width: 0; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+  }
+  .page-actions button {
+    font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--border);
+    background: var(--panel); color: var(--accent); border-radius: 10px; padding: 9px 16px;
+  }
+  .page-actions button:hover { background: var(--bg); }
+  .page-actions .saved-note { color: var(--muted); font-size: 14px; }
+  .about { margin-top: 34px; }
+  .about h2 { font-size: 22px; margin: 26px 0 6px; }
+  .about p, .about li { color: var(--muted); font-size: 16px; line-height: 1.55; }
+  footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 14px; padding-bottom: 10px; }
+
+  /* ---------- embed widget face ---------- */
+  html.tt-embed, html.tt-embed body { height: 100%; overflow: hidden; }
+  html.tt-embed body { min-height: 0; }
+  html.tt-embed #chrome { display: none; }
+  .wb-root { display: none; }
+  html.tt-embed .wb-root {
+    display: flex; position: relative; width: 100%; height: 100%;
+    align-items: center; justify-content: center;
+    background: var(--panel); border-radius: 16px; overflow: hidden;
+  }
+  .wb-spot { position: relative; flex: 0 0 auto; border-radius: 12px; overflow: hidden; background: var(--bg); }
+  .wb-spot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .wb-edit {
+    position: absolute; top: 8px; right: 8px; z-index: 5;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--panel); color: var(--accent); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .wb-edit:hover { background: var(--bg); }
+  .wb-edit svg { width: 16px; height: 16px; }
+
+  /* link prompt panel (covers the widget; open by default on blank blocks) */
+  .wb-panel {
+    position: absolute; inset: 0; z-index: 10; display: none;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .wb-panel.open { display: flex; }
+  .wb-card { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 10px; }
+  .wb-card .wb-card-head { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; letter-spacing: .4px; text-transform: uppercase; }
+  .wb-card .wb-card-head svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--spotify); }
+  .wb-card label { font-size: 13px; color: var(--muted); }
+  .wb-card input {
+    width: 100%; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .wb-card input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .wb-row { display: flex; gap: 10px; }
+  .wb-row button {
+    flex: 1 1 0; font: inherit; font-size: 15px; cursor: pointer; border-radius: 10px; padding: 9px 12px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--accent);
+  }
+  .wb-row button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .wb-err { display: none; font-size: 13px; color: var(--accent); }
+  .wb-err.show { display: block; }
+  html.tt-embed body.wb-blank .wb-edit { display: none; }
+  html.tt-embed body.wb-blank .wb-row button:not(.primary) { display: none; }
+
+  /* S = 5×1 · 468×160 — Spotify compact bar (native 152px height, near-perfect fit) */
+  html.tt-embed-s .wb-spot { width: 448px; height: 152px; }
+  html.tt-embed-s .wb-card { gap: 6px; }
+  html.tt-embed-s .wb-card .wb-card-head,
+  html.tt-embed-s .wb-card label { display: none; }
+  html.tt-embed-s .wb-card input { padding: 7px 10px; font-size: 13px; }
+  html.tt-embed-s .wb-row button { padding: 6px 10px; font-size: 13px; }
+
+  /* L = 6×3 · 564×480 — Spotify playlist/album embed (native 352px height)
+     centered with calm --bg bands top and bottom (Andy's call: a bit of empty
+     pixel is fine, no squeezing the iframe) */
+  html.tt-embed-l .wb-spot { width: 556px; height: 352px; }
+</style>
+</head>
+<body>
+
+<div id="chrome">
+  <div class="crumb"><a href="/">TomatoTimers</a> · <a href="/workbench/">Workbench</a> · Spotify Focus Player</div>
+  <h1>Spotify Focus Player</h1>
+  <p class="lede">Pin a Spotify playlist, album, track or podcast episode to your focus workbench. Every block starts blank — paste your own link and it's yours.</p>
+
+  <div class="page-player" id="pagePlayer">
+    <div class="page-empty" id="pageEmpty">
+      <div>No music pinned yet.</div>
+      <div>Use <b>Share → Copy Link</b> in Spotify and paste it below to make this player yours.</div>
+    </div>
+    <div class="page-frame-wrap" id="pageFrameWrap" hidden>
+      <iframe id="pageFrame" title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </div>
+  <div class="page-actions">
+    <input id="pageUrl" type="text" inputmode="url" placeholder="Paste any Spotify link — playlist, album, track, episode…" aria-label="Spotify link">
+    <button id="pageSave" type="button">Save player</button>
+    <span class="saved-note" id="pageSaved" hidden>✓ Saved — reloads with your music</span>
+  </div>
+
+  <div class="about">
+    <h2>What does a new Spotify block start with?</h2>
+    <p>Nothing — every new Spotify block starts blank. There is no curated default: paste any Spotify link and the block becomes your player from then on.</p>
+    <h2>What links can I use?</h2>
+    <p>Any Spotify share link works: a playlist, an album, a single track, or a podcast episode or show. Use the Share → Copy Link menu in Spotify, paste it into the widget, and save. You can swap it anytime with the small pencil button.</p>
+    <h2>Where is my choice saved?</h2>
+    <p>In this browser's local storage, as part of your workbench layout. Nothing is uploaded, there is no account with us, and removing the widget removes its saved link with it.</p>
+    <h2>Do I need Spotify Premium?</h2>
+    <p>No — the player is Spotify's official free embed. Without a Spotify sign-in you may hear short previews instead of full tracks; sign in inside the player (a free account is enough) for full playback. What can be embedded is up to each content owner.</p>
+  </div>
+
+  <footer>
+    TomatoTimers · Free &amp; no sign-up — your music choice stays in this browser until you clear it.
+  </footer>
+</div>
+
+<div class="wb-root" id="wbRoot">
+  <div class="wb-spot" id="wbSpot"></div>
+  <button class="wb-edit" id="wbEdit" type="button" title="Change music" aria-label="Change music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  </button>
+  <div class="wb-panel" id="wbPanel" role="dialog" aria-label="Change music">
+    <div class="wb-card">
+      <div class="wb-card-head">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm4.8 15.2c-.2.33-.6.43-.93.23-2.55-1.55-5.75-1.9-9.53-1.04-.36.08-.72-.14-.8-.5-.08-.36.14-.72.5-.8 4.15-.95 7.7-.53 10.52 1.2.31.19.41.59.21.91zm1.35-3.02c-.26.41-.79.54-1.2.28-2.91-1.79-7.36-2.31-10.79-1.26-.46.14-.94-.12-1.08-.58-.14-.46.12-.94.58-1.08 3.98-1.21 8.94-.62 12.35 1.45.41.25.54.78.14 1.19zm.11-3.14C14.6 8.36 9.23 8.13 5.99 9.19c-.55.17-1.13-.14-1.3-.68-.17-.55.14-1.13.68-1.3 3.76-1.22 10.02-.99 13.97 1.53.5.3.66.94.36 1.44-.3.5-.94.66-1.44.36z"/></svg>
+        <span>Spotify</span>
+      </div>
+      <label for="wbUrl">Paste any Spotify link</label>
+      <input id="wbUrl" type="text" inputmode="url" placeholder="https://open.spotify.com/playlist/…">
+      <div class="wb-err" id="wbErr">That doesn't look like a Spotify link — try again.</div>
+      <div class="wb-row">
+        <button type="button" id="wbCancel">Cancel</button>
+        <button type="button" class="primary" id="wbSave">Save player</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var EMBED = /[?&]embed=1/.test(location.search);
+
+  /* theme: shared house key, light default */
+  var DARK = false;
+  try {
+    var th = localStorage.getItem('tt_theme_v1') || localStorage.getItem('site-theme') || localStorage.getItem('tt_theme');
+    if (th === 'dark') { document.body.classList.add('theme-dark'); DARK = true; }
+  } catch (e) {}
+
+  /* live theme sync: flip the chrome AND rebuild the player embed — the
+     theme is a URL param, so this also clears the "wrong-theme until reload"
+     limitation (player restarts; unavoidable, it's a fresh iframe) */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'tt_theme_v1') return;
+    DARK = (e.newValue === 'dark');
+    document.body.classList.toggle('theme-dark', DARK);
+    var f = document.querySelector('#wbSpot iframe') || document.getElementById('pageFrame');
+    if (f && current && !document.body.classList.contains('wb-blank')) f.src = embedSrc(current);
+  });
+
+  if (EMBED) {
+    var qs = new URLSearchParams(location.search);
+    var size = (qs.get('size') || 's').toLowerCase();
+    document.documentElement.classList.add('tt-embed', size === 'l' ? 'tt-embed-l' : 'tt-embed-s');
+  }
+
+  /* ---- spotify link resolution ----
+     Binding format: "type:id" (type = track|album|playlist|episode|show).
+     Andy's call (2026-11-30): BLANK default — a new block with no binding
+     shows the link prompt, no curated content. */
+  var TYPES = { track: 1, album: 1, playlist: 1, episode: 1, show: 1 };
+  var STANDALONE_KEY = 'tt_spotify_page_v1';
+
+  function parseBinding(str) {
+    if (!str) return null;
+    var m = String(str).match(/^([a-z]+):([0-9A-Za-z]{10,40})$/);
+    return (m && TYPES[m[1]]) ? { type: m[1], id: m[2] } : null;
+  }
+  function parseLink(str) {
+    if (!str) return null;
+    str = String(str).trim();
+    var m;
+    /* spotify URI: spotify:playlist:37i9d… */
+    if ((m = str.match(/^spotify:([a-z]+):([0-9A-Za-z]{10,40})$/)) && TYPES[m[1]]) {
+      return { type: m[1], id: m[2] };
+    }
+    /* https://open.spotify.com/(intl-xx/)?playlist/37i9d…?si=… */
+    if ((m = str.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?([a-z]+)\/([0-9A-Za-z]{10,40})/)) && TYPES[m[1]]) {
+      return { type: m[1], id: m[2] };
+    }
+    return null;
+  }
+  function embedSrc(v) {
+    return 'https://open.spotify.com/embed/' + v.type + '/' + v.id +
+      '?utm_source=generator' + (DARK ? '&theme=0' : '');
+  }
+
+  var current = null;
+  if (EMBED) {
+    current = parseBinding(new URLSearchParams(location.search).get('pl'));
+  } else {
+    try { current = parseBinding(localStorage.getItem(STANDALONE_KEY)); } catch (e) {}
+  }
+
+  if (window.TTEvent && !EMBED) {
+    try { TTEvent('tool_open', { tool: 'spotify', source: 'page' }); } catch (e) {}
+  }
+
+  if (!EMBED) {
+    /* ---------- standalone ---------- */
+    var pEmpty = document.getElementById('pageEmpty'),
+        pWrap = document.getElementById('pageFrameWrap'),
+        pFrame = document.getElementById('pageFrame');
+    function showCurrent(v) {
+      if (v) { pFrame.src = embedSrc(v); pWrap.hidden = false; pEmpty.style.display = 'none'; }
+      else { pWrap.hidden = true; pEmpty.style.display = 'flex'; }
+    }
+    showCurrent(current);
+    var inp = document.getElementById('pageUrl'),
+        btn = document.getElementById('pageSave'),
+        note = document.getElementById('pageSaved');
+    function savePage() {
+      var v = parseLink(inp.value);
+      if (!v) { inp.focus(); inp.style.outline = '2px solid var(--accent)'; setTimeout(function(){ inp.style.outline=''; }, 1600); return; }
+      try { localStorage.setItem(STANDALONE_KEY, v.type + ':' + v.id); } catch (e) {}
+      showCurrent(v);
+      inp.value = '';
+      note.hidden = false;
+      setTimeout(function () { note.hidden = true; }, 2600);
+      if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'spotify', source: 'page_change' }); } catch (e) {} }
+    }
+    btn.addEventListener('click', savePage);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') savePage(); });
+    return;
+  }
+
+  /* ---------- embed widget ---------- */
+  var panel = document.getElementById('wbPanel'),
+      urlIn = document.getElementById('wbUrl'),
+      err = document.getElementById('wbErr');
+
+  function openPanel() {
+    err.classList.remove('show');
+    urlIn.value = '';
+    panel.classList.add('open');
+    setTimeout(function () { urlIn.focus(); }, 60);
+  }
+
+  if (current) {
+    var frame = document.createElement('iframe');
+    frame.title = 'Spotify player';
+    frame.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+    frame.setAttribute('loading', 'lazy');
+    frame.src = embedSrc(current);
+    document.getElementById('wbSpot').appendChild(frame);
+    document.getElementById('wbEdit').addEventListener('click', openPanel);
+  } else {
+    /* blank default: the prompt IS the face */
+    document.body.classList.add('wb-blank');
+    openPanel();
+  }
+
+  document.getElementById('wbCancel').addEventListener('click', function () { panel.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !document.body.classList.contains('wb-blank')) panel.classList.remove('open');
+  });
+  function saveWb() {
+    var v = parseLink(urlIn.value);
+    if (!v) { err.classList.add('show'); urlIn.focus(); return; }
+    var value = v.type + ':' + v.id;
+    try { window.parent.postMessage({ tt: 'tt-block-config', block: 'spotify', key: 'pl', value: value }, '*'); } catch (e) {}
+    var q = new URLSearchParams(location.search); q.set('pl', value);
+    location.search = q.toString();
+    if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'spotify', source: 'workbench_widget' }); } catch (e) {} }
+  }
+  document.getElementById('wbSave').addEventListener('click', saveWb);
+  urlIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveWb(); });
+})();
+</script>
+</body>
+</html>

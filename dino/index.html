@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- INTERNAL WIDGET HOST (2026-12-04, Andy: widget-only, no standalone page):
+     this file exists purely to serve the Workbench embed — a direct visit
+     bounces to the Workbench, and crawlers are told to stay out. -->
+<meta name="robots" content="noindex,nofollow">
+<script>if (!/[?&]embed=1/.test(location.search)) location.replace('/workbench/');</script>
+<script>
+(function(){try{if (/[?&]embed=1/.test(location.search)) return; /* workbench embeds never redirect */var l=localStorage.getItem('tt_lang');if(!l||l==='en')return;var p=location.pathname;if(/^\/(id|es|pt|vi)(\/|$)/.test(p))return;location.replace('/'+l+(p==='/'?'/':p));}catch(e){}})();
+</script>
+<title>Dino Run — Free Chrome-Style Dinosaur Game in Your Browser | TomatoTimers</title>
+<link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+<meta name="description" content="Play the classic offline dinosaur runner online — jump cacti, duck birds, chase your high score. Free, no sign-up, no download. Works as a focus-break widget on your Workbench too.">
+<meta name="keywords" content="dino game, dinosaur game, chrome dino, offline dinosaur game, t-rex runner, browser game free, focus break game">
+<meta name="robots" content="index, follow">
+<meta name="author" content="TomatoTimers">
+<link rel="canonical" href="https://www.tomatotimers.com/dino/">
+<link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/dino/">
+<link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/dino/">
+<meta property="og:title" content="Dino Run — Free Chrome-Style Dinosaur Game in Your Browser | TomatoTimers">
+<meta property="og:description" content="Jump cacti, duck birds, chase your high score. Free, no sign-up, no download — and it lives on your Workbench as a widget.">
+<meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<meta property="og:url" content="https://www.tomatotimers.com/dino/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dino Run — Free Chrome-Style Dinosaur Game in Your Browser">
+<meta name="twitter:description" content="Jump cacti, duck birds, chase your high score. Free, no sign-up, no download.">
+<meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Dino Run — Free Browser Dinosaur Game | TomatoTimers",
+  "url": "https://www.tomatotimers.com/dino/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A free online dinosaur runner: jump over cacti, duck under birds and chase your high score. No sign-up, no download — your best run is saved in the browser and shared with the Dino Run workbench widget."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomodoro Timer",
+      "item": "https://www.tomatotimers.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Dino Run",
+      "item": "https://www.tomatotimers.com/dino/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I play Dino Run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Space, the up arrow, or tap the game to jump over cacti. Hold the down arrow to duck under birds. The longer you survive, the faster it runs — one hit ends the run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my high score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your best run is saved in this browser's local storage, on this device only — no account, no upload. It follows you between the full page and the workbench widget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put the dino game on my workbench board?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — open the Workbench, add a Dino Run widget in any of its three sizes, and it plays right on your board next to your timers. Your high score is shared everywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the Chrome dinosaur game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's our own take on the classic offline runner: same jump-and-duck fun, rebuilt with the TomatoTimers look so it matches your timers and boards in both light and dark themes."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWPJH9V4X"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXWPJH9V4X', {
+        'page_path': window.location.pathname
+        });
+</script>
+    <script>window.TT_TECHNIQUE = 'dino';</script>
+    <script src="/assets/js/tt-events.js?v=1.0"></script>
+<script>
+/* embed flag: ?embed=1&size=s|m|l → tt-embed + tt-embed-dino-(s|m|l) */
+(function () {
+    try {
+        var p = new URLSearchParams(location.search);
+        if (p.get('embed') !== '1') return;
+        var r = document.documentElement;
+        r.classList.add('tt-embed');
+        var size = p.get('size');
+        size = (size === 'm' || size === 'l') ? size : 's';
+        r.classList.add('tt-embed-dino-' + size);
+    } catch (e) {}
+})();
+</script>
+<link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf2e9;
+    --panel: #FFFFFF;
+    --text: #58240E;
+    --muted: #8C5A3E;
+    --accent: #DE4B3A;
+    --tomato: #DE4B3A;
+    --border: #E2D0AF;
+    --panel2: #FFFFFF;
+    --input: #FFFFFF;
+  }
+  html.theme-dark {
+    --bg: #14100c;
+    --panel: #1f1813;
+    --text: #E8D9B8;
+    --muted: #A98F6F;
+    --accent: #E0A458;
+    --tomato: #DE4B3A;
+    --border: #3a2d20;
+    --panel2: #2a2018;
+    --input: #17110c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  body { font-family: 'Baloo Tammudu', cursive; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── header: same centered layout as the other pages ── */
+  .header { max-width: 1140px; margin: 0 auto; padding: 16px 40px 8px;
+    display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: center; gap: 30px; }
+  .header-left { flex: 0 0 350px; max-width: none; box-sizing: border-box; display: flex; flex-direction: column;
+    align-items: flex-start; gap: 12px; padding-left: 10px; }
+  .header-logo { width: 240px; max-width: 240px; height: auto; display: block; margin-left: 20px; }
+  .header-nav { flex: 1 1 auto; max-width: none; box-sizing: border-box; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 324px)); justify-content: center; gap: 8px; padding-top: 22px; }
+  .button-row { display: contents; }
+  .button-row .button-style { min-width: 0; text-align: center; width: 100%; }
+  .button-style {
+    font-family: inherit; background-color: var(--panel2); color: var(--muted); text-transform: uppercase;
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px 4px; font-size: 14px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 0 2px 0 rgba(88, 36, 14, .15);
+  }
+  .button-style:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  html.theme-dark .button-style { box-shadow: none; }
+  @media (max-width: 991px) {
+    .header { padding-left: 15px; padding-right: 15px; }
+    .header-left { flex: 0 0 100%; max-width: 100%; padding-left: 0; align-items: center; }
+    .header-logo { margin-left: 0; width: 200px; }
+    .header-nav { flex: 0 0 100%; max-width: 100%; padding-top: 0; grid-template-columns: 1fr 1fr; }
+  }
+  .theme-select {
+    font-family: inherit; font-size: 13px; color: var(--text);
+    background-color: var(--input); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 26px 6px 8px; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238C5A3E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 9px center;
+  }
+  html.theme-dark .theme-select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23A98B6F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  }
+  .theme-select option { background: var(--input); color: var(--text); }
+
+  /* ── stage: game card ── */
+  .stage { max-width: 1140px; margin: 0 auto; padding: 10px 40px 40px; display: flex; flex-direction: column; align-items: center; }
+  .stage h1 { font-size: 34px; line-height: 1.2; margin: 6px 0 4px; text-align: center; }
+  .stage .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; text-align: center; }
+  .game-card {
+    width: 100%; max-width: 900px; height: 320px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(88, 36, 14, .08);
+    overflow: hidden; position: relative;
+  }
+  .game-card canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  .hint-row { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
+  .hint-row kbd {
+    font-family: inherit; background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1px 8px 0; font-size: 12px; color: var(--text);
+  }
+
+  /* ── about / FAQ (visible text must match JSON-LD exactly) ── */
+  .about { max-width: 760px; margin: 34px auto 0; padding: 0 20px; }
+  .about h2 { font-size: 22px; margin: 0 0 10px; }
+  .about p { font-size: 14.5px; line-height: 1.55; color: var(--text); margin: 0 0 12px; }
+  .faq-q { font-size: 15px; color: var(--text); margin: 18px 0 4px; }
+  .faq-a { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
+
+  /* ── footer ── */
+  .site-footer { text-align: center; padding: 28px 20px 34px; color: var(--muted); font-size: 14px; }
+  .site-footer a { color: var(--text); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .foot-links { display: flex; justify-content: center; align-items: center; gap: 12px; }
+  .site-footer .foot-brand { font-weight: 700; }
+  .site-footer .foot-ad { color: var(--accent); font-weight: 700; transition: opacity .2s ease; }
+  .site-footer .foot-note { margin-top: 8px; font-size: 12.5px; }
+
+  /* ── side ads (same as every page) ── */
+  .ads-lg-only { display: none; }
+  @media (min-width: 992px) { .ads-lg-only { display: block; } }
+  .bsa-left-sidebar-wrapper {
+    position: absolute; left: 10px; top: 80px; z-index: 1000;
+    overflow: hidden; border-radius: 12px; background-color: transparent;
+  }
+  .bsa-right-sidebar-wrapper {
+    position: absolute; right: 10px; top: 80px; z-index: 1000;
+    overflow: hidden; border-radius: 12px; background-color: transparent;
+  }
+
+  /* ═══ embed widget mode (?embed=1&size=s|m|l) ═══ */
+  html.tt-embed .header,
+  html.tt-embed .stage,
+  html.tt-embed .site-footer,
+  html.tt-embed [id^="bsa-zone"],
+  html.tt-embed .bsa-left-sidebar-wrapper,
+  html.tt-embed .bsa-right-sidebar-wrapper { display: none !important; }
+  html.tt-embed { overflow: hidden; }
+  html.tt-embed body { margin: 0; min-height: 0; background: transparent; }
+  html.tt-embed .wb-root { width: 100vw; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  html.tt-embed .wb-canvas-wrap { position: relative; flex: 0 0 auto; }
+  html.tt-embed canvas { display: block; touch-action: none; cursor: pointer; }
+  /* canvas MUST be CSS-sized — without this, setting the bitmap attributes
+     (width/height = css*dpr) becomes the canvas's layout size and blows out
+     of the wrap (S face drew a 600x300 world clipped to 468x160) */
+  html.tt-embed .wb-canvas-wrap canvas { width: 100%; height: 100%; }
+  html.tt-embed .wb-title {
+    flex: 0 0 auto; font-size: 15px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .08em; line-height: 1.2;
+  }
+  html.tt-embed .wb-hint { flex: 0 0 auto; font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+  /* S = 5x1 (468x160) — canvas full-bleed, no chrome */
+  html.tt-embed-dino-s .wb-root { padding: 0; }
+  html.tt-embed-dino-s .wb-canvas-wrap { width: 100%; height: 100%; }
+  html.tt-embed-dino-s .wb-title, html.tt-embed-dino-s .wb-hint { display: none; }
+
+  /* M = 6x4 (564x640) — title, canvas fills the rest, hint */
+  html.tt-embed-dino-m .wb-root { padding: 22px 20px; }
+  html.tt-embed-dino-m .wb-canvas-wrap {
+    flex: 1 1 auto; min-height: 0; width: 100%; margin: 12px 0;
+    border-radius: 16px; overflow: hidden;   /* transparent — the board tile card shows through */
+  }
+  html.tt-embed-dino-m .wb-title { font-size: 17px; }
+
+  /* L = 9x4 (828x640) — same column, wider canvas */
+  html.tt-embed-dino-l .wb-root { padding: 26px 24px; }
+  html.tt-embed-dino-l .wb-canvas-wrap {
+    flex: 1 1 auto; min-height: 0; width: 100%; margin: 14px 0;
+    border-radius: 16px; overflow: hidden;
+  }
+  html.tt-embed-dino-l .wb-title { font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <a class="logo" href="https://www.tomatotimers.com/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
+      <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
+    </a>
+    <select id="theme-select" class="theme-select" aria-label="Choose site theme">
+      <option value="light">Light Theme</option>
+      <option value="dark">Dark Theme</option>
+    </select>
+  </div>
+  <div class="header-nav">
+    <div class="button-row">
+      <button type="button" class="button-style" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">How It Works</button>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
+    </div>
+    <div class="button-row">
+      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
+      <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
+    </div>
+  </div>
+</div>
+
+<h1 class="sr-only">Dino Run — free online dinosaur runner game</h1>
+
+<main class="stage">
+  <h1 aria-hidden="true">Dino Run</h1>
+  <p class="sub">The classic offline runner — jump the cacti, duck the birds, beat your best.</p>
+  <div class="game-card">
+    <canvas id="gameCanvas" aria-label="Dino Run game. Press Space or tap to jump." role="img"></canvas>
+  </div>
+  <div class="hint-row">
+    <kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump &nbsp;·&nbsp; hold <kbd>↓</kbd> to duck &nbsp;·&nbsp; <kbd>↓</kbd> in mid-air for a fast drop
+  </div>
+
+  <section class="about" id="about">
+    <h2>About Dino Run</h2>
+    <p>Dino Run is a tiny break game that lives right here in your browser — no download, no account, nothing to install. It's perfect for those 30 seconds between focus sessions when you want to stretch your brain, not your inbox.</p>
+    <p>Your high score is saved in this browser's local storage and follows you onto the Workbench, where Dino Run is also a widget in three sizes — so your personal best is always the one to beat.</p>
+
+    <div class="faq-q">How do I play Dino Run?</div>
+    <p class="faq-a">Press Space, the up arrow, or tap the game to jump over cacti. Hold the down arrow to duck under birds. The longer you survive, the faster it runs — one hit ends the run.</p>
+    <div class="faq-q">Is my high score saved?</div>
+    <p class="faq-a">Yes. Your best run is saved in this browser's local storage, on this device only — no account, no upload. It follows you between the full page and the workbench widget.</p>
+    <div class="faq-q">Can I put the dino game on my workbench board?</div>
+    <p class="faq-a">Yes — open the Workbench, add a Dino Run widget in any of its three sizes, and it plays right on your board next to your timers. Your high score is shared everywhere.</p>
+    <div class="faq-q">Is this the Chrome dinosaur game?</div>
+    <p class="faq-a">It's our own take on the classic offline runner: same jump-and-duck fun, rebuilt with the TomatoTimers look so it matches your timers and boards in both light and dark themes.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-links">
+    <a class="foot-brand" href="https://www.tomatotimers.com/" target="_self">Tomato Timer</a>
+    <span>&bull;</span>
+    <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Advertise Here 🎯</a>
+  </div>
+  <div class="foot-note">Free &amp; no sign-up — your high score stays in this browser.</div>
+</footer>
+
+<!-- Tomatotimers_S2S_Leftsidebar_ROS -->
+<div class="bsa-left-sidebar-wrapper ads-lg-only">
+    <style>
+        @media only screen and (min-width: 0px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785230759691-0_123456"] { min-height: 0px; }
+        }
+        @media only screen and (min-width: 990px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785230759691-0_123456"] { min-height: 600px; }
+        }
+    </style>
+    <div id="bsa-zone_1785230759691-0_123456"></div>
+</div>
+<!-- Tomatotimers_S2S_Rightsidebar_ROS -->
+<div class="bsa-right-sidebar-wrapper ads-lg-only">
+    <style>
+        @media only screen and (min-width: 0px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785233220314-9_123456"] { min-height: 0px; }
+        }
+        @media only screen and (min-width: 990px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785233220314-9_123456"] { min-height: 600px; }
+        }
+    </style>
+    <div id="bsa-zone_1785233220314-9_123456"></div>
+</div>
+
+<!-- BuySellAds loader — same as every page -->
+<script>
+(function () {
+    var bsa_optimize = document.createElement('script');
+    bsa_optimize.type = 'text/javascript';
+    bsa_optimize.async = true;
+    bsa_optimize.src = 'https://cdn4.buysellads.net/pub/tomatotimers.js?' + (new Date() - new Date() % 600000);
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(bsa_optimize);
+})();
+</script>
+
+<script>
+/* ═══════════════ Dino Run engine ═══════════════
+   Canvas runner in the house style. One engine drives the standalone page
+   AND the three workbench embed sizes. High score is shared everywhere via
+   localStorage 'tt_dino_v1' = {hi:n}. Own hand-authored pixel sprites.
+   States: idle → run → over; 'paused' = auto-frozen by visibility/IO until
+   the next input. No rAF loop runs while idle/over/paused (battery-kind). */
+(function () {
+'use strict';
+
+/* ── pixel sprites (1 = ink) ── */
+var DINO_TOP = [ /* shared head+body, 22x19 */
+  '..........11111111111.',
+  '..........11111111111.',
+  '..........11111101111.',
+  '..........11111111111.',
+  '..........11111111111.',
+  '..........11111111....',
+  '..........1111111.....',
+  '..........1111........',
+  '........111111........',
+  '......111111111.......',
+  '.11111111111111.......',
+  '..111111111111111.....',
+  '...111111111111.......',
+  '....11111111111.......',
+  '.....111111111........',
+  '......11111111........',
+  '.......11..11.........',
+  '.......11..11.........',
+  '.......11..11.........'
+];
+var LEGS_A = ['.......11............', '.......11............', '......111............'];
+var LEGS_B = ['..........11.........', '..........11.........', '.........111..........'];
+var LEGS_STAND = ['.......11..11.........', '.......11..11.........', '......111..111........'];
+var DINO_RUN_A = DINO_TOP.concat(LEGS_A);
+var DINO_RUN_B = DINO_TOP.concat(LEGS_B);
+var DINO_STAND = DINO_TOP.concat(LEGS_STAND);
+var DINO_DUCK_A = [ /* 30x12 */
+  '......................1111111.',
+  '......................1111011.',
+  '......................1111111.',
+  '......................11111...',
+  '.1111111111111111111111.......',
+  '..111111111111111111111.......',
+  '...11111111111111111111.......',
+  '......11111111111111111.......',
+  '........1111111111111.........',
+  '..........111111111...........',
+  '............11..11............',
+  '...........111................'
+];
+var DINO_DUCK_B = DINO_DUCK_A.slice(0, 11).concat(['...............111............']);
+var BIRD_UP = [ /* 18x12, wing up */
+  '.......1111.......',
+  '.......1111.......',
+  '.......1111.......',
+  '...1111111111111..',
+  '...111111111111011',
+  '...111111111111111',
+  '...1111111111111..',
+  '....1111111111....',
+  '..................',
+  '..................'
+];
+var BIRD_DOWN = BIRD_UP.slice(0, 3).map(function () { return '..................'; })
+  .concat(BIRD_UP.slice(3, 8)).concat([
+  '.......1111.......',
+  '.......1111.......'
+]);
+var CACTUS_S = [ /* 12x14 */
+  '.....11.....',
+  '.....11.....',
+  '.....11.....',
+  '..1..11.....',
+  '..1..11..1..',
+  '..1..11..1..',
+  '..1..11..1..',
+  '..11111..1..',
+  '.....11111..',
+  '.....11.....',
+  '.....11.....',
+  '.....11.....',
+  '.....11.....',
+  '.....11.....'
+];
+var CACTUS_L = [ /* 14x20 */
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111..1..',
+  '..1..1111..1..',
+  '..1..1111..1..',
+  '..1..1111..1..',
+  '..1..1111111..',
+  '..1..1111.....',
+  '..1111111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....',
+  '.....1111.....'
+];
+var CLOUD = ['....1111....', '..11111111..', '.1111111111.'];
+
+function spriteWH(rows) { return { w: rows[0].length, h: rows.length }; }
+function drawSprite(ctx, rows, x, y, R, ink) {
+  ctx.fillStyle = ink;
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    for (var c = 0; c < row.length; c++) {
+      if (row.charCodeAt(c) === 49) ctx.fillRect(x + c * R, y + r * R, R, R);
+    }
+  }
+}
+
+/* ── shared high score ── */
+var HI_KEY = 'tt_dino_v1';
+function loadHi() { try { var v = JSON.parse(localStorage.getItem(HI_KEY) || 'null'); return (v && v.hi > 0) ? v.hi : 0; } catch (e) { return 0; } }
+function saveHi(hi) { try { localStorage.setItem(HI_KEY, JSON.stringify({ hi: hi })); } catch (e) {} }
+
+function fmtScore(n) { n = Math.floor(n); var s = String(n); while (s.length < 5) s = '0' + s; return s; }
+
+/* ═══ the game ═══ */
+function DinoGame(canvas, opts) {
+  var ctx = canvas.getContext('2d');
+  var fieldH = opts.fieldH;                 /* logical field height */
+  var R = opts.spriteR;                     /* logical px per sprite cell */
+  var jumpV = opts.jumpV, gravity = opts.gravity;
+  var speed0 = opts.speed0, speedMax = opts.speedMax;
+  var onFirstStart = opts.onFirstStart || function () {};
+
+  var logicalW = 600, scale = 1, groundY = 0, skyH = 0;
+  var state = 'idle';                       /* idle | run | over | paused */
+  var speed = speed0, dist = 0, score = 0, hi = loadHi();
+  var dinoY = 0, vy = 0, onGround = true, ducking = false;
+  var obstacles = [], clouds = [], bumps = [];
+  var nextGap = 500, animT = 0, blinkT = 0, lastBlinkAt = 0;
+  var raf = null, lastTs = 0, firstFired = false, fontReady = false;
+  var ink = '#58240E', muted = '#8C5A3E';
+
+  var DW = spriteWH(DINO_STAND), DDW = spriteWH(DINO_DUCK_A);
+  var BW = spriteWH(BIRD_UP), CS = spriteWH(CACTUS_S), CL = spriteWH(CACTUS_L);
+
+  function readColors() {
+    try {
+      var cs = getComputedStyle(document.body);
+      ink = cs.color || ink;
+      muted = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || muted;
+    } catch (e) {}
+  }
+
+  function resize() {
+    var cw = canvas.clientWidth || 300, ch = canvas.clientHeight || 150;
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    logicalW = fieldH * (cw / ch);
+    scale = canvas.height / fieldH;
+    groundY = fieldH - Math.round(fieldH * 0.14);
+    skyH = fieldH * 0.38;
+    if (state !== 'run') { if (state === 'idle' || state === 'over' || state === 'paused') draw(); }
+  }
+
+  /* ── entities ── */
+  function spawnObstacle() {
+    var r = Math.random();
+    var canBird = score > 450;
+    if (canBird && r < 0.22) {
+      var hts = [16, 58, 96];               /* duck / mid / high */
+      obstacles.push({ type: 'bird', x: logicalW + 40, y: groundY - hts[(Math.random() * 3) | 0], t: 0 });
+    } else if (r < 0.55) {
+      var n = 1 + ((Math.random() * (score > 200 ? 3 : 2)) | 0); /* 1-3 cluster */
+      var w = n * CS.w * R + (n - 1) * 3 * R;
+      obstacles.push({ type: 'cactus', spr: CACTUS_S, n: n, x: logicalW + 40, w: w, h: CS.h * R, y: groundY });
+    } else {
+      obstacles.push({ type: 'cactus', spr: CACTUS_L, n: 1, x: logicalW + 40, w: CL.w * R, h: CL.h * R, y: groundY });
+    }
+    var minT = Math.max(0.45, 0.72 - score / 4000);             /* seconds between threats */
+    nextGap = Math.max(320, speed * minT) + Math.random() * (fieldH * 0.9);
+  }
+  function spawnCloud() {
+    clouds.push({ x: logicalW + 30, y: 8 + Math.random() * skyH * 0.6 });
+  }
+
+  /* ── collision (shrunk AABBs — forgiving, house-cozy) ── */
+  function hits(o) {
+    var dx = 46 * R / 2.2, dh = (ducking && onGround ? DDW.h : DW.h) * R, dw = (ducking && onGround ? DDW.w : DW.w * 0.92) * R;
+    var dl = dx + dw * 0.08, dt2 = groundY - dh + dinoY + dh * 0.06;
+    dw *= 0.84; dh *= 0.88;
+    var ox, oy, ow, oh;
+    if (o.type === 'bird') { ox = o.x + BW.w * R * 0.12; oy = o.y - BW.h * R + BW.h * R * 0.15; ow = BW.w * R * 0.76; oh = BW.h * R * 0.7; }
+    else { ox = o.x + o.w * 0.14; oy = o.y - o.h; ow = o.w * 0.72; oh = o.h; }
+    return dl < ox + ow && dl + dw > ox && dt2 < oy + oh && dt2 + dh > oy;
+  }
+
+  /* ── frame update ── */
+  function step(dt) {
+    speed = Math.min(speedMax, speed + dt * 7);
+    dist += speed * dt;
+    score = dist / 20;
+    if (Math.floor(score / 100) > lastBlinkAt) { lastBlinkAt = Math.floor(score / 100); blinkT = 0.9; }
+    if (blinkT > 0) blinkT -= dt;
+
+    /* dino physics */
+    if (!onGround || !ducking) { /* duck only grounded */
+      vy += gravity * dt;
+      dinoY += vy * dt;
+      if (dinoY >= 0) { dinoY = 0; vy = 0; onGround = true; }
+    }
+    animT += dt * (speed / speed0);
+
+    nextGap -= speed * dt;
+    if (nextGap <= 0) spawnObstacle();
+    if (Math.random() < dt * 0.12) spawnCloud();
+
+    var i;
+    for (i = obstacles.length - 1; i >= 0; i--) {
+      obstacles[i].x -= speed * dt;
+      if (obstacles[i].type === 'bird') obstacles[i].t += dt;
+      if (obstacles[i].x + 200 < 0) obstacles.splice(i, 1);
+    }
+    for (i = clouds.length - 1; i >= 0; i--) {
+      clouds[i].x -= speed * dt * 0.25;
+      if (clouds[i].x < -80) clouds.splice(i, 1);
+    }
+    /* ground bumps */
+    for (i = bumps.length - 1; i >= 0; i--) { bumps[i] -= speed * dt; if (bumps[i] < -20) bumps.splice(i, 1); }
+    if (!bumps.length || bumps[bumps.length - 1] < logicalW - 60 - Math.random() * 160) bumps.push(logicalW + 10);
+
+    for (i = 0; i < obstacles.length; i++) {
+      if (hits(obstacles[i])) { gameOver(); return; }
+    }
+  }
+
+  /* ── drawing ── */
+  function draw() {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, logicalW, fieldH);
+
+    /* clouds */
+    var i;
+    for (i = 0; i < clouds.length; i++) drawSprite(ctx, CLOUD, clouds[i].x, clouds[i].y, R * 0.9, muted);
+
+    /* ground line + bumps */
+    ctx.fillStyle = ink;
+    ctx.fillRect(0, groundY, logicalW, Math.max(1.2, R * 0.7));
+    for (i = 0; i < bumps.length; i++) {
+      ctx.fillRect(bumps[i], groundY + Math.max(1.2, R * 0.7) + 2 * R, 5 * R, R * 0.9);
+    }
+
+    /* obstacles */
+    for (i = 0; i < obstacles.length; i++) {
+      var o = obstacles[i];
+      if (o.type === 'bird') {
+        var flap = Math.floor(o.t * 8) % 2 === 0 ? BIRD_UP : BIRD_DOWN;
+        drawSprite(ctx, flap, o.x, o.y - BW.h * R, R, ink);
+      } else {
+        for (var k = 0; k < o.n; k++) drawSprite(ctx, o.spr, o.x + k * (CS.w + 3) * R, o.y - o.h, R, ink);
+      }
+    }
+
+    /* dino */
+    var spr, dx = 46 * R / 2.2;
+    if (ducking && onGround && state === 'run') {
+      spr = Math.floor(animT * 8) % 2 === 0 ? DINO_DUCK_A : DINO_DUCK_B;
+      drawSprite(ctx, spr, dx, groundY - DDW.h * R + dinoY, R, ink);
+    } else if (state === 'run' && onGround) {
+      spr = Math.floor(animT * 8) % 2 === 0 ? DINO_RUN_A : DINO_RUN_B;
+      drawSprite(ctx, spr, dx, groundY - DW.h * R + dinoY, R, ink);
+    } else {
+      drawSprite(ctx, state === 'idle' ? DINO_STAND : DINO_RUN_A, dx, groundY - DW.h * R + dinoY, R, ink);
+    }
+
+    /* score — Chrome style, top right; blinks every 100 */
+    var fs = 8 * R;
+    ctx.font = '700 ' + Math.round(fs) + 'px "Baloo Tammudu", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    var blinkOff = blinkT > 0 && Math.floor(blinkT * 6.6) % 2 === 1;
+    if (!blinkOff && state !== 'idle') {
+      ctx.fillStyle = ink;
+      ctx.fillText(fmtScore(score), logicalW - 14, 10);
+    }
+    if (hi > 0) {
+      ctx.fillStyle = muted;
+      ctx.fillText('HI ' + fmtScore(hi), logicalW - 14 - (blinkOff || state === 'idle' ? 0 : ctx.measureText(fmtScore(score)).width + 16), 10);
+    }
+
+    /* overlays */
+    ctx.textAlign = 'center';
+    if (state === 'idle') {
+      ctx.fillStyle = muted;
+      ctx.font = '700 ' + Math.round(7 * R) + 'px "Baloo Tammudu", sans-serif';
+      ctx.fillText('SPACE / TAP TO START', logicalW / 2, fieldH * 0.30);
+    } else if (state === 'over') {
+      ctx.fillStyle = ink;
+      ctx.font = '700 ' + Math.round(11 * R) + 'px "Baloo Tammudu", sans-serif';
+      ctx.fillText('G A M E  O V E R', logicalW / 2, fieldH * 0.22);
+      ctx.fillStyle = muted;
+      ctx.font = '700 ' + Math.round(6 * R) + 'px "Baloo Tammudu", sans-serif';
+      ctx.fillText('tap or press space to restart', logicalW / 2, fieldH * 0.22 + 13 * R);
+    } else if (state === 'paused') {
+      ctx.fillStyle = muted;
+      ctx.font = '700 ' + Math.round(7 * R) + 'px "Baloo Tammudu", sans-serif';
+      ctx.fillText('PAUSED — TAP TO RESUME', logicalW / 2, fieldH * 0.30);
+    }
+  }
+
+  function loop(ts) {
+    if (state !== 'run') { raf = null; return; }
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    step(dt);
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function startLoop() { if (!raf) { lastTs = 0; raf = requestAnimationFrame(loop); } }
+
+  function jump() {
+    if (onGround) { vy = -jumpV; onGround = false; }
+  }
+  function press() {                              /* jump / start / restart / resume */
+    readColors();
+    if (state === 'paused') { state = 'run'; startLoop(); return; }
+    if (state === 'idle') {
+      state = 'run';
+      if (!firstFired) { firstFired = true; onFirstStart(); }
+      startLoop();
+      return;
+    }
+    if (state === 'over') { reset(); state = 'run'; startLoop(); return; }
+    jump();
+  }
+  function gameOver() {
+    state = 'over';
+    if (Math.floor(score) > hi) { hi = Math.floor(score); saveHi(hi); }
+    draw();
+  }
+  function reset() {
+    speed = speed0; dist = 0; score = 0; dinoY = 0; vy = 0; onGround = true;
+    ducking = false; obstacles = []; nextGap = 500; blinkT = 0; lastBlinkAt = 0;
+  }
+  function pauseVis() { if (state === 'run') { state = 'paused'; draw(); } }
+
+  /* ── input ── */
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+      e.preventDefault(); press();
+    } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+      e.preventDefault();
+      if (state === 'run') { ducking = true; if (!onGround) { vy = Math.max(vy, jumpV * 0.55); } /* fast drop */ }
+    }
+  });
+  window.addEventListener('keyup', function (e) {
+    if (e.code === 'ArrowDown' || e.code === 'KeyS') ducking = false;
+  });
+  canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); window.focus(); press(); });
+
+  /* ── auto-pause: offscreen tile or hidden tab ── */
+  try {
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) pauseVis();
+    }, { threshold: 0.05 }).observe(canvas);
+  } catch (e) {}
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pauseVis(); });
+
+  /* boot */
+  readColors();
+  resize();
+  window.addEventListener('resize', resize);
+  /* theme flips while idle/over must re-ink the canvas immediately */
+  window.__dinoThemeRefresh = function () { readColors(); if (state !== 'run') draw(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontReady = true; if (state !== 'run') draw(); });
+  draw();
+  return { press: press, pauseVis: pauseVis, getState: function () { return state; }, getScore: function () { return Math.floor(score); }, getHi: function () { return hi; }, _o: function () { return obstacles; }, _dy: function () { return dinoY; } };
+}
+
+/* ═══ boot: standalone page or embed widget ═══ */
+try {
+  var embed = document.documentElement.classList.contains('tt-embed');
+  var hi0 = loadHi();
+  if (!embed) {
+    var g = new DinoGame(document.getElementById('gameCanvas'), {
+      fieldH: 260, spriteR: 3, jumpV: 760, gravity: 2600, speed0: 300, speedMax: 600
+    });
+    window.__dino = g;
+    window.addEventListener('load', function () {
+      if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'dino' }); } catch (e) {} }
+    });
+  } else {
+    var size = /tt-embed-dino-(s|m|l)/.exec(document.documentElement.className)[1] || 's';
+    var root = document.createElement('div');
+    root.className = 'wb-root';
+    document.body.appendChild(root);           /* MUST be in the document before
+      the game constructs — resize() reads canvas.clientWidth and a detached
+      canvas measures 0, falling back to the default 300x150 bitmap (blank!) */
+    var wrap = document.createElement('div');
+    wrap.className = 'wb-canvas-wrap';
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-label', 'Dino Run game. Tap to jump.');
+    wrap.appendChild(cv);
+    var fired = false;
+    var onFirst = function () {
+      if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'dino', source: 'workbench_widget' }); } catch (e) {} }
+    };
+    if (size === 's') {
+      root.appendChild(wrap);
+      window.__dino = new DinoGame(cv, { fieldH: 205, spriteR: 2.2, jumpV: 640, gravity: 2500, speed0: 260, speedMax: 560, onFirstStart: onFirst });
+    } else {
+      var t = document.createElement('div');
+      t.className = 'wb-title';
+      t.textContent = 'Dino Run';
+      var hint = document.createElement('div');
+      hint.className = 'wb-hint';
+      hint.textContent = 'Space / ↑ / tap to jump · hold ↓ to duck';
+      root.appendChild(t); root.appendChild(wrap); root.appendChild(hint);
+      var cfg = size === 'm'
+        /* fieldH tuned so the now frame-filling canvas keeps the ORIGINAL
+           visual scale + foresight (scale = ch/fieldH, logicalW = fieldH*cw/ch):
+           old M was 524x360 @ fieldH 260 → scale 1.38 / logicalW 378 */
+        ? { fieldH: 390, spriteR: 2.9, jumpV: 740, gravity: 2550, speed0: 280, speedMax: 580, onFirstStart: onFirst }
+        /* old L was 780x330 @ fieldH 260 → scale 1.27 / logicalW 614 */
+        : { fieldH: 412, spriteR: 2.9, jumpV: 740, gravity: 2550, speed0: 300, speedMax: 600, onFirstStart: onFirst };
+      window.__dino = new DinoGame(cv, cfg);
+    }
+    /* (root was appended before construction — see the comment above) */
+  }
+
+  /* ── theme (house pattern; canonical key tt_theme_v1 + live storage sync) ── */
+  (function () {
+    var THEME_KEY = 'tt_theme_v1';
+    function apply(t) {
+      document.documentElement.classList.remove('theme-dark');
+      if (t === 'dark') document.documentElement.classList.add('theme-dark');
+      var sel = document.getElementById('theme-select');
+      if (sel) sel.value = t === 'dark' ? 'dark' : 'light';
+      if (window.__dinoThemeRefresh) window.__dinoThemeRefresh();
+    }
+    function saved() { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; } }
+    apply(saved());
+    window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
+    document.addEventListener('DOMContentLoaded', function () {
+      apply(saved());
+      var sel = document.getElementById('theme-select');
+      if (sel) sel.addEventListener('change', function () {
+        try { localStorage.setItem(THEME_KEY, this.value); } catch (e) {}
+        apply(this.value);
+      });
+    });
+  })();
+} catch (e) {}
+})();
+</script>
+</body>
+</html>

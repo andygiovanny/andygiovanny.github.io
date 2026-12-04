@@ -7,7 +7,8 @@
     /* Language memory: if the visitor picked a language before, go straight to it. */
     (function () {
       try {
-        var l = localStorage.getItem('tt_lang');
+        if (/[?&]embed=1/.test(location.search)) return; /* workbench embeds never redirect */
+                var l = localStorage.getItem('tt_lang');
         if (!l || l === 'en') return;
         var p = location.pathname;
         if (/^\/(id|es|pt|vi)(\/|$)/.test(p)) return;  // already on a translation
@@ -28,7 +29,7 @@
     <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/ambience/">
     <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/ambience/">
     <link rel="shortcut icon" type="image/png" href="../assets/images/favicon.png"/>
-    <script src="https://apis.google.com/js/platform.js"></script>
+    <script>if(!/[?&]embed=1/.test(location.search))document.write('<script src="https://apis.google.com/js/platform.js"><\/script>');</script>
     
     <script type="text/javascript">
     (function(){
@@ -628,6 +629,49 @@
             color: var(--text-muted);
         }
 
+        /* armed state: pill flips to accent border and shows a live m:ss
+           countdown in place of the input — the feedback that it's running */
+        .sleep-timer-pill.armed {
+            border: 1.5px solid var(--accent-tomato);
+            transition: border-color 0.2s ease;
+            cursor: pointer; /* armed pill = tap anywhere to cancel */
+        }
+        .sleep-timer-pill.armed:hover .sleep-count {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .sleep-count {
+            display: none;
+            min-width: 56px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-tomato);
+        }
+        .sleep-timer-pill.armed .sleep-count { display: inline-block; }
+        .sleep-timer-pill.armed .sleep-input,
+        .sleep-timer-pill.armed .sleep-unit { display: none; }
+
+        /* auto-off toast — page + deck widgets share it */
+        .tt-sleep-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(8px);
+            background: var(--text-brown);
+            color: #FAF5EB;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 99;
+        }
+        .tt-sleep-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
         .master-vol-group {
             background-color: #FFFFFF;
             border: none;
@@ -1019,6 +1063,9 @@
     }
     body.theme-dark .sleep-input:focus,
     body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent-tomato); }
+    body.theme-dark .sleep-timer-pill.armed { border-color: var(--accent-tomato); }
+    body.theme-dark .sleep-count { color: #E0A458; }
+    body.theme-dark .tt-sleep-toast { background: #E8D9B8; color: #1f1813; }
 
     body.theme-dark .sound-item {
         background-color: #1f1813;
@@ -1060,6 +1107,206 @@
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
+<script>
+/* ===== Workbench embed mode — Ambience Tile & Preset Mixer =====
+   ?embed=1&app=tile&sound=<id> turns this page into ONE soundscape tile
+   (3×1 workbench block, 276×160): icon + name + play/pause.
+   ?embed=1&app=mixer turns it into the Preset Mixer (6×4 block, 564×640) —
+   the studio's own "Customize Presets" editor, reusing the modal DOM and
+   all its logic. In both modes the full studio (hero, grid, modals,
+   footer) is hidden — its engine keeps running, nothing is destroyed. */
+(function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('embed') !== '1') return;
+    if (q.get('app') === 'tile') {
+        window.__ttTileMode = true;
+        window.__ttTileSound = q.get('sound') || 'rain';
+        document.documentElement.classList.add('tt-embed', 'tt-embed-amb-tile');
+    } else if (q.get('app') === 'mixer') {
+        window.__ttMixerMode = true;
+        document.documentElement.classList.add('tt-embed', 'tt-embed-amb-mixer');
+    } else if (q.get('app') === 'deck') {
+        window.__ttDeckMode = q.get('size') || 'm';
+        document.documentElement.classList.add('tt-embed', 'tt-embed-amb-deck', 'tt-embed-amb-deck-' + window.__ttDeckMode);
+    }
+})();
+</script>
+<style>
+/* Ambience Tile — 3×1 (276×160) workbench block */
+html.tt-embed-amb-tile, html.tt-embed-amb-tile body {
+    height: 100%; margin: 0; padding: 0; background: transparent;
+}
+html.tt-embed-amb-tile { overflow: hidden; }
+html.tt-embed-amb-tile body > *:not(.tt-amb-tile) { display: none !important; }
+html.tt-embed-amb-tile .tt-amb-tile {
+    box-sizing: border-box; width: 100%; height: 100vh; padding: 14px 14px;
+    display: flex; align-items: center; gap: 10px;
+    background: #FAF5EB; border-radius: 16px;
+}
+html.tt-embed-amb-tile .tt-amb-tile img.tt-amb-icon {
+    width: 52px; height: 52px; object-fit: contain; flex: 0 0 52px;
+    transition: filter .2s ease;
+}
+html.tt-embed-amb-tile .tt-amb-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+html.tt-embed-amb-tile .tt-amb-name {
+    font-size: 14px; font-weight: 600; color: var(--text-brown, #58240E);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+}
+html.tt-embed-amb-tile .tt-amb-state { font-size: 11px; color: var(--text-muted, #8e7a63); line-height: 1; }
+html.tt-embed-amb-tile input.tt-amb-vol {
+    width: 100%; min-width: 0; height: 14px; margin: 0;
+    accent-color: var(--accent-tomato, #DE4B3A); cursor: pointer;
+}
+html.tt-embed-amb-tile .tt-amb-play {
+    width: 38px; height: 38px; flex: 0 0 38px; border: none; border-radius: 50%;
+    background: var(--accent-tomato, #DE4B3A); color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+}
+html.tt-embed-amb-tile .tt-amb-play:hover { transform: scale(1.06); }
+html.tt-embed-amb-tile .tt-amb-tile.on img.tt-amb-icon {
+    filter: drop-shadow(0 0 8px rgba(222, 75, 58, 0.55));
+}
+html.tt-embed-amb-tile .tt-amb-tile.on .tt-amb-state {
+    color: var(--accent-tomato, #DE4B3A); font-weight: 600;
+}
+/* dark theme (Tier 2 audit 2026-11-27): the tile card was hardcoded cream
+   #FAF5EB, so on a dark board it glowed light with unreadable light text */
+html.tt-embed-amb-tile body.theme-dark .tt-amb-tile { background: #1f1813; }
+html.tt-embed-amb-tile body.theme-dark .tt-amb-name { color: #E8D9B8; }
+html.tt-embed-amb-tile body.theme-dark .tt-amb-state { color: #A98F6F; }
+/* Preset Mixer — 6×4 (564×640) workbench block */
+html.tt-embed-amb-mixer, html.tt-embed-amb-mixer body {
+    height: 100%; margin: 0; padding: 0; background: transparent;
+}
+html.tt-embed-amb-mixer { overflow: hidden; }
+html.tt-embed-amb-mixer body > *:not(#presetsModal) { display: none !important; }
+/* the modal overlay becomes a static 6×4 card */
+html.tt-embed-amb-mixer #presetsModal {
+    position: static; inset: auto; z-index: auto;
+    display: flex; align-items: stretch; justify-content: stretch;
+    width: 100%; height: 100vh; padding: 14px;
+    box-sizing: border-box;
+    background: transparent; opacity: 1 !important; visibility: visible !important;
+}
+html.tt-embed-amb-mixer #presetsModal .modal-card {
+    transform: none; transition: none;
+    width: 100%; max-width: none; max-height: none;
+    padding: 14px 16px; border-radius: 16px; box-shadow: none;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+html.tt-embed-amb-mixer #presetsModal .modal-close { display: none; }
+html.tt-embed-amb-mixer #presetsModal .modal-title { font-size: 18px !important; margin: 0 0 2px !important; }
+html.tt-embed-amb-mixer #presetsModal .modal-card > p {
+    font-size: 12px !important; margin-bottom: 10px !important;
+}
+html.tt-embed-amb-mixer .preset-tabs { margin-bottom: 10px; }
+html.tt-embed-amb-mixer .preset-tab { padding: 8px 14px 4px 14px; font-size: 13px; }
+html.tt-embed-amb-mixer .preset-rename-row { margin-bottom: 10px; }
+/* the sound list flex-fills between the rename row and the actions */
+html.tt-embed-amb-mixer .preset-sounds-list {
+    flex: 1; min-height: 0; max-height: none;
+    overflow-y: auto; margin-bottom: 10px; padding-right: 4px;
+}
+html.tt-embed-amb-mixer .preset-sound-row { padding: 5px 0; gap: 8px; }
+html.tt-embed-amb-mixer .preset-sound-name { width: 96px; font-size: 14px; }
+html.tt-embed-amb-mixer .preset-sound-row input[type=range] {
+    accent-color: var(--accent-tomato, #DE4B3A); cursor: pointer;
+}
+html.tt-embed-amb-mixer .preset-vol-val { width: 38px; font-size: 12px; text-align: right; flex-shrink: 0; }
+html.tt-embed-amb-mixer .preset-actions { margin-top: 0; }
+html.tt-embed-amb-mixer .preset-actions .pill-btn { flex: 1; }
+html.tt-embed-amb-deck, html.tt-embed-amb-deck body {
+    height: 100%; margin: 0; padding: 0; background: transparent;
+}
+html.tt-embed-amb-deck { overflow: hidden; }
+html.tt-embed-amb-deck body > *:not(.tt-amb-deck) { display: none !important; }
+/* deck card = the hero cream, like the studio's own control deck */
+.tt-amb-deck {
+    box-sizing: border-box; width: 100%; height: 100vh; overflow: hidden;
+    background: var(--bg-hero, #F0E0BF); border-radius: 16px;
+    display: flex;
+}
+/* ── SMALL = 5×1 (468×160): hero | column(2×2 pills, controls+vol) ── */
+.tt-amb-deck-s { flex-direction: row; align-items: stretch; gap: 12px; padding: 12px 14px; }
+.tt-amb-deck-s .mascot-img-box {
+    width: auto; height: 100%; aspect-ratio: 600 / 380; margin: 0;
+    border-radius: 12px; overflow: hidden; flex: 0 0 auto;
+}
+.tt-amb-deck-s .tt-amb-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.tt-amb-deck-s .mode-pills-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
+.tt-amb-deck-s .mode-pill { padding: 8px 6px 4px 6px; font-size: 11px; max-width: none; min-width: 0; letter-spacing: 0.3px; }
+.tt-amb-deck-s .tt-amb-ctrl { display: flex; align-items: center; gap: 10px; }
+.tt-amb-deck-s .hero-controls { margin: 0; gap: 10px; }
+/* deck buttons follow the pomodoro-widget style: red play, white circular reset */
+.tt-amb-deck .btn-play-master { background-color: var(--accent-tomato, #DE4B3A); }
+.tt-amb-deck .btn-play-master:hover { background-color: #C93D2C; }
+.tt-amb-deck .icon-btn-circle {
+    width: 40px; height: 40px; padding: 0;
+    background: #FFFFFF; border-radius: 50%; color: var(--text-brown, #58240E);
+    box-shadow: 0 2px 6px rgba(88, 36, 14, 0.06);
+}
+.tt-amb-deck .icon-btn-circle:hover { color: var(--accent-tomato, #DE4B3A); }
+body.theme-dark .tt-amb-deck .icon-btn-circle { background: #2a2018; color: #E8D9BE; }
+.tt-amb-deck-s .icon-btn-circle { width: 30px; height: 30px; }
+.tt-amb-deck-s .icon-btn-circle svg { width: 16px; height: 16px; }
+.tt-amb-deck-s .btn-play-master { width: 38px; height: 38px; flex: 0 0 38px; }
+.tt-amb-deck-s .btn-play-master svg { width: 18px; height: 18px; }
+.tt-amb-deck-s .master-vol-group { flex: 1; min-width: 0; width: auto; margin: 0; padding: 6px 12px; }
+.tt-amb-deck-s .master-vol-group svg { width: 14px; height: 14px; }
+/* the artwork's own frame is bottom-heavy: slight zoom + upshift centers the subject */
+.tt-amb-deck-s .mascot-video { transform: scale(1.16) translateY(-4%); }
+/* ── MEDIUM = 6×4 (564×640): pills | hero | controls | sleep+vol bar ── */
+.tt-amb-deck-m { flex-direction: column; padding: 16px 18px; gap: 12px; }
+.tt-amb-deck-m .mode-pills-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.tt-amb-deck-m .mode-pill {
+    padding: 12px 10px 7px 10px; font-size: 13px; max-width: none; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tt-amb-deck-m .mascot-img-box { flex: 1; min-height: 0; width: 100%; height: auto; margin: 0; }
+.tt-amb-deck-m .mascot-video { width: auto; height: auto; max-width: 430px; max-height: 290px; }
+.tt-amb-deck-m .hero-controls { margin: 0; justify-content: center; gap: 20px; }
+.tt-amb-deck-m .btn-play-master { width: 58px; height: 58px; }
+.tt-amb-deck-m .icon-btn-circle { width: 50px; height: 50px; }
+.tt-amb-deck-m .icon-btn-circle svg { width: 22px; height: 22px; }
+.tt-amb-deck-m .tt-amb-bar { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.tt-amb-deck-m .sleep-timer-pill { margin: 0; padding: 6px 14px; font-size: 13px; }
+.tt-amb-deck-m .sleep-input { width: 48px; font-size: 13px; }
+.tt-amb-deck-m .sleep-count { min-width: 48px; font-size: 13px; }
+.tt-amb-deck-m .master-vol-group { width: 180px; margin: 0; padding: 6px 14px; }
+/* ── LARGE = 9×4 (828×640): pills | hero | bottom(controls | sleep+vol) ── */
+.tt-amb-deck-l { flex-direction: column; padding: 18px 24px; gap: 14px; }
+.tt-amb-deck-l .mode-pills-row { margin: 0; gap: 12px; flex-wrap: nowrap; }
+.tt-amb-deck-l .mode-pill { padding: 14px 16px 9px 16px; font-size: 14px; max-width: none; }
+.tt-amb-deck-l .mascot-img-box { flex: 1; min-height: 0; width: 100%; height: auto; margin: 0; }
+.tt-amb-deck-l .mascot-video { width: auto; height: auto; max-width: 540px; max-height: 360px; }
+.tt-amb-deck-l .hero-controls { margin: 0; gap: 22px; align-self: center; }
+.tt-amb-deck-l .btn-play-master { width: 60px; height: 60px; }
+.tt-amb-deck-l .icon-btn-circle { width: 52px; height: 52px; }
+/* studio-page arrangement: auto-off left, volume right, full-width row */
+.tt-amb-deck-l .tt-amb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.tt-amb-deck-l .tt-amb-bar .master-vol-group { margin: 0; }
+.tt-amb-deck-l .sleep-timer-pill { margin: 0; }
+.tt-amb-deck-l .master-vol-group { width: 240px; margin: 0; }
+/* autoplay-blocked fallback duck (see the deck builder script) — absolutely
+   centered over the hero box: in deck-S the hidden video still occupies flex
+   space and squeezes a flex-item SVG to 0 width */
+.tt-amb-deck.mascot-fallback-on .mascot-video { visibility: hidden; }
+.tt-amb-deck.mascot-fallback-on .mascot-img-box { position: relative; }
+.tt-amb-deck.mascot-fallback-on #mascotFallbackSvg {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+}
+.tt-amb-deck-s #mascotFallbackSvg { width: 104px; height: 104px; }
+.tt-amb-deck-m #mascotFallbackSvg { width: 190px; height: 190px; }
+.tt-amb-deck-l #mascotFallbackSvg { width: 230px; height: 230px; }
+</style>
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 </head>
 <body>
 <script>
@@ -1104,6 +1351,16 @@
       swapLogo(theme);
       swapVideo(theme);
       try { localStorage.setItem('tt_theme_v1', theme); } catch (e) {}
+    });
+    /* live theme sync from board/settings flips — the storage event reaches
+       every same-origin iframe except the one that wrote the key */
+    window.addEventListener('storage', function (e) {
+      if (e.key !== 'tt_theme_v1') return;
+      var t = (e.newValue === 'dark') ? 'dark' : 'light';
+      document.body.classList.toggle('theme-dark', t === 'dark');
+      swapLogo(t);
+      swapVideo(t);
+      sel.value = t;
     });
   });
 </script>
@@ -1175,7 +1432,7 @@
                                 <option value="light">Light Theme</option>
                                 <option value="dark">Dark Theme</option>
                             </select></div>
-                        <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Custom Ambience </button><button type="button" class="pill-btn" id="howItWorksBtn">How It Works?</button><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timers</button></div></div>
+                        <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Custom Ambience </button><a href="https://www.tomatotimers.com/workbench/" target="_self" class="pill-btn" style="text-decoration:none;">My Workbench</a><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timers</button></div></div>
                     </div>
 
                  <div class="mode-pills-row">
@@ -1243,10 +1500,11 @@
                     </div>
 
                     <div class="hero-toolbar">
-                        <div class="sleep-timer-pill">
+                        <div class="sleep-timer-pill" id="sleepPill">
                             <span>🌙 Auto-Off:</span>
                             <input type="number" class="sleep-input" id="sleepInput" placeholder="Off" min="0">
-                            <span class="sleep-unit">mins</span>
+                            <span class="sleep-unit" id="sleepUnit">mins</span>
+                            <span class="sleep-count" id="sleepCount"></span>
                         </div>
 
                        <div class="master-vol-group">
@@ -1909,6 +2167,12 @@
 
         presets[slot] = { name, sounds };
         savePresetsToStorage(presets);
+        if (typeof window.TTEvent === 'function') {
+            window.TTEvent('ambience_preset_saved', {
+                source: window.__ttMixerMode ? 'workbench_mixer' : 'studio',
+                preset: name
+            });
+        }
 
         const btn = document.querySelector(`.mode-pill[data-preset="${slot}"]`);
         if (btn) btn.textContent = name;
@@ -1938,6 +2202,7 @@
         presetsModal.classList.remove('open');
     });
     presetsModal.addEventListener('click', (e) => {
+        if (window.__ttMixerMode) return;   /* mixer embed: the modal IS the block, never close */
         if (e.target === presetsModal) {
             stopAllSounds();
             previewSlot = null;
@@ -2037,6 +2302,7 @@
 
     /* ── keyboard shortcut (same as the timer pages): Space = play/pause all ── */
     document.addEventListener('keydown', (e) => {
+        if (window.__ttTileMode) return;   /* tile embed: tile script owns Space */
         if (document.querySelector('.modal-overlay.open')) return;
         const tag = (e.target && e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
@@ -2060,31 +2326,80 @@
     });
 
     let sleepTimerTimeout = null;
+    let sleepTickInterval = null;
+    let sleepEndsAt = 0;
     const sleepInput = document.getElementById('sleepInput');
+    const sleepPill = document.getElementById('sleepPill');
+    const sleepCount = document.getElementById('sleepCount');
+
+    function fmtSleepLeft(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function sleepDisarm() {
+        if (sleepTimerTimeout) clearTimeout(sleepTimerTimeout);
+        if (sleepTickInterval) clearInterval(sleepTickInterval);
+        sleepTimerTimeout = sleepTickInterval = null;
+        sleepPill.classList.remove('armed');
+        sleepPill.title = '';
+        sleepCount.textContent = '';
+    }
+
+    let sleepToastT = null;
+    function showSleepToast(msg) {
+        let t = document.getElementById('ttSleepToast');
+        if (!t) {
+            t = document.createElement('div');
+            t.id = 'ttSleepToast';
+            t.className = 'tt-sleep-toast';
+            document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        requestAnimationFrame(() => t.classList.add('show'));
+        clearTimeout(sleepToastT);
+        sleepToastT = setTimeout(() => t.classList.remove('show'), 3200);
+    }
 
     sleepInput.addEventListener('change', () => {
         let mins = parseInt(sleepInput.value);
         if (isNaN(mins) || mins <= 0) {
             sleepInput.value = '';
-            if (sleepTimerTimeout) clearTimeout(sleepTimerTimeout);
+            sleepDisarm();
             return;
         }
 
-        if (sleepTimerTimeout) clearTimeout(sleepTimerTimeout);
+        sleepDisarm();
+
+        /* armed state: accent border + live countdown in the pill (UX feedback) */
+        sleepEndsAt = Date.now() + mins * 60 * 1000;
+        sleepCount.textContent = fmtSleepLeft(mins * 60 * 1000);
+        sleepPill.classList.add('armed');
+        sleepPill.title = 'Tap to cancel auto-off';
+        sleepTickInterval = setInterval(() => {
+            sleepCount.textContent = fmtSleepLeft(sleepEndsAt - Date.now());
+        }, 1000);
 
         sleepTimerTimeout = setTimeout(() => {
             document.getElementById('clearAllBtn').click();
             sleepInput.value = '';
+            sleepDisarm();
+            showSleepToast('Auto-off — sounds stopped 🌙');
         }, mins * 60 * 1000);
+    });
+
+    /* armed pill = the cancel control (the input is hidden in this state) */
+    sleepPill.addEventListener('click', () => {
+        if (!sleepPill.classList.contains('armed')) return;
+        sleepInput.value = '';
+        sleepDisarm();
+        showSleepToast('Auto-off cancelled');
     });
 
     /* ─── How It Works Modal ─── */
     const howItWorksModal = document.getElementById('howItWorksModal');
-
-    document.getElementById('howItWorksBtn').addEventListener('click', () => {
-        const content = document.getElementById('ambience-content');
-        if (content) content.scrollIntoView({behavior: 'smooth'});
-    });
+    /* (the How It Works nav pill became the My Workbench link, 2026-12-04 —
+       the "How It Works?" scroll was redundant with the explainer on-page) */
 
 
 
@@ -2099,7 +2414,7 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             howItWorksModal.classList.remove('open');
-            if (presetsModal.classList.contains('open')) {
+            if (!window.__ttMixerMode && presetsModal.classList.contains('open')) {
                 stopAllSounds();
                 previewSlot = null;
                 presetsModal.classList.remove('open');
@@ -2111,11 +2426,27 @@
     window.addEventListener('DOMContentLoaded', () => {
         renderGrid();
         updatePresetButtonLabels();
+        if (window.__ttMixerMode) {
+            presetsModal.classList.add('open');
+            renderPresetEditor(1);
+            previewSlot = null;   /* no auto-preview: DOMContentLoaded has no user gesture */
+        }
         // Music tracks (~1 MB each) lazy-load on first click instead of
         // joining the upfront preload — startSound() fetches + starts them
         // automatically when a not-yet-buffered sound is toggled on.
         const LAZY = ['lofi1', 'lofi2', 'lofi3', 'jazz1', 'jazz2', 'jazz3', 'classical1', 'classical2', 'classical3'];
-        SOUNDS.forEach(s => { if (!LAZY.includes(s.id)) preloadSound(s); });
+        SOUNDS.forEach(s => {
+            /* tile embed: buffer ONLY this tile's sound (even music — a
+               single tile has one slot and startSound lazy-paths it) */
+            if (window.__ttTileMode) {
+                if (s.id.toLowerCase() === String(window.__ttTileSound).toLowerCase()) preloadSound(s);
+                return;
+            }
+            /* mixer embed: buffer NOTHING — editor previews lazy-fetch
+               through startSound on first drag / slot switch */
+            if (window.__ttMixerMode) return;
+            if (!LAZY.includes(s.id)) preloadSound(s);
+        });
     });
 </script>
     
@@ -2131,7 +2462,7 @@ window.addEventListener('load', function () {
         master.addEventListener('click', function () {
             var pauseIcon = document.getElementById('pauseIcon');
             if (pauseIcon && pauseIcon.style.display === 'block') {
-                window.TTEvent('ambience_opened', { source: 'master' });
+                window.TTEvent('ambience_opened', { source: window.__ttDeckMode ? 'workbench_deck' : 'master' });
             }
         });
     }
@@ -2150,5 +2481,170 @@ window.addEventListener('load', function () {
     }
 });
 </script>
+<script>
+/* Ambience Tile builder — runs after the studio engine script so SOUNDS /
+   startSound / stopSound are in scope. Builds the single-tile UI that the
+   embed CSS shows; the studio grid renders hidden and keeps the engine
+   warm. Audio starts only on click (browser autoplay rules). */
+window.addEventListener('DOMContentLoaded', function () {
+    if (!window.__ttTileMode) return;
+    var want = String(window.__ttTileSound || 'rain').toLowerCase();
+    var sound = null;
+    for (var i = 0; i < SOUNDS.length; i++) {
+        if (SOUNDS[i].id.toLowerCase() === want) { sound = SOUNDS[i]; break; }
+    }
+    if (!sound) sound = SOUNDS[0];
+    /* tiles start louder than the studio's 50% default: ambience files are
+       quiet by nature (soft RMS) and a widget should give instant feedback.
+       Forced (not "if undefined") because the studio's own renderGrid()
+       runs first and initializes every sound to 50. */
+    sound.volume = 80;
+
+    var root = document.createElement('div');
+    root.className = 'tt-amb-tile';
+    root.innerHTML =
+        '<img class="tt-amb-icon" src="' + sound.icon + '" alt="' + sound.name + ' icon">' +
+        '<div class="tt-amb-meta">' +
+            '<span class="tt-amb-name">' + sound.name + '</span>' +
+            '<span class="tt-amb-state">Off</span>' +
+            '<input type="range" class="tt-amb-vol" min="0" max="100" value="' + sound.volume + '" aria-label="' + sound.name + ' volume">' +
+        '</div>' +
+        '<button class="tt-amb-play" aria-label="Play ' + sound.name + '">' +
+            '<svg class="tt-amb-ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+            '<svg class="tt-amb-ico-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>' +
+        '</button>';
+    document.body.appendChild(root);
+
+    var stateEl = root.querySelector('.tt-amb-state');
+    var playIco = root.querySelector('.tt-amb-ico-play');
+    var pauseIco = root.querySelector('.tt-amb-ico-pause');
+
+    function refresh() {
+        root.classList.toggle('on', !!sound.active);
+        stateEl.textContent = sound.active ? sound.volume + '%' : 'Off';
+        playIco.style.display = sound.active ? 'none' : 'block';
+        pauseIco.style.display = sound.active ? 'block' : 'none';
+    }
+
+    root.querySelector('.tt-amb-play').addEventListener('click', function () {
+        sound.active = !sound.active;
+        if (sound.active) {
+            startSound(sound);
+            if (window.TTEvent) TTEvent('ambience_opened', { source: 'workbench_tile', sound: sound.id });
+        } else {
+            stopSound(sound.id);
+        }
+        refresh();
+    });
+
+    /* volume slider — live-updates the running loop + the % readout */
+    root.querySelector('.tt-amb-vol').addEventListener('input', function (e) {
+        sound.volume = parseInt(e.target.value, 10);
+        if (sound.active) updateSoundVolume(sound);
+        refresh();
+    });
+
+    /* Space toggles THIS tile when the iframe has focus (the studio's
+       own Space handler is disabled in tile mode). */
+    document.addEventListener('keydown', function (e) {
+        if (e.code !== 'Space') return;
+        var tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+        e.preventDefault();
+        root.querySelector('.tt-amb-play').click();
+    });
+
+    refresh();
+});
+</script>
+<script>
+/* Ambience Deck builder — ?embed=1&app=deck&size=s|m|l (2026-11-23).
+   Moves the studio's REAL control-deck elements (preset pills, mascot
+   video, play/reset, auto-off, master volume) into a per-size widget
+   container. Moving — not cloning — keeps every bound listener, inline
+   onclick, theme styling and the GA4 autowire working untouched; the
+   rest of the page is hidden but the engine stays alive (same pattern
+   as the tile/mixer embeds). Space toggles master play via the studio's
+   own handler (no modal is open in deck mode). */
+window.addEventListener('DOMContentLoaded', function () {
+    if (!window.__ttDeckMode) return;
+    var size = window.__ttDeckMode;
+    var pills     = document.querySelector('.mode-pills-row');
+    var mascot    = document.querySelector('.mascot-img-box');
+    var controls  = document.querySelector('.hero-controls');
+    var sleepPill = document.querySelector('.sleep-timer-pill');
+    var volGroup  = document.querySelector('.master-vol-group');
+    if (!pills || !mascot || !controls || !volGroup) return;
+
+    var deck = document.createElement('div');
+    deck.className = 'tt-amb-deck tt-amb-deck-' + size;
+
+    function bar() {
+        var b = document.createElement('div');
+        b.className = 'tt-amb-bar';
+        if (sleepPill) b.appendChild(sleepPill);   /* S leaves it behind, hidden with the page */
+        b.appendChild(volGroup);
+        return b;
+    }
+
+    if (size === 's') {
+        var col = document.createElement('div');
+        col.className = 'tt-amb-col';
+        var ctrl = document.createElement('div');
+        ctrl.className = 'tt-amb-ctrl';
+        ctrl.appendChild(controls);
+        ctrl.appendChild(volGroup);
+        col.appendChild(pills);
+        col.appendChild(ctrl);
+        deck.appendChild(mascot);
+        deck.appendChild(col);
+    } else if (size === 'm') {
+        deck.appendChild(pills);
+        deck.appendChild(mascot);
+        deck.appendChild(controls);
+        deck.appendChild(bar());
+    } else { /* l — studio-page arrangement: pills | hero | controls (centered) | sleep+vol spread */
+        deck.appendChild(pills);
+        deck.appendChild(mascot);
+        deck.appendChild(controls);
+        deck.appendChild(bar());
+    }
+    /* autoplay resilience: Safari can block the muted hero video inside a
+       widget iframe (Low Power Mode / per-site auto-play settings) — the
+       element then renders NOTHING, not even a first frame, and the deck
+       shows a blank cream box. If the video isn't playing shortly after
+       load, show the inline fallback duck instead and retry on the first
+       tap anywhere on the deck; swap back to the video the moment it
+       actually starts. LOOKUP IS LAZY (inside the timeout): in embed mode
+       the hero's video/svg nodes materialize AFTER DOMContentLoaded, so
+       querying them at build time finds nothing. */
+    setTimeout(function () {
+        var heroVideo = document.getElementById('mascotVideo');
+        var heroFb = document.getElementById('mascotFallbackSvg');
+        if (!heroVideo || !heroFb) return;
+        function showHeroFallback(on) {
+            deck.classList.toggle('mascot-fallback-on', on);
+            heroFb.style.display = on ? 'block' : 'none';
+            heroVideo.style.visibility = on ? 'hidden' : '';
+        }
+        if (heroVideo.paused) {
+            showHeroFallback(true);
+            /* NOT once:true — an early tap (play button, pill, volume) while
+               still blocked would burn the single retry and leave the deck
+               permanently on the fallback. Retry on EVERY tap while the
+               fallback is showing; the playing listener below swaps back. */
+            deck.addEventListener('pointerdown', function () {
+                if (!deck.classList.contains('mascot-fallback-on')) return;
+                var pr = heroVideo.play();
+                if (pr && pr.catch) pr.catch(function () {});
+            });
+        }
+        heroVideo.addEventListener('playing', function () { showHeroFallback(false); });
+    }, 1200);
+
+    document.body.appendChild(deck);
+});
+</script>
+
 </body>
 </html>
