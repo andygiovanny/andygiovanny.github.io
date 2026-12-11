@@ -26,6 +26,7 @@ let isDuckTheme = false;
 var $tomato = $('#tomato-cartoon');
 
 function imageDancing() {
+    if (window.__ttMascotOwns) return;   // tt-mascot.js engine owns the img (duck art themes)
     const $tomato = $('#tomato-cartoon');
     const isDuckTheme = $('#theme-toggle').is(':checked');
 

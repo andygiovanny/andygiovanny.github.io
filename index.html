@@ -49,26 +49,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is a Pomodoro timer?",
+      "name": "Is this Pomodoro timer really free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Pomodoro timer is a productivity tool based on the Pomodoro Technique, which breaks work into 25-minute focused intervals separated by short breaks. TomatoTimers offers a free, customizable online Pomodoro timer with cute themes and lofi ambience."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I use the Pomodoro Technique?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "1. Choose a task to work on. 2. Set the timer for 25 minutes (one Pomodoro). 3. Work until the timer rings. 4. Take a 5-minute break. 5. After 4 Pomodoros, take a longer 15-30 minute break. TomatoTimers automates this loop for you."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is TomatoTimers free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, TomatoTimers is 100% free to use. No sign-up, no download, and no ads required. You can use the Pomodoro timer, study timer, custom intervals, task manager, and lofi ambience features instantly in your browser."
+        "text": "Yes! TomatoTimers is a free Pomodoro timer with no hidden fees. All features — including custom intervals, task manager, and ambience — are available instantly."
       }
     },
     {
@@ -76,15 +60,31 @@
       "name": "Can I use this as a study timer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely. TomatoTimers works perfectly as a study timer for students. The Pomodoro method helps improve focus and retention during exam prep, homework, and reading sessions."
+        "text": "Absolutely. Thousands of students use TomatoTimers as their daily study timer. The Pomodoro method is proven to boost focus, reduce procrastination, and improve information retention during long study sessions."
       }
     },
     {
       "@type": "Question",
-      "name": "What is a custom Pomodoro timer?",
+      "name": "What makes this a cute Pomodoro timer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A custom Pomodoro timer lets you adjust the work and break intervals to match your personal workflow. With TomatoTimers, you can set custom times for Pomodoro, short break, and long break sessions, and even assign different ambience sounds to each mode."
+        "text": "Unlike plain countdown apps, TomatoTimers is designed to be a cute Pomodoro timer with charming visuals, animated themes, and a warm color palette. It turns productivity into a pleasant experience rather than a chore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I customize my timer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the Custom Timer button to open the settings modal. From there, you can adjust the Pomodoro, Short Break, and Long Break durations. You can also assign ambience presets to each mode so your focus sounds automatically switch as you move between work and rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our online Pomodoro timer is fully responsive and works perfectly on iPhone, Android, and tablets. Use it in your browser — no app download required."
       }
     }
   ]
@@ -438,10 +438,10 @@
     
     
  <title>Pomodoro Timer Online — Free Cute Study Timer & Lofi Ambience | TomatoTimers</title>
-<meta name="description" content="Free online Pomodoro timer & cute study timer. Custom intervals, lofi ambience, task manager & Pomodoro Technique guide. No sign-up required — start focusing now!">
+<meta name="description" content="Free online Pomodoro timer & cute study timer. Custom intervals, lofi ambience, task manager & Pomodoro Technique guide. Open the page and start focusing now!">
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Pomodoro Timer Online — Free Cute Study Timer | TomatoTimers">
-    <meta property="og:description" content="Free customizable Pomodoro timer with lofi ambience, cute themes & task manager. No sign-up needed.">
+    <meta property="og:description" content="Free customizable Pomodoro timer with lofi ambience, cute themes & task manager.">
     <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
     <meta property="og:url" content="https://www.tomatotimers.com/">
     <meta property="og:locale" content="en_US">
@@ -474,6 +474,8 @@
     </script>
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="assets/js/tt-events.js?v=1.0"></script>
+    <script src="assets/js/tt-sync.js?v=1.3"></script>
+    <script src="assets/js/tt-custom-theme.js?v=1.3"></script>
     <script>
     /* Workbench embed mode: ?embed=1&size=s|m|l — flags <html> so the CSS
        below can strip page chrome; the page then lives as a block on the
@@ -976,6 +978,7 @@
     
     <script type="text/javascript">
 	(function(){
+		try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 		var bsa_optimize=document.createElement('script');
 		bsa_optimize.type='text/javascript';
 		bsa_optimize.async=true;
@@ -1660,7 +1663,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+<div id="yt-promo" class="tt-top-strip" class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
   <div style="display: flex; align-items: center; gap: 12px;">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="assets/images/YT.png" alt="Subscribe" style="height: 28px;">
@@ -2626,7 +2629,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
   <h2 style="font-size: 1.4rem; color: #7A1F0F; margin-top: 30px; margin-bottom: 12px;">Why TomatoTimers is the Best Study Timer</h2>
   <ul style="color: #58240E; font-size: 0.95rem; margin-bottom: 20px; padding-left: 20px;">
-    <li><strong>Free & No Sign-up:</strong> Start focusing instantly — no account needed</li>
+    <li><strong>Free:</strong> Start focusing instantly — every feature is free</li>
     <li><strong>Cute & Aesthetic:</strong> Multiple themes including Classic Tomato, Duck, and seasonal designs</li>
     <li><strong>Custom Intervals:</strong> Adjust Pomodoro, short break, and long break times to fit your workflow</li>
     <li><strong>Lofi Ambience:</strong> Built-in focus sounds — rain, cafe, campfire, ocean waves, and more</li>
@@ -2648,7 +2651,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <h2 style="font-size: 1.4rem; color: #7A1F0F; margin-top: 30px; margin-bottom: 12px;">Frequently Asked Questions</h2>
 
   <h3 style="font-size: 1.15rem; color: #7A1F0F; margin-top: 18px; margin-bottom: 6px;">Is this Pomodoro timer really free?</h3>
-  <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Yes! TomatoTimers is a <strong>free Pomodoro timer</strong> with no hidden fees, no premium tier, and no sign-up required. All features — including custom intervals, task manager, and ambience — are available instantly.</p>
+  <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Yes! TomatoTimers is a <strong>free Pomodoro timer</strong> with no hidden fees. All features — including custom intervals, task manager, and ambience — are available instantly.</p>
 
   <h3 style="font-size: 1.15rem; color: #7A1F0F; margin-top: 18px; margin-bottom: 6px;">Can I use this as a study timer?</h3>
   <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Absolutely. Thousands of students use TomatoTimers as their daily <strong>study timer</strong>. The Pomodoro method is proven to boost focus, reduce procrastination, and improve information retention during long study sessions.</p>
@@ -2719,7 +2722,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Chick mascot of the Build Your Own Timer custom timer builder" loading="lazy">
       <div class="tt-card-text">
         <h3>Build Your Own Timer</h3>
-        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals, saved right in your browser.</p>
+        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals.</p>
       </div>
     </a>
   </div>
@@ -2895,6 +2898,17 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <script src="assets/js/ttstats.js?v=1.1"></script>
 <script src="assets/js/ttstatpins.js?v=1.1"></script>
 <script src="assets/js/tomato.js?v=1.0"></script>
+<script src="assets/js/tt-mascot.js?v=1.0"></script>
+<script>
+/* Mascot engine v1.0 — real alpha WebP animation replaces the 2-frame SVG
+   toggle when the Duck theme is active; Classic Tomato keeps its SVG swap.
+   Falls back silently if a state has no file. */
+(function () {
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.TTMascot) window.TTMascot.init('index');
+    });
+})();
+</script>
 <script>
 /* Stats wiring v1 — wraps tomato.js start/stop so real focus/break sessions
    flow into ttStats. Partial sessions count (you focused that long); junk
@@ -2948,7 +2962,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
-  <div class="foot-note">Free &amp; no sign-up — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
+  <div class="foot-note">Free forever — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
@@ -3893,7 +3907,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 

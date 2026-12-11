@@ -15,6 +15,7 @@
     
     <script type="text/javascript">
     (function(){
+        try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
         var bsa_optimize=document.createElement('script');
         bsa_optimize.type='text/javascript';
         bsa_optimize.async=true;
@@ -71,18 +72,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Máy tạo âm thanh không gian là gì?",
+      "name": "Máy tạo âm thanh này có miễn phí không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Máy tạo âm thanh không gian là một công cụ phát các âm thanh nền êm dịu như mưa, sóng biển hoặc tiếng quán cà phê để giúp bạn tập trung, học tập, thư giãn hoặc ngủ. Khác với nhạc có sẵn, nó cho phép bạn trộn nhiều lớp âm thanh để tạo môi trường âm thanh hoàn hảo của riêng bạn."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Đây có phải máy tạo tiếng ồn trắng miễn phí không?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Có! TomatoTimers Ambience Studio hoạt động như một máy tạo tiếng ồn trắng online miễn phí. Bạn có thể tạo tiếng ồn trắng truyền thống bằng cách trộn nhiều âm thanh, hoặc khám phá kết cấu tiếng ồn hồng và tiếng ồn nâu bằng các tông trầm hơn như sấm và sóng biển."
+        "text": "Có! TomatoTimers Ambience Studio hoàn toàn miễn phí — tất cả âm thanh và cài đặt tùy chỉnh có sẵn ngay trong trình duyệt của bạn."
       }
     },
     {
@@ -90,23 +83,39 @@
       "name": "Tôi có thể dùng các âm thanh này để ngủ không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Chắc chắn rồi. Nhiều ngườ̀i dùng âm thanh mưa, sóng biển và lửa trại của chúng tôi như âm thanh ngủ. Bộ hẹn giờ tự động tắt cho phép bạn đặt thờ̀i lượng tùy chỉnh để âm thanh tự dừng sau khi bạn ngủ quên."
+        "text": "Chắc chắn rồi. Nhiều ngườ̀i dùng âm thanh mưa, sóng biển và lửa trại của chúng tôi nhưâm thanh ngủ. Bộ hẹn giờ tự động tắt cho phép bạn đặt thờ̀i lượng tùy chỉnh để âm thanh tự dừng sau khi bạn ngủ quên."
       }
     },
     {
       "@type": "Question",
-      "name": "Làm sao để trộn âm cảnh tùy chỉnh?",
+      "name": "Tiếng ồn trắng là gì?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Chỉ cần nhấp vào bất kỳ biểu tượng âm thanh nào để kích hoạt, rồi điều chỉnh thanh trượt âm lượng. Bạn có thể chồng nhiều âm thanh — ví dụ: mưa + sấm + quán cà phê. Lưu các tổ hợp yêu thích dưới dạng cài đặt tùy chỉnh để truy cập tức thì."
+        "text": "Tiếng ồn trắnglà âm thanh đều đặn chứa tất cả tần số với cường độ bằng nhau — như quạt hoặc tĩnh điện. Nó che lấp tiếng ồn gây mất tập trung, giúp bạn tập trung hoặc đi vào giấc ngủ. Bộ trộn của chúng tôi cho phép bạn tạo tiếng ồn trắng tự nhiên từ mưa, gió và quán cà phê thay vì tĩnh điện nhân tạo chói tai."
       }
     },
     {
       "@type": "Question",
-      "name": "Có hoạt động trên điện thoại không?",
+      "name": "Tôi có thể lưu các bản phối âm thanh yêu thích không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Có, máy tạo âm thanh không gian của chúng tôi phản hồi đầy đủ và hoạt động trên iPhone, Android và máy tính bảng ngay trong trình duyệt. Không cần tải ứng dụng."
+        "text": "Có! Nhấp vào \"Ambience Tùy Chỉnh\" để mở trình chỉnh sửa cài đặt. Bạn có thể lưu tới 4 bản phối tùy chỉnh với tên và âm lượng riêng. Chúng cũng đồng bộ với bộ hẹn giờ Pomodoro chính của TomatoTimers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Các bạn sẽ thêm âm thanh hoặc nhạc lofi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có! Chúng tôi liên tục mở rộng thư viện với âm thanh không gian mới và các bản nhạc lofi. Theo dõi kênh YouTube của chúng tôi để cập nhật bản phát hành mới."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có dùng được trên điện thoại không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có,máy tạo âm thanh không gian onlinehoạt động trên iPhone, Android và máy tính bảng ngay trong trình duyệt. Không cần tải app."
       }
     }
   ]
@@ -136,6 +145,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'ambience';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
     
     
     
@@ -1113,7 +1123,23 @@
   </div>
 </div>
 
-    <div class="page-wrapper">
+    <div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/images/YT.png" alt="Subscribe" style="height: 28px;">
+    </a>
+    <span style="font-size: 15px; color: #fff;">
+      More sounds coming soon! Ambience videos list available down below!
+    </span>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
+
+<div class="page-wrapper">
 
         <!-- BSA Left Sidebar (inside page-wrapper so it scrolls with the page) -->
         <div class="bsa-left-sidebar-wrapper">
@@ -1376,7 +1402,7 @@
 
                     <div style="max-width: 700px; margin: 0 auto;">
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Máy tạo âm thanh này có miễn phí không?</h3>
-                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Có! TomatoTimers Ambience Studio hoàn toàn miễn phí. Không cần đăng ký, không tải xuống, không gói trả phí. Tất cả âm thanh và cài đặt tùy chỉnh có sẵn ngay trong trình duyệt của bạn.</p>
+                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Có! TomatoTimers Ambience Studio hoàn toàn miễn phí — tất cả âm thanh và cài đặt tùy chỉnh có sẵn ngay trong trình duyệt của bạn.</p>
 
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Tôi có thể dùng các âm thanh này để ngủ không?</h3>
                         <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Chắc chắn rồi. Nhiều ngườ̀i dùng âm thanh mưa, sóng biển và lửa trại của chúng tôi như<strong>âm thanh ngủ</strong>. Bộ hẹn giờ tự động tắt cho phép bạn đặt thờ̀i lượng tùy chỉnh để âm thanh tự dừng sau khi bạn ngủ quên.</p>
@@ -1457,7 +1483,7 @@
       <img src="/assets/images/custom-timer-card.png" alt="Linh vật gà con của trang Tự Tạo Hẹn Giờ" loading="lazy">
       <div class="tt-card-text">
         <h3>Tự Tạo Hẹn Giờ</h3>
-        <p>Xếp chồng, đặt tên và lặp các giai đoạn của riêng bạn — hẹn giờ tự lắp từ đầu cho học tập, tập luyện hoặc interval, lưu ngay trong trình duyệt này.</p>
+        <p>Xếp chồng, đặt tên và lặp các giai đoạn của riêng bạn — hẹn giờ tự lắp từ đầu cho học tập, tập luyện hoặc interval.</p>
       </div>
     </a>
   </div>
@@ -1521,7 +1547,7 @@
             <li><strong>Trộn âm thanh:</strong>Bật bất kỳ âm thanh nào và điều chỉnh thanh trượt âm lượng riêng để trộn âm cảnh của riêng bạn.</li>
             <li><strong>Đặt hẹn giờ tự động tắt:</strong>Chọn thờ̀i gian đếm ngược tùy chỉnh để âm thanh tự dừng khi bạn nghỉ giải lao hoặc đi ngủ.</li>
             <li><strong>Dùng cài đặt:</strong>Nhấp vào các cài đặt khởi động nhanh như<em>Mưa Tập Trung</em>, <em>Quán Cà Phê Ấm Cúng</em>, <em>Đêm Lửa Trại</em>, hoặc<em>Gió Biển</em>để có bộ âm thanh tức thì.</li>
-            <li><strong>Miễn phí 100% và chạy trên trình duyệt:</strong>Không cần đăng ký, tải xuống hay app. Chạy liên tục ngay trong trình duyệt.</li>
+            <li><strong>Miễn phí 100% và chạy trên trình duyệt:</strong>Không tải xuống hay app. Chạy liên tục ngay trong trình duyệt.</li>
         </ul>
 
         <p class="modal-note">Thêm ambience sẽ được bổ sung dần dần.</p>

@@ -33,6 +33,7 @@
     
     <script type="text/javascript">
     (function(){
+        try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
         var bsa_optimize=document.createElement('script');
         bsa_optimize.type='text/javascript';
         bsa_optimize.async=true;
@@ -89,18 +90,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is an ambient sound generator?",
+      "name": "Is this sound generator free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An ambient sound generator is a tool that plays calming background sounds like rain, ocean waves, or cafe noise to help you focus, study, relax, or sleep. Unlike pre-recorded music, it lets you mix multiple sound layers to create your perfect acoustic environment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this a free white noise machine?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes! TomatoTimers Ambience Studio works as a free online white noise machine. You can create traditional white noise by mixing multiple sounds, or explore pink noise and brown noise textures using deeper tones like thunder and ocean waves."
+        "text": "Yes! TomatoTimers Ambience Studio is 100% free — all sounds and custom presets are available instantly in your browser."
       }
     },
     {
@@ -113,18 +106,34 @@
     },
     {
       "@type": "Question",
-      "name": "How do I mix custom soundscapes?",
+      "name": "What is white noise?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Simply click any sound icon to activate it, then adjust its volume slider. You can layer multiple sounds — for example, rain + thunder + cafe. Save your favorite combinations as custom presets for instant access."
+        "text": "White noise is a consistent sound that contains all frequencies at equal intensity — like a fan or static. It masks distracting noises, helping you focus or fall asleep. Our mixer lets you create natural white noise using rain, wind, and cafe sounds instead of harsh synthetic static."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this work on mobile?",
+      "name": "Can I save my favorite sound mixes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, our ambient sound generator is fully responsive and works on iPhone, Android, and tablets directly in your browser. No app download is required."
+        "text": "Yes! Click \"Custom Ambience\" to open the preset editor. You can save up to 4 custom mixes with your own names and volume settings. They sync with the main TomatoTimers Pomodoro timer too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will you add more sounds or lofi music?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! We are constantly expanding our library with new ambient sounds and lofi music tracks. Follow our YouTube channel for updates on new releases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our online ambient sound generator works on iPhone, Android, and tablets directly in your browser. No app download required."
       }
     }
   ]
@@ -154,6 +163,8 @@
 </script>
     <script>window.TT_TECHNIQUE = 'ambience';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
     
     
     
@@ -1366,7 +1377,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </script>
 
 <!-- YouTube Promo Banner -->
-<div style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+<div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
   <div style="display: flex; align-items: center; gap: 12px;">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="../assets/images/YT.png" alt="Subscribe" style="height: 28px;">
@@ -1652,7 +1663,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
                     <div style="max-width: 700px; margin: 0 auto;">
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Is this sound generator free?</h3>
-                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Yes! TomatoTimers Ambience Studio is 100% free. No sign-up, no download, no premium tier. All sounds and custom presets are available instantly in your browser.</p>
+                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Yes! TomatoTimers Ambience Studio is 100% free — all sounds and custom presets are available instantly in your browser.</p>
 
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Can I use these sounds for sleep?</h3>
                         <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Absolutely. Many users use our rain sounds, ocean waves, and campfire ambience as <strong>sleep sounds</strong>. The auto-off timer lets you set a custom duration so the audio stops automatically after you fall asleep.</p>
@@ -1736,7 +1747,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Chick mascot of the Build Your Own Timer custom timer builder" loading="lazy">
       <div class="tt-card-text">
         <h3>Build Your Own Timer</h3>
-        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals, saved right in your browser.</p>
+        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals.</p>
       </div>
     </a>
   </div>
@@ -1803,7 +1814,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             <li><strong>Mix Sounds:</strong> Toggle any sound on and adjust individual volume sliders to blend your custom soundscape.</li>
             <li><strong>Set the Auto-Off Timer:</strong> Choose a custom countdown duration so the audio stops automatically when you take a break or go to sleep.</li>
             <li><strong>Use Presets:</strong> Click quick-start presets like <em>Rainy Focus</em>, <em>Cozy Cafe</em>, <em>Campfire Night</em>, or <em>Ocean Breeze</em> for instant sound combinations.</li>
-            <li><strong>100% Free and Browser-Based:</strong> No signup, downloads, or apps required. Runs continuously in your browser.</li>
+            <li><strong>100% Free and Browser-Based:</strong> No downloads or apps required. Runs continuously in your browser.</li>
         </ul>
 
         <p class="modal-note">More ambience will be added slowly.</p>

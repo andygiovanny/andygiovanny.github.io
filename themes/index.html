@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Studio — TomatoTimers</title>
+<meta name="description" content="Design your own TomatoTimers theme: pick a background, text and button colours — contrast stays readable automatically. Free for everyone.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.tomatotimers.com/themes/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWPJH9V4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXWPJH9V4X', { 'page_path': window.location.pathname });
+</script>
+<script>window.TT_TECHNIQUE = 'themes';</script>
+<script src="/assets/js/tt-events.js?v=1.0"></script>
+<script src="/assets/js/tt-sync.js?v=1.3"></script>
+<script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
+<script src="/assets/js/tt-mascot.js?v=1.0"></script>
+<link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf2e9;
+    --panel: #FFFFFF;
+    --panel2: #FAF5EB;
+    --input: #FFFFFF;
+    --border: #E2D0AF;
+    --hairline: #EADFC8;
+    --text: #58240E;
+    --muted: #8C5A3E;
+    --accent: #C97B2D;
+    --tomato: #DE4B3A;
+  }
+  html.theme-dark {
+    --bg: #14100c;
+    --panel: #1f1813;
+    --panel2: #241c15;
+    --input: #2a2018;
+    --border: #3a2d20;
+    --hairline: #3a2d20;
+    --text: #E8D9B8;
+    --muted: #A98F6F;
+    --accent: #E0A458;
+    --tomato: #DE4B3A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+         font-family: 'Baloo Tammudu', 'Segoe UI', sans-serif; }
+  .baloo { font-family: 'Baloo Tammudu', cursive; }
+
+  /* header (same pattern as support page; tt-sync chip mounts in .header-nav) */
+  .header { display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap; padding: 14px 20px; background: var(--bg);
+            border-bottom: 1px solid var(--hairline); }
+  .header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .header-logo { height: 44px; display: block; }
+  .header-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .button-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .button-style {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    font-family: 'Baloo Tammudu', cursive; text-transform: uppercase; letter-spacing: .5px;
+    font-size: 14px; padding: 8px 18px; border-radius: 10px;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    transition: color .15s, border-color .15s;
+  }
+  .button-style:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-select {
+    font-family: 'Baloo Tammudu', cursive; font-size: 13px;
+    padding: 7px 32px 7px 12px; border-radius: 10px;
+    background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%238C5A3E' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+    color: var(--text); border: 1px solid var(--border); appearance: none; cursor: pointer;
+  }
+  html.theme-dark .theme-select {
+    background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%23A98F6F' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+  }
+  .theme-select option { background: var(--input); color: var(--text); }
+
+  /* studio layout */
+  .studio { max-width: 1240px; margin: 28px auto 60px; padding: 0 24px;
+            display: grid; grid-template-columns: 400px minmax(0,1fr); gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
+
+  .panel h1 { font-family: 'Baloo Tammudu', cursive; font-size: 30px; margin: 0 0 4px; color: var(--accent); }
+  .panel .sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; line-height: 1.5; }
+
+  /* theme list */
+  .list-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .list-head h2 { font-family: 'Baloo Tammudu', cursive; font-size: 17px; margin: 0; }
+  .new-btn { font-family: 'Baloo Tammudu', cursive; font-size: 12px; font-weight: 700; text-transform: uppercase;
+             letter-spacing: .5px; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+             background: var(--tomato); color: #fff; border: 1px solid var(--tomato); }
+  .new-btn:hover { filter: brightness(.92); }
+  .theme-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+  .theme-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+               background: var(--panel); border: 1px solid var(--border); cursor: pointer; transition: border-color .15s; }
+  .theme-row:hover { border-color: var(--accent); }
+  .theme-row.editing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .swatch { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 auto; }
+  .theme-row .name { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-row .active-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+  .theme-row .row-del { background: none; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+  .theme-row .row-del:hover { color: var(--tomato); background: rgba(222,75,58,.1); }
+  .list-empty { font-size: 12px; color: var(--muted); padding: 14px; border: 1px dashed var(--border); border-radius: 10px; text-align: center; }
+
+  /* editor */
+  .editor { border-top: 1px solid var(--hairline); padding-top: 18px; }
+  .editor h2 { font-family: 'Baloo Tammudu', cursive; font-size: 17px; margin: 0 0 12px; }
+  .fld { margin-bottom: 14px; }
+  .fld label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
+               text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: 5px; }
+  .fld label output { color: var(--text); font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .fld input[type=text] { width: 100%; background: var(--input); border: 1px solid var(--border); border-radius: 10px;
+                          color: var(--text); padding: 9px 12px; font-size: 14px; font-family: inherit; outline: none; }
+  .fld input[type=text]:focus { border-color: var(--accent); }
+  .fld input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 8px;
+                           background: var(--input); border: 1px solid var(--border); outline: none; margin: 0; }
+  .fld input[type=range].hue { background: linear-gradient(90deg,hsl(0 80% 55%),hsl(60 80% 55%),hsl(120 70% 45%),hsl(180 70% 45%),hsl(240 75% 65%),hsl(300 75% 60%),hsl(360 80% 55%)); }
+  .fld input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+                           border-radius: 50%; background: var(--text); border: 2px solid var(--bg); box-shadow: 0 1px 4px rgba(0,0,0,.4); cursor: pointer; }
+  .fld input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 2px solid var(--bg); cursor: pointer; }
+  .fld input[type=range]:disabled { opacity: .35; }
+  .auto-line { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin: -6px 0 14px; cursor: pointer; }
+  .auto-line input { accent-color: var(--accent); }
+  .seg { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .seg button { flex: 1; font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 10px; cursor: pointer;
+                background: var(--panel); color: var(--muted); border: 0; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .contrast-line { font-size: 12px; color: var(--muted); margin: -4px 0 14px; }
+  .contrast-line b { color: var(--text); }
+  .contrast-line.ok b { color: #3d8a4a; }
+  html.theme-dark .contrast-line.ok b { color: #7bc47f; }
+
+  /* tabs (Theme | Mascot selector) */
+  .tabbar { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 10px;
+            overflow: hidden; margin-bottom: 18px; }
+  .tabbar button { flex: 1; font-family: 'Baloo Tammudu', cursive; font-size: 13px; font-weight: 700;
+                   text-transform: uppercase; letter-spacing: .5px; padding: 9px 10px; cursor: pointer;
+                   background: var(--panel); color: var(--muted); border: 0; }
+  .tabbar button.on { background: var(--accent); color: #fff; }
+
+  /* mascot selector rows */
+  .masc-note { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--panel2);
+               border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 0 0 14px; }
+  .masc-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
+              background: var(--panel); border: 1px solid var(--border); margin-bottom: 8px; }
+  .masc-thumb { width: 52px; height: 52px; border-radius: 10px; background: var(--panel2);
+                border: 1px solid var(--border); object-fit: contain; padding: 4px; flex: 0 0 auto; }
+  .masc-row .pname { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
+  .masc-row .pname .soon { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
+  .masc-row select { font-family: inherit; font-size: 12px; padding: 6px 26px 6px 10px; border-radius: 8px;
+                     background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%238C5A3E' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 9px center;
+                     color: var(--text); border: 1px solid var(--border); appearance: none; cursor: pointer; max-width: 170px; }
+  .masc-row select:disabled { opacity: .45; cursor: default; }
+
+  .note { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--panel2);
+          border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 4px 0 14px; display: none; }
+  .note.show { display: block; }
+  .note a { color: var(--accent); }
+  .note .heart { color: var(--accent); }
+
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { font-family: 'Baloo Tammudu', cursive; font-size: 13px; font-weight: 700; text-transform: uppercase;
+         letter-spacing: .5px; border-radius: 10px; padding: 9px 16px; cursor: pointer;
+         background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--tomato); border-color: var(--tomato); color: #fff; }
+  .btn.primary:hover { filter: brightness(.92); color: #fff; }
+  .btn.danger { color: var(--tomato); }
+  .btn.danger:hover { border-color: var(--tomato); color: var(--tomato); }
+  .btn:disabled { opacity: .45; cursor: default; }
+
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px);
+           background: var(--panel); border: 1px solid var(--border); color: var(--text);
+           font-size: 13px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+           opacity: 0; transition: all .25s; z-index: 9999; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .toast a { color: var(--accent); font-weight: 700; }
+
+  /* ── mockup (right side) — colours come from --mk-* set by the editor ── */
+  .mockup-wrap { position: sticky; top: 20px; }
+  .mock-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+                color: var(--muted); margin: 0 0 8px; }
+  .mk { border-radius: 20px; border: 1px solid var(--mk-border, var(--border)); overflow: hidden;
+        background: var(--mk-bg, var(--bg)); color: var(--mk-text, var(--text));
+        box-shadow: 0 12px 40px rgba(0,0,0,.12); transition: background .12s; }
+  .mk-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; }
+  .mk-logo-dot { width: 34px; height: 34px; border-radius: 50%; background: var(--mk-accent); flex: 0 0 auto; }
+  .mk-nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .mk-pill { font-family: 'Baloo Tammudu', cursive; font-size: 10px; font-weight: 700; text-transform: uppercase;
+             letter-spacing: .5px; padding: 6px 12px; border-radius: 8px;
+             background: var(--mk-btn-bg); color: var(--mk-btn-text); border: 1px solid var(--mk-btn-border); }
+  .mk-pills { display: flex; gap: 6px; padding: 4px 18px 0; flex-wrap: wrap; }
+  .mk-stage { display: flex; flex-direction: column; align-items: center; padding: 22px 18px 18px; }
+  .mk-duck { width: 110px; height: 110px; border-radius: 50%; background: var(--mk-panel); border: 1px solid var(--mk-border);
+             display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .mk-duck img { width: 86%; height: 86%; object-fit: contain; }
+  .mk-digits { font-family: 'Baloo Tammudu', cursive; font-size: 64px; font-weight: 700; line-height: 1.1;
+               color: var(--mk-bright); text-shadow: 0 0 26px var(--mk-glow); font-variant-numeric: tabular-nums; }
+  .mk-controls { display: flex; gap: 12px; margin: 14px 0; }
+  .mk-cbtn { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+             background: var(--mk-btn-bg); color: var(--mk-btn-text); border: 1px solid var(--mk-btn-border); font-size: 16px; }
+  .mk-cbtn.play { background: #DE4B3A; border-color: #DE4B3A; color: #fff; }
+  .mk-amb { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+            background: var(--mk-card); border: 1px solid var(--mk-border); margin-top: 4px; }
+  .mk-amb .ico { color: var(--mk-text); font-size: 14px; }
+  .mk-amb .track { width: 90px; height: 5px; border-radius: 3px; background: var(--mk-border); position: relative; }
+  .mk-amb .track::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 55%; border-radius: 3px; background: var(--mk-accent); }
+  .mk-amb .tag { font-size: 11px; color: var(--mk-accent); font-weight: 700; }
+  .mk-band { background: var(--mk-panel); padding: 16px 18px; border-top: 1px solid var(--mk-border); }
+  .mk-band h4 { font-family: 'Baloo Tammudu', cursive; font-size: 14px; color: var(--mk-accent); margin: 0 0 10px; }
+  .mk-task { display: flex; align-items: center; gap: 10px; background: var(--mk-card);
+             border: 1px solid var(--mk-border); border-left: 4px solid var(--mk-accent);
+             border-radius: 10px; padding: 10px 12px; box-shadow: 0 2px 10px var(--mk-shadow); }
+  .mk-task .t { flex: 1; font-size: 13px; color: var(--mk-text); font-weight: 700; }
+  .mk-task .est { font-size: 10px; font-weight: 700; color: var(--mk-accent); background: var(--mk-a10); border-radius: 999px; padding: 3px 8px; }
+  .mk-task .ico { color: var(--mk-muted); font-size: 12px; }
+  .mk-band .muted-line { font-size: 11px; color: var(--mk-muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+<script>
+  /* Apply saved base theme before first paint (custom overlay stays OFF here —
+     the studio keeps neutral chrome so only the mockup shows the theme) */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('tt_theme_v1') || 'light'; } catch (e) {}
+    document.documentElement.classList.remove('theme-dark', 'theme-classic');
+    if (t === 'dark') document.documentElement.classList.add('theme-dark');
+  })();
+</script>
+
+<div class="header">
+  <div class="header-left">
+    <a class="logo" href="https://www.tomatotimers.com/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
+      <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
+    </a>
+    <select id="theme-select" class="theme-select" aria-label="Choose site theme">
+      <option value="light">Light Theme</option>
+      <option value="dark">Dark Theme</option>
+    </select>
+  </div>
+  <div class="header-nav">
+    <div class="button-row">
+      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
+    </div>
+  </div>
+</div>
+
+<main class="studio">
+  <section class="panel" aria-label="Theme editor">
+    <h1>🎨 Customize</h1>
+    <p class="sub">Design your own theme and pick the animated mascot for each page. Contrast is handled automatically, so text always stays readable. Saves apply to the whole site instantly.</p>
+
+    <div class="tabbar">
+      <button type="button" data-tab="theme" class="on">Theme</button>
+      <button type="button" data-tab="mascot">Mascot selector</button>
+    </div>
+
+    <div id="tabTheme">
+      <div class="list-head">
+        <h2>My themes</h2>
+        <button type="button" class="new-btn" id="newBtn">＋ New theme</button>
+      </div>
+      <div class="theme-list" id="themeList"></div>
+
+      <div class="editor" id="editor" style="display:none">
+      <h2 id="editorTitle">New theme</h2>
+
+      <div class="fld">
+        <label>Theme name</label>
+        <input type="text" id="fName" maxlength="24" placeholder="My theme">
+      </div>
+
+      <div class="fld">
+        <label>Background hue <output id="oBh"></output></label>
+        <input type="range" class="hue" id="fBh" min="0" max="360" step="1">
+      </div>
+      <div class="fld">
+        <label>Background saturation <output id="oBs"></output></label>
+        <input type="range" id="fBs" min="0" max="100" step="1">
+      </div>
+      <div class="fld">
+        <label>Background brightness <output id="oBl"></output></label>
+        <input type="range" id="fBl" min="4" max="96" step="1">
+      </div>
+
+      <div class="fld">
+        <label>Text hue <output id="oTh"></output></label>
+        <input type="range" class="hue" id="fTh" min="0" max="360" step="1">
+      </div>
+      <div class="fld">
+        <label>Text saturation <output id="oTs"></output></label>
+        <input type="range" id="fTs" min="0" max="100" step="1">
+      </div>
+      <label class="auto-line"><input type="checkbox" id="fTextAuto" checked> Auto text colour (recommended — follows the background)</label>
+      <div class="contrast-line" id="contrastLine"></div>
+
+      <div class="fld">
+        <label>Accent hue <output id="oAh"></output></label>
+        <input type="range" class="hue" id="fAh" min="0" max="360" step="1">
+      </div>
+
+      <div class="fld">
+        <label>Buttons</label>
+        <div class="seg" id="btnModeSeg">
+          <button type="button" data-v="accent" class="on">Follow accent</button>
+          <button type="button" data-v="custom">Custom colour</button>
+        </div>
+      </div>
+      <div id="btnCustom" style="display:none">
+        <div class="fld">
+          <label>Button hue <output id="oBtnh"></output></label>
+          <input type="range" class="hue" id="fBtnh" min="0" max="360" step="1">
+        </div>
+        <div class="fld">
+          <label>Button saturation <output id="oBtns"></output></label>
+          <input type="range" id="fBtns" min="0" max="90" step="1">
+        </div>
+        <div class="fld">
+          <label>Button style</label>
+          <div class="seg" id="btnStyleSeg">
+            <button type="button" data-v="fill" class="on">Solid fill</button>
+            <button type="button" data-v="outline">Outline</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" id="note"></div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="saveBtn">Save theme</button>
+        <button type="button" class="btn danger" id="delBtn" style="display:none">Delete</button>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+      </div><!-- /.editor -->
+    </div><!-- /#tabTheme -->
+
+    <div id="tabMascot" style="display:none">
+      <h2>Mascot selector</h2>
+      <p class="masc-note">Pick the animated mascot for each page. It saves together with the theme on the left and applies site-wide instantly. Pages without a mascot set keep their current art — new mascots land here as they're drawn.</p>
+
+      <div class="fld">
+        <label>Default mascot (all pages)</label>
+        <div class="seg" id="mascotGlobalSeg"></div>
+      </div>
+
+      <div id="mascotRows"></div>
+    </div>
+  </section>
+
+  <section class="mockup-wrap" aria-label="Live preview">
+    <p class="mock-label">Live preview — this is how the timer looks</p>
+    <div class="mk" id="mk">
+      <div class="mk-head">
+        <span class="mk-logo-dot"></span>
+        <span class="mk-nav">
+          <span class="mk-pill">My Workbench</span>
+          <span class="mk-pill">Custom Timer</span>
+          <span class="mk-pill">Ambience 🎵</span>
+        </span>
+      </div>
+      <div class="mk-pills">
+        <span class="mk-pill">Pomodoro</span>
+        <span class="mk-pill">Short Break</span>
+        <span class="mk-pill">Long Break</span>
+        <span class="mk-pill">Loop</span>
+      </div>
+      <div class="mk-stage">
+        <div class="mk-duck"><img id="mkDuckImg" src="/assets/mascots/thumbs/pomodoro-work.png" alt=""></div>
+        <div class="mk-digits">25:00</div>
+        <div class="mk-controls">
+          <span class="mk-cbtn">↻</span>
+          <span class="mk-cbtn play">▶</span>
+          <span class="mk-cbtn">⏭</span>
+        </div>
+        <div class="mk-amb">
+          <span class="ico">🔊</span>
+          <span class="track"></span>
+          <span class="tag">Rainy Focus</span>
+        </div>
+      </div>
+      <div class="mk-band">
+        <h4>To-do list</h4>
+        <div class="mk-task">
+          <span class="t">Finish the theme studio</span>
+          <span class="est">2 🍅 left</span>
+          <span class="ico">✎</span>
+          <span class="ico">🗑</span>
+        </div>
+        <div class="muted-line">3 tasks · estimates drain as you work</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var E = window.TTCustomTheme;
+  if (!E) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    list: $('themeList'), newBtn: $('newBtn'), editor: $('editor'), editorTitle: $('editorTitle'),
+    name: $('fName'), bh: $('fBh'), bs: $('fBs'), bl: $('fBl'), th: $('fTh'), ts: $('fTs'),
+    textAuto: $('fTextAuto'), ah: $('fAh'),
+    oBh: $('oBh'), oBs: $('oBs'), oBl: $('oBl'), oTh: $('oTh'), oTs: $('oTs'), oAh: $('oAh'),
+    btnModeSeg: $('btnModeSeg'), btnCustom: $('btnCustom'), btnh: $('fBtnh'), btns: $('fBtns'),
+    oBtnh: $('oBtnh'), oBtns: $('oBtns'), btnStyleSeg: $('btnStyleSeg'),
+    contrast: $('contrastLine'), note: $('note'),
+    save: $('saveBtn'), del: $('delBtn'), reset: $('resetBtn'),
+    mk: $('mk'), toast: $('toast')
+  };
+
+  var editingId = null;
+  var btnMode = 'accent';
+  var btnStyle = 'fill';
+
+  /* ── mascot selector state ──
+     mascotsDraft['*'] = global default skin; page keys: null = follow default.
+     Saved sparsely on the theme object as mascots:{pageKey|'*':skinId}. */
+  var mascotsDraft = { '*': 'duck' };
+  var MASCOT_MATRIX = (window.TTMascot && window.TTMascot.availability)
+    ? window.TTMascot.availability()
+    : { pages: {}, skins: {} };
+  var COMING_SOON_PAGES = [{ key: '20-20-20-rule', label: '20-20-20 Eye Break' }];
+
+  function skinIds() { return Object.keys(MASCOT_MATRIX.skins); }
+  function skinLabel(id) { return MASCOT_MATRIX.skins[id] ? MASCOT_MATRIX.skins[id].label : id; }
+  function skinThumb(id, pageKey) {
+    var s = MASCOT_MATRIX.skins[id];
+    if (!s) return null;
+    if (pageKey && s.pages[pageKey]) return s.pages[pageKey].thumb;
+    for (var k in s.pages) return s.pages[k].thumb;
+    return null;
+  }
+
+  function renderMascotGlobal() {
+    var seg = document.getElementById('mascotGlobalSeg');
+    seg.innerHTML = '';
+    skinIds().forEach(function (id) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-v', id);
+      b.textContent = skinLabel(id);
+      if (mascotsDraft['*'] === id) b.classList.add('on');
+      b.addEventListener('click', function () {
+        mascotsDraft['*'] = id;
+        renderMascotGlobal();
+        renderMascotRows();
+        updateDuckPreview(null);
+      });
+      seg.appendChild(b);
+    });
+  }
+
+  function renderMascotRows() {
+    var wrap = document.getElementById('mascotRows');
+    wrap.innerHTML = '';
+    var global = mascotsDraft['*'];
+    Object.keys(MASCOT_MATRIX.pages).forEach(function (pk) {
+      var row = document.createElement('div');
+      row.className = 'masc-row';
+      var cur = mascotsDraft[pk] || null;
+      var thumb = skinThumb(cur || global, pk);
+      if (thumb) {
+        var im = document.createElement('img');
+        im.className = 'masc-thumb';
+        im.src = thumb;
+        row.appendChild(im);
+      }
+      var nm = document.createElement('span');
+      nm.className = 'pname';
+      nm.textContent = MASCOT_MATRIX.pages[pk];
+      row.appendChild(nm);
+      var sel = document.createElement('select');
+      var opt0 = document.createElement('option');
+      opt0.value = '';
+      opt0.textContent = 'Follow default (' + skinLabel(global) + ')';
+      sel.appendChild(opt0);
+      skinIds().forEach(function (id) {
+        var s = MASCOT_MATRIX.skins[id];
+        if (!s.pages[pk]) return;   /* skin not drawn for this page — hidden, not faked */
+        var o = document.createElement('option');
+        o.value = id;
+        o.textContent = s.label;
+        sel.appendChild(o);
+      });
+      sel.value = cur || '';
+      sel.addEventListener('change', function () {
+        mascotsDraft[pk] = sel.value || null;
+        renderMascotRows();
+        updateDuckPreview(pk);
+      });
+      row.appendChild(sel);
+      wrap.appendChild(row);
+    });
+    COMING_SOON_PAGES.forEach(function (p) {
+      var row = document.createElement('div');
+      row.className = 'masc-row';
+      var nm = document.createElement('span');
+      nm.className = 'pname';
+      nm.textContent = p.label;
+      var soon = document.createElement('span');
+      soon.className = 'soon';
+      soon.textContent = 'Mascot coming soon — keeps current art';
+      nm.appendChild(soon);
+      row.appendChild(nm);
+      var sel = document.createElement('select');
+      sel.disabled = true;
+      var o = document.createElement('option');
+      o.textContent = 'Coming soon';
+      sel.appendChild(o);
+      row.appendChild(sel);
+      wrap.appendChild(row);
+    });
+  }
+
+  function updateDuckPreview(pageKey) {
+    var img = document.getElementById('mkDuckImg');
+    if (!img) return;
+    var global = mascotsDraft['*'];
+    var effective = pageKey ? (mascotsDraft[pageKey] || global) : global;
+    var thumb = skinThumb(effective, pageKey || 'index');
+    if (thumb) img.src = thumb;
+  }
+
+  function collectMascots() {
+    var m = { '*': mascotsDraft['*'] || 'duck' };
+    Object.keys(MASCOT_MATRIX.pages).forEach(function (pk) {
+      if (mascotsDraft[pk]) m[pk] = mascotsDraft[pk];
+    });
+    return m;
+  }
+
+  function baseIsDark() {
+    try { return (localStorage.getItem('tt_theme_v1') || 'light') === 'dark'; } catch (e) { return false; }
+  }
+
+  function seed() {
+    return baseIsDark()
+      ? { name: '', bg: { h: 30, s: 27, l: 6 }, ah: 33, text: { h: 30, s: 35 }, btn: null }
+      : { name: '', bg: { h: 40, s: 55, l: 92 }, ah: 33, text: { h: 40, s: 63 }, btn: null };
+  }
+
+  function parseHsl(str) {
+    var m = String(str).match(/hsl\((\d+)\s+(\d+)%\s+(\d+)%\)/);
+    return m ? [+m[1], +m[2], +m[3]] : [0, 0, 50];
+  }
+
+  /* ── draft ↔ inputs ── */
+  function collectDraft() {
+    var t = {
+      id: editingId || 'draft',
+      name: els.name.value.trim() || 'My theme',
+      bg: { h: +els.bh.value, s: +els.bs.value, l: +els.bl.value },
+      ah: +els.ah.value,
+      createdAt: Date.now()
+    };
+    if (!els.textAuto.checked) t.text = { h: +els.th.value, s: +els.ts.value };
+    if (btnMode === 'custom') t.btn = { h: +els.btnh.value, s: +els.btns.value, style: btnStyle };
+    t.mascots = collectMascots();
+    return t;
+  }
+
+  function fillInputs(t) {
+    els.name.value = t.name === 'My theme' ? '' : t.name;
+    els.bh.value = t.bg.h; els.bs.value = t.bg.s; els.bl.value = t.bg.l;
+    els.ah.value = t.ah;
+    if (t.text) {
+      /* v2 theme or fresh seed → text is custom, auto OFF by default */
+      els.textAuto.checked = false;
+      els.th.value = t.text.h; els.ts.value = t.text.s;
+    } else {
+      /* v1 theme without text — auto ON, sliders mirror the derived hue */
+      els.textAuto.checked = true;
+      els.th.value = t.bg.h; els.ts.value = Math.min(t.bg.s + 8, 45);
+    }
+    if (t.btn) {
+      btnMode = 'custom';
+      els.btnh.value = t.btn.h; els.btns.value = (t.btn.s == null ? 60 : t.btn.s);
+      btnStyle = t.btn.style || 'fill';
+    } else {
+      btnMode = 'accent';
+      els.btnh.value = t.ah; els.btns.value = 60;
+      btnStyle = 'fill';
+    }
+    syncSeg(els.btnModeSeg, btnMode);
+    syncSeg(els.btnStyleSeg, btnStyle);
+    els.btnCustom.style.display = btnMode === 'custom' ? '' : 'none';
+    /* mascot selector state from the theme (missing map = house duck default) */
+    mascotsDraft = { '*': 'duck' };
+    if (t.mascots) {
+      Object.keys(t.mascots).forEach(function (k) { mascotsDraft[k] = t.mascots[k]; });
+      if (!mascotsDraft['*']) mascotsDraft['*'] = 'duck';
+    }
+    renderMascotGlobal();
+    renderMascotRows();
+    updateDuckPreview(null);
+    syncTextAuto();
+  }
+
+  function syncSeg(seg, v) {
+    var btns = seg.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-v') === v);
+  }
+
+  function syncTextAuto() {
+    /* sliders stay live even in auto mode — dragging one exits auto */
+    els.th.disabled = false; els.ts.disabled = false;
+  }
+
+  /* ── preview ── */
+  function preview() {
+    var t = collectDraft();
+    var P = E.derive(t);
+    var mk = els.mk.style;
+    mk.setProperty('--mk-bg', P.bg);
+    mk.setProperty('--mk-panel', P.panel);
+    mk.setProperty('--mk-card', P.card);
+    mk.setProperty('--mk-border', P.border);
+    mk.setProperty('--mk-text', P.text);
+    mk.setProperty('--mk-text2', P.text2);
+    mk.setProperty('--mk-muted', P.muted);
+    mk.setProperty('--mk-bright', P.bright);
+    mk.setProperty('--mk-accent', P.accent);
+    mk.setProperty('--mk-btn-bg', P.btnBg);
+    mk.setProperty('--mk-btn-text', P.btnText);
+    mk.setProperty('--mk-btn-border', P.btnBorder);
+    mk.setProperty('--mk-glow', P.glow);
+    mk.setProperty('--mk-shadow', P.shadow);
+    mk.setProperty('--mk-a10', P.a10);
+
+    els.oBh.textContent = Math.round(t.bg.h) + '°';
+    els.oBs.textContent = Math.round(t.bg.s) + '%';
+    els.oBl.textContent = Math.round(t.bg.l) + '% · ' + (E.isDarkTheme(t) ? 'dark base' : 'light base');
+    /* auto mode: sliders mirror the derived text hue live (no events fired) */
+    if (els.textAuto.checked) {
+      els.th.value = t.bg.h;
+      els.ts.value = Math.min(t.bg.s + 8, 45);
+    }
+    els.oTh.textContent = Math.round(+els.th.value) + '°';
+    els.oTs.textContent = Math.round(+els.ts.value) + '%';
+    els.oAh.textContent = Math.round(t.ah) + '°';
+    els.oBtnh.textContent = Math.round(+els.btnh.value) + '°';
+    els.oBtns.textContent = Math.round(+els.btns.value) + '%';
+
+    var bgRgb = E.hslToRgb.apply(null, parseHsl(P.bg));
+    var txRgb = E.hslToRgb.apply(null, parseHsl(P.text));
+    var c = E.contrast(bgRgb, txRgb);
+    var ok = c >= 4.5;
+    els.contrast.className = 'contrast-line' + (ok ? ' ok' : '');
+    els.contrast.innerHTML = 'Text contrast: <b>' + c.toFixed(1) + (ok ? ' ✓' : ' ⚠') + '</b>' +
+      (ok ? ' — always readable' : ' — brightness will be auto-adjusted');
+    refreshNote();
+  }
+
+  function refreshNote() {
+    var st = E.readState();
+    var premium = E.isPremium();
+    if (!editingId && !premium && st.themes.length >= E.FREE_LIMIT) {
+      els.note.innerHTML = 'Free plan includes <b>1 custom theme</b> — saving replaces «' +
+        esc(st.themes[0].name) + '». <a href="/support/">Supporters</a> save unlimited themes.';
+      els.note.classList.add('show');
+    } else if (!editingId && premium && st.themes.length >= E.MAX_THEMES) {
+      els.note.textContent = 'You have ' + E.MAX_THEMES + ' themes saved — delete one before saving another.';
+      els.note.classList.add('show');
+    } else if (premium) {
+      els.note.innerHTML = '<span class="heart">♥</span> Supporter — save as many themes as you like.';
+      els.note.classList.add('show');
+    } else {
+      els.note.classList.remove('show');
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ── theme list ── */
+  function renderList() {
+    var st = E.readState();
+    els.list.innerHTML = '';
+    if (!st.themes.length) {
+      var d = document.createElement('div');
+      d.className = 'list-empty';
+      d.textContent = 'No themes yet — click "＋ New theme" to design your first one.';
+      els.list.appendChild(d);
+      return;
+    }
+    st.themes.forEach(function (t) {
+      var row = document.createElement('div');
+      row.className = 'theme-row' + (t.id === editingId ? ' editing' : '');
+      var sw = document.createElement('span');
+      sw.className = 'swatch';
+      sw.style.background = 'hsl(' + t.bg.h + ' ' + t.bg.s + '% ' + t.bg.l + '%)';
+      var nm = document.createElement('span');
+      nm.className = 'name';
+      nm.textContent = t.name;
+      row.appendChild(sw); row.appendChild(nm);
+      if (st.activeId === t.id) {
+        var b = document.createElement('span');
+        b.className = 'active-badge';
+        b.textContent = '● on site';
+        row.appendChild(b);
+      }
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'row-del';
+      del.textContent = '✕';
+      del.title = 'Delete theme';
+      del.addEventListener('click', function (e) { e.stopPropagation(); deleteTheme(t.id); });
+      row.appendChild(del);
+      row.addEventListener('click', function () { loadTheme(t.id); });
+      els.list.appendChild(row);
+    });
+  }
+
+  function loadTheme(id) {
+    var st = E.readState();
+    var t = E.findTheme(st, id);
+    if (!t) return;
+    editingId = id;
+    els.editor.style.display = '';
+    els.editorTitle.textContent = 'Edit theme';
+    els.del.style.display = '';
+    fillInputs(t);
+    preview();
+  }
+
+  function newTheme() {
+    editingId = null;
+    els.editor.style.display = '';
+    els.editorTitle.textContent = 'New theme';
+    els.del.style.display = 'none';
+    fillInputs(seed());
+    preview();
+  }
+
+  function showToast(html) {
+    els.toast.innerHTML = html;
+    els.toast.classList.add('show');
+    setTimeout(function () { els.toast.classList.remove('show'); }, 3200);
+  }
+
+  function save() {
+    var st = E.readState();
+    var t = collectDraft();
+    var premium = E.isPremium();
+
+    if (editingId) {
+      var ex = E.findTheme(st, editingId);
+      if (!ex) { editingId = null; save(); return; }
+      ex.name = t.name; ex.bg = t.bg; ex.ah = t.ah;
+      if (t.text) ex.text = t.text; else delete ex.text;
+      if (t.btn) ex.btn = t.btn; else delete ex.btn;
+      ex.mascots = t.mascots;
+      E.writeState(st);
+      E.ga('custom_theme_save', { tool: 'custom_theme', theme: 'custom', source: 'theme_studio', mode: 'edit' });
+      showToast('Saved. <a href="/" target="_self">See it on the timer →</a>');
+    } else {
+      if (!premium && st.themes.length >= E.FREE_LIMIT) st.themes = [];
+      else if (premium && st.themes.length >= E.MAX_THEMES) { refreshNote(); return; }
+      t.id = 'ct' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+      st.themes.push(t);
+      st.activeId = t.id;
+      E.writeState(st);
+      editingId = t.id;
+      els.editorTitle.textContent = 'Edit theme';
+      els.del.style.display = '';
+      E.ga('custom_theme_save', { tool: 'custom_theme', theme: 'custom', source: 'theme_studio', mode: 'new' });
+      E.ga('theme_toggle', { theme: 'custom' });
+      showToast('Saved — it\'s live on the whole site. <a href="/" target="_self">See it on the timer →</a>');
+    }
+    renderList();
+    if (E.refreshSelect) E.refreshSelect();
+  }
+
+  function deleteTheme(id) {
+    if (!window.confirm('Delete this theme? This cannot be undone.')) return;
+    var st = E.readState();
+    st.themes = st.themes.filter(function (t) { return t.id !== id; });
+    if (st.activeId === id) st.activeId = null;
+    E.writeState(st);
+    if (editingId === id) { editingId = null; els.editor.style.display = 'none'; }
+    renderList();
+    if (E.refreshSelect) E.refreshSelect();
+    showToast('Theme deleted.');
+  }
+
+  /* ── events ── */
+  ['bh', 'bs', 'bl', 'th', 'ts', 'ah', 'btnh', 'btns'].forEach(function (k) {
+    els[k].addEventListener('input', function () {
+      /* touching a text slider exits auto mode */
+      if ((k === 'th' || k === 'ts') && els.textAuto.checked) els.textAuto.checked = false;
+      preview();
+    });
+  });
+  els.textAuto.addEventListener('change', function () { syncTextAuto(); preview(); });
+  els.btnModeSeg.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (!v) return;
+    btnMode = v;
+    syncSeg(els.btnModeSeg, v);
+    els.btnCustom.style.display = v === 'custom' ? '' : 'none';
+    preview();
+  });
+  els.btnStyleSeg.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (!v) return;
+    btnStyle = v;
+    syncSeg(els.btnStyleSeg, v);
+    preview();
+  });
+  els.newBtn.addEventListener('click', newTheme);
+  els.save.addEventListener('click', save);
+  els.del.addEventListener('click', function () { deleteTheme(editingId); });
+  els.reset.addEventListener('click', function () { fillInputs(seed()); preview(); });
+
+  /* tab switching (Theme | Mascot selector) */
+  var tabBtns = document.querySelectorAll('.tabbar button');
+  for (var ti = 0; ti < tabBtns.length; ti++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        for (var tj = 0; tj < tabBtns.length; tj++) tabBtns[tj].classList.remove('on');
+        b.classList.add('on');
+        var tab = b.getAttribute('data-tab');
+        document.getElementById('tabTheme').style.display = tab === 'theme' ? '' : 'none';
+        document.getElementById('tabMascot').style.display = tab === 'mascot' ? '' : 'none';
+        if (tab === 'mascot') updateDuckPreview(null);
+      });
+    })(tabBtns[ti]);
+  }
+
+  /* base theme select (light/dark) — same pattern as the support page */
+  var sel = document.getElementById('theme-select');
+  try { sel.value = localStorage.getItem('tt_theme_v1') || 'light'; } catch (e) {}
+  sel.addEventListener('change', function () {
+    var v = sel.value;
+    if (v.indexOf('tt-custom:') === 0) return; /* engine handles custom picks */
+    try { localStorage.setItem('tt_theme_v1', v); } catch (e) {}
+    document.documentElement.classList.toggle('theme-dark', v === 'dark');
+    var logo = document.getElementById('logo');
+    if (logo && /logo(-dark)?\.svg/.test(logo.src)) {
+      logo.src = logo.src.replace(/logo(-dark)?\.svg/, v === 'dark' ? 'logo-dark.svg' : 'logo.svg');
+    }
+  });
+
+  /* cross-tab: another page edits themes → refresh the list */
+  window.addEventListener('storage', function (e) {
+    if (e.key === E.CUSTOM_KEY) renderList();
+  });
+
+  /* GA4: page view */
+  function fire() { if (window.TTEvent) TTEvent('tool_open', { tool: 'themes', source: 'page' }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fire);
+  else fire();
+
+  /* boot */
+  renderList();
+  renderMascotGlobal();
+  renderMascotRows();
+  updateDuckPreview(null);
+  var qs = new URLSearchParams(location.search);
+  var st0 = E.readState();
+  if (qs.get('new') === '1' || !st0.themes.length) {
+    newTheme();
+  } else if (st0.activeId && E.findTheme(st0, st0.activeId)) {
+    loadTheme(st0.activeId);
+  } else {
+    loadTheme(st0.themes[0].id);
+  }
+})();
+</script>
+</body>
+</html>

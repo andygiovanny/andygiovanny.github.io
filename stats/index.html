@@ -9,7 +9,7 @@
 <title>Focus Stats — Track Pomodoro Sessions, Focus Time &amp; Tasks | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Free focus stats for your timers: total focus and break time, sessions and tasks completed, per-technique breakdowns and a 14-day chart. No sign-up — data stays in your browser.">
+<meta name="description" content="Free focus stats for your timers: total focus and break time, sessions and tasks completed, per-technique breakdowns and a 14-day chart. Free forever.">
 <meta name="keywords" content="pomodoro stats, focus time tracker, study stats, productivity statistics, session tracker, task completion stats">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -21,14 +21,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/stats/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/stats/">
 <meta property="og:title" content="Focus Stats — Track Pomodoro Sessions, Focus Time &amp; Tasks | TomatoTimers">
-<meta property="og:description" content="Free focus stats for your timers: total focus and break time, sessions and tasks completed, per-technique breakdowns and a 14-day chart. No sign-up.">
+<meta property="og:description" content="Free focus stats for your timers: total focus and break time, sessions and tasks completed, per-technique breakdowns and a 14-day chart.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/stats/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Focus Stats — Track Pomodoro Sessions, Focus Time &amp; Tasks">
-<meta name="twitter:description" content="Free focus stats for your timers: focus and break time, sessions and tasks completed, per-technique breakdowns. No sign-up.">
+<meta name="twitter:description" content="Free focus stats for your timers: focus and break time, sessions and tasks completed, per-technique breakdowns.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Free online focus stats: every timer technique on TomatoTimers records your finished focus and break sessions, completed sessions and checked-off tasks into one private log. See totals for today, this week, this month or all time, a 14-day focus chart and a per-technique breakdown. Stored in the browser only, no sign-up."
+  "description": "Free online focus stats: every timer technique on TomatoTimers records your finished focus and break sessions, completed sessions and checked-off tasks into one log. See totals for today, this week, this month or all time, a 14-day focus chart and a per-technique breakdown. Stored in your browser."
 }
 </script>
 <script type="application/ld+json">
@@ -77,7 +77,7 @@
       "name": "Where does the stats data come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every TomatoTimers timer records your finished sessions automatically: focus time, break time, completed sessions and tasks you check off. All of it lands in one private log in this browser — nothing is uploaded and there is no account."
+        "text": "Every TomatoTimers timer records your finished sessions automatically: focus time, break time, completed sessions and tasks you check off. All of it lands in one log in this browser, ready when you come back."
       }
     },
     {
@@ -109,7 +109,7 @@
       "name": "Is my data saved? Can I move it to another device?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No account, ever. Your stats live in this browser's local storage and stay on this device only. To move or back them up, use Export to download a JSON file and Import to restore it anywhere — importing merges with what is already here, nothing gets overwritten."
+        "text": "Your stats live in this browser's local storage. To move or back them up, use Export to download a JSON file and Import to restore it anywhere — importing merges with what is already here, nothing gets overwritten."
       }
     }
   ]
@@ -127,6 +127,8 @@
 </script>
     <script>window.TT_TECHNIQUE = 'stats';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -648,7 +650,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -848,7 +850,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button type="button" class="ghost-btn" id="clearAll">Clear all stats</button>
   </div>
-  <p class="data-note">Free &amp; no sign-up — your stats stay in this browser, on this device.</p>
+  <p class="data-note">Free forever — your stats stay in this browser.</p>
 
 </div>
 
@@ -856,8 +858,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <h2>How It Works</h2>
   <p><strong>Focus Stats</strong> is the scoreboard for every TomatoTimers timer. Each timer records
     your finished sessions automatically — how long you focused, how long you broke, how many sessions
-    you completed and which tasks you checked off — and all of it lands in one private log in this
-    browser. No account, no upload, no setup: run any timer and this page fills itself in. The same
+    you completed and which tasks you checked off — and all of it lands in one log in this
+    browser. No setup needed: run any timer and this page fills itself in. The same
     four variables are measured for every technique (Focus, Breaks, Tasks Completed, Sessions), so the
     Pomodoro timer, 52/17, 20-20-20, Flowtime and the Custom Timer can be compared fairly on the
     per-technique donut. The rhythm charts show which days of the week and which hours of the day
@@ -872,7 +874,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   </ul>
 
   <h2>Where does the stats data come from?</h2>
-  <p>Every TomatoTimers timer records your finished sessions automatically: focus time, break time, completed sessions and tasks you check off. All of it lands in one private log in this browser — nothing is uploaded and there is no account.</p>
+  <p>Every TomatoTimers timer records your finished sessions automatically: focus time, break time, completed sessions and tasks you check off. All of it lands in one log in this browser, ready when you come back.</p>
 
   <h2>What do the four numbers mean?</h2>
   <p>Focus is your total focused work time in the selected period, Breaks is total break time, Tasks Completed counts to-dos you checked off, and Sessions counts finished focus sessions. The same four variables are measured for every timer technique, so Pomodoro, 52/17, 20-20-20, Flowtime and Custom Timer can be compared fairly.</p>
@@ -884,7 +886,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <p>Stats start counting from the moment you use a timer that records them — timers did not keep a history before this page existed, so there is nothing to backfill. To preview what the charts look like with a busy history, use the Load example data button; it fills six weeks of realistic demo sessions that you can wipe anytime with Clear all stats.</p>
 
   <h2>Is my data saved? Can I move it to another device?</h2>
-  <p>No account, ever. Your stats live in this browser's local storage and stay on this device only. To move or back them up, use Export to download a JSON file and Import to restore it anywhere — importing merges with what is already here, nothing gets overwritten.</p>
+  <p>Your stats live in this browser's local storage. To move or back them up, use Export to download a JSON file and Import to restore it anywhere — importing merges with what is already here, nothing gets overwritten.</p>
 </div>
 
 <section id="other-rhythm" class="tt-cards" aria-label="Timers">
@@ -957,7 +959,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <div>
     Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
   </div>
-  <div class="foot-note">Free &amp; no sign-up — your stats stay in this browser.</div>
+  <div class="foot-note">Free forever — your stats stay in this browser.</div>
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
@@ -1795,6 +1797,7 @@ if (!window.ttStats) {
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;

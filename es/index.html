@@ -49,26 +49,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "¿Qué es un temporizador Pomodoro?",
+      "name": "¿Este temporizador Pomodoro es realmente gratis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un temporizador Pomodoro es una herramienta de productividad basada en la Técnica Pomodoro, que divide el trabajo en intervalos de enfoque de 25 minutos separados por descansos cortos. TomatoTimers ofrece un temporizador Pomodoro online gratuito y personalizable con temas lindos y lofi ambience."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo uso la Técnica Pomodoro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "1. Elige una tarea. 2. Ajusta el temporizador a 25 minutos (un Pomodoro). 3. Trabaja hasta que suene. 4. Toma un descanso de 5 minutos. 5. Después de 4 Pomodoros, toma un descanso más largo de 15-30 minutos. TomatoTimers automatiza este ciclo por ti."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿TomatoTimers es gratis?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, TomatoTimers es 100% gratis. Sin registro, sin descargas y sin anuncios obligatorios. Puedes usar el temporizador Pomodoro, el temporizador de estudio, intervalos personalizados, el gestor de tareas y el lofi ambience al instante en tu navegador."
+        "text": "¡Sí! TomatoTimers es untemporizador Pomodoro gratissin cargos ocultos. Todas las funciones — incluidos intervalos personalizados, gestor de tareas y ambience — están disponibles al instante."
       }
     },
     {
@@ -76,15 +60,31 @@
       "name": "¿Puedo usarlo como temporizador de estudio?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Por supuesto. TomatoTimers funciona perfectamente como temporizador de estudio para estudiantes. El método Pomodoro ayuda a mejorar el enfoque y la retención durante la preparación de exámenes, las tareas y las sesiones de lectura."
+        "text": "Por supuesto. Miles de estudiantes usan TomatoTimers como sutemporizador de estudiodiario. El método Pomodoro está comprobado para mejorar el enfoque, reducir la procrastinación y mejorar la retención de información durante largas sesiones de estudio."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Qué es un temporizador Pomodoro personalizado?",
+      "name": "¿Qué lo hace un temporizador Pomodoro lindo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un temporizador Pomodoro personalizado te permite ajustar los intervalos de trabajo y descanso a tu flujo de trabajo. Con TomatoTimers puedes fijar tiempos personalizados para Pomodoro, descanso corto y descanso largo, e incluso asignar diferentes sonidos de ambience a cada modo."
+        "text": "A diferencia de apps simples de cuenta regresiva, TomatoTimers está diseñado como untemporizador Pomodoro lindocon visuales encantadores, temas animados y una paleta de colores cálida. Convierte la productividad en una experiencia placentera en lugar de una tarea pesada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo personalizo mi temporizador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Haz clic en el botónTemporizador Personalizadopara abrir el modal de ajustes. Desde ahí puedes ajustar las duraciones de Pomodoro, Descanso Corto y Descanso Largo. También puedes asignar presets de ambience a cada modo para que tus sonidos de enfoque cambien automáticamente al pasar del trabajo al descanso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Funciona en móvil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, nuestrotemporizador Pomodoro onlinees totalmente responsivo y funciona perfectamente en iPhone, Android y tabletas. Úsalo en tu navegador — no requiere descargar app."
       }
     }
   ]
@@ -429,7 +429,7 @@
 <meta name="description" content="Temporizador Pomodoro online gratis y temporizador de estudio lindo. Intervalos personalizables, lofi ambience, gestor de tareas y guía de la Técnica Pomodoro. Sin registro — empieza a enfocarte ahora.">
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Temporizador Pomodoro Online — Temporizador de Estudio Gratis | TomatoTimers">
-    <meta property="og:description" content="Temporizador Pomodoro gratuito y personalizable con lofi ambience, temas lindos y gestor de tareas. Sin registro.">
+    <meta property="og:description" content="Temporizador Pomodoro gratuito y personalizable con lofi ambience, temas lindos y gestor de tareas.">
     <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
     <meta property="og:url" content="https://www.tomatotimers.com/es/">
     <meta property="og:locale" content="es_ES">
@@ -463,6 +463,7 @@
     </script>
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
     
    
     <meta name="p:domain_verify" content="053c080ea19a4c94a9952e38b15615e3"/>
@@ -586,6 +587,7 @@
     
     <script type="text/javascript">
 	(function(){
+		try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 		var bsa_optimize=document.createElement('script');
 		bsa_optimize.type='text/javascript';
 		bsa_optimize.async=true;
@@ -1251,7 +1253,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+<div id="yt-promo" class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
   <div style="display: flex; align-items: center; gap: 12px;">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="assets/images/YT.png" alt="Suscribirse" style="height: 28px;">
@@ -2189,7 +2191,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
   <h2 style="font-size: 1.4rem; color: #7A1F0F; margin-top: 30px; margin-bottom: 12px;">Por qué TomatoTimers es el Mejor Temporizador de Estudio</h2>
   <ul style="color: #58240E; font-size: 0.95rem; margin-bottom: 20px; padding-left: 20px;">
-    <li><strong>Gratis y sin registro:</strong>Comienza a enfocarte al instante — sin cuenta</li>
+    <li><strong>Gratis para siempre:</strong>Comienza a enfocarte al instante — todas las funciones son gratis</li>
     <li><strong>Lindo y estético:</strong>Varios temas incluidos Tomate Clásico, Pato y diseños de temporada</li>
     <li><strong>Intervalos personalizados:</strong>Ajusta los tiempos de Pomodoro, descanso corto y descanso largo a tu flujo de trabajo</li>
     <li><strong>Ambience Lofi:</strong>Sonidos de enfoque integrados — lluvia, café, fogata, olas del mar y más</li>
@@ -2211,7 +2213,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <h2 style="font-size: 1.4rem; color: #7A1F0F; margin-top: 30px; margin-bottom: 12px;">Preguntas Frecuentes</h2>
 
   <h3 style="font-size: 1.15rem; color: #7A1F0F; margin-top: 18px; margin-bottom: 6px;">¿Este temporizador Pomodoro es realmente gratis?</h3>
-  <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">¡Sí! TomatoTimers es un<strong>temporizador Pomodoro gratis</strong>sin cargos ocultos, sin nivel premium y sin registro. Todas las funciones — incluidos intervalos personalizados, gestor de tareas y ambience — están disponibles al instante.</p>
+  <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">¡Sí! TomatoTimers es un<strong>temporizador Pomodoro gratis</strong>sin cargos ocultos. Todas las funciones — incluidos intervalos personalizados, gestor de tareas y ambience — están disponibles al instante.</p>
 
   <h3 style="font-size: 1.15rem; color: #7A1F0F; margin-top: 18px; margin-bottom: 6px;">¿Puedo usarlo como temporizador de estudio?</h3>
   <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Por supuesto. Miles de estudiantes usan TomatoTimers como su<strong>temporizador de estudio</strong>diario. El método Pomodoro está comprobado para mejorar el enfoque, reducir la procrastinación y mejorar la retención de información durante largas sesiones de estudio.</p>
@@ -2282,7 +2284,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Mascota pollito del creador Crea Tu Propio Temporizador" loading="lazy">
       <div class="tt-card-text">
         <h3>Crea Tu Propio Temporizador</h3>
-        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos, guardado en este navegador.</p>
+        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos.</p>
       </div>
     </a>
   </div>
@@ -2457,7 +2459,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
      <div>¿Encontraste un error?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Envíame un email</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copiar</button>
     </div>
-  <div class="foot-note">Gratis y sin registro — cada pestaña guarda su propio registro de sesión; tu lista de tareas permanece en este navegador hasta que la borres.</div>
+  <div class="foot-note">Gratis para siempre — cada pestaña guarda su propio registro de sesión; tu lista de tareas permanece en este navegador hasta que la borres.</div>
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
@@ -3402,7 +3404,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 

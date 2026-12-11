@@ -9,7 +9,7 @@
 <title>Streak Counter — Daily Check-ins &amp; Days Since Anything | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Free streak counter with a big calendar view: build daily check-in streaks or count days since anything. Colors, icons, JSON export, no sign-up — data stays in your browser.">
+<meta name="description" content="Free streak counter with a big calendar view: build daily check-in streaks or count days since anything. Colors, icons, JSON export — free forever.">
 <meta name="keywords" content="streak counter, habit streak tracker, days in a row counter, don't break the chain, days since counter, sobriety day counter, streak calendar">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -21,14 +21,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/streaks/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/streaks/">
 <meta property="og:title" content="Streak Counter — Daily Check-ins &amp; Days Since Anything | TomatoTimers">
-<meta property="og:description" content="Free streak counter with a big calendar view: build daily check-in streaks or count days since anything. No sign-up — data stays in your browser.">
+<meta property="og:description" content="Free streak counter with a big calendar view: build daily check-in streaks or count days since anything. Free forever.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/streaks/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Streak Counter — Daily Check-ins &amp; Days Since Anything">
-<meta name="twitter:description" content="Free streak counter with a big calendar view: build daily check-in streaks or count days since anything. No sign-up — data stays in your browser.">
+<meta name="twitter:description" content="Free streak counter with a big calendar view: build daily check-in streaks or count days since anything. Free forever.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -101,7 +101,7 @@
       "name": "Is my data saved? Can I move it to another device?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No account, ever. Your streaks are saved in this browser's local storage, so they're still here when you come back — but they live on this device only and nothing is uploaded anywhere. To move or back up your data, use Export to download a JSON file and Import to restore it anywhere; each streak can also be downloaded as a CSV of its dates."
+        "text": "Your streaks are saved in this browser's local storage, so they're still here when you come back. To move or back up your data, use Export to download a JSON file and Import to restore it anywhere; each streak can also be downloaded as a CSV of its dates."
       }
     },
     {
@@ -127,6 +127,8 @@
 </script>
     <script>window.TT_TECHNIQUE = 'streaks';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -545,7 +547,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -686,7 +688,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <p>A check-in streak is a daily ritual — you mark each day you showed up, and missing a day resets the current count. A count-up is automatic: set the day you started (or quit) something and it counts up forever with zero maintenance. Use check-ins for habits you build, count-ups for things you left behind.</p>
 
   <h2>Is my data saved? Can I move it to another device?</h2>
-  <p>No account, ever. Your streaks are saved in this browser's local storage, so they're still here when you come back — but they live on this device only and nothing is uploaded anywhere. To move or back up your data, use <strong>Export</strong> to download a JSON file and <strong>Import</strong> to restore it anywhere; each streak can also be downloaded as a CSV of its dates.</p>
+  <p>Your streaks are saved in this browser's local storage, so they're still here when you come back. To move or back up your data, use <strong>Export</strong> to download a JSON file and <strong>Import</strong> to restore it anywhere; each streak can also be downloaded as a CSV of its dates.</p>
 
   <h2>What does pinning a streak do?</h2>
   <p>Pinning marks one streak as your current focus. Your pinned streak can then show on your TomatoTimers timer pages, so the chain you're building stays visible while you work — and on days you haven't checked in yet, it's there to remind you.</p>
@@ -762,7 +764,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <div>
     Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
   </div>
-  <div class="foot-note">Free &amp; no sign-up — your streaks stay in this browser.</div>
+  <div class="foot-note">Free forever — your streaks stay in this browser.</div>
 </footer>
 
 <script>
@@ -1651,6 +1653,7 @@ if (document.documentElement.classList.contains('tt-embed')) {
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;

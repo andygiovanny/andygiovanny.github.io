@@ -19,7 +19,7 @@
 <title>Flowtime Technique Timer — Work Now, Earn Your Break | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Free flowtime technique timer: work as long as you're in flow while your break charges in real time — the longer you work, the longer the break you earn. Zoë Read-Bivens' Pomodoro alternative, gamified with a duck that works and naps right alongside you. No sign-up.">
+<meta name="description" content="Free flowtime technique timer: work as long as you're in flow while your break charges in real time — the longer you work, the longer the break you earn. Zoë Read-Bivens' Pomodoro alternative, gamified with a duck that works and naps right alongside you.">
 <meta name="keywords" content="flowtime technique, flowtime timer, flow time technique, flowtime method, pomodoro alternative, flexible pomodoro, work break timer, focus timer, flow state timer, free online flowtime timer">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -38,7 +38,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flowtime Technique Timer — Work Now, Earn Your Break">
-<meta name="twitter:description" content="Work in flow while your break charges in real time. The flowtime technique with a duck mascot — free, no sign-up.">
+<meta name="twitter:description" content="Work in flow while your break charges in real time. The flowtime technique with a duck mascot — free.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -73,15 +73,15 @@
       "name": "What is the flowtime technique?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The flowtime technique is Zoë Read-Bivens' creativity-friendly evolution of the Pomodoro method. Instead of rigid 25-minute boxes, you work on one task for as long as you're actually in flow, then take a break sized to how long you worked. There's no countdown and no minimum session length — the moment your focus dips, you stop, and your break is already earned."
+        "text": "The flowtime technique is Zoë Read-Bivens' creativity-friendly evolution of the Pomodoro method. Instead of slicing your day into rigid 25-minute boxes, you work on one task for as long as you're actually in flow — 15 minutes or two hours — and take breaks sized to how long you worked. There is no countdown bullying you, and no minimum session length: the moment you feel your focus dip, you stop, and your break is already earned. This timer makes the method visible: your duck works while you work, naps while you break, and the break bar charges in real time — so \"how much rest have I earned?\" is always a glance away."
       }
     },
     {
       "@type": "Question",
-      "name": "How are breaks earned in flowtime?",
+      "name": "How are breaks earned?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "By default this timer uses the creator's own guideline: under 25 minutes of work earns a 5-minute break, 25–50 minutes earns 8, 50–90 earns 10, and beyond 90 earns 15. You can also switch to a simple ratio (1 break minute per 5 work minutes) or a continuous charge, and any break time you don't use rolls into a break bank for later."
+        "text": "By default we use the creator's own guideline, applied exactly as she wrote it: stop with under 25 minutes of work and you've earned a 5-minute break; stop between 25–50 minutes and you've earned 8; 50–90 earns 10; beyond 90 earns 15. She calls these suggestions, not rules — the point is that your break is always sized to the work you actually did, never to a fixed clock. Prefer the bar to charge gradually as you work instead of jumping at the brackets? Tick \"charge continuously\" in Reward Settings (ratio-style interpolation between the same anchors). Prefer one simple ratio instead? Flip the mode (default: 1 break minute per 5 work minutes, Super Productivity's popular choice). End a break early and the leftover rolls into your break bank for next time — stopping on time literally pays."
       }
     },
     {
@@ -89,7 +89,7 @@
       "name": "Flowtime vs Pomodoro — which should I use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use Pomodoro when your day is interruptible and you need structure to get started. Use flowtime when tasks are unpredictable or deeply creative and a fixed alarm would break your concentration. Many people run Pomodoro for admin work and flowtime for deep work."
+        "text": "Use Pomodoro (our main timer) when your day is interruptible and you need structure to start. Use flowtime when tasks are unpredictable or deeply creative and a fixed alarm would break your concentration. Many people run Pomodoro for admin and flowtime for deep work — the shared to-do list above follows you between both."
       }
     }
   ]
@@ -1070,6 +1070,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
 <!-- BuySellAds (the actual ad stack, same as the other pages) -->
 <script type="text/javascript">
 (function(){
+	try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 	var bsa_optimize=document.createElement('script');
 	bsa_optimize.type='text/javascript';
 	bsa_optimize.async=true;
@@ -1143,6 +1144,8 @@ html.theme-dark .ft-log-band { background: #1f1813; }
 </script>
     <script>window.TT_TECHNIQUE = 'flowtime';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
 <script>
 /* ── Workbench embed flag (?embed=1&size=s|m|l) — adds classes before paint,
    same pattern as the other timer pages. Spec: AGENTS.md "Workbench". ── */
@@ -1270,7 +1273,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip" class="tt-top-strip">
   <div class="yt-promo-left">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -1809,7 +1812,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Chick mascot of the Build Your Own Timer custom timer builder" loading="lazy">
       <div class="tt-card-text">
         <h3>Build Your Own Timer</h3>
-        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals, saved right in your browser.</p>
+        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals.</p>
       </div>
     </a>
   </div>
@@ -1852,7 +1855,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
-  <div class="foot-note">Free &amp; no sign-up — your list, bank and log stay in this browser until you clear them.</div>
+  <div class="foot-note">Free forever — your list, bank and log stay in this browser until you clear them.</div>
 </footer>
 
 <script>
@@ -2972,7 +2975,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 

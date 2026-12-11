@@ -15,6 +15,7 @@
     
     <script type="text/javascript">
     (function(){
+        try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
         var bsa_optimize=document.createElement('script');
         bsa_optimize.type='text/javascript';
         bsa_optimize.async=true;
@@ -71,18 +72,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "O que é um gerador de sons ambientes?",
+      "name": "Este gerador de sons é gratuito?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Um gerador de sons ambientes é uma ferramenta que reproduz sons de fundo calmantes como chuva, ondas do mar ou barulho de cafeteria para ajudar você a focar, estudar, relaxar ou dormir. Diferente de música pré-gravada, ele permite misturar várias camadas de som para criar seu ambiente acústico perfeito."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Esta máquina de ruído branco é gratuita?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sim! O TomatoTimers Ambience Studio funciona como uma máquina de ruído branco online gratuita. Você pode criar ruído branco tradicional misturando vários sons, ou explorar texturas de ruído rosa e ruído marrom usando tons mais profundos como trovões e ondas do oceano."
+        "text": "Sim! O TomatoTimers Ambience Studio é 100% gratuito — todos os sons e predefinições personalizadas estão disponíveis instantaneamente no seu navegador."
       }
     },
     {
@@ -90,15 +83,31 @@
       "name": "Posso usar esses sons para dormir?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Com certeza. Muitos usuários usam nossos sons de chuva, ondas do oceano e ambiência de fogueira como sons para dormir. O timer de desligamento automático permite definir uma duração personalizada para que o áudio pare automaticamente depois que você adormecer."
+        "text": "Com certeza. Muitos usuários usam nossos sons de chuva, ondas do oceano e ambiência de fogueira comosons para dormir. O timer de desligamento automático permite definir uma duração personalizada para que o áudio pare automaticamente depois que você adormecer."
       }
     },
     {
       "@type": "Question",
-      "name": "Como misturo paisagens sonoras personalizadas?",
+      "name": "O que é ruído branco?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Basta clicar em qualquer ícone de som para ativá-lo e depois ajustar seu controle de volume. Você pode sobrepor vários sons — por exemplo, chuva + trovões + cafeteria. Salve suas combinações favoritas como predefinições personalizadas para acesso instantâneo."
+        "text": "O ruído brancoé um som consistente que contém todas as frequências com a mesma intensidade — como um ventilador ou estática. Ele mascara ruídos perturbadores, ajudando você a focar ou adormecer. Nosso mixer permite criar ruído branco natural usando sons de chuva, vento e cafeteria em vez de estática sintética áspera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso salvar minhas misturas de sons favoritas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim! Clique em \"Ambiência Personalizada\" para abrir o editor de predefinições. Você pode salvar até 4 misturas personalizadas com seus próprios nomes e ajustes de volume. Elas também sincronizam com o timer Pomodoro principal do TomatoTimers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vocês vão adicionar mais sons ou música lofi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim! Estamos constantemente expandindo nossa biblioteca com novos sons ambientes e faixas de música lofi. Siga nosso canal no YouTube para novidades sobre os lançamentos."
       }
     },
     {
@@ -106,7 +115,7 @@
       "name": "Funciona no celular?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim, nosso gerador de sons ambientes é totalmente responsivo e funciona em iPhone, Android e tablets diretamente no navegador. Nenhum download de aplicativo é necessário."
+        "text": "Sim, nossogerador de sons ambientes onlinefunciona em iPhone, Android e tablets diretamente no navegador. Nenhum download de app é necessário."
       }
     }
   ]
@@ -136,6 +145,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'ambience';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
     
     
     
@@ -1113,7 +1123,23 @@
   </div>
 </div>
 
-    <div class="page-wrapper">
+    <div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/images/YT.png" alt="Subscribe" style="height: 28px;">
+    </a>
+    <span style="font-size: 15px; color: #fff;">
+      More sounds coming soon! Ambience videos list available down below!
+    </span>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
+
+<div class="page-wrapper">
 
         <!-- BSA Left Sidebar (inside page-wrapper so it scrolls with the page) -->
         <div class="bsa-left-sidebar-wrapper">
@@ -1376,7 +1402,7 @@
 
                     <div style="max-width: 700px; margin: 0 auto;">
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Este gerador de sons é gratuito?</h3>
-                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Sim! O TomatoTimers Ambience Studio é 100% gratuito. Sem cadastro, sem download, sem nível premium. Todos os sons e predefinições personalizadas estão disponíveis instantaneamente no seu navegador.</p>
+                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Sim! O TomatoTimers Ambience Studio é 100% gratuito — todos os sons e predefinições personalizadas estão disponíveis instantaneamente no seu navegador.</p>
 
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Posso usar esses sons para dormir?</h3>
                         <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Com certeza. Muitos usuários usam nossos sons de chuva, ondas do oceano e ambiência de fogueira como<strong>sons para dormir</strong>. O timer de desligamento automático permite definir uma duração personalizada para que o áudio pare automaticamente depois que você adormecer.</p>
@@ -1457,7 +1483,7 @@
       <img src="/assets/images/custom-timer-card.png" alt="Mascote pintinho do criador Crie Seu Próprio Timer" loading="lazy">
       <div class="tt-card-text">
         <h3>Crie Seu Próprio Timer</h3>
-        <p>Empilhe, nomeie e repita suas próprias fases — um timer que você monta do zero para estudos, treinos ou intervalos, salvo neste navegador.</p>
+        <p>Empilhe, nomeie e repita suas próprias fases — um timer que você monta do zero para estudos, treinos ou intervalos.</p>
       </div>
     </a>
   </div>
@@ -1521,7 +1547,7 @@
             <li><strong>Misture sons:</strong>Ative qualquer som e ajuste os controles de volume individuais para misturar sua paisagem sonora personalizada.</li>
             <li><strong>Programe o timer de desligamento:</strong>Escolha uma duração de contagem regressiva personalizada para que o áudio pare automaticamente quando você faz uma pausa ou vai dormir.</li>
             <li><strong>Use predefinições:</strong>Clique em predefinições de início rápido como<em>Chuva para Focar</em>, <em>Café Aconchegante</em>, <em>Noite de Fogueira</em>, ou<em>Brisa do Oceano</em>para combinações de som instantâneas.</li>
-            <li><strong>100% gratuito e baseado no navegador:</strong>Sem cadastro, downloads ou apps. Funciona continuamente no seu navegador.</li>
+            <li><strong>100% gratuito e baseado no navegador:</strong>Sem downloads ou apps. Funciona continuamente no seu navegador.</li>
         </ul>
 
         <p class="modal-note">Mais ambiências serão adicionadas aos poucos.</p>

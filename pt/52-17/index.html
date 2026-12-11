@@ -74,15 +74,15 @@
       "name": "O que é a regra 52/17?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A regra 52/17 é um ritmo de trabalho profundo: trabalhe com foco total por 52 minutos, depois faça uma pausa de 17 minutos e desconecte de verdade — levante, caminhe, olhe longe, sem tela. Os sprints são longos o bastante para um trabalho profundo real e as pausas longas o bastante para recuperar de verdade."
+        "text": "A regra 52/17 é um ritmo de trabalho profundo com um contrato simples:trabalhe com foco total por 52 minutos, depois faça uma pausa de 17 minutos — e durante a pausa, desconecte de verdade:Levante, caminhe, olhe algo longe, prepare uma bebida, sem tela. Os sprints são longos o bastante para chegar a algum lugar (escrever a seção, corrigir o erro, terminar o capítulo), e as pausas são longas o bastante para recuperar de verdade — não só esticar os pulsos na mesma mesa. Este timer 52/17 grátis cuida de todo o ciclo: aperte reproduzir, veja a energia do sprint cair ao longo de 52 minutos, e quando a janela de pausa abrir você tem 17 minutos com ideias rotativas para desconectar. Seis sprints são cerca de 6 horas e 54 minutos de trabalho focado — um dia completo e honesto."
       }
     },
     {
       "@type": "Question",
-      "name": "De onde vem a regra 52/17?",
+      "name": "De onde vem o 52/17?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De dados. Em 2014, a empresa de rastreamento de tempo DeskTime analisou seus usuários mais produtivos — os 10% melhores por resultado — e descobriu que trabalhavam naturalmente em sprints de 52 minutos separados por pausas de 17 minutos. É o ritmo que as pessoas mais produtivas já mantinham, não uma regra inventada num quadro branco."
+        "text": "De dados, não de opinião. Em 2014, a empresa de rastreamento de tempo DeskTime analisou o comportamento de seus usuários mais produtivos — os 10% melhores por resultado — e descobriu que eles trabalhavam naturalmente em sprints de 52 minutos separados por pausas de 17 minutos. Os melhores tratavam o sprint como uma corrida: intenso, uma única tarefa, sem distrações. Depois se desconectavam totalmente até o próximo. É isso que diferencia o 52/17 da maioria dos métodos de produtividade: não é uma regra inventada num quadro branco — é o ritmo que as pessoas mais produtivasjá mantinham, medido a partir de registros reais de trabalho."
       }
     },
     {
@@ -90,15 +90,15 @@
       "name": "O 52/17 é melhor que a Técnica Pomodoro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Eles servem para trabalhos diferentes. O ritmo 25/5 do Pomodoro é ótimo para começar tarefas e empurrar burocracias, mas 25 minutos é pouco para trabalho profundo e uma pausa de 5 minutos mal reinicia você. O 52/17 serve para trabalho profundo como escrever, programar e estudar: longo o bastante para alcançar o fluxo, com uma pausa longa o bastante para caminhar, comer ou descansar de verdade. Muita gente usa o Pomodoro para começar o dia e o 52/17 para o trabalho pesado."
+        "text": "Trabalhos diferentes. O ritmo 25/5 do Pomodoro é excelente para vencer a procrastinação, começar tarefas e empurrar burocracias — mas 25 minutos é pouco para trabalho profundo (você frequentemente alcança o fluxo justo quando ele termina), e uma pausa de 5 minutos mal reinicia o cérebro. O 52/17 serve para o trabalho pesado: escrever, programar, estudar, desenhar — qualquer coisa que precise de uma pista longa. E a pausa de 17 minutos é uma pausa de verdade: tempo para caminhar, comer ou olhar pela janela. Muita gente usa os dois: Pomodoro para aquecer o dia, 52/17 para as sessões profundas. Se preferir definir seu próprio ritmo, experimente otimer da Técnica Flowtime."
       }
     },
     {
       "@type": "Question",
-      "name": "Como uso este timer 52/17?",
+      "name": "Como usar este timer 52/17",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aperte reproduzir e trabalhe com foco total por 52 minutos enquanto a barra de energia cai. Quando a janela de pausa abrir, saia da frente da tela por 17 minutos — um cartão rotativo sugere ideias para desconectar. Quando a pausa termina, o próximo sprint começa automaticamente. O registro conta sprints e tempo real de trabalho (pausas pausam o registro), e fechar a aba salva a sessão em um histórico local."
+        "text": "⌨️ Atalhos de teclado: Espaço — reproduzir / pausar · → — pular para a pausa."
       }
     }
   ]
@@ -1003,6 +1003,7 @@
              <!-- YT Subs button -->
 <script type="text/javascript">
 (function(){
+	try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 	var bsa_optimize=document.createElement('script');
 	bsa_optimize.type='text/javascript';
 	bsa_optimize.async=true;
@@ -1074,6 +1075,7 @@
 </script>
     <script>window.TT_TECHNIQUE = '52-17';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
 <base target="_blank">
 <base target="_blank">
 <!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
@@ -1090,7 +1092,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Inscrever-se" style="height: 28px;"
@@ -1626,7 +1628,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Mascote pintinho do criador Crie Seu Próprio Timer" loading="lazy">
       <div class="tt-card-text">
         <h3>Crie Seu Próprio Timer</h3>
-        <p>Empilhe, nomeie e repita suas próprias fases — um timer que você monta do zero para estudos, treinos ou intervalos, salvo neste navegador.</p>
+        <p>Empilhe, nomeie e repita suas próprias fases — um timer que você monta do zero para estudos, treinos ou intervalos.</p>
       </div>
     </a>
   </div>
@@ -1666,7 +1668,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
        <div>Encontrou um bug?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Me envie um email</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copiar</button>
     </div>
-  <div class="foot-note">Grátis e sem cadastro — cada aba mantém seu próprio registro de sessão; sua lista de tarefas fica neste navegador até você apagá-la.</div>
+  <div class="foot-note">Grátis para sempre — cada aba mantém seu próprio registro de sessão; sua lista de tarefas fica neste navegador até você apagá-la.</div>
 </footer>
 
 <script>
@@ -2684,7 +2686,7 @@ window.startWork = function () {
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 

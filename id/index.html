@@ -50,26 +50,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Apa itu timer Pomodoro?",
+      "name": "Apakah timer Pomodoro ini benar-benar gratis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Timer Pomodoro adalah alat produktivitas berdasarkan Teknik Pomodoro, yang membagi pekerjaan menjadi interval fokus 25 menit yang dipisahkan jeda singkat. TomatoTimers menawarkan timer Pomodoro online gratis yang bisa dikustomisasi dengan tema lucu dan ambience lofi."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Bagaimana cara menggunakan Teknik Pomodoro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "1. Pilih tugas yang akan dikerjakan. 2. Atur timer ke 25 menit (satu Pomodoro). 3. Kerja sampai timer berbunyi. 4. Istirahat 5 menit. 5. Setelah 4 Pomodoro, istirahat lebih lama 15-30 menit. TomatoTimers mengotomatisasi siklus ini untukmu."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah TomatoTimers gratis?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ya, TomatoTimers 100% gratis digunakan. Tanpa daftar, tanpa unduhan, dan tanpa iklan yang mengganggu. Kamu bisa langsung menggunakan timer Pomodoro, timer belajar, interval kustom, pengelola tugas, dan fitur ambience lofi di browser."
+        "text": "Ya! TomatoTimers adalah timer Pomodoro gratis tanpa biaya tersembunyi. Semua fitur — termasuk interval kustom, pengelola tugas, dan ambience — langsung tersedia."
       }
     },
     {
@@ -77,15 +61,31 @@
       "name": "Bisakah saya menggunakan ini sebagai timer belajar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tentu saja. TomatoTimers berfungsi sempurna sebagai timer belajar harian untuk siswa dan mahasiswa — dengan tema lucu, ambience lofi, dan daftar tugas bawaan."
+        "text": "Tentu saja. Ribuan siswa menggunakan TomatoTimers sebagai timer belajar. The Pomodoro method is proven to boost focus, reduce procrastination, and improve information retention during long study sessions."
       }
     },
     {
       "@type": "Question",
-      "name": "Apa itu timer Pomodoro kustom?",
+      "name": "Apa yang membuat timer Pomodoro ini lucu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Timer Pomodoro kustom memungkinkanmu menyesuaikan interval kerja dan istirahat dengan alur kerjamu sendiri. Dengan TomatoTimers, kamu bisa mengatur waktu kustom untuk Pomodoro, istirahat sebentar, dan istirahat panjang, bahkan menetapkan suara ambience yang berbeda untuk setiap mode."
+        "text": "Tidak seperti aplikasi hitung mundur biasa, TomatoTimers dirancang sebagai timer Pomodoro lucu dengan visual menarik, tema animasi, dan palet warna hangat. Aplikasi ini mengubah produktivitas menjadi pengalaman yang menyenangkan, bukan beban."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara mengkustomisasi timer saya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Klik tombol Timer Kustom untuk membuka pengaturan. Dari sana, kamu bisa mengatur durasi Pomodoro, Istirahat Sebentar, dan Istirahat Panjang. Kamu juga bisa menetapkan preset ambience untuk setiap mode agar suara fokus berpindah otomatis saat kamu berpindah antara kerja dan istirahat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah berfungsi di ponsel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya, timer Pomodoro online kami sepenuhnya responsif dan berfungsi sempurna di iPhone, Android, dan tablet. Gunakan di browser — tanpa perlu mengunduh aplikasi."
       }
     }
   ]
@@ -428,10 +428,10 @@
     
     
  <title>Timer Pomodoro Online — Timer Belajar Gratis yang Lucu & Lofi Ambience | TomatoTimers</title>
-<meta name="description" content="Timer Pomodoro online gratis & timer belajar yang lucu. Interval kustom, ambience lofi, pengelola tugas & panduan Teknik Pomodoro. Tanpa perlu daftar.">
+<meta name="description" content="Timer Pomodoro online gratis & timer belajar yang lucu. Interval kustom, ambience lofi, pengelola tugas & panduan Teknik Pomodoro. Buka halamannya dan langsung mulai fokus!">
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Timer Pomodoro Online — Timer Belajar Gratis | TomatoTimers">
-    <meta property="og:description" content="Timer Pomodoro gratis yang bisa dikustomisasi dengan ambience lofi, tema lucu & pengelola tugas. Tanpa perlu daftar.">
+    <meta property="og:description" content="Timer Pomodoro gratis yang bisa dikustomisasi dengan ambience lofi, tema lucu & pengelola tugas.">
     <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
     <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://www.tomatotimers.com/id/">
@@ -465,6 +465,7 @@
     </script>
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
     
    
     <meta name="p:domain_verify" content="053c080ea19a4c94a9952e38b15615e3"/>
@@ -588,6 +589,7 @@
     
     <script type="text/javascript">
 	(function(){
+		try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 		var bsa_optimize=document.createElement('script');
 		bsa_optimize.type='text/javascript';
 		bsa_optimize.async=true;
@@ -1253,7 +1255,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+<div id="yt-promo" class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
   <div style="display: flex; align-items: center; gap: 12px;">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="assets/images/YT.png" alt="Berlangganan" style="height: 28px;">
@@ -2198,7 +2200,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
   <h2 style="font-size: 1.4rem; color: #7A1F0F; margin-top: 30px; margin-bottom: 12px;">Kenapa TomatoTimers adalah Timer Belajar Terbaik</h2>
   <ul style="color: #58240E; font-size: 0.95rem; margin-bottom: 20px; padding-left: 20px;">
-    <li><strong>Gratis & Tanpa Daftar:</strong> Mulai fokus seketika — tanpa perlu akun</li>
+    <li><strong>Gratis Selamanya:</strong> Mulai fokus seketika — semua fitur gratis</li>
     <li><strong>Lucu & Estetik:</strong> Banyak tema termasuk Tomato Klasik, Duck, dan desain musiman</li>
     <li><strong>Interval Kustom:</strong> Atur waktu Pomodoro, istirahat sebentar, dan istirahat panjang sesuai alur kerjamu</li>
     <li><strong>Ambience Lofi:</strong> Suara fokus bawaan — hujan, kafe, api unggun, ombak laut, dan lainnya</li>
@@ -2220,7 +2222,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <h2 style="font-size: 1.4rem; color: #7A1F0F; margin-top: 30px; margin-bottom: 12px;">Pertanyaan yang Sering Diajukan</h2>
 
   <h3 style="font-size: 1.15rem; color: #7A1F0F; margin-top: 18px; margin-bottom: 6px;">Apakah timer Pomodoro ini benar-benar gratis?</h3>
-  <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Ya! TomatoTimers adalah <strong>timer Pomodoro gratis</strong> tanpa biaya tersembunyi, tanpa tier premium, dan tanpa perlu daftar. Semua fitur — termasuk interval kustom, pengelola tugas, dan ambience — langsung tersedia.</p>
+  <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Ya! TomatoTimers adalah <strong>timer Pomodoro gratis</strong> tanpa biaya tersembunyi. Semua fitur — termasuk interval kustom, pengelola tugas, dan ambience — langsung tersedia.</p>
 
   <h3 style="font-size: 1.15rem; color: #7A1F0F; margin-top: 18px; margin-bottom: 6px;">Bisakah saya menggunakan ini sebagai timer belajar?</h3>
   <p style="color: #58240E; font-size: 0.95rem; margin-bottom: 14px;">Tentu saja. Ribuan siswa menggunakan TomatoTimers sebagai <strong>timer belajar</strong>. The Pomodoro method is proven to boost focus, reduce procrastination, and improve information retention during long study sessions.</p>
@@ -2291,7 +2293,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Maskot chick dari pembuat timer Bikin Timer Sendiri" loading="lazy">
       <div class="tt-card-text">
         <h3>Bikin Timer Sendiri</h3>
-        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval, tersimpan langsung di browser ini.</p>
+        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval.</p>
       </div>
     </a>
   </div>
@@ -2477,7 +2479,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email saya</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('salin')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">salin</button>
     </div>
-  <div class="foot-note">Gratis &amp; tanpa daftar — setiap tab menyimpan log sesinya sendiri; daftar tugasmu tersimpan di browser ini sampai kamu menghapusnya.</div>
+  <div class="foot-note">Gratis selamanya — setiap tab menyimpan log sesinya sendiri; daftar tugasmu tersimpan di browser ini sampai kamu menghapusnya.</div>
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
@@ -3422,7 +3424,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Belum ada tugas — tambahkan di atas. Daftarmu tersimpan di perangkat ini sampai kamu menghapusnya.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Belum ada tugas — tambahkan di atas. Daftarmu tersimpan di browser ini sampai kamu menghapusnya.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 

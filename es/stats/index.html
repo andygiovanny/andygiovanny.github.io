@@ -6,7 +6,7 @@
 <title>Focus Stats — Registra Sesiones Pomodoro, Tiempo de Enfoque y Tareas | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Estadísticas de enfoque gratis para tus temporizadores: tiempo total de enfoque y descanso, sesiones y tareas completadas, desglose por técnica y un gráfico de 14 días. Sin registro — los datos se quedan en tu navegador.">
+<meta name="description" content="Estadísticas de enfoque gratis para tus temporizadores: tiempo total de enfoque y descanso, sesiones y tareas completadas, desglose por técnica y un gráfico de 14 días. Gratis para siempre.">
 <meta name="keywords" content="estadísticas pomodoro, rastreador de tiempo de enfoque, estadísticas de estudio, estadísticas de productividad, rastreador de sesiones, estadísticas de tareas">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -18,14 +18,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/stats/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/stats/">
 <meta property="og:title" content="Focus Stats — Registra Sesiones Pomodoro, Tiempo de Enfoque y Tareas | TomatoTimers">
-<meta property="og:description" content="Estadísticas de enfoque gratis: tiempo total de enfoque y descanso, sesiones y tareas completadas, desglose por técnica y un gráfico de 14 días. Sin registro.">
+<meta property="og:description" content="Estadísticas de enfoque gratis: tiempo total de enfoque y descanso, sesiones y tareas completadas, desglose por técnica y un gráfico de 14 días.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/es/stats/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Focus Stats — Registra Sesiones Pomodoro, Tiempo de Enfoque y Tareas">
-<meta name="twitter:description" content="Estadísticas de enfoque gratis: tiempo de enfoque y descanso, sesiones y tareas completadas, desglose por técnica. Sin registro.">
+<meta name="twitter:description" content="Estadísticas de enfoque gratis: tiempo de enfoque y descanso, sesiones y tareas completadas, desglose por técnica.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Estadísticas de enfoque online gratis: cada técnica de temporizador de TomatoTimers registra tus sesiones de enfoque y descanso terminadas, sesiones completadas y tareas marcadas en un registro privado. Ve totales de hoy, esta semana, este mes o todo el tiempo, un gráfico de enfoque de 14 días y un desglose por técnica. Guardado solo en el navegador, sin registro."
+  "description": "Estadísticas de enfoque online gratis: cada técnica de temporizador de TomatoTimers registra tus sesiones de enfoque y descanso terminadas, sesiones completadas y tareas marcadas en un registro. Ve totales de hoy, esta semana, este mes o todo el tiempo, un gráfico de enfoque de 14 días y un desglose por técnica. Guardado en tu navegador."
 }
 </script>
 <script type="application/ld+json">
@@ -74,7 +74,7 @@
       "name": "¿De dónde salen los datos de estadísticas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cada temporizador de TomatoTimers registra tus sesiones terminadas automáticamente: tiempo de enfoque, tiempo de descanso, sesiones completadas y tareas que marcas. Todo va a un registro privado en este navegador — no se sube nada y no hay cuenta."
+        "text": "Cada temporizador de TomatoTimers registra tus sesiones terminadas automáticamente: tiempo de enfoque, tiempo de descanso, sesiones completadas y tareas que marcas. Todo va a un registro en este navegador, listo para cuando vuelvas."
       }
     },
     {
@@ -106,7 +106,7 @@
       "name": "¿Se guardan mis datos? ¿Puedo llevarlos a otro dispositivo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sin cuenta, nunca. Tus estadísticas viven en el almacenamiento local de este navegador y solo están en este dispositivo. Para moverlas o respaldarlas, usa Exportar para descargar un archivo JSON e Importar para restaurarlo en cualquier lugar — la importación se fusiona con lo que ya hay, nada se sobrescribe."
+        "text": "Tus estadísticas viven en este navegador, así que siguen ahí cuando vuelves. Para moverlas o respaldarlas, usa Exportar para descargar un archivo JSON e Importar para restaurarlo en cualquier lugar — la importación se fusiona con lo que ya hay, nada se sobrescribe."
       }
     }
   ]
@@ -124,6 +124,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'stats';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -493,7 +494,7 @@
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -693,7 +694,7 @@
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button type="button" class="ghost-btn" id="clearAll">Borrar todas las estadísticas</button>
   </div>
-  <p class="data-note">Gratis y sin registro — tus estadísticas se quedan en este navegador, en este dispositivo.</p>
+  <p class="data-note">Gratis para siempre — tus estadísticas se quedan en este navegador.</p>
 
 </div>
 
@@ -701,7 +702,7 @@
   <h2>Cómo Funciona</h2>
   <p><strong>Focus Stats</strong> es el marcador de cada temporizador TomatoTimers. Cada temporizador registra
     tus sesiones terminadas automáticamente — cuánto tiempo te enfocaste, cuánto descansaste, cuántas sesiones
-    completaste y qué tareas marcaste — y todo va a un registro privado en este navegador. Sin cuenta, sin subidas,
+    completaste y qué tareas marcaste — y todo va a un registro en este navegador.
     sin configuración: inicia cualquier temporizador y esta página se llena sola. Las mismas cuatro variables se
     miden para cada técnica (Enfoque, Descansos, Tareas Completadas, Sesiones), así que el temporizador Pomodoro,
     52/17, 20-20-20, Flowtime y el Temporizador Personalizado se pueden comparar con justicia en el donut por
@@ -711,7 +712,7 @@
     sin importar la pestaña.</p>
 
   <h2>¿De dónde salen los datos de estadísticas?</h2>
-  <p>Cada temporizador de TomatoTimers registra tus sesiones terminadas automáticamente: tiempo de enfoque, tiempo de descanso, sesiones completadas y tareas que marcas. Todo va a un registro privado en este navegador — no se sube nada y no hay cuenta.</p>
+  <p>Cada temporizador de TomatoTimers registra tus sesiones terminadas automáticamente: tiempo de enfoque, tiempo de descanso, sesiones completadas y tareas que marcas. Todo va a un registro en este navegador, listo para cuando vuelvas.</p>
 
   <h2>¿Qué significan los cuatro números?</h2>
   <p>Enfoque es tu tiempo total de trabajo enfocado en el período seleccionado, Descansos es el tiempo total de descanso, Tareas Completadas cuenta los pendientes que marcaste, y Sesiones cuenta las sesiones de enfoque terminadas. Las mismas cuatro variables se miden para cada técnica de temporizador, así que Pomodoro, 52/17, 20-20-20, Flowtime y el Temporizador Personalizado se pueden comparar con justicia.</p>
@@ -723,7 +724,7 @@
   <p>Las estadísticas empiezan a contar desde que usas un temporizador que las registra — los temporizadores no guardaban historial antes de que existiera esta página, así que no hay nada que rellenar. Para prever cómo se ven los gráficos con un historial lleno, usa el botón Cargar datos de ejemplo; llena seis semanas de sesiones de demostración realistas que puedes borrar en cualquier momento con Borrar todas las estadísticas.</p>
 
   <h2>¿Se guardan mis datos? ¿Puedo llevarlos a otro dispositivo?</h2>
-  <p>Sin cuenta, nunca. Tus estadísticas viven en el almacenamiento local de este navegador y solo están en este dispositivo. Para moverlas o respaldarlas, usa Exportar para descargar un archivo JSON e Importar para restaurarlo en cualquier lugar — la importación se fusiona con lo que ya hay, nada se sobrescribe.</p>
+  <p>Tus estadísticas viven en este navegador, así que siguen ahí cuando vuelves. Para moverlas o respaldarlas, usa Exportar para descargar un archivo JSON e Importar para restaurarlo en cualquier lugar — la importación se fusiona con lo que ya hay, nada se sobrescribe.</p>
 </div>
 
 <section id="other-rhythm" class="tt-cards" aria-label="Temporizadores">
@@ -761,7 +762,7 @@
       <img src="/assets/images/custom-timer-card.png" alt="Mascota pollito del creador Crea Tu Propio Temporizador" loading="lazy">
       <div class="tt-card-text">
         <h3>Crea Tu Propio Temporizador</h3>
-        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos, guardado en este navegador.</p>
+        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos.</p>
       </div>
     </a>
   </div>
@@ -796,7 +797,7 @@
   <div>
     ¿Encontraste un error? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Envíame un email</a>
   </div>
-  <div class="foot-note">Gratis y sin registro — tus estadísticas se quedan en este navegador.</div>
+  <div class="foot-note">Gratis para siempre — tus estadísticas se quedan en este navegador.</div>
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
@@ -1440,6 +1441,7 @@ if (!window.ttStats) {
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;
