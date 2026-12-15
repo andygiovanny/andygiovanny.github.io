@@ -136,7 +136,7 @@
     <script>window.TT_TECHNIQUE = 'custom';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.3"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.5"></script>
 <script>
 /* ── Workbench embed flag (?embed=1&size=s|m|l&profile=<id>) ──
    Adds classes before paint; &profile= pre-seeds byo_current so the engine
@@ -2047,7 +2047,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 </style>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=1.1"></script>
+<script src="/assets/js/ttstatpins.js?v=2.3"></script>
 <script>
 /* Stats wiring v1 — 1s poll over the page-published state snapshot
    (window.byoState set by the timer engine each paint). */
@@ -2104,6 +2104,7 @@ window.addEventListener('load', function () {
 if (/[?&]embed=1/.test(location.search)) {
     document.addEventListener('DOMContentLoaded', function () {
         setTimeout(function () {
+            if (window.__ttMascotOwns) return; /* mascot engine owns the slot with its webp */
             var wrap = document.querySelector('.mascot-wrap');
             if (!wrap || !wrap.offsetParent) return;
             var vids = [document.getElementById('mascot'), document.querySelector('.mascot-dark')]
@@ -2128,5 +2129,11 @@ if (/[?&]embed=1/.test(location.search)) {
     });
 }
 </script>
+<script>/* Mascot engine bridge: custom-timer's mascot loops in every phase, so the
+   engine always owns it (no state machine to mirror). */
+window.__ttMascot = { state: function () { return 'work'; }, repaint: function () {} };</script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.4"></script>
+<script>TTMascot.init('custom-timer', { host: 'video', videoSelector: ['#mascot', '.mascot-dark'] });</script>
 </body>
 </html>

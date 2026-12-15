@@ -128,7 +128,7 @@
     <script>window.TT_TECHNIQUE = 'stats';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.3"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.5"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -963,6 +963,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.4"></script>
 <script>
 (function () {
 'use strict';
@@ -1423,10 +1425,23 @@ function toast(msg) {
   var KEY = 'tt_stat_pins_v1';
   var MIGRATE = { today: 'focus:today', week: 'focus:week',
                   breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
-  var VALID = /^(focus|breaks|tasks|sessions):(today|week|month|custom|all)$/;
+  var VALID = /^(?:(?:focus|breaks|tasks|sessions):(?:today|week|month|custom|all)|mascot:unlock)$/;
+  var UNLOCK_PIN = 'mascot:unlock';
   if (localStorage.getItem(KEY) == null) {
-    try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today'] })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today', UNLOCK_PIN] })); } catch (e) {}
   }
+  /* same one-time slot-respecting migration as ttstatpins.js (a user may
+     visit this page without ever loading a timer page) */
+  try {
+    if (localStorage.getItem('tt_unlockpin_defaulted_v1') == null) {
+      var _m = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (_m && Array.isArray(_m.pins) && _m.pins.indexOf(UNLOCK_PIN) === -1 && _m.pins.length < 5) {
+        _m.pins.push(UNLOCK_PIN);
+        try { localStorage.setItem(KEY, JSON.stringify(_m)); } catch (e) {}
+      }
+      try { localStorage.setItem('tt_unlockpin_defaulted_v1', '1'); } catch (e) {}
+    }
+  } catch (e) {}
   function pins() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1478,6 +1493,40 @@ function toast(msg) {
     wrap.appendChild(chips);
     board.appendChild(wrap);
   });
+  /* mascot unlock chip row (v2.5): one toggle — pins/unpins the standalone
+     unlock chip on the timer pages. Takes one of the 5 slots. */
+  (function () {
+    var wrap = document.createElement('div');
+    wrap.className = 'pb-row';
+    var nm = document.createElement('span');
+    nm.className = 'pb-name';
+    nm.textContent = 'Mascot unlock';
+    wrap.appendChild(nm);
+    var chips = document.createElement('span');
+    chips.className = 'pb-chips';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pb-chip';
+    b.setAttribute('data-pin', UNLOCK_PIN);
+    b.textContent = 'Unlock chip';
+    b.addEventListener('click', function () {
+      var p = pins();
+      var i = p.indexOf(UNLOCK_PIN);
+      if (i === -1) {
+        if (p.length >= 5) { toast('Max 5 pins — unpin something first.'); return; }
+        p.push(UNLOCK_PIN);
+        toast('Pinned — check your timer pages.');
+      } else {
+        p.splice(i, 1);
+        toast('Unpinned.');
+      }
+      save(p);
+      paint();
+    });
+    chips.appendChild(b);
+    wrap.appendChild(chips);
+    board.appendChild(wrap);
+  })();
   function paint() {
     var p = pins();
     Array.prototype.forEach.call(board.querySelectorAll('.pb-chip'), function (b) {
@@ -1705,7 +1754,9 @@ function __wbBlank(repicking) {
   __wbRoot.appendChild(bl);
   function maybeBind() {
     if (!s1.value) return;
-    if (__WB_SIZE === 'pin') { if (!s2.value) return; __wbBind(s1.value + ':' + s2.value); }
+    if (__WB_SIZE === 'pin') {
+      if (!s2.value) return; __wbBind(s1.value + ':' + s2.value);
+    }
     else if (__WB_CHARTS[s1.value].segs) { if (!s2.value) return; __wbBind(s1.value + ':' + s2.value); }
     else __wbBind(s1.value);
   }

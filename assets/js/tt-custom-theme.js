@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   tt-custom-theme.js — Custom Theme engine (v1.1)
+   tt-custom-theme.js — Custom Theme engine (v1.5)
    ───────────────────────────────────────────────────────────────────
    Users design themes in the Theme Studio (/themes/) — background HSL,
    accent hue, optional text hue/sat, optional button colour/style.
@@ -44,6 +44,75 @@
   var CORAL = '#F4845F';
   var IS_EMBED = /[?&]embed=1/.test(location.search);
   var IS_STUDIO = /^\/themes\//.test(location.pathname);
+
+  /* ── built-in seasonal presets (ship with the site, Andy 2026-12-14) ──
+     NOT user themes: they never count toward the free/premium slot limits,
+     can't be edited or deleted, and live in a separate "Seasonal" group
+     in the theme dropdown. Selecting one applies the palette overlay AND
+     writes its mascot map into tt_mascots_v1 (the user's previous picks
+     are backed up and restored on switch-away, unless they edited picks
+     while the preset was active — user data is never clobbered). */
+  var BUILTIN_PREFIX = 'builtin:';
+  var MASCOT_KEY = 'tt_mascots_v1';
+  var MASCOT_BAK_KEY = 'tt_mascot_preset_backup_v1';
+  var BUILTIN_PRESETS = [
+    {
+      id: 'christmas',
+      name: 'Christmas',
+      icon: '🎄',
+      bg: { h: 212, s: 18, l: 95 },   /* snow white — soft cool tint */
+      ah: 207,                        /* icy blue accent */
+      g: 0,                           /* glow off — flat digits (Andy's call 2026-12-14) */
+      mascots: {
+        'index.work': 'christmas-fireplace',
+        'index.short': 'making-cookies',
+        'index.long': 'santa',
+        '52-17': 'christmas-tree',
+        'flowtime': 'delivery-present',
+        'custom-timer': 'nice-list',
+        '20-20-20-rule': 'winter-duck'
+      }
+    }
+  ];
+
+  function findBuiltin(id) {
+    for (var i = 0; i < BUILTIN_PRESETS.length; i++) if (BUILTIN_PRESETS[i].id === id) return BUILTIN_PRESETS[i];
+    return null;
+  }
+
+  function mascotBackupSave(map) {
+    try {
+      var cur = localStorage.getItem(MASCOT_KEY);
+      localStorage.setItem(MASCOT_BAK_KEY, cur == null ? '__none__' : cur);
+      localStorage.setItem(MASCOT_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  /* Restore the pre-preset mascot picks, but ONLY if the user hasn't
+     edited picks while the preset was active (never clobber user data). */
+  function mascotBackupRestore(map) {
+    try {
+      var bak = localStorage.getItem(MASCOT_BAK_KEY);
+      if (bak == null) return;
+      var cur = localStorage.getItem(MASCOT_KEY);
+      if (cur === JSON.stringify(map)) {
+        if (bak === '__none__') localStorage.removeItem(MASCOT_KEY);
+        else localStorage.setItem(MASCOT_KEY, bak);
+      }
+      localStorage.removeItem(MASCOT_BAK_KEY);
+    } catch (e) {}
+  }
+
+  /* Switching away from a builtin preset: restore mascots + clear active. */
+  function deactivateBuiltin(st) {
+    var wasBuiltin = st.activeId && st.activeId.indexOf(BUILTIN_PREFIX) === 0;
+    if (wasBuiltin) {
+      var t = findBuiltin(st.activeId.slice(BUILTIN_PREFIX.length));
+      if (t && t.mascots) mascotBackupRestore(t.mascots);
+      st.activeId = null;
+      writeState(st);
+    }
+  }
 
   /* ─────────────────────────── color math ─────────────────────────── */
 
@@ -156,7 +225,10 @@
     var aRgb = hslToRgb(ah, 72, P.accL);
     P.a08 = rgba(aRgb, 0.08); P.a10 = rgba(aRgb, 0.10); P.a15 = rgba(aRgb, 0.15);
     P.a18 = rgba(aRgb, 0.18); P.a40 = rgba(aRgb, 0.40);
-    P.glow = rgba(aRgb, 0.15);
+    /* GLOW slider (theme field g = 0-100, absent/old themes = 100): scales
+       the accent halo (timer digits + logo drop-shadow). 0 = fully flat. */
+    var gf = (typeof t.g === 'number') ? Math.max(0, Math.min(100, t.g)) / 100 : 1;
+    P.glow = rgba(aRgb, 0.15 * gf);
 
     var mRgb = hslToRgb.apply(null, parseHsl(P.muted));
     P.m15 = rgba(mRgb, 0.15); P.m25 = rgba(mRgb, 0.25); P.m35 = rgba(mRgb, 0.35);
@@ -268,6 +340,14 @@
     R.push(PB + ' .theme-select option{background:' + P.card + '!important;color:' + P.text + '!important}');
     R.push(PB + ' .lang-globe{color:' + P.text + '!important}');
     R.push(PB + ' select.ct-input{background:' + P.card + '!important;color:' + P.text + '!important;border-color:' + P.border + '!important}');
+
+    /* Homepage SEO cross-link cards (hardcoded cream in index.html) */
+    R.push(PB + ' .tt-card{background:' + P.card + '!important;border-color:' + P.border + '!important;box-shadow:0 3px 10px ' + P.shadow + '!important}');
+    R.push(PB + ' .tt-card:hover{box-shadow:0 8px 20px ' + P.shadow2 + '!important}');
+    R.push(PB + ' .tt-card img{background:' + P.cardIn + '!important}');
+    R.push(PB + ' .tt-card h3{color:' + P.accent + '!important}');
+    R.push(PB + ' .tt-card p{color:' + P.muted + '!important}');
+    R.push(PB + ' .tt-cards-title{color:' + P.accent + '!important}');
 
     /* Buttons (house pills) — v2: user-picked fill/outline, else house style */
     R.push(PB + ' .button-style,' + PB + ' .button-style-1{background-color:' + P.btnBg + '!important;color:' + P.btnText + '!important;border:1px solid ' + P.btnBorder + '!important;box-shadow:none!important}');
@@ -511,13 +591,28 @@
     n.textContent = '＋ New custom theme…';
     g.appendChild(n);
     sel.appendChild(g);
+    /* built-in seasonal presets — separate group, not user themes */
+    var bg2 = sel.querySelector('optgroup[data-ttb]');
+    if (bg2) bg2.remove();
+    var gb = document.createElement('optgroup');
+    gb.setAttribute('label', 'Seasonal');
+    gb.setAttribute('data-ttb', '1');
+    BUILTIN_PRESETS.forEach(function (t) {
+      var o = document.createElement('option');
+      o.value = 'tt-builtin:' + t.id;
+      o.textContent = (t.icon || '✨') + ' ' + t.name;
+      gb.appendChild(o);
+    });
+    sel.appendChild(gb);
   }
 
   function syncSelectDisplay() {
     var sel = getSelect();
     if (!sel) return;
     var st = readState();
-    if (st.activeId && findTheme(st, st.activeId)) {
+    if (st.activeId && st.activeId.indexOf(BUILTIN_PREFIX) === 0) {
+      sel.value = 'tt-builtin:' + st.activeId.slice(BUILTIN_PREFIX.length);
+    } else if (st.activeId && findTheme(st, st.activeId)) {
       sel.value = 'tt-custom:' + st.activeId;
     }
   }
@@ -546,20 +641,49 @@
       } else {
         activateTheme(v.slice('tt-custom:'.length), 'theme_menu');
       }
+    } else if (v.indexOf('tt-builtin:') === 0) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      activateBuiltin(v.slice('tt-builtin:'.length), 'theme_menu');
     } else {
-      /* built-in theme picked → deactivate the custom overlay, let the
-         page's own handler apply the base theme */
+      /* built-in theme picked → deactivate the custom overlay (and any
+         seasonal preset + its mascot map), let the page's own handler
+         apply the base theme */
       var st = readState();
+      if (st.activeId && st.activeId.indexOf(BUILTIN_PREFIX) === 0) deactivateBuiltin(st);
+      st = readState();
       if (st.activeId) {
         st.activeId = null;
         writeState(st);
-        removeOverlay();
       }
+      removeOverlay();   /* no-op if nothing was applied */
     }
   }, true);
 
+  function activateBuiltin(id, source) {
+    var t = findBuiltin(id);
+    if (!t) { syncSelectDisplay(); return; }
+    var st = readState();
+    /* already on this preset → nothing to do */
+    if (st.activeId === BUILTIN_PREFIX + id) { syncSelectDisplay(); return; }
+    deactivateBuiltin(st);                       /* tidy a previous preset */
+    st = readState();
+    st.activeId = BUILTIN_PREFIX + id;
+    writeState(st);
+    if (t.mascots) mascotBackupSave(t.mascots);
+    if (!IS_STUDIO) {
+      applyCustom(t);
+      ensureBase(t);
+    }
+    syncSelectDisplay();
+    ga('theme_toggle', { theme: 'preset' });
+    ga('custom_theme_apply', { tool: 'custom_theme', theme: t.name.toLowerCase(), source: source || 'theme_menu', mode: 'builtin_preset' });
+  }
+
   function activateTheme(id, source) {
     var st = readState();
+    deactivateBuiltin(st);   /* leaving a seasonal preset → restore mascots */
+    st = readState();
     var t = findTheme(st, id);
     if (!t) { syncSelectDisplay(); return; }
     st.activeId = id;
@@ -578,7 +702,9 @@
   window.addEventListener('storage', function (e) {
     if (e.key !== CUSTOM_KEY) return;
     var st = readState();
-    var t = st.activeId ? findTheme(st, st.activeId) : null;
+    var t = null;
+    if (st.activeId && st.activeId.indexOf(BUILTIN_PREFIX) === 0) t = findBuiltin(st.activeId.slice(BUILTIN_PREFIX.length));
+    else if (st.activeId) t = findTheme(st, st.activeId);
     if (!IS_STUDIO) {
       if (t) { applyCustom(t); ensureBase(t); } else { removeOverlay(); }
     }
@@ -634,6 +760,9 @@
     findTheme: findTheme,
     isPremium: isPremium,
     isDarkTheme: isDarkTheme,
+    deactivateBuiltin: deactivateBuiltin,
+    findBuiltin: findBuiltin,
+    BUILTIN_PREFIX: BUILTIN_PREFIX,
     derive: derive,
     contrast: contrast,
     hslToRgb: hslToRgb,
@@ -650,7 +779,12 @@
   /* ───────────────────────────── boot ─────────────────────────────── */
 
   var bootState = readState();
-  var bootTheme = bootState.activeId ? findTheme(bootState, bootState.activeId) : null;
+  var bootTheme = null;
+  if (bootState.activeId && bootState.activeId.indexOf(BUILTIN_PREFIX) === 0) {
+    bootTheme = findBuiltin(bootState.activeId.slice(BUILTIN_PREFIX.length));
+  } else if (bootState.activeId) {
+    bootTheme = findTheme(bootState, bootState.activeId);
+  }
   if (bootTheme && !IS_STUDIO) {
     /* parse-time apply (script sits in <head>) → no flash of default theme */
     applyCustom(bootTheme);
@@ -661,6 +795,31 @@
       try { localStorage.setItem(THEME_KEY, want); } catch (e) {}
       document.documentElement.classList.toggle('theme-dark', want === 'dark');
       document.documentElement.classList.remove('theme-classic');
+    }
+  } else if (!bootTheme && !IS_STUDIO) {
+    /* ONE-TIME SEASONAL DEFAULT (Andy's call 2026-12-14): every visitor —
+       first-timers AND existing users — gets the Christmas preset once,
+       so they discover the theme engine. Marker key makes it strictly
+       one-shot per browser. Users with an ACTIVE custom theme never reach
+       this branch (bootTheme would be set) — their saved creation is
+       never stomped. Mascot picks are backed up and restore on
+       switch-away, exactly like the manual path. */
+    var MIGRATE_KEY = 'tt_xmas2026_defaulted';
+    var done = false;
+    try { done = !!localStorage.getItem(MIGRATE_KEY); } catch (e) {}
+    if (!done && BUILTIN_PRESETS.length) {
+      var preset = BUILTIN_PRESETS[0];
+      var st0 = readState();
+      st0.activeId = BUILTIN_PREFIX + preset.id;
+      writeState(st0);
+      if (preset.mascots) mascotBackupSave(preset.mascots);
+      applyCustom(preset);
+      try { localStorage.setItem(THEME_KEY, isDarkTheme(preset) ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.classList.toggle('theme-dark', false);
+      document.documentElement.classList.remove('theme-classic');
+      try { localStorage.setItem(MIGRATE_KEY, '1'); } catch (e) {}
+      ga('theme_toggle', { theme: 'preset' });
+      ga('custom_theme_apply', { tool: 'custom_theme', theme: preset.name.toLowerCase(), source: 'first_visit', mode: 'builtin_preset' });
     }
   }
 
