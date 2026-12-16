@@ -1044,6 +1044,7 @@ belong in the work log below.
   `_work/log_streaks_widgets.py` (this script). Next: Andy reviews streaks
   widgets at the preview page, then stats pins or batch 3 (board canvas).
 
+<<<<<<< HEAD
 - **2026-11-23 (Kimi Work, pt 6 — light, ON MASTER):** STATS-CARD ART
   REBUILT (Andy's dark-mode report: cream halo box around the mascot on the
   Focus Stats card). Root cause: 2026-11-13's ffmpeg colorkey left a
@@ -1061,6 +1062,42 @@ belong in the work log below.
   correct on both. PORT NEEDED: development still has the old PNG — copy
   over on the next development session.
 
+=======
+- **2026-11-23 (Kimi Work, pt 5 — medium, ON MASTER):** LIVE STATS hotfix
+  for the live site. The pin chip and the stats page now count a RUNNING
+  timer in real time instead of only at pause (Andy: "stats feels janky, ran
+  2 minutes and the pin doesn't move"). New live-segment mechanism in shared
+  `assets/js/ttstats.js`: a running timer publishes {timer,kind,startedAt,
+  nonce} to a NEW key `tt_stats_live_v1` (zero existing keys touched),
+  heartbeats every 3 s, entries stale >10 s are ignored, ghosts >30 s pruned
+  — a crashed tab can't pollute the numbers. `report()` + `dailySeries()`
+  add the live elapsed DURATION ONLY; session/task counts still land at
+  finalization — pausing never double-counts (verified: focus total identical
+  across stop, Sessions +1 exactly). `ttstatpins.js`: adaptive re-render
+  (1 s while any timer runs, 30 s idle) + instant refresh on a
+  `ttstats-live-change` CustomEvent; stats page re-renders on live heartbeats
+  throttled to 1/5 s. EN `index.html` wiring publishes liveStart/liveStop on
+  start/pause/pagehide. Cache-buster `?v=1.0` → `?v=1.1` on BOTH shared scripts
+  across ALL 30 pages including them (stale cache silently lacks the live
+  API — caught live when the stats page loaded the old file). Verified live:
+  pin moved 5m → 7m WHILE running, no pause; post-stop total unchanged (final
+  session replaced the partial seamlessly); unit suite 68/68 (7 new live
+  assertions); 15+7 inline scripts node --check OK. Backups
+  `_backups/2026-11-23-live-stats/`. MERGE WATCH-POINT: this v=1.1 bump + live
+  wiring exists only on MASTER's copies; `development` still carries
+  v=1.0 refs — when the workbench branch merges to master, ttstats/ttstatpins
+  refs must end at v=1.1+ or the old cached recorder ships (live wiring would
+  throw on play). Kimi reconciles at merge time — Andy must NOT merge
+  development → master without that pass. NOTE: pt 2–4 of 2026-11-23
+  (workbench: ambience tiles/mixer/deck, task clock) live on DEVELOPMENT
+  only — intentionally unpublished; this entry is master's newest.
+  LESSON: `index.html` has MIXED line endings (stats-wiring block CRLF, rest
+  LF) — Edit can't match multi-line blocks there; use byte-exact python
+  (`_work/wire_live_stats.py`). English-first: live wiring on 52-17/20-20-20/
+  flowtime/custom-timer + translations ports AFTER Andy reviews the EN fix
+  on the live site. Review note: <10 s runs still drop at pause (junk guard)
+  but show live while running.
+>>>>>>> parent of 67639b1 (a)
 
 - **2026-11-24 (Kimi Work, pt 11 — medium):** WORKBENCH — DAYS-UNTIL WIDGETS on EN `days-until/index.html` — the first TOOL blocks and the debut of Andy's blank→pick→bind model: the picker offers ONE generic "Countdown pin", the user drops it, the blank card asks WHICH countdown to track, the board saves the binding. Three shapes: pin compact 2×1 (180×160), pin wide 3×1 (276×160), strip 5×1 (468×160, all countdowns nearest-first). Battle scars: the engine is IIFE-scoped so the builder must live inside the engine IIFE after runTicker() (head scripts see nothing); widget cards ride the engine's own tickables (free 1s painting, zero new timers); `.stage ~ *` killed the body-appended widget root (:not(.wb-root) fix); `#yt-promo` (BEFORE .stage on this page) grew a phantom 354px overflow until explicitly hidden; the `tt_lang` redirect fires inside embed iframes — guarded on all 9 EN pages (index, 52-17, 20-20-20, flowtime, custom-timer, days-until, streaks, stats, ambience) with a one-line embed check before the redirect. Also extended the preview page: demo countdowns seeded in <head> (key-absent rule), Days Until row (4 windows), stand-in board listener now answers tt-block-config (re-points the asking iframe) and tt-open-tool (opens the tool page) alongside the existing tt-open-settings. A completion-push task (manual, disabled) was created and FIRED at the end of this batch — its notification pings Andy's devices; runs of a disabled task are allowed. Verified live end-to-end incl. the preview-page pick→ack→re-point→render chain. Next: streaks pin blocks (same blank→pick→bind pattern), then batch 3 (board canvas + universal settings, quote first).
 
