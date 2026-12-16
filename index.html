@@ -406,7 +406,7 @@
     .pin-chip .pc-time .pc-days { color: #DE4B3A; }
     .pin-chip { margin: 14px 0 2px; }
     #streakChip { margin-left: 8px; max-width: 260px; padding-right: 18px; }
-    #statsPins { display: inline-flex; flex-wrap: nowrap; align-items: stretch; }
+    #statsPins { display: inline; }
     #statsPins .pin-chip { margin: 14px 0 2px 8px; padding-right: 18px; max-width: 100%; min-width: 0; flex: 0 1 auto; }
   .pin-host { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
     #statsPins .pin-chip { border-left-color: #F2C14E; }
@@ -474,8 +474,13 @@
     </script>
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="assets/js/tt-events.js?v=1.0"></script>
+<<<<<<< HEAD
     <script src="assets/js/tt-sync.js?v=1.5"></script>
     <script src="assets/js/tt-custom-theme.js?v=1.6"></script>
+=======
+    <script src="assets/js/tt-sync.js?v=1.3"></script>
+    <script src="assets/js/tt-custom-theme.js?v=1.3"></script>
+>>>>>>> parent of 9f0134d (a)
     <script>
     /* Workbench embed mode: ?embed=1&size=s|m|l — flags <html> so the CSS
        below can strip page chrome; the page then lives as a block on the
@@ -1996,7 +2001,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         <div class="col-12 col-lg-7 text-center d-flex flex-column align-items-center justify-content-start pt-1">
             
             <div style="min-height: 250px;" class="w-100 d-flex align-items-center justify-content-center" id="tt-mascot-wrap">
-                <img src="assets/images/tomato-cartoon.svg" class="tomato-cartoon" id="tomato-cartoon" style="max-height: 220px; width: auto; margin: 0 auto;">
+                <img src="assets/images/tomato-cartoon.svg" class="tomato-cartoon" id="tomato-cartoon" style="max-height: 300px; width: auto; margin: 0 auto;">
             </div>
 
             
@@ -2845,19 +2850,18 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
                     <hr class="ambience-divider">
                     <div class="ambience-section-title">🔔 Notification Sound</div>
                     <div class="ambience-section-desc">
-                        Pick the chime that plays when the timer finishes. Merry Christmas is the default for the season — it matches the Christmas theme. 🎄
+                        Pick the chime that plays when the timer finishes. Notification 1 is the default beep.
                     </div>
                     <div class="form-group">
                         <label for="notify_sound" class="text-color">CHIME</label>
                         <div style="display: flex; gap: 10px; align-items: center;">
                             <select id="notify_sound" class="form-control ambience-select" style="flex: 1;">
-                                <option value="1">Notification 1 (Beep)</option>
+                                <option value="1">Notification 1 (Default Beep)</option>
                                 <option value="2">Notification 2</option>
                                 <option value="3">Notification 3</option>
                                 <option value="4">Notification 4</option>
                                 <option value="5">Notification 5</option>
                                 <option value="6">Notification 6</option>
-                                <option value="7">🎄 Merry Christmas</option>
                             </select>
                             <button type="button" id="notify_sound_test" class="notify-test-btn">▶ Test</button>
                         </div>
@@ -2897,10 +2901,16 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
 
 <script src="assets/js/ttstats.js?v=1.1"></script>
+<<<<<<< HEAD
 <script src="assets/js/ttstatpins.js?v=2.11"></script>
 <script src="assets/js/tomato.js?v=1.0"></script>
 <script src="assets/js/tt-mascot.js?v=1.9"></script>
 <script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+=======
+<script src="assets/js/ttstatpins.js?v=1.1"></script>
+<script src="assets/js/tomato.js?v=1.0"></script>
+<script src="assets/js/tt-mascot.js?v=1.0"></script>
+>>>>>>> parent of 9f0134d (a)
 <script>
 /* Mascot engine v1.0 — real alpha WebP animation replaces the 2-frame SVG
    toggle when the Duck theme is active; Classic Tomato keeps its SVG swap.
@@ -3776,29 +3786,15 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         3: 'assets/sounds/Notification 2.mp3',
         4: 'assets/sounds/Notification 3.mp3',
         5: 'assets/sounds/Notification 4.mp3',
-        6: 'assets/sounds/Notification 5.mp3',
-        7: 'assets/sounds/merry-christmas.mp3'
+        6: 'assets/sounds/Notification 5.mp3'
     };
-
-    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
-       users who saved another chime — gets the Christmas chime this season.
-       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
-    (function () {
-        try {
-            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
-            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-            m.main = 7;
-            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
-            localStorage.setItem('tt_xmas_chime_2026', '1');
-        } catch (e) {}
-    })();
 
     function getChime(timerId) {
         try {
             var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
             var n = parseInt(map[timerId], 10);
-            return (n >= 1 && n <= 7) ? n : 7;   /* unset → seasonal default (Merry Christmas) */
-        } catch (e) { return 7; }
+            return (n >= 1 && n <= 6) ? n : 1;
+        } catch (e) { return 1; }
     }
     function setChime(timerId, n) {
         try {
@@ -3808,7 +3804,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         } catch (e) {}
     }
     function applyChime() {
-        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[7];
+        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[1];
         try { if (typeof audio !== 'undefined' && audio) audio.src = file; } catch (e) {}
     }
 
@@ -3819,14 +3815,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         if (sel) sel.value = String(getChime('main'));
         if (testBtn && sel) {
             testBtn.addEventListener('click', function () {
-                var f = NOTIFY_FILES[parseInt(sel.value, 10)] || NOTIFY_FILES[7];
+                var f = NOTIFY_FILES[parseInt(sel.value, 10)] || NOTIFY_FILES[1];
                 try { var a = new Audio(f); a.play(); } catch (e) {}
             });
         }
         var saveBtn = document.getElementById('SaveSet');
         if (saveBtn && sel) {
             saveBtn.addEventListener('click', function () {
-                setChime('main', parseInt(sel.value, 10) || 7);
+                setChime('main', parseInt(sel.value, 10) || 1);
                 applyChime();
             });
         }

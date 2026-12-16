@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1912,3 +1913,1868 @@ window.addEventListener('load', function () {
 </script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){try{if (/[?&]embed=1/.test(location.search)) return; /* workbench embeds never redirect */var l=localStorage.getItem('tt_lang');if(!l||l==='en')return;var p=location.pathname;if(/^\/(id|es|pt|vi)(\/|$)/.test(p))return;location.replace('/'+l+(p==='/'?'/':p));}catch(e){}})();
+</script>
+<title>Focus Stats — Track Pomodoro Sessions, Focus Time &amp; Tasks | TomatoTimers</title>
+<link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
+<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+<meta name="description" content="Free focus stats for your timers: total focus and break time, sessions and tasks completed, per-technique breakdowns and a 14-day chart. Free forever.">
+<meta name="keywords" content="pomodoro stats, focus time tracker, study stats, productivity statistics, session tracker, task completion stats">
+<meta name="robots" content="index, follow">
+<meta name="author" content="TomatoTimers">
+<link rel="canonical" href="https://www.tomatotimers.com/stats/">
+<link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/stats/">
+<link rel="alternate" hreflang="id" href="https://www.tomatotimers.com/id/stats/">
+<link rel="alternate" hreflang="es" href="https://www.tomatotimers.com/es/stats/">
+<link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/stats/">
+<link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/stats/">
+<link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/stats/">
+<meta property="og:title" content="Focus Stats — Track Pomodoro Sessions, Focus Time &amp; Tasks | TomatoTimers">
+<meta property="og:description" content="Free focus stats for your timers: total focus and break time, sessions and tasks completed, per-technique breakdowns and a 14-day chart.">
+<meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<meta property="og:url" content="https://www.tomatotimers.com/stats/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Focus Stats — Track Pomodoro Sessions, Focus Time &amp; Tasks">
+<meta name="twitter:description" content="Free focus stats for your timers: focus and break time, sessions and tasks completed, per-technique breakdowns.">
+<meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Focus Stats — Pomodoro Session & Focus Time Tracker | TomatoTimers",
+  "url": "https://www.tomatotimers.com/stats/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free online focus stats: every timer technique on TomatoTimers records your finished focus and break sessions, completed sessions and checked-off tasks into one log. See totals for today, this week, this month or all time, a 14-day focus chart and a per-technique breakdown. Stored in your browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Pomodoro Timer",
+      "item": "https://www.tomatotimers.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Focus Stats",
+      "item": "https://www.tomatotimers.com/stats/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where does the stats data come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every TomatoTimers timer records your finished sessions automatically: focus time, break time, completed sessions and tasks you check off. All of it lands in one log in this browser, ready when you come back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the four numbers mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Focus is your total focused work time in the selected period, Breaks is total break time, Tasks Completed counts to-dos you checked off, and Sessions counts finished focus sessions. The same four variables are measured for every timer technique, so Pomodoro, 52/17, 20-20-20, Flowtime and Custom Timer can be compared fairly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see stats per timer technique?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The per-technique breakdown shows how much of your focus time, sessions and tasks each timer contributed in the selected period, as a colored donut chart — so you can see at a glance whether you are mostly a Pomodoro person or a Flowtime person."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my history empty? Can I import old data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stats start counting from the moment you use a timer that records them — timers did not keep a history before this page existed, so there is nothing to backfill. To preview what the charts look like with a busy history, use the Load example data button; it fills six weeks of realistic demo sessions that you can wipe anytime with Clear all stats."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data saved? Can I move it to another device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your stats live in this browser's local storage. To move or back them up, use Export to download a JSON file and Import to restore it anywhere — importing merges with what is already here, nothing gets overwritten."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWPJH9V4X"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXWPJH9V4X', {
+        'page_path': window.location.pathname
+        });
+</script>
+    <script>window.TT_TECHNIQUE = 'stats';</script>
+    <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.3"></script>
+<link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf2e9;
+    --panel: #FFFFFF;
+    --text: #58240E;
+    --muted: #8C5A3E;
+    --accent: #DE4B3A;
+    --tomato: #DE4B3A;
+    --border: #E2D0AF;
+    --panel2: #FFFFFF;
+    --input: #FFFFFF;
+  }
+  html.theme-dark {
+    --bg: #14100c;
+    --panel: #1f1813;
+    --text: #E8D9B8;
+    --muted: #A98F6F;
+    --accent: #E0A458;
+    --tomato: #DE4B3A;
+    --border: #3a2d20;
+    --panel2: #2a2018;
+    --input: #17110c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  body { font-family: 'Baloo Tammudu', cursive; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── YouTube promo banner ── */
+  #yt-promo { background-color: #752222; padding: 6px 20px; display: flex; align-items: center;
+    justify-content: space-between; gap: 15px; border-radius: 6px; flex-wrap: wrap; }
+  .yt-promo-left { display: flex; align-items: center; gap: 12px; }
+  #yt-promo span { font-size: 15px; color: #fff; }
+
+  /* ── header ── */
+  .header { max-width: 1140px; margin: 0 auto; padding: 16px 40px 8px;
+    display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: center; gap: 30px; }
+  .header-left { flex: 0 0 350px; max-width: none; box-sizing: border-box; display: flex; flex-direction: column;
+    align-items: flex-start; gap: 12px; padding-left: 10px; }
+  .header-logo { width: 240px; max-width: 240px; height: auto; display: block; margin-left: 20px; }
+  .header-nav { flex: 1 1 auto; max-width: none; box-sizing: border-box; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 324px)); justify-content: center; gap: 8px; padding-top: 22px; }
+  .button-row { display: contents; }
+  .button-row .button-style { min-width: 0; text-align: center; width: 100%; }
+  .button-style {
+    font-family: inherit; background-color: #fff; color: #8e552b; text-transform: uppercase;
+    padding: 16px 20px 10px; font-size: 16px; white-space: nowrap; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50px; border: 1px solid var(--border); cursor: pointer; text-decoration: none;
+    box-shadow: 0 2px 6px rgba(88, 36, 14, 0.06); }
+  .button-style:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  html.theme-dark .button-style { background-color: #2a2018; color: #E8D9B8; border: 1px solid #3a2d20; box-shadow: none; }
+  html.theme-dark .button-style:hover { color: #E0A458; border-color: #E0A458; }
+  @media (max-width: 991px) {
+    .header { padding-left: 15px; padding-right: 15px; }
+    .header-left { flex: 0 0 100%; max-width: 100%; padding-left: 0; align-items: center; }
+    .header-logo { margin-left: 0; }
+    .header-nav { flex: 0 0 100%; max-width: 100%; padding-top: 0; grid-template-columns: 1fr 1fr; }
+    .button-row:first-child .button-style,
+    .button-row:last-child .button-style { min-width: 0; white-space: normal; line-height: 1.25; }
+    .header-logo { width: 200px; }
+  }
+
+  /* ── Theme / language dropdown pills ── */
+  .theme-select {
+    font-family: inherit; font-size: 15px; padding: 7px 34px 4px 16px; border-radius: 50px;
+    border: 2px solid rgba(88, 36, 14, 0.18);
+    background: #FFFFFF url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%2358240E' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+    color: #58240E; cursor: pointer; outline: none; line-height: 1.2;
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    box-shadow: 0 2px 6px rgba(88, 36, 14, 0.06); }
+  .theme-select option { background: #FFFFFF; color: #58240E; }
+  html.theme-dark .theme-select {
+    background: #2a2018 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%23A98F6F' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+    color: #E8D9B8; border-color: #3a2d20; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+  html.theme-dark .theme-select option { background: #2a2018; color: #E8D9B8; }
+  .lang-globe { color: #58240E; }
+  html.theme-dark .lang-globe { color: #E8D9B8; }
+
+  /* ── stage ── */
+  .stage { max-width: 980px; margin: 0 auto; padding: 18px 20px 24px; }
+  .page-title { text-align: center; font-size: 30px; line-height: 1.15; margin: 6px 0 2px; }
+  .lead { text-align: center; color: var(--muted); font-size: 15.5px; margin: 2px auto 14px; max-width: 640px; }
+  .hero-top { display: flex; align-items: center; gap: 24px; margin: 2px 0 4px; }
+  .hero-mascot { flex: 0 0 auto; width: 210px; }
+  .mascot-vid { width: 100%; height: auto; display: block; }
+  .mascot-dark { display: none; }
+  html.theme-dark .mascot-light { display: none; }
+  html.theme-dark .mascot-dark { display: block; }
+  .hero-copy { flex: 1 1 auto; min-width: 0; }
+  .hero-copy .page-title { text-align: left; }
+  .hero-copy .lead { text-align: left; margin-left: 0; margin-bottom: 10px; max-width: 560px; }
+  .hero-copy .seg-tabs { justify-content: flex-start; margin: 6px 0 14px; }
+  @media (max-width: 680px) {
+    .hero-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .hero-mascot { width: 150px; }
+  }
+
+  /* ── segment tabs ── */
+  .seg-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 4px 0 16px; }
+  .seg-tab { border: 1px solid var(--border); background: var(--input); border-radius: 50px;
+    padding: 8px 18px 6px; font-family: inherit; font-size: 14px; cursor: pointer; color: var(--muted); }
+  .seg-tab:hover { border-color: var(--accent); }
+  .seg-tab.sel { color: var(--text); border-color: var(--text); background: var(--panel2); font-weight: 700; }
+  .custom-range { display: flex; align-items: center; gap: 8px; margin: -6px 0 14px; }
+  .custom-range input { border: 1px solid var(--border); background: var(--input); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 13px; }
+  .custom-range input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* ── stat cards ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px 16px 12px; box-shadow: 0 3px 10px rgba(88,36,14,.06);
+    display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+    gap: 10px; flex-wrap: nowrap; position: relative; }
+  /* ── pin board ── */
+  #pinBoard { margin-top: 24px; }
+  .pinboard { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .pb-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pb-name { flex: 0 0 130px; font-weight: 700; font-size: 14px; }
+  .pb-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pb-chip { border: 1px solid var(--border); background: var(--panel2); color: var(--muted);
+    border-radius: 50px; padding: 5px 14px 4px; font-family: inherit; font-size: 13px; cursor: pointer; }
+  .pb-chip:hover { border-color: var(--accent); color: var(--text); }
+  .pb-chip.on { background: #F2C14E; border-color: #F2C14E; color: #58240E; font-weight: 700; }
+  html.theme-dark .pb-chip.on { background: #DE4B3A; border-color: #DE4B3A; color: #FBF3E4; }
+  .pin-count { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .s-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .s-numrow { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .stat-card .s-ico { font-size: 26px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .stat-card .s-ico img { height: 44px; width: 44px; object-fit: contain; display: block; }
+  .stat-card .s-num { font-size: 24px; font-weight: 700; line-height: 1.1;
+    font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .stat-card .s-lbl { font-size: 12.5px; color: var(--muted); line-height: 1; }
+  .s-delta { font-size: 12px; font-weight: 700; line-height: 1; padding: 3px 8px 2px;
+    border-radius: 50px; background: var(--panel2); border: 1px solid var(--border);
+    color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
+  .s-delta.up { color: #55803C; border-color: #55803C; }
+  html.theme-dark .s-delta.up { color: #8FB573; border-color: #8FB573; }
+  html.theme-dark .stat-card { box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+
+  /* ── panels ── */
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(88,36,14,.06); }
+  html.theme-dark .panel { box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  .panel-title { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+  .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+  /* 14-day bar chart */
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; padding-top: 8px;
+    position: relative; }
+  .avg-line { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--muted);
+    opacity: .75; pointer-events: none; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+    align-items: center; height: 100%; min-width: 0; }
+  .bar-stack { width: 70%; max-width: 34px; display: flex; flex-direction: column; justify-content: flex-end;
+    border-radius: 6px 6px 3px 3px; overflow: hidden;
+    transform-origin: bottom; animation: barGrow .55s cubic-bezier(.2,.7,.3,1) backwards; }
+  @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .bar-f { background: var(--tomato); width: 100%; }
+  .bar-b { background: #E0A458; opacity: .75; width: 100%; }
+  .bar-none { width: 70%; max-width: 34px; height: 3px; background: var(--border); border-radius: 2px; opacity: .5;
+    animation: fadeIn .4s ease backwards; }
+  .bar-lbl { font-size: 10.5px; color: var(--muted); margin-top: 6px; white-space: nowrap;
+    font-variant-numeric: tabular-nums; animation: fadeIn .5s ease backwards; }
+  .bar-lbl.today { color: var(--accent); font-weight: 700; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .legend { display: flex; gap: 16px; justify-content: center; margin-top: 10px; font-size: 12.5px;
+    color: var(--muted); flex-wrap: wrap; }
+  .legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .legend .sw-f { background: var(--tomato); }
+  .legend .sw-b { background: #E0A458; opacity: .75; }
+  .legend .sw-avg { width: 16px; height: 0; border-top: 2px dashed var(--muted); border-radius: 0;
+    opacity: .75; }
+
+  /* per-technique donut */
+  .donut-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .donut { width: 150px; height: 150px; border-radius: 50%; position: relative; flex: 0 0 auto;
+    animation: donutIn .5s cubic-bezier(.2,.7,.3,1) backwards; }
+  @keyframes donutIn { from { transform: scale(.7); opacity: 0; } }
+  .donut-hole { position: absolute; inset: 26px; background: var(--panel); border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut-total { font-size: 19px; font-weight: 700; line-height: 1.1;
+    font-variant-numeric: tabular-nums; transform: translateY(4px); }
+  .donut-sub { font-size: 10.5px; color: var(--muted); transform: translateY(4px); }
+  .dlegend { flex: 1; min-width: 190px; display: flex; flex-direction: column; gap: 6px; }
+  .dleg-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+  .dleg-sw { width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; }
+  .dleg-name { font-weight: 700; }
+  .dleg-val { margin-left: auto; color: var(--muted); font-size: 12.5px;
+    font-variant-numeric: tabular-nums; }
+
+  /* your rhythm: day-of-week + hour-of-day mini charts */
+  .rhythm-grid { display: grid; grid-template-columns: 5fr 12fr; gap: 18px; }
+  @media (max-width: 640px) { .rhythm-grid { grid-template-columns: 1fr; } }
+  .rhythm-lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .mini { display: flex; align-items: flex-end; gap: 4px; height: 110px; position: relative; }
+  .mini-avg { font-size: 11px; opacity: .8; }
+  .mini-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+    align-items: center; height: 100%; min-width: 0; }
+  .mini-bar { width: 70%; max-width: 26px; background: var(--tomato); border-radius: 4px 4px 2px 2px;
+    transform-origin: bottom; animation: barGrow .5s cubic-bezier(.2,.7,.3,1) backwards; }
+  .mini-none { width: 70%; max-width: 26px; height: 2px; background: var(--border);
+    border-radius: 2px; opacity: .5; }
+  .mini-lbl { font-size: 9.5px; color: var(--muted); margin-top: 4px; white-space: nowrap;
+    font-variant-numeric: tabular-nums; }
+  .mini-24 .mini-bar, .mini-24 .mini-none { max-width: 14px; }
+  .mini-24 .mini-lbl { font-size: 8px; }
+  .rhythm-grid > div + div { border-left: 1px solid var(--border); padding-left: 18px; }
+  @media (max-width: 640px) {
+    .rhythm-grid > div + div { border-left: none; padding-left: 0;
+      border-top: 1px solid var(--border); padding-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-stack, .bar-none, .bar-lbl, .mini-bar, .donut { animation: none; }
+  }
+
+  /* ── activity heatmap ── */
+  .hm-flex { display: flex; align-items: stretch; }
+  .hm-ylabels { flex: none; width: 22px; display: grid; grid-template-rows: repeat(7, 1fr);
+    gap: 3px; margin: 15px 0 6px; }
+  .hm-ylabels span { display: flex; align-items: center; font-size: 8.5px; color: var(--muted); }
+  .hm-scroll { flex: 1; overflow-x: auto; }
+  .hm-months { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9px, 16px);
+    gap: 3px; height: 12px; padding: 0 2px; }
+  .hm-months span { font-size: 9px; line-height: 12px; color: var(--muted); white-space: nowrap; }
+  .heatmap { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column;
+    grid-auto-columns: minmax(9px, 16px); gap: 3px; padding: 3px 2px 6px; }
+  .heatmap .hm-cell { width: 100%; height: auto; aspect-ratio: 1; }
+  .hm-cell.dim { opacity: .25; }
+  .hm-hours-wrap { display: none; }
+  .hm-hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+  .hm-hours .hm-cell { width: auto; height: 26px; border-radius: 4px; }
+  .hm-hour-lbls { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin-top: 3px; }
+  .hm-hour-lbls span { font-size: 8.5px; color: var(--muted); text-align: center;
+    font-variant-numeric: tabular-nums; }
+  .hm-cell { width: 13px; height: 13px; border-radius: 3px; background: #EFE3CF; }
+  html.theme-dark .hm-cell { background: #2a2018; }
+  html.theme-dark .hm-cell.hm-1 { background: rgba(222,75,58,.32); }
+  html.theme-dark .hm-cell.hm-2 { background: rgba(222,75,58,.50); }
+  html.theme-dark .hm-cell.hm-3 { background: rgba(222,75,58,.66); }
+  html.theme-dark .hm-cell.hm-4 { background: rgba(222,75,58,.83); }
+  html.theme-dark .hm-cell.hm-5 { background: #DE4B3A; }
+  .hm-cell.hm-1 { background: rgba(222,75,58,.28); }
+  .hm-cell.hm-2 { background: rgba(222,75,58,.45); }
+  .hm-cell.hm-3 { background: rgba(222,75,58,.62); }
+  .hm-cell.hm-4 { background: rgba(222,75,58,.80); }
+  .hm-cell.hm-5 { background: #DE4B3A; }
+  .hm-cell.today { outline: 2px solid var(--text); outline-offset: 1px; }
+  .hm-cell.hm-pad { background: transparent; }
+  .hm-legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end;
+    margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .hm-legend .hm-cell { width: 11px; height: 11px; }
+
+  /* ── records & streaks ── */
+  .rec-grid { display: grid; grid-template-columns: 200px 1fr; gap: 14px; }
+  @media (max-width: 640px) { .rec-grid { grid-template-columns: 1fr; } }
+  .rec-streak { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 12px 12px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .rec-flame { font-size: 30px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .rec-flame img { height: 64px; width: 64px; object-fit: contain; display: block; }
+  .rec-streak-num { font-size: 34px; font-weight: 700; line-height: 1.05; color: var(--accent);
+    font-variant-numeric: tabular-nums; }
+  .rec-streak-lbl { font-size: 13px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+  .rec-streak-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+  .rec-list { display: flex; flex-direction: column; gap: 8px; }
+  .rec-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px 8px; }
+  .rec-row .rec-name { font-size: 13.5px; color: var(--muted); }
+  .rec-row .rec-val { font-size: 14.5px; font-weight: 700; text-align: right;
+    font-variant-numeric: tabular-nums; }
+  .rec-row .rec-val small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+
+  /* data row */
+  .data-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center;
+    margin: 4px 0 6px; }
+  .pill-btn { background: var(--tomato); color: #fff; border: none; border-radius: 50px; cursor: pointer;
+    font-family: inherit; font-size: 14px; padding: 9px 20px 7px; box-shadow: 0 3px 10px rgba(222,75,58,.3); }
+  .pill-btn:hover { transform: scale(1.04); }
+  .pill-btn:disabled { opacity: .6; cursor: default; transform: none; }
+  .ghost-btn { background: none; border: 1px solid var(--border); border-radius: 50px; cursor: pointer;
+    font-family: inherit; font-size: 13.5px; color: var(--muted); padding: 9px 16px 7px; }
+  .ghost-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .ghost-btn.arm { color: #fff; background: #C62F2F; border-color: #C62F2F; }
+  .data-note { text-align: center; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .empty-note { text-align: center; color: var(--muted); font-size: 14px; padding: 18px 8px; }
+
+  /* explainer + FAQ */
+  .explainer { max-width: 760px; margin: 22px auto 0; }
+  .explainer h2 { font-size: 22px; margin: 18px 0 6px; }
+  .explainer p { font-size: 15px; color: var(--text); line-height: 1.55; margin-bottom: 10px; }
+  .defs { margin: 0 0 12px; padding-left: 20px; }
+  .defs li { font-size: 15px; color: var(--text); line-height: 1.55; margin-bottom: 6px; }
+  .faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    margin-bottom: 8px; overflow: hidden; }
+  .faq-item summary { cursor: pointer; padding: 12px 16px 9px; font-weight: 700; font-size: 15px; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: '+'; margin-right: 10px; color: var(--accent); font-weight: 700; }
+  .faq-item[open] summary::before { content: '–'; }
+  .faq-item .faq-a { padding: 0 16px 12px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+
+  /* toast */
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: var(--bg); padding: 10px 20px 7px; border-radius: 50px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    z-index: 3000; max-width: 90vw; text-align: center; }
+  #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* cards row — canonical tt-card style, same as every other page */
+  .tt-cards { max-width: 1200px; margin: 48px auto 0; padding: 0 20px; font-family: 'Baloo Tammudu', cursive, sans-serif; }
+  .tt-cards-title { font-size: 1.5rem; color: var(--text); margin: 0 0 14px; }
+  .tt-card-row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+                 padding: 6px 4px 18px; -webkit-overflow-scrolling: touch; }
+  .tt-card-row::-webkit-scrollbar { height: 8px; }
+  .tt-card-row::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+  .tt-card { flex: 0 0 240px; scroll-snap-align: start; background: var(--panel); border-radius: 18px;
+             overflow: hidden; text-decoration: none; border: 1px solid var(--border);
+             box-shadow: 0 3px 10px rgba(88, 36, 14, .08);
+             transition: transform .18s ease, box-shadow .18s ease; }
+  .tt-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(88, 36, 14, .14); }
+  .tt-card img { width: 100%; height: 170px; object-fit: contain; padding: 18px;
+                 background: #FBF3E4; box-sizing: border-box; }
+  .tt-card-text { padding: 12px 16px 16px; }
+  .tt-card h3 { font-size: 1.05rem; color: var(--text); margin: 0 0 4px; }
+  .tt-card p { font-size: .85rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  html.theme-dark .tt-cards-title { color: var(--accent); }
+  html.theme-dark .tt-card { background: var(--panel2); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
+  html.theme-dark .tt-card:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
+  html.theme-dark .tt-card img { background: #1c1410; }
+  html.theme-dark .tt-card h3 { color: var(--accent); }
+
+  .site-footer { text-align: center; padding: 28px 20px 34px; color: var(--muted); font-size: 14px; }
+  .site-footer a { color: var(--text); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .foot-links { display: flex; justify-content: center; align-items: center; gap: 12px; }
+  .site-footer .foot-brand { font-weight: 700; }
+  .site-footer .foot-ad { color: var(--accent); font-weight: 700; transition: opacity .2s ease; }
+  .site-footer .foot-note { margin-top: 8px; font-size: 12.5px; }
+</style>
+<script>
+(function () {
+  var THEME_KEY = 'tt_theme_v1'; /* unified house key; 'site-theme' kept as fallback read */
+  function apply(t) {
+    document.documentElement.classList.remove('theme-dark', 'theme-classic');
+    if (t === 'dark') document.documentElement.classList.add('theme-dark');
+    else if (t === 'classic') document.documentElement.classList.add('theme-classic');
+    var sel = document.getElementById('theme-select');
+    if (sel) sel.value = t;
+  }
+  function saved() { try { return localStorage.getItem(THEME_KEY) || localStorage.getItem('site-theme') || 'light'; } catch (e) { return 'light'; } }
+  apply(saved());
+  /* live theme sync: a flip in the board/settings iframe reaches us through
+     the storage event (fires in every same-origin document but the writer) */
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) apply(e.newValue); });
+  document.addEventListener('DOMContentLoaded', function () {
+    apply(saved());
+    var sel = document.getElementById('theme-select');
+    if (sel) sel.addEventListener('change', function () {
+      try { localStorage.setItem(THEME_KEY, this.value); } catch (e) {}
+      apply(this.value);
+    });
+  });
+})();
+</script>
+<script>
+/* Workbench embed (?embed=1&app=stats&size=pin|m|l) — stats: flag the mode
+   before the engine boots. The widget builder runs INSIDE the engine IIFE
+   (see "workbench embed widgets" near the end) where render/segRange/fmtDur
+   are in scope. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    if (p.get('embed') !== '1') return;
+    var r = document.documentElement;
+    var s = p.get('size');
+    r.classList.add('tt-embed');
+    r.classList.add('tt-embed-' + (s === 'pin' ? 'pin' : s === 'l' ? 'l' : 'm'));
+  } catch (e) {}
+})();
+</script>
+<style>
+/* Workbench embed (?embed=1&app=stats&size=pin|m|l) — stats widgets.
+   pin = ONE metric×period chip, 3x1 half-row (276x80), blank→picker bind.
+   m   = ONE chart (bars|donut|rhythm|heatmap), 6x4 (564x640) — moves the
+         page's own panel into the widget root so render() keeps painting it
+         (zero duplicated chart logic). Period pills switch the range live.
+   l   = Records & streaks, 9x4 (828x640), all-time by definition. */
+html.tt-embed .header,
+html.tt-embed #yt-promo,
+html.tt-embed .stage,
+html.tt-embed #toast,
+html.tt-embed #explainer,
+html.tt-embed #other-rhythm,
+html.tt-embed #tools,
+html.tt-embed .site-footer,
+html.tt-embed [id^="bsa-zone"],
+html.tt-embed .ads-lg-only { display: none !important; }
+html.tt-embed { overflow: hidden; }
+html.tt-embed body { margin: 0; }
+html.tt-embed .wb-root { width: 100vw; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'Baloo Tammudu', cursive, sans-serif; }
+html.tt-embed .wb-sel { width: 100%; min-width: 0; font-family: inherit; font-size: 12px; color: var(--text); background: var(--input); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px 3px; box-sizing: border-box; }
+html.tt-embed .wb-blank { width: 100%; text-align: center; box-sizing: border-box; }
+html.tt-embed .wb-blank-label { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+html.tt-embed .wb-blank-row { display: flex; gap: 6px; }
+html.tt-embed .wb-blank-row .wb-sel { flex: 1 1 0; width: auto; }
+html.tt-embed .wb-blank-note { font-size: 10px; color: var(--muted); margin-top: 6px; }
+html.tt-embed .wb-foot { flex: 0 0 auto; margin-top: 8px; text-align: center; }
+html.tt-embed .wb-foot button { font-family: inherit; font-size: 11px; color: var(--muted); background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px 2px; cursor: pointer; }
+html.tt-embed .wb-foot button:hover { color: var(--accent); border-color: var(--accent); }
+html.tt-embed .wb-gear { position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; z-index: 3; }
+html.tt-embed .wb-gear:hover { color: var(--accent); border-color: var(--accent); }
+html.tt-embed .wb-gear svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* pin — 3x1 half-row (276x80) */
+html.tt-embed-pin .wb-root { padding: 8px 34px 8px 12px; justify-content: center; }
+html.tt-embed-pin .wb-pin { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; }
+html.tt-embed-pin .wb-pin-ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: var(--panel2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+html.tt-embed-pin .wb-pin-ico img { width: 82%; height: 82%; object-fit: contain; }
+html.tt-embed-pin .wb-pin-txt { flex: 1; min-width: 0; line-height: 1.15; text-align: center; }
+html.tt-embed-pin .wb-pin-lbl { display: block; font-size: 10px; line-height: 1.5; padding-top: 2px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.tt-embed-pin .wb-pin-num { display: block; font-size: 20px; font-weight: 700; color: var(--accent); line-height: 1.15; white-space: nowrap; overflow: visible; }
+html.tt-embed-pin .wb-blank { padding: 4px 0; }
+html.tt-embed-pin .wb-blank-label { font-size: 9px; margin-bottom: 4px; }
+html.tt-embed-pin .wb-blank-note { display: none; }
+html.tt-embed-pin .wb-sel { font-size: 11px; padding: 3px 5px 2px; }
+html.tt-embed-pin .wb-gear { top: 6px; right: 8px; }
+
+/* m + l shared — moved panel fills the widget */
+html.tt-embed-m .wb-root,
+html.tt-embed-l .wb-root { padding: 12px 30px 12px 16px; }
+html.tt-embed-m .wb-panel,
+html.tt-embed-l .wb-panel { flex: 1; min-height: 0; display: flex !important; flex-direction: column; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin: 0; box-sizing: border-box; overflow: hidden; }
+html.tt-embed-m .wb-panel .panel-title,
+html.tt-embed-l .wb-panel .panel-title { font-size: 13px; margin: 0 0 4px; flex: 0 0 auto; }
+html.tt-embed-m .wb-panel .panel-sub,
+html.tt-embed-l .wb-panel .panel-sub { display: none; }
+
+/* m — bars */
+html.tt-embed-m .wb-panel .bars { flex: 1; min-height: 0; height: auto; }
+html.tt-embed-m .wb-panel .legend { margin-top: 6px; font-size: 11px; }
+
+/* m — donut */
+html.tt-embed-m .wb-panel .donut-wrap { flex: 1; min-height: 0; flex-wrap: nowrap; justify-content: center; }
+html.tt-embed-m .wb-panel .donut { width: 215px; height: 215px; }
+html.tt-embed-m .wb-panel .donut-hole { inset: 36px; }
+html.tt-embed-m .wb-panel .donut-total { font-size: 22px; }
+html.tt-embed-m .wb-panel .dlegend { flex: 0 1 auto; min-width: 0; }
+
+/* m — rhythm: stack day-of-week over hour-of-day */
+html.tt-embed-m .wb-panel .rhythm-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 10px; flex: 1; min-height: 0; }
+html.tt-embed-m .wb-panel .rhythm-grid > div { display: flex; flex-direction: column; min-height: 0; }
+html.tt-embed-m .wb-panel .rhythm-grid > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 8px; }
+html.tt-embed-m .wb-panel .mini { flex: 1; min-height: 0; height: auto; }
+html.tt-embed-m .wb-panel .rhythm-lbl { font-size: 11px; margin-bottom: 4px; flex: 0 0 auto; }
+
+/* m — heatmap: fixed window, no user scroll (newest right-aligned) */
+html.tt-embed-m .wb-panel .hm-flex { flex: 0 0 auto; margin: auto 0; }
+html.tt-embed-m .wb-panel .hm-scroll { overflow: hidden; }
+html.tt-embed-m .wb-panel .hm-cell { width: 12px; height: 12px; }
+html.tt-embed-m .wb-panel .hm-months { font-size: 9px; }
+html.tt-embed-m .wb-panel .hm-ylabels { grid-template-rows: repeat(7, 12px); gap: 3px; margin: 15px 0 6px; font-size: 9px; align-content: start; }
+html.tt-embed-m .wb-panel .hm-legend { margin-top: 6px; font-size: 10px; }
+html.tt-embed-m .wb-panel .hm-hours .hm-cell { height: auto; aspect-ratio: 1; }
+html.tt-embed-m .wb-panel .hm-hour-lbls { font-size: 8px; }
+html.tt-embed-m .wb-panel .dleg-row { white-space: nowrap; font-size: 11.5px; }
+html.tt-embed-m .wb-panel .empty-note,
+html.tt-embed-l .wb-panel .empty-note { margin: auto; }
+
+/* m — SHORT FACE (6x2, 564x320): bars/donut/heatmap drop into half-height
+   blocks automatically — rhythm keeps the tall 6x4 face. Height-adaptive via
+   the iframe viewport, one URL pattern serves both. */
+@media (max-height: 400px) {
+  html.tt-embed-m .wb-root { padding: 10px 30px 10px 16px; }
+  html.tt-embed-m .wb-panel { padding: 10px 14px; }
+  html.tt-embed-m .wb-panel .donut { width: 175px; height: 175px; }
+  html.tt-embed-m .wb-panel .donut-hole { inset: 29px; }
+  html.tt-embed-m .wb-panel .donut-total { font-size: 19px; }
+  html.tt-embed-m .wb-panel .legend { margin-top: 4px; }
+  html.tt-embed-m .wb-panel .hm-cell { width: 11px; height: 11px; }
+  html.tt-embed-m .wb-panel .hm-legend { margin-top: 4px; }
+}
+
+/* l — records & streaks: WIDE-SHORT 9x2 (828x320) — no dead bands */
+/* BUDGET (measured live 2026-12-03): frame 320 = root pad 24 → 296 avail;
+   title Baloo line-box 29 + grid 214 + foot 32+6 = 285 content → 13px OVER
+   (grid clipped inside the panel, footer hanging off the frame). Fix:
+   compact title (line-height 1.1), rows 8→6px padding, gap 6→5,
+   foot margin 6→4 → ~271 total, 25px slack. */
+html.tt-embed-l .wb-panel { padding: 10px 14px; }
+html.tt-embed-l .wb-panel .panel-title { font-size: 12px; line-height: 1.1; margin: 0 0 3px; }
+html.tt-embed-l .wb-panel .rec-grid { flex: 1; min-height: 0; grid-template-columns: 190px 1fr; gap: 12px; }
+html.tt-embed-l .wb-panel .rec-streak { justify-content: center; }
+html.tt-embed-l .wb-panel .rec-flame img { height: 48px; width: 48px; }
+html.tt-embed-l .wb-panel .rec-streak-num { font-size: 26px; }
+html.tt-embed-l .wb-panel .rec-streak-lbl { font-size: 12px; margin-top: 0; }
+html.tt-embed-l .wb-panel .rec-streak-sub { font-size: 10.5px; }
+html.tt-embed-l .wb-panel .rec-list { justify-content: center; gap: 5px; }
+html.tt-embed-l .wb-panel .rec-row { padding: 6px 12px; }
+html.tt-embed-l .wb-panel .rec-row .rec-name { font-size: 12.5px; }
+html.tt-embed-l .wb-panel .rec-row .rec-val { font-size: 14px; }
+html.tt-embed-l .wb-panel .rec-row .rec-val small { display: inline; margin-left: 6px; font-size: 10.5px; }
+html.tt-embed-l .wb-foot { margin-top: 4px; }
+</style>
+<!-- Workbench first-visit nudge: soft pulse on the My Workbench button until the first workbench visit (tt_workbench_welcome_v1 writes there on welcome show). -->
+<style>
+@keyframes tt-wb-nudge{0%,100%{box-shadow:0 0 0 0 rgba(222,75,58,0)}50%{box-shadow:0 0 0 5px rgba(222,75,58,.38),0 0 16px 3px rgba(222,75,58,.22)}}
+html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
+</style>
+<script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- YouTube Promo Banner -->
+<div id="yt-promo" class="tt-top-strip">
+  <div class="yt-promo-left">
+    <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/YT.png';}">
+    </a>
+    <span>Support the channel and check out the videos!</span>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-left">
+    <a class="logo" href="https://www.tomatotimers.com/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
+      <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
+    </a>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><span style="position:relative; display:inline-block;">
+    <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none;"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4A8.02 8.02 0 0 1 4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13z"/></svg>
+    <select id="lang-select" class="theme-select" aria-label="Choose language" onchange="if(this.value){try{localStorage.setItem('tt_lang',this.value.replace(/\//g,'')||'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
+      <option value="/stats/" selected>English</option>
+      <option value="/id/stats/">Bahasa Indonesia</option>
+      <option value="/es/stats/">Español</option>
+      <option value="/pt/stats/">Português</option>
+      <option value="/vi/stats/">Tiếng Việt</option>
+    </select>
+    </span>
+    <select id="theme-select" class="theme-select" aria-label="Choose site theme">
+      <option value="light">Light Theme</option>
+      <option value="dark">Dark Theme</option>
+    </select>
+    </div>
+  </div>
+  <div class="header-nav">
+    <div class="button-row">
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
+      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers</button>
+    </div>
+    <div class="button-row">
+      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
+      <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
+    </div>
+  </div>
+</div>
+
+<h1 class="sr-only">Focus Stats — Your Pomodoro, 52/17, 20-20-20, Flowtime &amp; Custom Timer Statistics</h1>
+
+<div class="stage">
+
+  <div class="hero-top">
+    <div class="hero-mascot" aria-hidden="true">
+      <video class="mascot-vid mascot-light" autoplay muted loop playsinline preload="metadata"
+             src="/assets/gifs/stats-mascot-light.mp4"></video>
+      <video class="mascot-vid mascot-dark" autoplay muted loop playsinline preload="metadata"
+             src="/assets/gifs/stats-mascot-dark.mp4"></video>
+    </div>
+    <div class="hero-copy">
+      <h2 class="page-title">Focus Stats</h2>
+      <p class="lead">Every timer you run quietly fills this page: focus time, breaks, finished
+        sessions and checked-off tasks — same four numbers everywhere, broken down per technique.</p>
+      <div class="seg-tabs" role="tablist" aria-label="Stats period">
+        <button type="button" class="seg-tab sel" data-seg="today">Today</button>
+        <button type="button" class="seg-tab" data-seg="week">This Week</button>
+        <button type="button" class="seg-tab" data-seg="month">This Month</button>
+        <button type="button" class="seg-tab" data-seg="all">All Time</button>
+        <button type="button" class="seg-tab" data-seg="custom">Custom</button>
+      </div>
+      <div class="custom-range" id="customRange" style="display:none">
+        <input type="date" id="crFrom" aria-label="Custom range start">
+        <span aria-hidden="true">–</span>
+        <input type="date" id="crTo" aria-label="Custom range end">
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card" id="cFocus">
+      <span class="s-ico" aria-hidden="true"><img src="/assets/images/icons/duck-headphones.png" alt=""></span>
+      <span class="s-txt"><span class="s-numrow"><span class="s-num" id="nFocus">0s</span>
+      <span class="s-delta" id="dFocus"></span></span>
+      <span class="s-lbl">Focus</span></span>
+    </div>
+    <div class="stat-card" id="cBreak">
+      <span class="s-ico" aria-hidden="true"><img src="/assets/images/icons/duck-strawhat.png" alt=""></span>
+      <span class="s-txt"><span class="s-numrow"><span class="s-num" id="nBreak">0s</span>
+      <span class="s-delta" id="dBreak"></span></span>
+      <span class="s-lbl">Breaks</span></span>
+    </div>
+    <div class="stat-card" id="cTasks">
+      <span class="s-ico" aria-hidden="true"><img src="/assets/images/icons/duck-school.png" alt=""></span>
+      <span class="s-txt"><span class="s-numrow"><span class="s-num" id="nTasks">0</span>
+      <span class="s-delta" id="dTasks"></span></span>
+      <span class="s-lbl">Tasks Completed</span></span>
+    </div>
+    <div class="stat-card" id="cSessions">
+      <span class="s-ico" aria-hidden="true"><img src="/assets/images/icons/duck-monocle.png" alt=""></span>
+      <span class="s-txt"><span class="s-numrow"><span class="s-num" id="nSessions">0</span>
+      <span class="s-delta" id="dSessions"></span></span>
+      <span class="s-lbl">Sessions</span></span>
+    </div>
+  </div>
+
+  <div class="panel" id="pinBoard">
+    <h3 class="panel-title">Pinned to your timers</h3>
+    <p class="panel-sub">Pick up to 5 numbers — they show as one pin chip on every timer page.</p>
+    <div class="pinboard" id="pinboard"></div>
+    <p class="pin-count"><span id="pinCount">0</span> of 5 pins used</p>
+  </div>
+
+  <div class="panel">
+    <h3 class="panel-title">Last 14 days</h3>
+    <p class="panel-sub">Focus (red) stacked on breaks (amber), per day.</p>
+    <div class="bars" id="bars"></div>
+    <div class="legend">
+      <span class="lg"><span class="sw sw-f"></span>Focus</span>
+      <span class="lg"><span class="sw sw-b"></span>Breaks</span>
+      <span class="lg" id="avgLegend" style="display:none"><span class="sw sw-avg"></span>14 d avg: <span id="avgVal"></span></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="panel-title">Per technique</h3>
+    <p class="panel-sub">Share of your focus time in the selected period.</p>
+    <div class="donut-wrap" id="donutWrap">
+      <div class="donut" id="donut">
+        <div class="donut-hole">
+          <span class="donut-total" id="donutTotal">0s</span>
+          <span class="donut-sub">focus</span>
+        </div>
+      </div>
+      <div class="dlegend" id="donutLegend"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="panel-title">Your rhythm</h3>
+    <p class="panel-sub">When your focus happens in the selected period.</p>
+    <div class="rhythm-grid">
+      <div>
+        <div class="rhythm-lbl">By day of week <span class="mini-avg" id="dowAvg"></span></div>
+        <div class="mini" id="dowBars"></div>
+      </div>
+      <div>
+        <div class="rhythm-lbl">By hour of day <span class="mini-avg" id="hourAvg"></span></div>
+        <div class="mini mini-24" id="hourBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="activityPanel">
+    <h3 class="panel-title">Activity</h3>
+    <p class="panel-sub" id="hmSub">Every square is a day — darker red means more focus time.</p>
+    <div class="hm-flex" id="hmFlex">
+      <div class="hm-ylabels" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+      <div class="hm-scroll" id="hmScroll">
+        <div class="hm-months" id="hmMonths"></div>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+    </div>
+    <p class="empty-note" id="hmEmpty" style="display:none">No activity yet — your focus days will paint this grid.</p>
+    <div class="hm-hours-wrap" id="hmHoursWrap">
+      <div class="hm-hours" id="hmHours"></div>
+      <div class="hm-hour-lbls" id="hmHourLbls"></div>
+    </div>
+    <div class="hm-legend">
+      <span>Less</span>
+      <span class="hm-cell hm-1"></span>
+      <span class="hm-cell hm-2"></span>
+      <span class="hm-cell hm-3"></span>
+      <span class="hm-cell hm-4"></span>
+      <span class="hm-cell hm-5"></span>
+      <span>More</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="panel-title">Records &amp; streaks</h3>
+    <p class="panel-sub">Personal bests, counted automatically from every session you have logged.</p>
+    <div class="rec-grid">
+      <div class="rec-streak">
+        <span class="rec-flame" aria-hidden="true"><img src="/assets/images/icons/duck-angry.png" alt=""></span>
+        <span class="rec-streak-num" id="recStreak">0</span>
+        <span class="rec-streak-lbl">day streak</span>
+        <span class="rec-streak-sub" id="recStreakLongest">Longest: 0 days</span>
+      </div>
+      <div class="rec-list" id="recList"></div>
+    </div>
+  </div>
+
+  <div class="data-row">
+    <button type="button" class="pill-btn" id="loadDemo">✨ Load example data</button>
+    <button type="button" class="ghost-btn" id="exportBtn">⬇ Export</button>
+    <button type="button" class="ghost-btn" id="importBtn">⬆ Import</button>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <button type="button" class="ghost-btn" id="clearAll">Clear all stats</button>
+  </div>
+  <p class="data-note">Free forever — your stats stay in this browser.</p>
+
+</div>
+
+<div class="explainer" id="explainer">
+  <h2>How It Works</h2>
+  <p><strong>Focus Stats</strong> is the scoreboard for every TomatoTimers timer. Each timer records
+    your finished sessions automatically — how long you focused, how long you broke, how many sessions
+    you completed and which tasks you checked off — and all of it lands in one log in this
+    browser. No setup needed: run any timer and this page fills itself in. The same
+    four variables are measured for every technique (Focus, Breaks, Tasks Completed, Sessions), so the
+    Pomodoro timer, 52/17, 20-20-20, Flowtime and the Custom Timer can be compared fairly on the
+    per-technique donut. The rhythm charts show which days of the week and which hours of the day
+    your focus usually happens, and the activity heatmap and records keep score of your streaks and
+    personal bests. Switch between Today, This Week, This Month and All Time with the tabs
+    above; the 14-day chart always shows the last two weeks regardless of the tab.</p>
+  <ul class="defs">
+    <li><strong>Focus</strong> — total time spent in focus stretches, summed across every timer technique.</li>
+    <li><strong>Breaks</strong> — total time spent in break stretches: short breaks, long breaks, or any phase you named like one.</li>
+    <li><strong>Tasks Completed</strong> — tasks you checked off the list on any timer page.</li>
+    <li><strong>Sessions</strong> — one timer run from play to pause or phase end. Focus stints and break stints each count as one session, and pausing splits a stint into two.</li>
+  </ul>
+
+  <h2>Where does the stats data come from?</h2>
+  <p>Every TomatoTimers timer records your finished sessions automatically: focus time, break time, completed sessions and tasks you check off. All of it lands in one log in this browser, ready when you come back.</p>
+
+  <h2>What do the four numbers mean?</h2>
+  <p>Focus is your total focused work time in the selected period, Breaks is total break time, Tasks Completed counts to-dos you checked off, and Sessions counts finished focus sessions. The same four variables are measured for every timer technique, so Pomodoro, 52/17, 20-20-20, Flowtime and Custom Timer can be compared fairly.</p>
+
+  <h2>Can I see stats per timer technique?</h2>
+  <p>Yes. The per-technique breakdown shows how much of your focus time, sessions and tasks each timer contributed in the selected period, as a colored donut chart — so you can see at a glance whether you are mostly a Pomodoro person or a Flowtime person.</p>
+
+  <h2>Why is my history empty? Can I import old data?</h2>
+  <p>Stats start counting from the moment you use a timer that records them — timers did not keep a history before this page existed, so there is nothing to backfill. To preview what the charts look like with a busy history, use the Load example data button; it fills six weeks of realistic demo sessions that you can wipe anytime with Clear all stats.</p>
+
+  <h2>Is my data saved? Can I move it to another device?</h2>
+  <p>Your stats live in this browser's local storage. To move or back them up, use Export to download a JSON file and Import to restore it anywhere — importing merges with what is already here, nothing gets overwritten.</p>
+</div>
+
+<section id="other-rhythm" class="tt-cards" aria-label="Timers">
+  <h2 class="tt-cards-title">Timers</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/">
+      <img src="/assets/images/tomato-cartoon.svg" alt="Tomato mascot of the Pomodoro focus timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Pomodoro Timer</h3>
+        <p>The classic 25-minute focus rhythm with short and long breaks — our main timer for deep work and study sessions.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/52-17/">
+      <img src="/assets/images/52-17-card.png" alt="Chick mascot with 52/17 sprint and rest timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>52/17 Timer</h3>
+        <p>Work 52 focused minutes, then take 17 to truly unplug — the deep-work rhythm measured from the most productive people.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/20-20-20-rule/">
+      <img src="/assets/images/1.svg" alt="Tomato chick mascot of the 20-20-20 eye break timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>20-20-20 Rule Timer</h3>
+        <p>Every 20 minutes, look 20 feet away for 20 seconds — a gentle eye-break rhythm that fights digital eye strain.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/flowtime/">
+      <img src="/assets/images/flowtime-card.png" alt="Chick mascot working at a laptop for the flowtime technique timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Flowtime Technique Timer</h3>
+        <p>Work as long as you're in flow while your break charges in real time — earn rest sized to the work you actually did.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/custom-timer/">
+      <img src="/assets/images/custom-timer-card.png" alt="Chick mascot building a custom timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Build Your Own Timer</h3>
+        <p>Stack, name and loop your own phases — a custom timer for study, workouts, classrooms or meetings.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="tools" class="tt-cards" aria-label="Tools">
+  <h2 class="tt-cards-title">Tools</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/days-until/">
+      <img src="/assets/images/days-until-card.png" alt="Chick mascot of the Days Until deadline countdown tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Days Until Countdown</h3>
+        <p>Live countdown to the deadlines that matter — exams, launches, holidays — with icons, colors and a pin that rides along on your timer pages.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/streaks/">
+      <img src="/assets/images/streaks-card.png" alt="Chick mascot of the Streak Counter daily check-in tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Streak Counter</h3>
+        <p>Build a chain and don't break it — daily check-ins and count-up streaks painted across one big calendar, pinable to your timers.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="foot-links">
+    <a class="foot-brand" href="https://www.tomatotimers.com/" target="_self">Tomato Timer</a>
+    <span>&bull;</span>
+    <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Advertise Here &#127919;</a>
+  </div>
+  <div>
+    Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
+  </div>
+  <div class="foot-note">Free forever — your stats stay in this browser.</div>
+</footer>
+
+<script src="/assets/js/ttstats.js?v=1.1"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+
+/* ── display metadata per timer id ── */
+var TIMERS = {
+  'pomodoro': { name: 'Pomodoro',     color: '#DE4B3A' },
+  '52-17':    { name: '52/17',        color: '#E0A458' },
+  '202020':   { name: '20-20-20',     color: '#5B8DEF' },
+  'flowtime': { name: 'Flowtime',     color: '#7BA05B' },
+  'custom':   { name: 'Custom Timer', color: '#B065C6' }
+};
+var UNKNOWN_COLOR = '#9C8B7A';
+
+/* ── helpers ── */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function fmtDur(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h >= 1) return h + 'h ' + m + 'm';
+  if (m >= 1) return m + 'm';
+  return s + 's';
+}
+function timerMeta(id) {
+  if (TIMERS[id]) return TIMERS[id];
+  return { name: id, color: UNKNOWN_COLOR };
+}
+
+/* ── segments: period start + optional exclusive end (null = open) ── */
+var customRange = null;
+try { customRange = JSON.parse(localStorage.getItem('tt_stats_custom_range') || 'null'); } catch (e) {}
+function customBounds() {
+  if (customRange && customRange.f && customRange.t) {
+    return { from: new Date(customRange.f + 'T00:00:00').getTime(),
+             to: new Date(customRange.t + 'T00:00:00').getTime() + 864e5 };
+  }
+  var t = window.ttStats.dayStart(Date.now());
+  return { from: t - 29 * 864e5, to: t + 864e5 };
+}
+var segRange = {
+  today: function () { return { from: window.ttStats.dayStart(Date.now()), to: null }; },
+  week:  function () { var t = window.ttStats.dayStart(Date.now()); return { from: t - 6 * 864e5, to: null }; },
+  month: function () { var t = window.ttStats.dayStart(Date.now()); return { from: t - 29 * 864e5, to: null }; },
+  all:   function () { return { from: 0, to: null }; },
+  custom: customBounds
+};
+var curSeg = 'today';
+var hmCols = 0; // heatmap columns currently rendered (for resize re-fill)
+
+/* ── render ── */
+function render() {
+  var rg = segRange[curSeg]();
+  var from = rg.from, to = rg.to;
+  var r = window.ttStats.report(from, to);
+
+  $('nFocus').textContent    = fmtDur(r.focusSec);
+  $('nBreak').textContent    = fmtDur(r.breakSec);
+  $('nTasks').textContent    = String(r.tasks);
+  $('nSessions').textContent = String(r.focusN + r.breakN);
+  renderDeltas(r, from, to);
+
+  renderBars();
+  renderShare(r, from);
+  renderRhythm(from, to);
+  renderHeatmap(from, to);
+  renderRecords();
+}
+
+/* ── hero deltas: compare each card with the previous matching window ── */
+function renderDeltas(r, from, to) {
+  var cards = [
+    ['dFocus',    r.focusSec],
+    ['dBreak',    r.breakSec],
+    ['dTasks',    r.tasks],
+    ['dSessions', r.focusN + r.breakN]
+  ];
+  var prev = null;
+  if (curSeg !== 'all') {
+    var len = (to == null ? Date.now() : to) - from;
+    var p = window.ttStats.report(from - len, from);
+    prev = [p.focusSec, p.breakSec, p.tasks, p.focusN + p.breakN];
+  }
+  cards.forEach(function (m, i) {
+    var el = $(m[0]);
+    var cur = m[1], was = prev ? prev[i] : 0;
+    if (prev === null || (cur === 0 && was === 0)) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    if (was === 0) { el.textContent = '↑ new'; el.classList.add('up'); return; }
+    var pct = Math.round((cur - was) / was * 100);
+    if (pct > 0)      { el.textContent = '↑ ' + pct + '%';  el.classList.add('up'); }
+    else if (pct < 0) { el.textContent = '↓ ' + (-pct) + '%'; el.classList.remove('up'); }
+    else              { el.textContent = '–'; el.classList.remove('up'); }
+  });
+}
+
+function renderBars() {
+  var wrap = $('bars');
+  var days = window.ttStats.dailySeries(14);
+  var hasAny = days.some(function (d) { return d.focusSec > 0 || d.breakSec > 0; });
+  if (!hasAny) {
+    wrap.innerHTML = '<p class="empty-note">No sessions recorded yet — start any timer and your stats appear here.</p>';
+    $('avgLegend').style.display = 'none';
+    return;
+  }
+  var maxFocus = days.reduce(function (a, d) { return Math.max(a, d.focusSec); }, 0);
+  var avgFocus = days.reduce(function (a, d) { return a + d.focusSec; }, 0) / days.length;
+  var todayKey = window.ttStats.dayKey(Date.now());
+  var DOWS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  var html = '';
+  days.forEach(function (d, idx) {
+    var dt = new Date(d.start);
+    var lbl = DOWS[dt.getDay()] + ' ' + dt.getDate();
+    var isToday = d.day === todayKey;
+    var delay = idx * 35;
+    if (d.focusSec === 0 && d.breakSec === 0) {
+      html += '<div class="bar-col"><div class="bar-none" style="animation-delay:' + delay + 'ms"></div>' +
+              '<div class="bar-lbl' + (isToday ? ' today' : '') + '" style="animation-delay:' + (delay + 250) + 'ms">' + esc(lbl) + '</div></div>';
+      return;
+    }
+    var fh = maxFocus > 0 ? Math.max(3, Math.round(d.focusSec / maxFocus * 100)) : 3;
+    var bh = d.focusSec > 0
+      ? Math.max(2, Math.round(d.breakSec / d.focusSec * fh))
+      : Math.max(2, Math.round(d.breakSec / maxFocus * 100));
+    html += '<div class="bar-col">' +
+            '<div class="bar-stack" style="height:' + (fh + bh) + '%;animation-delay:' + (idx * 35) + 'ms">' +
+            '<div class="bar-b" style="height:' + Math.round(bh / (fh + bh) * 100) + '%" title="Breaks ' + esc(fmtDur(d.breakSec)) + '"></div>' +
+            '<div class="bar-f" style="height:' + Math.round(fh / (fh + bh) * 100) + '%" title="Focus ' + esc(fmtDur(d.focusSec)) + '"></div>' +
+            '</div>' +
+            '<div class="bar-lbl' + (isToday ? ' today' : '') + '" style="animation-delay:' + (delay + 250) + 'ms">' + esc(lbl) + '</div></div>';
+  });
+  /* dashed average line: avg daily focus, anchored above the day labels like the bars */
+  if (avgFocus > 0 && maxFocus > 0) {
+    var pct = avgFocus / maxFocus * 100;
+    html += '<div class="avg-line" style="bottom:calc(19px + ' + pct.toFixed(1) + '%)"></div>';
+    $('avgLegend').style.display = '';
+    $('avgVal').textContent = fmtDur(avgFocus);
+  } else {
+    $('avgLegend').style.display = 'none';
+  }
+  wrap.innerHTML = html;
+}
+
+function renderShare(r, from) {
+  var wrap = $('donutWrap');
+  var rows = Object.keys(r.perTimer).map(function (id) {
+    var p = r.perTimer[id];
+    return { id: id, focusSec: p.focusSec, n: p.focusN + p.breakN, tasks: p.tasks };
+  }).filter(function (x) {
+    return x.focusSec > 0 || x.n > 0 || x.tasks > 0;
+  }).sort(function (a, b) { return b.focusSec - a.focusSec; });
+
+  if (!rows.length) {
+    wrap.innerHTML = '<p class="empty-note">Nothing recorded in this period yet.</p>';
+    return;
+  }
+  var total = rows.reduce(function (a, x) { return a + x.focusSec; }, 0);
+  /* rebuild the donut + legend */
+  var stops = [], acc = 0;
+  rows.forEach(function (x, idx) {
+    var meta = timerMeta(x.id);
+    var pct = total > 0 ? (idx === rows.length - 1 ? 100 : acc + x.focusSec / total * 100) : 0;
+    stops.push(meta.color + ' ' + acc.toFixed(2) + '% ' + pct.toFixed(2) + '%');
+    acc = pct;
+  });
+  wrap.innerHTML = '<div class="donut" id="donut" style="background: conic-gradient(' + stops.join(',') + ')">' +
+    '<div class="donut-hole"><span class="donut-total">' + esc(fmtDur(total)) + '</span>' +
+    '<span class="donut-sub">focus</span></div></div>' +
+    '<div class="dlegend" id="donutLegend"></div>';
+  $('donutLegend').innerHTML = rows.map(function (x, idx) {
+    var meta = timerMeta(x.id);
+    var pct = total > 0 ? Math.round(x.focusSec / total * 100) : 0;
+    return '<div class="dleg-row"><span class="dleg-sw" style="background:' + meta.color + '"></span>' +
+           '<span class="dleg-name" style="color:' + meta.color + '">' + esc(meta.name) + '</span>' +
+           '<span class="dleg-val">' + (total > 0 ? pct + '% · ' : '') + esc(fmtDur(x.focusSec)) +
+           (x.n ? ' · ' + x.n + (x.n === 1 ? ' session' : ' sessions') : '') + '</span></div>';
+  }).join('');
+}
+
+/* ── your rhythm: day-of-week + hour-of-day mini charts ── */
+function renderMini(el, values, labels, tipFn, avgEl) {
+  var max = values.reduce(function (a, v) { return Math.max(a, v); }, 0);
+  var html = '';
+  values.forEach(function (v, i) {
+    var lbl = labels[i] || '';
+    if (v <= 0 || max <= 0) {
+      html += '<div class="mini-col"><div class="mini-none" title="' + esc(tipFn(i, v)) + '"></div>' +
+              '<div class="mini-lbl">' + esc(lbl) + '</div></div>';
+      return;
+    }
+    var h = Math.max(3, Math.round(v / max * 100));
+    html += '<div class="mini-col">' +
+            '<div class="mini-bar" style="height:' + h + '%;animation-delay:' + (i * 30) + 'ms" title="' + esc(tipFn(i, v)) + '"></div>' +
+            '<div class="mini-lbl">' + esc(lbl) + '</div></div>';
+  });
+  el.innerHTML = html;
+  /* dashed average line + caption, same style as the 14-day chart */
+  var avg = values.length ? values.reduce(function (a, v) { return a + v; }, 0) / values.length : 0;
+  if (avg > 0 && max > 0) {
+    var lblEl = el.querySelector('.mini-lbl');
+    var off = lblEl ? lblEl.offsetHeight + 4 : 18; // bars sit above the day/hour labels
+    var line = document.createElement('div');
+    line.className = 'avg-line';
+    line.style.bottom = 'calc(' + off + 'px + ' + (avg / max * 100).toFixed(1) + '%)';
+    el.appendChild(line);
+    if (avgEl) avgEl.textContent = '· avg ' + fmtDur(avg);
+  } else if (avgEl) avgEl.textContent = '';
+}
+function renderRhythm(from, to) {
+  var dist = window.ttStats.distribution(from, to);
+  var DOWS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  var DOW_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var hasAny = dist.byDow.some(function (v) { return v > 0; });
+  if (!hasAny) {
+    $('dowBars').innerHTML = '<p class="empty-note">No focus recorded in this period yet.</p>';
+    $('hourBars').innerHTML = '';
+    $('dowAvg').textContent = ''; $('hourAvg').textContent = '';
+    return;
+  }
+  renderMini($('dowBars'), dist.byDow, DOWS, function (i, v) {
+    return DOW_FULL[i] + ' — ' + fmtDur(v) + ' focused';
+  }, $('dowAvg'));
+  var hourLabels = [];
+  for (var i = 0; i < 24; i++) hourLabels.push(String(i));
+  renderMini($('hourBars'), dist.byHour, hourLabels, function (i, v) {
+    return i + ':00 — ' + fmtDur(v) + ' focused';
+  }, $('hourAvg'));
+}
+
+/* ── activity heatmap: full-history day grid (selected period highlighted), hour strip for today ── */
+var MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function hmTier(focusSec) {
+  var m = focusSec / 60;
+  if (m <= 0) return 0;
+  if (m < 30) return 1;
+  if (m < 90) return 2;
+  if (m < 180) return 3;
+  if (m < 360) return 4;
+  return 5;
+}
+function hmMonthsRow(days, lead) {
+  var cols = Math.ceil((lead + days.length) / 7);
+  var out = '', prevM = -1;
+  for (var c = 0; c < cols; c++) {
+    var di = c * 7 - lead; // days-index of this column's first (Sunday) cell
+    var ts = di <= 0 ? days[0].start - (lead - c * 7) * 864e5 : days[di].start;
+    var m = new Date(ts).getMonth();
+    out += '<span>' + (m !== prevM ? MON_SHORT[m] : '') + '</span>';
+    prevM = m;
+  }
+  return out;
+}
+function renderHeatmap(from, to) {
+  var panel = $('activityPanel'), sub = $('hmSub');
+  var flex = $('hmFlex'), hoursWrap = $('hmHoursWrap'), empty = $('hmEmpty');
+  panel.style.display = '';
+  if (curSeg === 'today') {
+    flex.style.display = 'none'; empty.style.display = 'none'; hoursWrap.style.display = 'block';
+    sub.textContent = 'Each square is one hour of today — darker red means more focus time.';
+    renderHourStrip(from);
+    return;
+  }
+  hoursWrap.style.display = 'none';
+  /* full-history grid: every day from the first session to today, filling the
+     card; the selected period stays lit, everything outside it dims */
+  var d = window.ttStats.data(), firstTs = null;
+  for (var i = 0; i < d.s.length; i++) { if (firstTs === null || d.s[i].s < firstTs) firstTs = d.s[i].s; }
+  if (firstTs === null) { flex.style.display = 'none'; empty.style.display = ''; return; }
+  flex.style.display = ''; empty.style.display = 'none';
+  /* fill the card: always show enough whole weeks to span its width — empty
+     squares before the first session double as an incentive to fill the map */
+  hmCols = Math.max(4, Math.floor(($('hmScroll').clientWidth - 5) / 16));
+  var histDays = Math.round((window.ttStats.dayStart(Date.now()) - window.ttStats.dayStart(firstTs)) / 864e5) + 1;
+  var nDays = Math.max(histDays, hmCols * 7);
+  var days = window.ttStats.dailySeries(nDays, Date.now());
+  var todayKey = window.ttStats.dayKey(Date.now());
+  var lead = new Date(days[0].start).getDay(); // pad so the first column starts on Sunday
+  var t0 = window.ttStats.dayStart(Date.now());
+  var hFrom = null, hTo = null;
+  if (curSeg === 'week') {
+    hFrom = t0 - 6 * 864e5; hTo = t0 + 864e5;
+    sub.textContent = 'Every square is a day — the last 7 days are highlighted.';
+  } else if (curSeg === 'month') {
+    hFrom = t0 - 29 * 864e5; hTo = t0 + 864e5;
+    sub.textContent = 'Every square is a day — the last 30 days are highlighted.';
+  } else if (curSeg === 'custom') {
+    hFrom = from; hTo = to;
+    sub.textContent = 'Every square is a day — ' + fmtDayRange(from, to - 864e5) + ' highlighted.';
+  } else {
+    sub.textContent = 'Every square is a day — darker red means more focus time.';
+  }
+  var html = '';
+  for (var p = 0; p < lead; p++) html += '<span class="hm-cell hm-pad"></span>';
+  days.forEach(function (dd) {
+    var tier = hmTier(dd.focusSec);
+    var dt = new Date(dd.start);
+    var lbl = MON_SHORT[dt.getMonth()] + ' ' + dt.getDate();
+    var title = dd.focusSec > 0 ? lbl + ' — ' + fmtDur(dd.focusSec) + ' focused' : lbl + ' — no focus';
+    var dim = (hFrom !== null && (dd.start < hFrom || dd.start >= hTo)) ? ' dim' : '';
+    html += '<span class="hm-cell hm-' + tier + dim + (dd.day === todayKey ? ' today' : '') +
+            '" title="' + esc(title) + '"></span>';
+  });
+  $('hmMonths').innerHTML = hmMonthsRow(days, lead);
+  var wrap = $('heatmap');
+  wrap.innerHTML = html;
+  var sc = $('hmScroll');
+  if (hFrom !== null) { // scroll so the highlighted range's last day is visible
+    var lit = wrap.querySelectorAll('.hm-cell:not(.dim):not(.hm-pad)');
+    if (lit.length) {
+      var cellR = lit[lit.length - 1].getBoundingClientRect();
+      var scR = sc.getBoundingClientRect();
+      sc.scrollLeft += cellR.right - scR.right + 10;
+    }
+  } else {
+    sc.scrollLeft = sc.scrollWidth; // newest week visible, like GitHub
+  }
+}
+function fmtDayRange(fromTs, toTs) {
+  var a = new Date(fromTs), b = new Date(toTs);
+  return MON_SHORT[a.getMonth()] + ' ' + a.getDate() + ' – ' + MON_SHORT[b.getMonth()] + ' ' + b.getDate();
+}
+/* today mode: one cell per hour of the day, same color scale */
+function renderHourStrip(from) {
+  var dist = window.ttStats.distribution(from);
+  var h = '', l = '';
+  for (var i = 0; i < 24; i++) {
+    var v = dist.byHour[i] || 0;
+    var tip = i + ':00 — ' + (v > 0 ? fmtDur(v) + ' focused' : 'no focus');
+    h += '<span class="hm-cell hm-' + hmTier(v) + '" title="' + esc(tip) + '"></span>';
+    l += '<span>' + i + '</span>';
+  }
+  $('hmHours').innerHTML = h;
+  $('hmHourLbls').innerHTML = l;
+}
+
+/* ── records & streaks ── */
+function computeRecords() {
+  var d = window.ttStats.data();
+  var longest = null, byDay = {}, tasksByDay = {}, totFocus = 0;
+  for (var i = 0; i < d.s.length; i++) {
+    var s = d.s[i];
+    if (s.k !== 'focus') continue;
+    totFocus += s.d;
+    if (!longest || s.d >= longest.d) longest = s;
+    var k = window.ttStats.dayKey(s.s);
+    byDay[k] = (byDay[k] || 0) + s.d;
+  }
+  for (var j = 0; j < d.t.length; j++) {
+    var tk = window.ttStats.dayKey(d.t[j].ts);
+    tasksByDay[tk] = (tasksByDay[tk] || 0) + 1;
+  }
+  var bestDay = null, bestTasks = null;
+  Object.keys(byDay).forEach(function (k) {
+    if (!bestDay || byDay[k] >= byDay[bestDay]) bestDay = k;
+  });
+  Object.keys(tasksByDay).forEach(function (k) {
+    if (!bestTasks || tasksByDay[k] >= tasksByDay[bestTasks]) bestTasks = k;
+  });
+  return { longest: longest, bestDay: bestDay, bestDaySec: bestDay ? byDay[bestDay] : 0,
+           bestTasks: bestTasks, bestTasksN: bestTasks ? tasksByDay[bestTasks] : 0,
+           totFocus: totFocus, sessN: d.s.length, taskN: d.t.length };
+}
+function fmtDay(k) {
+  var dt = new Date(k + 'T00:00:00');
+  return MON_SHORT[dt.getMonth()] + ' ' + dt.getDate();
+}
+function renderRecords() {
+  var st = window.ttStats.focusStreaks();
+  $('recStreak').textContent = String(st.current);
+  $('recStreakLongest').textContent = 'Longest: ' + st.longest + (st.longest === 1 ? ' day' : ' days');
+  var rec = computeRecords();
+  var rows = [];
+  if (rec.longest) {
+    rows.push(['Longest session', fmtDur(rec.longest.d) +
+      ' <small>' + esc(timerMeta(rec.longest.tm).name) + ' · ' + fmtDay(window.ttStats.dayKey(rec.longest.s)) + '</small>']);
+  }
+  if (rec.bestDay) {
+    rows.push(['Biggest focus day', fmtDur(rec.bestDaySec) + ' <small>' + fmtDay(rec.bestDay) + '</small>']);
+  }
+  if (rec.bestTasks) {
+    rows.push(['Most tasks in a day', rec.bestTasksN + ' <small>' + fmtDay(rec.bestTasks) + '</small>']);
+  }
+  if (rec.totFocus > 0 || rec.taskN > 0) {
+    rows.push(['All-time total', fmtDur(rec.totFocus) + ' focused <small>' +
+      rec.sessN + (rec.sessN === 1 ? ' session' : ' sessions') + ' · ' +
+      rec.taskN + (rec.taskN === 1 ? ' task' : ' tasks') + '</small>']);
+  }
+  if (!rows.length) {
+    $('recList').innerHTML = '<p class="empty-note">Records appear after your first sessions.</p>';
+    return;
+  }
+  $('recList').innerHTML = rows.map(function (r) {
+    return '<div class="rec-row"><span class="rec-name">' + r[0] + '</span>' +
+           '<span class="rec-val">' + r[1] + '</span></div>';
+  }).join('');
+}
+
+/* ── segment tabs ── */
+Array.prototype.forEach.call(document.querySelectorAll('.seg-tab'), function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.seg-tab').forEach(function (b) { b.classList.remove('sel'); });
+    btn.classList.add('sel');
+    curSeg = btn.getAttribute('data-seg');
+    $('customRange').style.display = curSeg === 'custom' ? 'flex' : 'none';
+    render();
+  });
+});
+
+/* ── custom range pickers (native date inputs, saved per browser) ── */
+(function () {
+  var f = $('crFrom'), t = $('crTo');
+  var todayK = window.ttStats.dayKey(Date.now());
+  f.max = todayK; t.max = todayK;
+  var b = customBounds();
+  f.value = window.ttStats.dayKey(b.from);
+  t.value = window.ttStats.dayKey(b.to - 864e5);
+  function onChange() {
+    if (!f.value || !t.value) return;
+    if (f.value > t.value) { var tmp = f.value; f.value = t.value; t.value = tmp; } // auto-swap
+    customRange = { f: f.value, t: t.value };
+    try { localStorage.setItem('tt_stats_custom_range', JSON.stringify(customRange)); } catch (e) {}
+    if (curSeg === 'custom') render();
+  }
+  f.addEventListener('change', onChange);
+  t.addEventListener('change', onChange);
+})();
+
+/* ── heatmap re-fill on resize (only when the column count would change) ── */
+var hmResizeT = null;
+window.addEventListener('resize', function () {
+  if (hmResizeT) clearTimeout(hmResizeT);
+  hmResizeT = setTimeout(function () {
+    if (curSeg === 'today') return;
+    var cols = Math.max(4, Math.floor(($('hmScroll').clientWidth - 5) / 16));
+    if (cols !== hmCols) {
+      var rg = segRange[curSeg]();
+      renderHeatmap(rg.from, rg.to);
+    }
+  }, 200);
+});
+
+/* ── toast ── */
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+}
+
+/* ── stats pins (pin board → chip on the timer pages) ── */
+(function () {
+  var KEY = 'tt_stat_pins_v1';
+  var MIGRATE = { today: 'focus:today', week: 'focus:week',
+                  breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
+  var VALID = /^(focus|breaks|tasks|sessions):(today|week|month|custom|all)$/;
+  if (localStorage.getItem(KEY) == null) {
+    try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today'] })); } catch (e) {}
+  }
+  function pins() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && Array.isArray(o.pins)) {
+        return o.pins.map(function (p) { return MIGRATE[p] || p; })
+                     .filter(function (p) { return VALID.test(p); });
+      }
+    } catch (e) {}
+    return [];
+  }
+  function save(p) { try { localStorage.setItem(KEY, JSON.stringify({ pins: p })); } catch (e) {} }
+  var ROWS = [['focus', 'Focus'], ['breaks', 'Breaks'], ['tasks', 'Tasks'], ['sessions', 'Sessions']];
+  var SEGS = [['today', 'Today'], ['week', 'This week'], ['month', 'This month'],
+              ['custom', 'Custom'], ['all', 'All time']];
+  var board = document.getElementById('pinboard');
+  if (!board) return;
+  ROWS.forEach(function (row) {
+    var wrap = document.createElement('div');
+    wrap.className = 'pb-row';
+    var nm = document.createElement('span');
+    nm.className = 'pb-name';
+    nm.textContent = row[1];
+    wrap.appendChild(nm);
+    var chips = document.createElement('span');
+    chips.className = 'pb-chips';
+    SEGS.forEach(function (seg) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pb-chip';
+      b.setAttribute('data-pin', row[0] + ':' + seg[0]);
+      b.textContent = seg[1];
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-pin');
+        var p = pins();
+        var i = p.indexOf(id);
+        if (i === -1) {
+          if (p.length >= 5) { toast('Max 5 pins — unpin something first.'); return; }
+          p.push(id);
+          toast('Pinned — check your timer pages.');
+        } else {
+          p.splice(i, 1);
+          toast('Unpinned.');
+        }
+        save(p);
+        paint();
+      });
+      chips.appendChild(b);
+    });
+    wrap.appendChild(chips);
+    board.appendChild(wrap);
+  });
+  function paint() {
+    var p = pins();
+    Array.prototype.forEach.call(board.querySelectorAll('.pb-chip'), function (b) {
+      b.classList.toggle('on', p.indexOf(b.getAttribute('data-pin')) !== -1);
+    });
+    var c = document.getElementById('pinCount');
+    if (c) c.textContent = String(Math.min(p.length, 5));
+  }
+  paint();
+})();
+
+/* ── example data (42 days, written through ttStats so caps apply) ── */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+var DEMO_DONE = false;
+function loadDemo() {
+  if (DEMO_DONE) return;
+  var rnd = mulberry32(20261110);
+  var today = window.ttStats.dayStart(Date.now());
+  var IDS = ['pomodoro', 'pomodoro', 'pomodoro', 'flowtime', '52-17', '202020']; // weighted
+  for (var off = 41; off >= 0; off--) {
+    var dayStart = today - off * 864e5;
+    var nFocus = Math.floor(rnd() * 7); // 0-6 sessions/day
+    for (var i = 0; i < nFocus; i++) {
+      var id = IDS[Math.floor(rnd() * IDS.length)];
+      var startH = 8 + Math.floor(rnd() * 12);
+      var startM = Math.floor(rnd() * 12) * 5;
+      var dur = (10 + Math.floor(rnd() * 36)) * 60; // 10-45 min (seconds)
+      var s = dayStart + (startH * 60 + startM) * 60000;
+      if (off === 0 && s > Date.now()) continue; // don't plant future sessions today
+      window.ttStats.recordSession(id, 'focus', s, dur * 1000);
+      if (rnd() < 0.34) { // ~1 break per 3 focus sessions
+        var bd = (3 + Math.floor(rnd() * 8)) * 60; // 3-10 min (seconds)
+        window.ttStats.recordSession(id, 'break', s + dur * 1000, bd * 1000);
+      }
+    }
+    var nTasks = Math.floor(rnd() * 9); // 0-8 tasks/day
+    for (var j = 0; j < nTasks; j++) {
+      var ts = dayStart + (9 + Math.floor(rnd() * 11)) * 3600000;
+      if (off === 0 && ts > Date.now()) continue;
+      window.ttStats.recordTask('pomodoro', ts);
+    }
+  }
+  DEMO_DONE = true;
+  var btn = $('loadDemo');
+  btn.disabled = true;
+  btn.textContent = 'Example data loaded ✓';
+  render();
+  toast('Loaded 6 weeks of example sessions');
+}
+
+/* ── clear all (two-step) ── */
+var armTimer = null;
+$('clearAll').addEventListener('click', function () {
+  var btn = $('clearAll');
+  if (!btn.classList.contains('arm')) {
+    btn.classList.add('arm');
+    btn.textContent = 'Sure? This wipes ALL stats';
+    armTimer = setTimeout(function () {
+      btn.classList.remove('arm');
+      btn.textContent = 'Clear all stats';
+    }, 3000);
+    return;
+  }
+  clearTimeout(armTimer);
+  btn.classList.remove('arm');
+  btn.textContent = 'Clear all stats';
+  window.ttStats.clear();
+  render();
+  toast('All stats cleared');
+});
+
+/* ── export / import (merge, never overwrite) ── */
+$('exportBtn').addEventListener('click', function () {
+  var d = window.ttStats.data();
+  var payload = { v: 1, app: 'tomatotimers-stats', exportedAt: new Date().toISOString(), s: d.s, t: d.t };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'tomatotimers-stats-' + window.ttStats.dayKey(Date.now()) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  toast('Stats exported');
+});
+$('importBtn').addEventListener('click', function () { $('importFile').click(); });
+$('importFile').addEventListener('change', function () {
+  var f = this.files && this.files[0];
+  this.value = '';
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    var obj = null;
+    try { obj = JSON.parse(rd.result); } catch (e) { obj = null; }
+    var res = obj ? window.ttStats.mergeImport(obj) : null;
+    if (!res) { toast("That doesn't look like a stats file"); return; }
+    render();
+    toast('Imported ' + res.addedS + ' sessions, ' + res.addedT + ' tasks');
+  };
+  rd.readAsText(f);
+});
+
+/* ── cross-tab sync ── */
+/* Live heartbeats (tt_stats_live_v1, every 3s while a timer runs) also
+   trigger a re-render so the numbers move in real time — throttled so the
+   charts don't rebuild more than once per 5s. */
+var lastLiveRender = 0;
+window.addEventListener('storage', function (e) {
+  if (e.key === window.ttStats.KEY) { render(); return; }
+  if (e.key === window.ttStats.LIVE_KEY) {
+    var now = Date.now();
+    if (now - lastLiveRender > 5000) { lastLiveRender = now; render(); }
+  }
+});
+
+/* ── workbench embed widgets (?embed=1&size=pin|m|l&pin=…) ── */
+var EMBED = /[?&]embed=1/.test(location.search);
+var __GEAR_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>';
+var __wbRoot = null, __wbPin = null;
+var __WB_METRICS = {
+  focus:    { name: 'Focus',     ico: '/assets/images/icons/duck-headphones.png' },
+  breaks:   { name: 'Breaks',    ico: '/assets/images/icons/duck-strawhat.png' },
+  tasks:    { name: 'Tasks',     ico: '/assets/images/icons/duck-school.png' },
+  sessions: { name: 'Sessions',  ico: '/assets/images/icons/duck-monocle.png' }
+};
+var __WB_SEGS = { today: 'Today', week: 'This week', month: 'This month', all: 'All time' };
+var __WB_CHARTS = {
+  bars:    { name: 'Last 14 days',  segs: false },
+  donut:   { name: 'Per technique', segs: true },
+  rhythm:  { name: 'Your rhythm',   segs: true },
+  heatmap: { name: 'Activity',      segs: true }
+};
+
+function __wbParsePin(raw, size) {
+  if (!raw) return null;
+  var a = raw.split(':')[0], b = raw.split(':')[1];
+  if (size === 'pin') {
+    if (__WB_METRICS[a] && __WB_SEGS[b]) return { kind: 'metric', metric: a, seg: b };
+    return null;
+  }
+  if (__WB_CHARTS[a]) return { kind: 'chart', chart: a, seg: __WB_SEGS[b] ? b : 'week' };
+  return null;
+}
+function __wbMkRoot() {
+  __wbRoot = document.createElement('div');
+  __wbRoot.className = 'wb-root';
+  document.body.appendChild(__wbRoot);
+  return __wbRoot;
+}
+function __wbBind(value) { /* tell the board + reload bound */
+  try { window.parent.postMessage({ tt: 'tt-block-config', block: __WB_SIZE === 'pin' ? 'statspin' : 'statschart', key: 'statPin', value: value }, '*'); } catch (e) {}
+  if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'stats', source: 'workbench_widget' }); } catch (e) {} }
+  var q = new URLSearchParams(location.search);
+  q.set('pin', value);
+  location.search = q.toString();
+}
+function __wbGear() {
+  var g = document.createElement('button');
+  g.type = 'button'; g.className = 'wb-gear'; g.title = 'Change this widget';
+  g.setAttribute('aria-label', 'Change this widget');
+  g.innerHTML = __GEAR_SVG;
+  g.addEventListener('click', function () { __wbBlank(true); });
+  if (__wbRoot) __wbRoot.appendChild(g);
+}
+function __wbOpenTool() {
+  if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'stats', source: 'workbench_widget' }); } catch (e) {} }
+  var acked = false, t = null;
+  window.addEventListener('message', function (e) { if (e.data && e.data.tt === 'tt-msg-ack') { acked = true; if (t) clearTimeout(t); } });
+  var go = function () { try { window.open(location.pathname, '_blank'); } catch (e) {} };
+  if (window.parent === window) { go(); return; }
+  try { window.parent.postMessage({ tt: 'tt-open-tool', tool: 'stats' }, '*'); } catch (e) {}
+  t = setTimeout(function () { if (!acked) go(); }, 600);
+}
+function __wbBlank(repicking) {
+  if (!__wbRoot) __wbMkRoot(); else __wbRoot.innerHTML = '';
+  var bl = document.createElement('div');
+  bl.className = 'wb-blank';
+  var lab = document.createElement('div');
+  lab.className = 'wb-blank-label';
+  lab.textContent = __WB_SIZE === 'pin' ? 'Pick a stat' : 'Pick your chart';
+  bl.appendChild(lab);
+  var row = document.createElement('div');
+  row.className = 'wb-blank-row';
+  var s1 = document.createElement('select');
+  s1.className = 'wb-sel';
+  var s2 = document.createElement('select');
+  s2.className = 'wb-sel';
+  /* Placeholder first (disabled+selected) in BOTH selects: with the old
+     pre-set defaults ('focus'/'week' or 'donut'/'week'), a user who wanted
+     exactly the default combo fired NO change event and the widget looked
+     dead. Same trap as the days-until/streaks pin pickers (2026-11-30). */
+  var ph1 = document.createElement('option'); ph1.value = '';
+  ph1.textContent = __WB_SIZE === 'pin' ? 'Pick a stat…' : 'Pick a chart…';
+  ph1.disabled = true; ph1.selected = true; s1.appendChild(ph1);
+  var ph2 = document.createElement('option'); ph2.value = ''; ph2.textContent = 'Pick a period…';
+  ph2.disabled = true; ph2.selected = true; s2.appendChild(ph2);
+  if (__WB_SIZE === 'pin') {
+    Object.keys(__WB_METRICS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = __WB_METRICS[k].name; s1.appendChild(o);
+    });
+    Object.keys(__WB_SEGS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = __WB_SEGS[k]; s2.appendChild(o);
+    });
+  } else {
+    Object.keys(__WB_CHARTS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = __WB_CHARTS[k].name; s1.appendChild(o);
+    });
+    Object.keys(__WB_SEGS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = __WB_SEGS[k]; s2.appendChild(o);
+    });
+  }
+  row.appendChild(s1); row.appendChild(s2);
+  bl.appendChild(row);
+  var note = document.createElement('div');
+  note.className = 'wb-blank-note';
+  note.textContent = repicking ? 'Pick a new one — the board updates when you do.' : 'Drop more widgets for more charts.';
+  bl.appendChild(note);
+  __wbRoot.appendChild(bl);
+  function maybeBind() {
+    if (!s1.value) return;
+    if (__WB_SIZE === 'pin') { if (!s2.value) return; __wbBind(s1.value + ':' + s2.value); }
+    else if (__WB_CHARTS[s1.value].segs) { if (!s2.value) return; __wbBind(s1.value + ':' + s2.value); }
+    else __wbBind(s1.value);
+  }
+  s1.addEventListener('change', maybeBind);
+  s2.addEventListener('change', maybeBind);
+  s2.style.display = (__WB_SIZE !== 'pin' && (!s1.value || !__WB_CHARTS[s1.value].segs)) ? 'none' : '';
+  s1.addEventListener('change', function () {
+    s2.style.display = (__WB_SIZE !== 'pin' && (!s1.value || !__WB_CHARTS[s1.value].segs)) ? 'none' : '';
+  });
+  if (repicking) __wbGear();
+}
+function __wbPaintPin() {
+  if (!__wbRoot || !__wbPin || __wbPin.kind !== 'metric') return;
+  var box = __wbRoot.querySelector('.wb-pin-num');
+  if (!box) return;
+  var rg = segRange[__wbPin.seg]();
+  var r = window.ttStats.report(rg.from, rg.to);
+  box.textContent = __wbPin.metric === 'focus' ? fmtDur(r.focusSec)
+    : __wbPin.metric === 'breaks' ? fmtDur(r.breakSec)
+    : __wbPin.metric === 'tasks' ? String(r.tasks)
+    : String(r.focusN + r.breakN);
+}
+function __wbPinMode() {
+  var m = __WB_METRICS[__wbPin.metric];
+  __wbMkRoot();
+  var pin = document.createElement('div');
+  pin.className = 'wb-pin';
+  pin.innerHTML = '<span class="wb-pin-ico"><img src="' + m.ico + '" alt=""></span>' +
+    '<span class="wb-pin-txt"><span class="wb-pin-lbl">' + esc(m.name) + ' · ' + esc(__WB_SEGS[__wbPin.seg]) + '</span>' +
+    '<span class="wb-pin-num">–</span></span>';
+  __wbRoot.appendChild(pin);
+  __wbGear();
+  __wbPaintPin();
+}
+function __wbChartMode() {
+  var panel;
+  if (__wbPin.chart === 'heatmap') panel = $('activityPanel');
+  else if (__wbPin.chart === 'bars') panel = $('bars').closest('.panel');
+  else if (__wbPin.chart === 'donut') panel = $('donutWrap').closest('.panel');
+  else panel = $('dowBars').closest('.panel');
+  if (!panel) return;
+  __wbMkRoot();
+  /* period pills REMOVED in the widget (Andy's call 2026-11-25): the gear
+     picker is the single way to change period — one chart per widget, no
+     on-tile switcher. The bound pin seg still drives render(). */
+  panel.classList.add('wb-panel');
+  __wbRoot.appendChild(panel);
+  __wbGear();
+  if (__WB_CHARTS[__wbPin.chart].segs) curSeg = __wbPin.seg;
+}
+function __wbRecordsMode() {
+  var panel = $('recList').closest('.panel');
+  if (!panel) return;
+  __wbMkRoot();
+  panel.classList.add('wb-panel');
+  __wbRoot.appendChild(panel);
+  var foot = document.createElement('div');
+  foot.className = 'wb-foot';
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = 'Open full stats →';
+  b.addEventListener('click', __wbOpenTool);
+  foot.appendChild(b);
+  __wbRoot.appendChild(foot);
+}
+var __WB_SIZE = '';
+if (EMBED) {
+  __WB_SIZE = document.documentElement.className.indexOf('tt-embed-pin') !== -1 ? 'pin'
+    : document.documentElement.className.indexOf('tt-embed-l') !== -1 ? 'l' : 'm';
+  __wbPin = __wbParsePin(new URLSearchParams(location.search).get('pin') || '', __WB_SIZE);
+  if (__WB_SIZE === 'l') __wbRecordsMode();
+  else if (!__wbPin) __wbBlank(false);
+  else if (__WB_SIZE === 'pin') __wbPinMode();
+  else __wbChartMode();
+  /* keep chips live: wrap render so the pin chip repaints on data changes */
+  var __origRender = render;
+  render = function () { __origRender(); __wbPaintPin(); };
+}
+
+$('loadDemo').addEventListener('click', loadDemo);
+if (!window.ttStats) {
+  document.querySelector('.data-row').innerHTML =
+    '<p class="empty-note">Stats engine failed to load — please refresh the page.</p>';
+} else {
+  render();
+}
+})();
+</script>
+
+<!-- BuySellAds loader — same as every page -->
+<script>
+(function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
+  var bsa_optimize = document.createElement('script');
+  bsa_optimize.type = 'text/javascript';
+  bsa_optimize.async = true;
+  bsa_optimize.src = 'https://cdn4.buysellads.net/pub/tomatotimers.js?' + (new Date() - new Date() % 600000);
+  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(bsa_optimize);
+})();
+</script>
+
+<style>
+    /* Sidebar ad wrappers — pinned to the screen edges at ≥992px,
+       same as the other timer pages */
+    .ads-lg-only { display: none; }
+    @media (min-width: 992px) { .ads-lg-only { display: block; } }
+    .bsa-left-sidebar-wrapper {
+        position: absolute; left: 10px; top: 80px; z-index: 1000;
+        overflow: hidden; border-radius: 12px; background-color: transparent;
+    }
+    .bsa-right-sidebar-wrapper {
+        position: absolute; right: 10px; top: 80px; z-index: 1000;
+        overflow: hidden; border-radius: 12px; background-color: transparent;
+    }
+</style>
+
+<!-- Tomatotimers_S2S_Leftsidebar_ROS -->
+<div class="bsa-left-sidebar-wrapper ads-lg-only">
+    <style>
+        @media only screen and (min-width: 0px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785230759691-0_123456"] { min-height: 0px; }
+        }
+        @media only screen and (min-width: 990px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785230759691-0_123456"] { min-height: 600px; }
+        }
+    </style>
+    <div id="bsa-zone_1785230759691-0_123456"></div>
+</div>
+<!-- Tomatotimers_S2S_Rightsidebar_ROS -->
+<div class="bsa-right-sidebar-wrapper ads-lg-only">
+    <style>
+        @media only screen and (min-width: 0px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785233220314-9_123456"] { min-height: 0px; }
+        }
+        @media only screen and (min-width: 990px) and (min-height: 0px) {
+            div[id^="bsa-zone_1785233220314-9_123456"] { min-height: 600px; }
+        }
+    </style>
+    <div id="bsa-zone_1785233220314-9_123456"></div>
+</div>
+
+
+<script>
+/* GA4 events — stats page: view + data export. */
+window.addEventListener('load', function () {
+    window.TTEvent('tool_open', { tool: 'stats' });
+    var ex = document.getElementById('exportBtn');
+    if (ex) {
+        ex.addEventListener('click', function () {
+            window.TTEvent('stats_export', {});
+        });
+    }
+});
+</script>
+</body>
+</html>
+>>>>>>> parent of 9f0134d (a)
