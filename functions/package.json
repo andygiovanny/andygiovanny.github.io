@@ -1,0 +1,12 @@
+{
+  "name": "tomatotimers-functions",
+  "description": "TomatoTimers supporter payments backend (PayPal → Firestore premium flag)",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1"
+  }
+}

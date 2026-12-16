@@ -1,4 +1,4 @@
-/* tt-mascot-unlocks.js — mascot unlock engine v2.1 (2026-12-15, Light)
+/* tt-mascot-unlocks.js — mascot unlock engine v2.2 (2026-12-16, Light)
    CHASE MODEL (1-by-1), Andy's locked design (2026-12-14), ZERO-START RULE
    (Andy 2026-12-15: "everyone start from 0 as soon as this update goes live
    … there is no fun if pre-unlocked"):
@@ -10,6 +10,10 @@
      at base = the metric's CURRENT value, so progress = what you earn FROM
      NOW while chasing. State is versioned (v:2); any older stored state is
      wiped to a fresh start on load.
+   - DAY CREDIT, ONCE PER CALENDAR DAY (Andy 2026-12-16): a 'days' chase may
+     start at 1/target when today already has focus, but the date is stamped
+     in state so switching/reactivating another day-chase cannot credit the
+     same day again.
    - Tiers: base (default + Christmas series, always unlocked — Christmas
      rides the seasonal preset, locking it would blank the preset's mascot
      map) / common / rare / epic / legendary (all-time stat milestones,
@@ -23,20 +27,23 @@
    - Persisted state (auto-synced by tt-sync's ^(tt|byo)_ prefix rule):
        tt_mascot_unlocks_v1 = {
          v:2, mig:1,
-         chase: null | { id:<itemId>, base:<metric snapshot at activation> },
+         chase: null | { id:<itemId>, base:<metric snapshot>, dayCredit:0|1 },
          acc:  { <itemId>: <banked progress in metric units> },
-         seen: { <itemId>:1 }        // dismissed "new" badges
+         seen: { <itemId>:1 },       // dismissed "new" badges
+         dcDay: null | 'YYYY-MM-DD' // calendar day already day-credited
        }
    - No timer disturbance: nothing here runs on ticks; pages recompute on
      demand. Detection of "just unlocked" = unlocked-but-unseen (pending()).
-   GA4: no events in this file (the studio/pin layers fire their own, using
-   only registered params).
+   GA4: banking a milestone unlock fires mascot_unlocked {tool, source} once;
+     assignment/claim/pin/goal events fire in the Studio + pin/widget layers
+     (all params registered).
 */
 (function () {
   'use strict';
 
   var KEY = 'tt_mascot_unlocks_v1';
   var PREMIUM_KEY = 'tt_premium_v1';
+  var PIN_KEY = 'tt_mascot_pin_v1';   /* user-chosen chip tracker (any mascot) */
   var STATE_V = 2;
 
   /* ── tiers ─────────────────────────────────────────────────────────
@@ -202,7 +209,9 @@
   }
 
   /* ── persisted state: chase + banked progress + seen ── */
-  function fresh() { return { v: STATE_V, mig: 0, chase: null, acc: {}, seen: {} }; }
+  function fresh() {
+    return { v: STATE_V, mig: 0, chase: null, acc: {}, seen: {}, dcDay: null };
+  }
   function load() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -214,7 +223,13 @@
         if (o.v !== STATE_V) return fresh();
         if (!o.acc || typeof o.acc !== 'object') o.acc = {};
         if (!o.seen || typeof o.seen !== 'object') o.seen = {};
-        if (o.chase && (typeof o.chase !== 'object' || typeof o.chase.id !== 'string')) o.chase = null;
+        if (o.dcDay != null && typeof o.dcDay !== 'string') o.dcDay = null;
+        if (o.chase && (typeof o.chase !== 'object' || typeof o.chase.id !== 'string')) {
+          o.chase = null;
+        } else if (o.chase) {
+          if (typeof o.chase.base !== 'number') o.chase.base = 0;
+          if (typeof o.chase.dayCredit !== 'number') o.chase.dayCredit = 0;
+        }
         if (o.last && typeof o.last !== 'string') o.last = null;
         return o;
       }
@@ -239,15 +254,51 @@
     if (o.mig) return;
     if (!window.ttStats) return; /* stats engine absent — retry next call */
     migrating = true;
-    var m = metrics();
     var g = o.goal;
     delete o.goal;
-    if (g && reqOf(g) && (o.acc[g] || 0) < reqOf(g).t) {
-      o.chase = { id: g, base: m[reqOf(g).m] || 0 };
-    }
+    if (g && reqOf(g) && (o.acc[g] || 0) < reqOf(g).t) startChase(o, g);
     o.mig = 1;
     save(o);
     migrating = false;
+  }
+
+  /* DAY CREDIT (Andy 2026-12-16): a 'days' chase may count TODAY when
+     today already has focus, but each calendar day can be credited only
+     ONCE across all day-chases. Without this stamp, switching mascots
+     re-banked the same day and activation spam could fabricate progress. */
+  function todayKey() {
+    try { return window.ttStats.dayKey(Date.now()); } catch (e) { return null; }
+  }
+  function dayCredit() {
+    try {
+      if (!window.ttStats) return 0;
+      var d = window.ttStats.data() || { s: [] };
+      var tk = todayKey();
+      if (!tk) return 0;
+      for (var i = d.s.length - 1; i >= 0; i--) {
+        if (d.s[i].k === 'focus' && window.ttStats.dayKey(d.s[i].s) === tk) return 1;
+      }
+    } catch (e) {}
+    return 0;
+  }
+  /* claim today's one-time day credit into the state; returns 0/1 */
+  function claimDayCredit(o, req) {
+    if (!o || !req || req.m !== 'days') return 0;
+    var tk = todayKey();
+    if (!tk || o.dcDay === tk || !dayCredit()) return 0;
+    o.dcDay = tk;
+    return 1;
+  }
+  /* start a chase at the metric's CURRENT value; day-chases may carry a
+     one-time starting credit for today. */
+  function startChase(o, id) {
+    var req = reqOf(id);
+    if (!req) return false;
+    var cur = metrics()[req.m] || 0;
+    var credit = claimDayCredit(o, req);
+    o.chase = { id: id, base: cur, dayCredit: credit };
+    o.last = id;                 /* empty-state chip keeps this name */
+    return true;
   }
 
   /* default first chase (Andy 2026-12-15), INDEPENDENT of the migration:
@@ -284,11 +335,19 @@
     }
     if (!pick) return;
     defaulting = true;
-    o.chase = { id: pick, base: metrics()[reqOf(pick).m] || 0 };
-    o.last = pick;               /* empty-state chip keeps this name (Andy 2026-12-15) */
-    o.dchase = 1;
-    save(o);
+    if (startChase(o, pick)) {
+      o.dchase = 1;
+      save(o);
+    }
     defaulting = false;
+  }
+
+  /* GA4: one event at the moment a milestone mascot transitions to unlocked
+     (both banking paths below). Params use only registered GA4 fields. */
+  function trackUnlock(id) {
+    try {
+      if (window.TTEvent) window.TTEvent('mascot_unlocked', { tool: id, source: 'unlock_engine' });
+    } catch (e) {}
   }
 
   /* freeze the active chase's freshly-earned progress into acc (in-memory;
@@ -300,8 +359,14 @@
     if (req) {
       var cur = metrics()[req.m] || 0;
       var gained = Math.max(0, cur - (o.chase.base || 0));
+      if (req.m === 'days') {
+        gained += o.chase.dayCredit || 0;
+        if (gained > 0 && dayCredit()) o.dcDay = todayKey();
+      }
       if (gained > 0) {
+        var wasLocked = (o.acc[o.chase.id] || 0) < req.t;
         o.acc[o.chase.id] = Math.min(req.t, (o.acc[o.chase.id] || 0) + gained);
+        if (wasLocked && o.acc[o.chase.id] >= req.t) trackUnlock(o.chase.id);
       }
     }
     o.chase = null;
@@ -318,7 +383,9 @@
     var cur = acc;
     var active = !!(o.chase && o.chase.id === id);
     if (active && acc < req.t) {
-      cur = acc + Math.max(0, (metrics()[req.m] || 0) - (o.chase.base || 0));
+      var live = Math.max(0, (metrics()[req.m] || 0) - (o.chase.base || 0));
+      if (req.m === 'days') live += o.chase.dayCredit || 0;
+      cur = acc + live;
     }
     var met = cur >= req.t;
     if (met && active && acc < req.t) {
@@ -328,7 +395,9 @@
       o2.acc[id] = req.t;
       o2.chase = null;
       o2.last = id;              /* empty-state chip keeps this name */
+      if (req.m === 'days' && dayCredit()) o2.dcDay = todayKey();
       save(o2);
+      trackUnlock(id);
       cur = req.t;
     }
     return {
@@ -426,13 +495,8 @@
     var req = reqOf(id);
     var o = load();
     if ((o.acc[id] || 0) >= req.t) return false; /* already unlocked */
-    var cur = metrics()[req.m] || 0;
-    freeze(o);
-    /* ZERO-START: even when all-time stats already exceed the requirement,
-       the chase begins at TODAY's value — only what you earn while chasing
-       counts (Andy 2026-12-15: everyone starts from 0) */
-    o.chase = { id: id, base: cur };
-    o.last = id;                 /* empty-state chip keeps this name */
+    freeze(o);                   /* bank the previous chase first */
+    if (!startChase(o, id)) return false;
     save(o);
     return true;
   }
@@ -478,6 +542,25 @@
     /* last chased mascot id (persists through completion/switch/clear) —
        the empty-state chip shows its NAME above "Click to unlock" */
     last: function () { ensure(); ensureDefaultChase(); return load().last || null; },
+    /* user-pinned tracker (tt_mascot_pin_v1, Andy 2026-12-15): OPTIONAL —
+       pin ANY mascot to the timer chip from its collection card, chased or
+       not. Never set automatically. One tracked mascot at a time. */
+    pin: function () {
+      try {
+        var id = localStorage.getItem(PIN_KEY);
+        return (id && tierOf(id)) ? id : null;
+      } catch (e) { return null; }
+    },
+    setPin: function (id) {
+      if (!tierOf(id)) return false;
+      try { localStorage.setItem(PIN_KEY, id); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('tt-mascot-unlocks-change')); } catch (e) {}
+      return true;
+    },
+    clearPin: function () {
+      try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('tt-mascot-unlocks-change')); } catch (e) {}
+    },
     setGoal: setGoal,
     clearGoal: clearGoal,
     pending: pending,

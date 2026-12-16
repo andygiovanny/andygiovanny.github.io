@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   tt-custom-theme.js — Custom Theme engine (v1.5)
+   tt-custom-theme.js — Custom Theme engine (v1.6)
    ───────────────────────────────────────────────────────────────────
    Users design themes in the Theme Studio (/themes/) — background HSL,
    accent hue, optional text hue/sat, optional button colour/style.
@@ -27,8 +27,13 @@
      - Class-mode pages (timers/ambience): injected <style> with
        'html.tt-theme-custom body …' selectors that out-specify both the
        light defaults and the .theme-dark overrides.
-     - /themes/ itself is EXCLUDED from the overlay (it stays on the
-       base light/dark so the studio chrome never shifts mid-edit).
+     - /themes/ itself is EXCLUDED from the overlay (the studio applies the
+       active theme to its own CHROME via its __ttApplyStudioChrome helper —
+       the mockup still previews the draft being edited).
+
+     Events: writeState() dispatches 'tt-custom-theme-change' on window after
+     every same-tab state write (v1.6) — the studio chrome + mascot widgets
+     repaint from it. Cross-tab pages use the storage event as before.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -492,6 +497,9 @@
 
   function writeState(st) {
     try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(st)); } catch (e) {}
+    /* v1.6: same-tab signal — the storage event only fires cross-tab, so the
+       studio chrome (and any in-page listener) repaints off this instead */
+    try { window.dispatchEvent(new CustomEvent('tt-custom-theme-change')); } catch (e) {}
   }
 
   function findTheme(st, id) {

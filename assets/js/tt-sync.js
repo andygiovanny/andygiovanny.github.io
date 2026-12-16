@@ -56,6 +56,9 @@
      (manual grants for now — payment flow sets it server-side later). Pages
      read the key for instant application; tt-sync reconciles with the cloud
      on every signed-in load and fires 'tt-premium-change' on flips. */
+  var CANCEL_URL = 'https://us-central1-tomato-timers-70d74.cloudfunctions.net/cancelSupporter';
+  var lastEntitlement = null; /* full entitlements/{uid} doc — powers the
+     account-menu cancel button (null = free or not fetched yet) */
 
   /* ── premium entitlement (batch 3, 2026-12-09) ──
      body.tt-premium is the global switch: workbench widens the board
@@ -232,12 +235,29 @@
         var snap = await s.fsM.getDoc(ref);
         return snap.exists() ? (snap.data().t || 0) : 0;
       },
-      async getPremium(uid) {
-        /* manual grant for now: users/{uid}.premium === true. Firestore rules
-           must forbid clients writing their own premium field (server-only). */
+      async getEntitlement(uid) {
+        /* full entitlements/{uid} doc (null when absent or expired) — the
+           account menu uses it to decide if a subscription can be cancelled */
         var s = await loadSdk();
-        var snap = await s.fsM.getDoc(s.fsM.doc(s.db, 'users', uid));
-        return !!(snap.exists() && snap.data().premium === true);
+        var snap = await s.fsM.getDoc(s.fsM.doc(s.db, 'entitlements', uid));
+        if (!snap.exists()) return null;
+        var d = snap.data();
+        var exp = d.premiumExpires;
+        if (typeof exp === 'number' && exp <= Date.now()) return null;
+        return d;
+      },
+      async getPremium(uid) {
+        /* entitlements/{uid} — server-written by the payment functions (users
+           can never write it; "Delete synced data" never touches it).
+           premiumExpires (ms) is honored client-side too: an expired yearly
+           reads as free even before the daily sweep cleans the flag. */
+        var d = await this.getEntitlement(uid);
+        return !!(d && d.premium === true);
+      },
+      async idToken() {
+        var s = await loadSdk();
+        var u = s.auth.currentUser;
+        return u ? u.getIdToken() : null;
       },
       async setRoot(uid, t) {
         var s = await loadSdk();
@@ -586,6 +606,44 @@
         });
         menu.appendChild(out);
 
+        /* self-serve cancel for MONTHLY subscribers (one-time tiers have
+           nothing to cancel). Visible only while an active PayPal subscription
+           backs the entitlement. Server cancels at PayPal and keeps premium
+           until the end of the paid period (the CTA says so up front). */
+        if (lastEntitlement && lastEntitlement.premium === true && lastEntitlement.premiumSubId) {
+          var can = document.createElement('button');
+          can.textContent = 'Cancel subscription';
+          can.addEventListener('click', async function () {
+            var ok = window.confirm(
+              'Cancel your $3/month Supporter subscription?\n\n' +
+              'You keep Supporter until the end of this billing month, then it ends. ' +
+              'You can resubscribe anytime.');
+            if (!ok) return;
+            can.disabled = true;
+            can.textContent = 'Cancelling…';
+            try {
+              if (typeof getAdapter().idToken !== 'function') throw new Error('unsupported');
+              var tok = await getAdapter().idToken();
+              if (!tok) throw new Error('signed out');
+              var r = await fetch(CANCEL_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idToken: tok })
+              });
+              var d = await r.json().catch(function () { return {}; });
+              if (!r.ok || !d.ok) throw new Error(d.error || ('http ' + r.status));
+              lastEntitlement.premiumSubId = null; /* button gone on next paint */
+              try { window.TTEvent('supporter_click', { tool: 'cancel_subscription', source: 'account_menu' }); } catch (e) {}
+              can.textContent = 'Cancelled — Supporter until period end';
+              injectChip._paint();
+            } catch (e) {
+              can.disabled = false;
+              can.textContent = 'Cancel subscription (try again)';
+            }
+          });
+          menu.appendChild(can);
+        }
+
         /* two-step confirm: first click arms for 4s, second click wipes the
            CLOUD copy only (local data is the user's, never touched) */
         var del = document.createElement('button');
@@ -738,8 +796,16 @@
           applyPremium(p);
         }).catch(function () {});
       }
+      /* full doc for the account-menu cancel button (monthly subscribers) */
+      if (typeof getAdapter().getEntitlement === 'function') {
+        getAdapter().getEntitlement(u.uid).then(function (d) {
+          lastEntitlement = d;
+          if (injectChip._chip) injectChip._paint();
+        }).catch(function () {});
+      }
     } else {
       currentUid = null;
+      lastEntitlement = null;
       adapterReady = false;
       try { oRem.call(localStorage, UID_KEY); } catch (e) {}
       applyPremium(false);
@@ -772,6 +838,10 @@
     queueKey: queueKey, stampKey: stampKey, loadMeta: loadMeta,
     pending: function () { return pending; },
     setUser: setUser, flush: flush,
+    /* payment seam (2026-12-16): tt-supporter.js flips the entitlement the
+       instant the server verifies a payment — no waiting for a reload */
+    setPremium: applyPremium,
+    uid: function () { return currentUid; },
     isDormant: false
   };
 })();

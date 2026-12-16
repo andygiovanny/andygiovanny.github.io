@@ -17,11 +17,11 @@
 </script>
 <script>window.TT_TECHNIQUE = 'themes';</script>
 <script src="/assets/js/tt-events.js?v=1.0"></script>
-<script src="/assets/js/tt-sync.js?v=1.3"></script>
-<script src="/assets/js/tt-custom-theme.js?v=1.5"></script>
+<script src="/assets/js/tt-sync.js?v=1.5"></script>
+<script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
 <script src="/assets/js/tt-mascot.js?v=1.9"></script>
-<script src="/assets/js/tt-mascot-unlocks.js?v=1.4"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -196,6 +196,20 @@
                    background: transparent; color: var(--accent); }
   .masc-goal-btn:hover { background: var(--accent); color: #fff; }
   .masc-goal-btn.on { background: var(--accent); color: #fff; cursor: default; }
+  /* pin-to-timer toggle (Andy 2026-12-15): small pushpin icon at the right
+     end of the progress bar row (days-until style, not a big pill). Lives on
+     LOCKED, non-supporter cards only — once a mascot is unlocked there is
+     nothing to track and the button is gone (the claim click-through on the
+     timer chip clears the pin). */
+  .masc-bar-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .masc-bar-row .masc-bar { flex: 1; }
+  .masc-pin-ico { background: none; border: 0; cursor: pointer; font-size: 14px; line-height: 1;
+                  padding: 2px 4px; border-radius: 6px; opacity: .4; filter: grayscale(1); }
+  .masc-pin-ico:hover { opacity: .85; }
+  .masc-pin-ico.on { opacity: 1; filter: none; }
+  /* claim deep-link flash: the card the chip click-through lands on */
+  .masc-card.masc-claim-flash { border-color: var(--accent);
+                                box-shadow: 0 0 0 2px var(--accent), 0 0 26px var(--accent); }
   .masc-support-link { font-size: 10px; font-weight: 700; color: #b8860b; text-decoration: none;
                        border-bottom: 1px dashed #b8860b88; }
   .masc-new { position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 700; color: #fff;
@@ -331,14 +345,79 @@
 </head>
 <body>
 <script>
-  /* Apply saved base theme before first paint (custom overlay stays OFF here —
-     the studio keeps neutral chrome so only the mockup shows the theme) */
-  (function () {
+  /* Studio chrome theme (Andy 2026-12-15): the page chrome — sidebar, cards,
+     chips, slot rows, header — FOLLOWS the active custom/seasonal theme
+     (previously the studio was always neutral). The MOCKUP still previews
+     the draft being edited (its --mk-* vars are untouched), so editing
+     feedback is unchanged. No active custom theme → neutral light/dark,
+     exactly as before. Runs before first paint; idempotent. */
+  window.__ttApplyStudioChrome = function () {
+    var E = window.TTCustomTheme;
+    var de = document.documentElement;
+    var STYLE_ID = 'tt-studio-chrome';
+    var el = document.getElementById(STYLE_ID);
     var t = null;
-    try { t = localStorage.getItem('tt_theme_v1') || 'light'; } catch (e) {}
-    document.documentElement.classList.remove('theme-dark', 'theme-classic');
-    if (t === 'dark') document.documentElement.classList.add('theme-dark');
-  })();
+    if (E) {
+      var st = E.readState();
+      if (st.activeId && st.activeId.indexOf(E.BUILTIN_PREFIX) === 0) {
+        t = E.findBuiltin(st.activeId.slice(E.BUILTIN_PREFIX.length));
+      } else if (st.activeId) {
+        t = E.findTheme(st, st.activeId);
+      }
+    }
+    if (!E || !t) {
+      /* neutral: base light/dark from tt_theme_v1 (previous behavior) */
+      if (el) el.remove();
+      de.classList.remove('tt-studio-themed');
+      var base = 'light';
+      try { base = localStorage.getItem('tt_theme_v1') || 'light'; } catch (e) {}
+      de.classList.remove('theme-dark', 'theme-classic');
+      if (base === 'dark') de.classList.add('theme-dark');
+    } else {
+      var P = E.derive(t);
+      var dark = E.isDarkTheme(t);
+      de.classList.add('tt-studio-themed');
+      de.classList.toggle('theme-dark', dark);
+      de.classList.remove('theme-classic');
+      var arrow = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\'><path d=\'M1 1l4 4 4-4\' stroke=\'' +
+        P.mutedHex.replace('#', '%23') + '\' stroke-width=\'1.6\' fill=\'none\' stroke-linecap=\'round\'/></svg>")';
+      var css =
+        'html.tt-studio-themed{' +
+          '--bg:' + P.bg + ';--panel:' + P.panel + ';--panel2:' + P.panel2 + ';' +
+          '--input:' + P.card + ';--border:' + P.border + ';--hairline:' + P.border + ';' +
+          '--text:' + P.text + ';--muted:' + P.muted + ';--accent:' + P.accent + ';}' +
+        /* primary actions follow the theme's button style; danger stays red */
+        'html.tt-studio-themed .new-btn,html.tt-studio-themed .btn.primary{' +
+          'background:' + P.btnBg + ';border-color:' + P.btnBorder + ';color:' + P.btnText + ';}' +
+        'html.tt-studio-themed .new-btn:hover,html.tt-studio-themed .btn.primary:hover{' +
+          'filter:brightness(.92);color:' + P.btnText + ';}' +
+        /* select chevrons ride the muted ink */
+        'html.tt-studio-themed .theme-select,html.tt-studio-themed .slot-sel{' +
+          'background-image:' + arrow + ';}';
+      if (!el) {
+        el = document.createElement('style');
+        el.id = STYLE_ID;
+        (document.head || document.documentElement).appendChild(el);
+      }
+      el.textContent = css;
+    }
+    /* logo follows the derived base (no-op before the header exists) */
+    var dark2 = de.classList.contains('theme-dark');
+    var logo = document.getElementById('logo');
+    if (logo && /logo(-dark)?\.svg/.test(logo.src)) {
+      logo.src = logo.src.replace(/logo(-dark)?\.svg/, dark2 ? 'logo-dark.svg' : 'logo.svg');
+    }
+  };
+  window.__ttApplyStudioChrome();
+  /* live repaint: engine writes (same tab) + cross-tab edits */
+  window.addEventListener('tt-custom-theme-change', window.__ttApplyStudioChrome);
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'tt_theme_custom_v1') window.__ttApplyStudioChrome();
+  });
+  /* re-assert once the header logo exists */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.__ttApplyStudioChrome);
+  }
 </script>
 
 <div class="header">
@@ -694,11 +773,32 @@
         if (!unlocked && tier !== 'supporter') {
           var p = U.progress(id);
           if (p) {
+            /* progress bar row: bar fills the width, pushpin pins at the
+               right end (Andy 2026-12-15 — locked cards only) */
+            var prow = document.createElement('span');
+            prow.className = 'masc-bar-row';
             var bar = document.createElement('span'); bar.className = 'masc-bar';
             var fill = document.createElement('i');
             fill.style.width = Math.round(p.pct * 100) + '%';
             bar.appendChild(fill);
-            txt.appendChild(bar);
+            prow.appendChild(bar);
+            var pinned = U.pin && U.pin() === id;
+            var pb = document.createElement('button');
+            pb.type = 'button';
+            pb.className = 'masc-pin-ico' + (pinned ? ' on' : '');
+            pb.textContent = '📌';
+            pb.title = pinned ? 'Pinned to your timer chip — click to unpin' : 'Pin to your timer chip';
+            pb.setAttribute('aria-label', pb.title);
+            pb.addEventListener('click', function () {
+              if (U.pin() === id) { U.clearPin(); }
+              else {
+                U.setPin(id);
+                if (window.TTEvent) { try { TTEvent('mascot_pin', { tool: id, source: 'theme_studio' }); } catch (e) {} }
+              }
+              renderCollection();
+            });
+            prow.appendChild(pb);
+            txt.appendChild(prow);
             var rem = document.createElement('span');
             rem.className = 'masc-req';
             rem.style.minHeight = '0';
@@ -769,6 +869,9 @@
       sel.addEventListener('change', function () {
         mascotsDraft[s.key] = sel.value || null;
         saveMascotsDraft();
+        if (sel.value && window.TTEvent) {
+          try { TTEvent('mascot_assigned', { tool: sel.value, source: 'theme_studio', mode: s.key }); } catch (e) {}
+        }
         renderCollection();   /* refresh card "Plays on" statuses */
       });
       row.appendChild(sel);
@@ -777,6 +880,36 @@
   }
 
   function renderMascotStudio() { renderSeriesChips(); renderCollection(); renderSlots(); }
+
+  /* ── live unlock bars (Andy 2026-12-15): a session finished on a timer
+     page must move these bars WITHOUT a reload. Three catchers:
+     same-tab engine events, cross-tab storage events, and a lazy 20 s
+     signature check (background tabs throttle timers, storage events
+     don't). Full re-render only when a value actually changed, so a
+     hover-animating card is never interrupted while nothing moved. ── */
+  var __mascBarsSig = '';
+  function mascotBarsSig() {
+    try {
+      var u = window.TTMascotUnlocks;
+      return 'pin:' + (u.pin() || '-') + '|' + u.lockedIds().map(function (id) {
+        var p = u.progress(id);
+        return id + ':' + (p ? p.current : '?');   /* supporter items: progress() → null */
+      }).join('|');
+    } catch (e) { return null; }
+  }
+  function refreshUnlockBars() {
+    var sig = mascotBarsSig();
+    if (sig === null || sig === __mascBarsSig) return;
+    __mascBarsSig = sig;
+    renderCollection();
+    renderSlots();
+  }
+  window.addEventListener('tt-mascot-unlocks-change', refreshUnlockBars);
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'tt_stats_v1' || e.key === 'tt_mascot_unlocks_v1' || e.key === 'tt_mascot_pin_v1') refreshUnlockBars();
+  });
+  setInterval(refreshUnlockBars, 20000);
+  __mascBarsSig = mascotBarsSig();   /* boot: don't re-render immediately */
 
   function updateDuckPreview(pageKey) {
     var img = document.getElementById('mkDuckImg');
@@ -974,11 +1107,30 @@
     return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
   }
 
-  /* factory defaults for Reset / New theme — the site's classic warm cream
-     + tomato accent; text auto-derives from the bg (auto ON), buttons follow
-     the accent (accent mode). */
+  /* factory defaults for Reset / New theme — warm cream + tomato accent in
+     light mode, the site's own dark base in dark mode, so the preview shows
+     what the timer ACTUALLY looks like right now (Andy 2026-12-15: "live
+     preview show current theme"). Text auto-derives from the bg (auto ON),
+     buttons follow the accent (accent mode). */
   function seed() {
-    return { id: null, name: 'My theme', bg: { h: 41, s: 53, l: 91 }, ah: 7, g: 100 };
+    var dark = false;
+    try { dark = (localStorage.getItem('tt_theme_v1') || 'light') === 'dark'; } catch (e) {}
+    return dark
+      ? { id: null, name: 'My theme', bg: { h: 30, s: 25, l: 6 }, ah: 7, g: 100 }
+      : { id: null, name: 'My theme', bg: { h: 41, s: 53, l: 91 }, ah: 7, g: 100 };
+  }
+
+  /* a built-in seasonal preset (e.g. Christmas) is NOT editable, but the
+     preview should still show what's LIVE on the site — load its palette
+     into the editor as a fresh draft (saving makes it a custom copy). */
+  function loadBuiltinDraft(bt) {
+    editingId = null;
+    els.editor.style.display = '';
+    els.editorTitle.textContent = 'New theme';
+    els.del.style.display = 'none';
+    fillInputs({ id: null, name: 'My theme', bg: bt.bg, ah: bt.ah,
+                 g: (typeof bt.g === 'number' ? bt.g : 100), text: bt.text, btn: bt.btn });
+    preview();
   }
 
   function newTheme() {
@@ -1113,6 +1265,8 @@
     if (logo && /logo(-dark)?\.svg/.test(logo.src)) {
       logo.src = logo.src.replace(/logo(-dark)?\.svg/, v === 'dark' ? 'logo-dark.svg' : 'logo.svg');
     }
+    /* leaving a custom/seasonal theme → chrome reverts to neutral */
+    if (window.__ttApplyStudioChrome) window.__ttApplyStudioChrome();
   });
 
   /* cross-tab: another page edits themes → refresh the list */
@@ -1125,24 +1279,49 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fire);
   else fire();
 
-  /* boot */
+  /* boot — the editor initializes from what's LIVE on the site (Andy
+     2026-12-15): explicit ?new=1 wins; then the ACTIVE seasonal preset
+     (preview as an editable draft copy); then the ACTIVE custom theme; then
+     the first saved theme; then a base-aware factory seed.
+     (renderMascotStudio + duck preview ride along inside fillInputs.) */
   renderList();
-  renderMascotStudio();
-  updateDuckPreview(null);
   var qs = new URLSearchParams(location.search);
   var st0 = E.readState();
-  if (qs.get('new') === '1' || !st0.themes.length) {
+  var bootBuiltin = null;
+  if (st0.activeId && st0.activeId.indexOf(E.BUILTIN_PREFIX) === 0) {
+    bootBuiltin = E.findBuiltin(st0.activeId.slice(E.BUILTIN_PREFIX.length));
+  }
+  if (qs.get('new') === '1') {
     newTheme();
+  } else if (bootBuiltin) {
+    loadBuiltinDraft(bootBuiltin);
   } else if (st0.activeId && E.findTheme(st0, st0.activeId)) {
     loadTheme(st0.activeId);
-  } else {
+  } else if (st0.themes.length) {
     loadTheme(st0.themes[0].id);
+  } else {
+    newTheme();
   }
   /* deep link: /themes/?tab=mascot opens the Mascot selector tab (goal pin
-     "Click to unlock" and other entries land here) */
+     "Click to unlock" and other entries land here). &to=<id> = the CLAIM
+     click-through from the timer chip: the user unlocked a pinned mascot,
+     lands ON its card, and the landing CLEARS THE PIN (Andy 2026-12-15) */
   if (qs.get('tab') === 'mascot') {
     var mb = document.querySelector('button[data-tab="mascot"]');
     if (mb) mb.click();
+    var toId = qs.get('to');
+    if (toId) {
+      var U0 = window.TTMascotUnlocks;
+      if (U0 && U0.pin && U0.pin() === toId) U0.clearPin();
+      setTimeout(function () {
+        var card = document.querySelector('.masc-card[data-item="' + toId.replace(/"/g, '') + '"]');
+        if (card) {
+          card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          card.classList.add('masc-claim-flash');
+          setTimeout(function () { card.classList.remove('masc-claim-flash'); }, 2600);
+        }
+      }, 300);
+    }
   }
 })();
 </script>
@@ -1159,17 +1338,25 @@
   function data() {
     var U = window.TTMascotUnlocks, M = window.TTMascot;
     var gid = (U && U.goal) ? U.goal() : null;   /* goal() banks a completed chase → null */
+    var pid = (U && U.pin) ? U.pin() : null;     /* user-pinned tracker — fallback when no chase */
+    /* CHASE WINS (Andy 2026-12-16): the widget tracks what you're unlocking
+       RIGHT NOW; the pin surfaces only when the chase slot is empty */
+    var lid = gid || pid || ((U && U.last) ? U.last() : null);
     var it = null, p = null, tier = null;
-    if (gid && M && M.availability) {
-      try { it = M.availability().items[gid] || null; } catch (e) {}
+    if (lid && M && M.availability) {
+      try { it = M.availability().items[lid] || null; } catch (e) {}
     }
-    if (gid && U) {
-      p = U.progress(gid);
-      tier = U.tierOf ? U.tierOf(gid) : null;
+    if (lid && U) {
+      /* CLAIM state (Andy 2026-12-15): pinned mascot already unlocked → no
+         progress bar, just the CTA; the click-through lands on its card and
+         clears the pin at the studio */
+      var claim = !!(pid && U.isUnlocked && U.isUnlocked(pid));
+      if ((pid || gid) && !claim) p = U.progress(lid);   /* empty state shows no progress — the bar becomes the CTA */
+      tier = U.tierOf ? U.tierOf(lid) : null;
     }
-    return { gid: gid, item: it, p: p, tier: tier,
-             reqLabel: gid && U.reqLabel ? U.reqLabel(gid) : null,
-             left: gid && U.remainingLabel ? U.remainingLabel(gid) : null };
+    return { gid: gid, lid: lid, pinned: !!pid, item: it, p: p, tier: tier, claim: !!claim,
+             reqLabel: lid && U.reqLabel ? U.reqLabel(lid) : null,
+             left: lid && U.remainingLabel ? U.remainingLabel(lid) : null };
   }
 
   function el(tag, cls, text) {
@@ -1179,13 +1366,36 @@
     return e;
   }
 
+  var widgetRendering = false;
   function render() {
+    /* same re-entrancy guard as ttstatpins (2026-12-16): data() → engine
+       saves → synchronous change event → nested render would double-append */
+    if (widgetRendering) return;
+    widgetRendering = true;
+    try { renderWidget(); } finally { widgetRendering = false; }
+  }
+  var widgetCache = null;
+  function renderWidget() {
     var d = data();
+    /* signature-guarded rebuild (Andy 2026-12-16: the 30s interval + every
+       engine/storage event tore down the whole widget — the card's hover
+       animation snapped back mid-hover = visible flicker. Structure changes
+       rebuild; progress-only updates the bar/labels in place.) */
+    var sig = [d.gid || '', d.lid || '', d.claim ? 'claim' : '', d.tier || '',
+               d.item ? d.item.thumb : '', d.reqLabel || '', d.p ? 'bar' : 'nobar'].join('|');
+    if (widgetCache && widgetCache.sig === sig) {
+      var pct = d.p ? Math.round(d.p.pct * 100) : 0;
+      if (widgetCache.fill) widgetCache.fill.style.width = pct + '%';
+      if (widgetCache.pctEl) widgetCache.pctEl.textContent = pct + '%';
+      if (widgetCache.leftEl && d.left != null) widgetCache.leftEl.textContent = d.left;
+      return;
+    }
     root.textContent = '';
     var w = el('div', 'mw ' + (size === 'pin' ? 'mw-pin' : 'mw-card'));
     w.setAttribute('role', 'link');
     w.tabIndex = 0;
-    w.title = d.gid ? 'Open the mascot selector' : 'Unlock a mascot';
+    w.title = d.claim ? 'Claim your unlocked mascot' : (d.gid ? 'Open the mascot selector' : 'Unlock a mascot');
+    var cacheFill = null, cachePct = null, cacheLeft = null;
 
     if (size === 'pin') {
       var ico = document.createElement('img');
@@ -1195,13 +1405,18 @@
       var txt = el('div', 'mw-txt');
       var row = el('div', 'mw-row');
       row.appendChild(el('span', 'mw-name', d.item ? d.item.label : 'Mascot'));
-      row.appendChild(el('span', 'mw-pct', d.p ? Math.round(d.p.pct * 100) + '%' : 'Click to unlock'));
-      var bar = el('span', 'mw-bar');
-      var fill = el('i');
-      fill.style.width = (d.p ? Math.round(d.p.pct * 100) : 0) + '%';
-      bar.appendChild(fill);
+      var pctSpan = el('span', 'mw-pct', d.p ? Math.round(d.p.pct * 100) + '%' : 'Click to unlock');
+      row.appendChild(pctSpan);
+      if (d.p) cachePct = pctSpan;
       txt.appendChild(row);
-      txt.appendChild(bar);
+      if (d.p) {
+        var bar = el('span', 'mw-bar');
+        var fill = el('i');
+        fill.style.width = Math.round(d.p.pct * 100) + '%';
+        bar.appendChild(fill);
+        txt.appendChild(bar);
+        cacheFill = fill;
+      }
       w.appendChild(ico);
       w.appendChild(txt);
     } else {
@@ -1219,21 +1434,34 @@
       info.appendChild(el('div', 'mw-name', d.item ? d.item.label : 'Click to unlock a mascot'));
       if (d.tier) info.appendChild(el('span', 'mw-tier ' + d.tier, d.tier));
       info.appendChild(el('div', 'mw-req', d.gid ? (d.reqLabel || '') : 'Pick one to unlock and chase it here'));
-      var bar2 = el('span', 'mw-bar');
-      var fill2 = el('i');
-      fill2.style.width = (d.p ? Math.round(d.p.pct * 100) : 0) + '%';
-      bar2.appendChild(fill2);
-      info.appendChild(bar2);
-      info.appendChild(el('div', 'mw-left', d.gid ? (d.left || '') : 'Open the mascot selector'));
+      if (d.p) {
+        var bar2 = el('span', 'mw-bar');
+        var fill2 = el('i');
+        fill2.style.width = Math.round(d.p.pct * 100) + '%';
+        bar2.appendChild(fill2);
+        info.appendChild(bar2);
+        cacheFill = fill2;
+      }
+      var leftDiv = el('div', 'mw-left', d.gid ? (d.left || '') : 'Open the mascot selector');
+      info.appendChild(leftDiv);
+      if (d.p) cacheLeft = leftDiv;
       w.appendChild(art);
       w.appendChild(info);
     }
     root.appendChild(w);
+    widgetCache = { sig: sig, fill: cacheFill, pctEl: cachePct, leftEl: cacheLeft };
   }
 
   var goThemes = function () {
-    try { window.top.location.href = '/themes/?tab=mascot'; }
-    catch (e) { window.location.href = '/themes/?tab=mascot'; }
+    var U = window.TTMascotUnlocks;
+    var pinId = (U && U.pin && U.pin()) || null;
+    var claim = pinId && U.isUnlocked && U.isUnlocked(pinId);
+    if (claim && window.TTEvent) {
+      try { TTEvent('mascot_claim', { tool: pinId, source: 'workbench_widget' }); } catch (e) {}
+    }
+    var url = claim ? '/themes/?tab=mascot&to=' + encodeURIComponent(pinId) : '/themes/?tab=mascot';
+    try { window.top.location.href = url; }
+    catch (e) { window.location.href = url; }
   };
   root.addEventListener('click', goThemes);
   root.addEventListener('keydown', function (ev) {

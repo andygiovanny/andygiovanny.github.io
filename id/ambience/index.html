@@ -145,7 +145,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'ambience';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
-    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
     
     
     
@@ -335,11 +335,11 @@
         .pill-btn:hover {
             transform: translateY(-1px);
             background-color: #FFFFFF;
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .pill-btn.active {
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .mode-pills-row {
@@ -373,11 +373,11 @@
 
         .mode-pill:hover {
             transform: translateY(-1px);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .mode-pill.active {
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         /* ─── Preset Modal Styles ─── */
@@ -405,10 +405,10 @@
         }
         .preset-tab:hover {
             transform: translateY(-1px);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
         .preset-tab.active {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             color: #FFFFFF;
         }
         .preset-rename-row {
@@ -436,7 +436,7 @@
             min-width: 120px;
         }
         .preset-name-input:focus {
-            border-color: var(--accent-tomato);
+            border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             background: #FFFFFF;
             box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.15);
         }
@@ -530,7 +530,7 @@
 
         .icon-btn-circle:hover {
             transform: scale(1.1);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .mascot-video {
@@ -556,7 +556,7 @@
 
         .btn-play-master:hover {
             transform: scale(1.05);
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .hero-toolbar {
@@ -605,7 +605,7 @@
         }
 
         .sleep-input:focus {
-            border-color: var(--accent-tomato);
+            border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             background: #FFFFFF;
             box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.15);
         }
@@ -735,7 +735,7 @@
         }
 
         .sound-item.active .badge-status {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             color: #FFFFFF;
         }
 
@@ -785,7 +785,7 @@
         }
 
         .sound-item.active input[type=range]::-webkit-slider-thumb {
-            background: var(--accent-tomato);
+            background: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         input[type=range]::-webkit-slider-thumb:hover {
@@ -876,7 +876,7 @@
         }
 
         .modal-close:hover {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             color: #FFFFFF;
             transform: scale(1.08);
         }
@@ -893,7 +893,7 @@
         .modal-subheading {
             font-size: 19px;
             font-weight: 400;
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             margin: 18px 0 6px 0;
         }
 
@@ -997,7 +997,7 @@
         border-color: #E0A458;
         color: #E0A458;
     }
-    body.theme-dark .preset-tab.active { background-color: var(--accent-tomato); color: #fff; border-color: var(--accent-tomato); }
+    body.theme-dark .preset-tab.active { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); color: #fff; border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); }
 
     body.theme-dark .sleep-timer-pill,
     body.theme-dark .master-vol-group {
@@ -1012,7 +1012,7 @@
         color: #E8D9B8;
     }
     body.theme-dark .sleep-input:focus,
-    body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent-tomato); }
+    body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); }
 
     body.theme-dark .sound-item {
         background-color: #1f1813;
@@ -1021,7 +1021,7 @@
     }
     body.theme-dark .sound-item.active { border-color: rgba(222, 75, 58, 0.45); }
     body.theme-dark .badge-status { background-color: #2a2018; }
-    body.theme-dark .sound-item.active .badge-status { background-color: var(--accent-tomato); color: #fff; }
+    body.theme-dark .sound-item.active .badge-status { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); color: #fff; }
 
     body.theme-dark input[type=range]::-webkit-slider-runnable-track { background: #3a2d20; }
     body.theme-dark .sound-item.active input[type=range]::-webkit-slider-runnable-track { background: #4a3a28; }
@@ -1031,10 +1031,10 @@
     body.theme-dark .modal-overlay { background-color: rgba(10, 6, 3, 0.7); }
     body.theme-dark .modal-card { background-color: #1f1813; border: 1px solid #3a2d20; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
     body.theme-dark .modal-close { background-color: #2a2018; }
-    body.theme-dark .modal-close:hover { background-color: var(--accent-tomato); color: #fff; }
+    body.theme-dark .modal-close:hover { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); color: #fff; }
     body.theme-dark .preset-sound-row { border-bottom-color: #3a2d20; }
 
-    body.theme-dark .btn-play-master { background-color: var(--accent-tomato); }
+    body.theme-dark .btn-play-master { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); }
     body.theme-dark .btn-play-master:hover { background-color: #C23A2B; }
 
     /* Dark theme swaps in a cream-text logo variant (logo-ambience-dark.svg) — no badge */
@@ -1060,6 +1060,7 @@
 <link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/ambience/">
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/ambience/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/ambience/">
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 <script>
@@ -1519,7 +1520,7 @@
     <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px;">
         <span>Studio Suara Ambience Tomato Timer</span>
         <span>•</span>
-        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: var(--accent-tomato); text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Pasang Iklan di Sini 🎯</a>
+        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Pasang Iklan di Sini 🎯</a>
     </div>
 </footer>
         </div>

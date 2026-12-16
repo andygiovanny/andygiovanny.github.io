@@ -1125,7 +1125,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
 </script>
     <script>window.TT_TECHNIQUE = 'flowtime';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
-    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
     <script src="https://apis.google.com/js/platform.js"></script> <!-- YT Subs button --><base target="_blank">
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/flowtime/">
 <link rel="alternate" hreflang="id" href="https://www.tomatotimers.com/id/flowtime/">
@@ -1140,6 +1140,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 
@@ -1578,6 +1579,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         <option value="4">Notifikasi 4</option>
         <option value="5">Notifikasi 5</option>
         <option value="6">Notifikasi 6</option>
+        <option value="7">🎄 Merry Christmas</option>
       </select>
       <button type="button" id="ct_notify_test" class="ct-test-btn">▶ Tes</button>
     </div>
@@ -1839,13 +1841,27 @@ var chimeAudio = new Audio('/assets/sounds/beep.mp3');
 chimeAudio.preload = 'auto';
 chimeAudio._n = 0; // 0 forces chime() to build the right file from the saved map on first play
 function currentChime() {
-  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 1; } catch (e) { return 1; }
+  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 7; } catch (e) { return 1; }
 }
 /* same file table as the other timers: selector value -> sound file */
 var CHIME_FILES = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                     3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
-                    5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3' };
-function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[1]; }
+                    5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3', 7: '/assets/sounds/merry-christmas.mp3' };
+
+    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
+       users who saved another chime — gets the Christmas chime this season.
+       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
+    (function () {
+        try {
+            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
+            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
+            m.flow = 7;
+            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
+            localStorage.setItem('tt_xmas_chime_2026', '1');
+        } catch (e) {}
+    })();
+
+function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[7]; }
 function beepFallback() {
   try {
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1912,6 +1928,13 @@ function tryLoadDuck(slot, list, i, tok) {
   duckVideo.src = '/assets/images/' + list[i];
   duckVideo.load();
 }
+/* Mascot engine bridge (tt-mascot.js): the engine owns the mascot in work
+   state (animated webp) and releases to this loader in break state. */
+window.__ttMascot = {
+  state: function () { return phase; },
+  repaint: function () { duckCurrentSlot = null; setDuckVideo(); }
+};
+
 new MutationObserver(function () { setDuckVideo(); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 setInterval(function () { if (duckVideo.error) setDuckVideo(); }, 2000);
@@ -3387,7 +3410,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=1.1"></script>
+<script src="/assets/js/ttstatpins.js?v=2.11"></script>
 <script>
 /* Stats wiring v1 — 1s poll over the page-published state snapshot
    (window.ftState set by the timer engine each paint). */
@@ -3452,5 +3475,8 @@ window.addEventListener('load', function () {
     }, true);
 });
 </script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { if (window.TTMascot) TTMascot.init('flowtime', { host: 'video', videoSelector: ['#duckVideo'] }); });</script>
 </body>
 </html>

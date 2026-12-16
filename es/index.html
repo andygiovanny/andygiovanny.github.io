@@ -463,7 +463,7 @@
     </script>
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
-    <script src="/assets/js/tt-sync.js?v=1.3"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
     
    
     <meta name="p:domain_verify" content="053c080ea19a4c94a9952e38b15615e3"/>
@@ -1236,6 +1236,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
     
     
@@ -2412,6 +2413,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
                                 <option value="4">Notificación 4</option>
                                 <option value="5">Notificación 5</option>
                                 <option value="6">Notificación 6</option>
+                                <option value="7">🎄 Merry Christmas</option>
                             </select>
                             <button type="button" id="notify_sound_test" class="notify-test-btn">▶ Probar</button>
                         </div>
@@ -3271,14 +3273,29 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         3: 'assets/sounds/Notification 2.mp3',
         4: 'assets/sounds/Notification 3.mp3',
         5: 'assets/sounds/Notification 4.mp3',
-        6: 'assets/sounds/Notification 5.mp3'
+        6: 'assets/sounds/Notification 5.mp3',
+        7: 'assets/sounds/merry-christmas.mp3'
     };
+
+    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
+       users who saved another chime — gets the Christmas chime this season.
+       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
+    (function () {
+        try {
+            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
+            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
+            m.main = 7;
+            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
+            localStorage.setItem('tt_xmas_chime_2026', '1');
+        } catch (e) {}
+    })();
+
 
     function getChime(timerId) {
         try {
             var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
             var n = parseInt(map[timerId], 10);
-            return (n >= 1 && n <= 6) ? n : 1;
+            return (n >= 1 && n <= 7) ? n : 7;
         } catch (e) { return 1; }
     }
     function setChime(timerId, n) {
@@ -3289,7 +3306,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         } catch (e) {}
     }
     function applyChime() {
-        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[1];
+        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[7];
         try { if (typeof audio !== 'undefined' && audio) audio.src = file; } catch (e) {}
     }
 
@@ -3986,7 +4003,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=1.1"></script>
+<script src="/assets/js/ttstatpins.js?v=2.11"></script>
 <script>
 /* Stats wiring v1 — wraps tomato.js start/stop so real focus/break sessions
    flow into ttStats. Partial sessions count; junk under 10s is dropped
@@ -4064,6 +4081,9 @@ window.addEventListener('load', function () {
     }, true);
 });
 </script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+<script>(function () { document.addEventListener('DOMContentLoaded', function () { if (window.TTMascot) window.TTMascot.init('index'); }); })();</script>
 </body>
 
 </html>

@@ -128,40 +128,101 @@
         } catch (e) { return null; }
     }
     /* mascot unlock chip — its OWN standalone chip next to the stats chip
-       (v2.3), PIN-CONTROLLED via 'mascot:unlock' since v2.5. Active chase =
-       mascot THUMB + NAME + a 0-100% bar; empty state = the LAST chased
-       mascot's NAME + "Click to unlock" (bar hidden, Andy 2026-12-15:
-       "keep the title and the bar become click to unlock") → the Theme
-       Studio mascot tab. Whole chip is the link. */
-    function goalBlock() {
+       (v2.3), PIN-CONTROLLED via 'mascot:unlock' since v2.5. WHAT IT SHOWS
+       (v2.6, Andy 2026-12-15): user-pinned mascot wins (any mascot, chased
+       or not — a non-chased one just shows its frozen 0-x% bar); else the
+       ACTIVE chase; else the LAST chased mascot's NAME + "Click to unlock"
+       (bar hidden) → the Theme Studio mascot tab. Whole chip is the link.
+       v2.7 CLAIM CYCLE (Andy 2026-12-15): a pinned mascot that has UNLOCKED
+       shows "Click to unlock" (its name kept) and the chip click lands on
+       /themes/?tab=mascot&to=<id> — landing there is the claim: the studio
+       clears the pin. The bar stays hidden in the claim state. */
+    /* unlock-chip state — signature-guarded rebuild (Andy 2026-12-16: the 1s
+       live tick was rebuilding the chip 60×/min → the bar restarted its CSS
+       transition every second = visible flicker. Structure changes (mascot /
+       claim / CTA) rebuild the chip; progress-only moves the bar in place. */
+    function unlockState() {
         var U = window.TTMascotUnlocks;
+        var gid = (U && U.goal && U.goal()) || null;    /* active chase wins */
+        var pid = (U && U.pin && U.pin()) || null;      /* pinned tracker — fallback when the chase slot is empty */
+        var lid = gid || pid || ((U && U.last && U.last()) || null);
+        var info = mascotInfo(lid);
+        var st = { id: lid || 'none',
+                   label: (info && info.label) || (gid ? 'Unlocking' : 'Mascot'),
+                   thumb: (info && info.thumb) || null,
+                   pct: 0, hasBar: false, claim: false, mode: 'cta' };
+        if (gid && U) {
+            st.mode = 'chase'; st.hasBar = true;
+            var p = U.progress(gid);
+            if (p) st.pct = Math.round(p.pct * 100);
+        } else if (pid && U) {
+            var pp = U.progress(pid);
+            if (pp && !pp.met) { st.mode = 'pin'; st.hasBar = true; st.pct = Math.round(pp.pct * 100); }
+            else { st.mode = 'claim'; st.claim = true; }   /* pinned + unlocked → CTA state */
+        }
+        st.valueText = st.hasBar ? (st.pct + '%') : 'Click to unlock';
+        return st;
+    }
+    var unlockCache = null; /* {node, sig, vEl, fillEl} */
+    function buildUnlockChip(st, sig) {
+        var uchip = document.createElement('div');
+        uchip.className = 'pin-chip pc-unlock';
+        uchip.setAttribute('role', 'link');
+        uchip.tabIndex = 0;
+        uchip.title = st.claim ? 'Claim your unlocked mascot' : 'Unlock a mascot';
+        var uic = document.createElement('span');
+        uic.className = 'pc-icon';
+        /* live snippet: the CHASED mascot's thumb wins, then pinned, then
+           last-chased — duck-santa before anything ran */
+        if (st.thumb) {
+            var uimg = document.createElement('img');
+            uimg.src = st.thumb;
+            uimg.alt = '';
+            uic.appendChild(uimg);
+        } else {
+            setIcon(uic, 'img:duck-santa');
+        }
+        var ubody = document.createElement('span');
+        ubody.className = 'pc-body';
+        var utm = document.createElement('span');
+        utm.className = 'pc-time';
         var block = document.createElement('span');
         block.className = 'pc-block pc-goal pc-first';
-        var gid = (U && U.goal && U.goal()) || null;
-        var lid = gid || ((U && U.last && U.last()) || null);
-        var info = mascotInfo(lid);
         var lab = document.createElement('i');
+        lab.textContent = st.label;
         var v = document.createElement('b');
+        v.textContent = st.valueText;
         var bar = document.createElement('span');
         bar.className = 'pc-goal-bar';
         var fill = document.createElement('i');
+        fill.style.width = st.pct + '%';
         bar.appendChild(fill);
-        var pct = 0;
-        if (gid && U) {
-            var p = U.progress(gid);
-            if (p) pct = Math.round(p.pct * 100);
-            lab.textContent = (info && info.label) || 'Unlocking';
-            v.textContent = pct + '%';
-        } else {
-            lab.textContent = (info && info.label) || 'Mascot';
-            v.textContent = 'Click to unlock';
-            bar.style.display = 'none';   /* the bar BECOMES the CTA (Andy) */
-        }
-        fill.style.width = pct + '%';
+        if (!st.hasBar) bar.style.display = 'none';   /* the bar BECOMES the CTA */
         block.appendChild(lab);
         block.appendChild(v);
         block.appendChild(bar);
-        return block;
+        utm.appendChild(block);
+        ubody.appendChild(utm);
+        uchip.appendChild(uic);
+        uchip.appendChild(ubody);
+        var goThemes = function () {
+            /* CLAIM (v2.7): pinned mascot already unlocked → land ON that
+               mascot; the studio clears the pin as the claim */
+            var U = window.TTMascotUnlocks;
+            var pinId = (U && U.pin && U.pin()) || null;
+            var claim = pinId && U.isUnlocked && U.isUnlocked(pinId);
+            if (claim && window.TTEvent) {
+                try { window.TTEvent('mascot_claim', { tool: pinId, source: 'timer_chip' }); } catch (e) {}
+            }
+            window.location.href = claim
+                ? '/themes/?tab=mascot&to=' + encodeURIComponent(pinId)
+                : '/themes/?tab=mascot';
+        };
+        uchip.addEventListener('click', goThemes);
+        uchip.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); goThemes(); }
+        });
+        return { node: uchip, sig: sig, vEl: st.hasBar ? v : null, fillEl: st.hasBar ? fill : null };
     }
     function readPins() {
         try {
@@ -183,7 +244,20 @@
         } else if (v) { el.textContent = v; }
     }
     function go() { window.location.href = '/stats/'; }
+    var rendering = false;
     function render() {
+        /* re-entrancy guard (found via the translation port, 2026-12-16):
+           building the unlock chip calls U.goal()/progress()/last(), which
+           can SAVE (default chase, win-banking) → the engine dispatches
+           tt-mascot-unlocks-change SYNCHRONOUSLY → a nested render() would
+           append a second chip set into the half-built strip. The outer
+           pass already reads the latest state, so nested calls are safe to
+           drop. */
+        if (rendering) return;
+        rendering = true;
+        try { renderInner(); } finally { rendering = false; }
+    }
+    function renderInner() {
         var wrap = document.getElementById('statsPins');
         if (!wrap || !window.ttStats) return;
         var all = readPins(); /* up to 5 metric pins + the unlock pin (own chip) */
@@ -235,41 +309,19 @@
 
         /* ── mascot unlock chip — renders only while its pin is on (v2.5) ── */
         if (unlockOn) {
-            var uchip = document.createElement('div');
-            uchip.className = 'pin-chip pc-unlock';
-            uchip.setAttribute('role', 'link');
-            uchip.tabIndex = 0;
-            uchip.title = 'Unlock a mascot';
-            var uic = document.createElement('span');
-            uic.className = 'pc-icon';
-            /* live snippet: the chased (or last chased) mascot's thumb —
-               falls back to the santa duck before any chase ever ran */
-            var U = window.TTMascotUnlocks;
-            var showId = (U && U.goal && U.goal()) || null;
-            if (!showId && U && U.last) showId = U.last();
-            var minfo = mascotInfo(showId);
-            if (minfo && minfo.thumb) {
-                var uimg = document.createElement('img');
-                uimg.src = minfo.thumb;
-                uimg.alt = '';
-                uic.appendChild(uimg);
+            var st = unlockState();
+            var sig = st.mode + '|' + st.id + '|' + st.label + '|' + (st.thumb || '');
+            if (!unlockCache || unlockCache.sig !== sig) {
+                unlockCache = buildUnlockChip(st, sig);
             } else {
-                setIcon(uic, 'img:duck-santa');
+                /* same structure — only progress moved: update in place so the
+                   bar transition animates instead of restarting (no flicker) */
+                if (unlockCache.vEl) unlockCache.vEl.textContent = st.valueText;
+                if (unlockCache.fillEl) unlockCache.fillEl.style.width = st.pct + '%';
             }
-            var ubody = document.createElement('span');
-            ubody.className = 'pc-body';
-            var utm = document.createElement('span');
-            utm.className = 'pc-time';
-            utm.appendChild(goalBlock());
-            ubody.appendChild(utm);
-            uchip.appendChild(uic);
-            uchip.appendChild(ubody);
-            var goThemes = function () { window.location.href = '/themes/?tab=mascot'; };
-            uchip.addEventListener('click', goThemes);
-            uchip.addEventListener('keydown', function (ev) {
-                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); goThemes(); }
-            });
-            wrap.appendChild(uchip);
+            wrap.appendChild(unlockCache.node);
+        } else {
+            unlockCache = null;
         }
     }
     window.addEventListener('storage', function (ev) {

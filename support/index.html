@@ -84,8 +84,9 @@
 </script>
 <script>window.TT_TECHNIQUE = 'support';</script>
 <script src="/assets/js/tt-events.js?v=1.0"></script>
-<script src="/assets/js/tt-sync.js?v=1.3"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.5"></script>
+<script src="/assets/js/tt-sync.js?v=1.5"></script>
+<script src="/assets/js/tt-supporter.js?v=1.3"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -301,6 +302,18 @@
   .soon h3 { font-size: 16px; margin: 0 0 4px; line-height: 1.25; }
   .soon p { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0; }
 
+  .supporter-lede { margin-top: 2px; }
+  .supporter-checks {
+    list-style: none; margin: 12px 0 0; padding: 0;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .supporter-checks li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14px; line-height: 1.5; color: var(--text);
+  }
+  .supporter-checks li svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 3px; }
+  .supporter-checks li strong { font-weight: 700; }
+
   .about { max-width: 1040px; margin: 24px auto 34px; padding: 0 28px; }
   .about h2 { font-size: 24px; margin: 30px 0 14px; }
   .about .faq-q { font-family: 'Baloo Tammudu', 'Segoe UI', system-ui, sans-serif; font-size: 17px; margin: 18px 0 4px; }
@@ -415,11 +428,33 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     </div>
   </div>
 
-  <!-- ══ COMING SOON (premium — store card removed 2026-12-09, design not finished) ══ -->
-  <div class="soon-grid">
+  <!-- ══ SUPPORTER PLANS (live 2026-12-16: checklist static for SEO; the
+       .soon-grid below is replaced by tt-supporter.js with the 3 checkout
+       cards — branded buttons that redirect to PayPal's hosted checkout) ══ -->
+  <div class="opt supporter band">
+    <div class="band-in">
+      <div class="band-copy">
+        <div class="opt-head">
+          <span class="opt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.8-9.2C.5 8.6 2.6 5 6.2 5c2 0 3.4 1 4.2 2.4h3.2C14.4 6 15.8 5 17.8 5c3.6 0 5.7 3.6 4 6.8C19.5 16.1 12 21 12 21z"/></svg>
+          </span>
+          <h2 class="baloo">Supporter — ad-free</h2>
+        </div>
+        <p class="supporter-lede"><strong>Every feature stays free — this shelf is just the nice-to-haves.</strong> No timers locked, no paywalls, ever. This only ever removes ads and adds duck.</p>
+        <ul class="supporter-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>No ads, anywhere.</strong> Every page, every widget — gone. Clean screen, calm brain.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>A bigger workbench.</strong> No ads means the space they used to take becomes extra widget grid — your board physically gets bigger. Yes, really.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Supporter-exclusive mascots.</strong> 100% duck, 0% productivity gain. Strictly for fun.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>You're buying us food.</strong> And keeping the servers humming. Thank you — genuinely.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Yeah, it's a subscription. Sorry about that.</strong> Only grab it if you want to support us — nothing real is ever locked. Features stay free forever, always.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="soon-grid" id="supporter-plans">
     <div class="soon">
-      <h3 class="baloo">Supporter — ad-free</h3>
-      <p>Every ad gone, everywhere — and on the workbench, the board actually gets BIGGER: the space the ads used to take becomes extra grid for your widgets. Plus cosmetic supporter perks. Every feature stays free for everyone, this only ever removes ads and adds nice-to-haves. Coming soon.</p>
+      <h3 class="baloo">Monthly / Yearly / Lifetime</h3>
+      <p>Pick your flavor — sign in with Google (top right) and the plans appear here. Payment is handled by PayPal; the one-time options take card without a PayPal account.</p>
     </div>
   </div>
 </div>
