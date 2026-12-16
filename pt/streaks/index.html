@@ -6,7 +6,7 @@
 <title>Streak Counter — Check-ins Diários e Dias Desde Qualquer Coisa | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Contador de sequências grátis com uma grande visualização de calendário: crie sequências de check-in diárias ou conte dias desde qualquer coisa. Cores, ícones, exportação JSON, sem cadastro — os dados ficam no seu navegador.">
+<meta name="description" content="Contador de sequências grátis com uma grande visualização de calendário: crie sequências de check-in diárias ou conte dias desde qualquer coisa. Cores, ícones, exportação JSON — grátis para sempre.">
 <meta name="keywords" content="contador de sequências, rastreador de hábitos, dias seguidos, não quebre a corrente, contador de dias desde, calendário de sequências">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -18,14 +18,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/streaks/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/streaks/">
 <meta property="og:title" content="Streak Counter — Check-ins Diários e Dias Desde Qualquer Coisa | TomatoTimers">
-<meta property="og:description" content="Contador de sequências grátis com visualização de calendário grande: crie sequências de check-in diárias ou conte dias desde qualquer coisa. Sem cadastro — os dados ficam no seu navegador.">
+<meta property="og:description" content="Contador de sequências grátis com visualização de calendário grande: crie sequências de check-in diárias ou conte dias desde qualquer coisa. Grátis para sempre.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/pt/streaks/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Streak Counter — Check-ins Diários e Dias Desde Qualquer Coisa">
-<meta name="twitter:description" content="Contador de sequências grátis com visualização de calendário grande: crie sequências de check-in diárias ou conte dias desde qualquer coisa. Sem cadastro — os dados ficam no seu navegador.">
+<meta name="twitter:description" content="Contador de sequências grátis com visualização de calendário grande: crie sequências de check-in diárias ou conte dias desde qualquer coisa. Grátis para sempre.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -74,7 +74,7 @@
       "name": "Como funciona o contador de sequências?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De duas formas. Uma sequência de check-in pede um toque por dia — cada check-in estende sua corrente, e o calendário a desenha como uma linha colorida. Uma sequência de contagem progressiva só precisa de uma data de início e depois sobe para sempre, perfeita para contadores de 'dias desde que parei'. As duas vivem no mesmo calendário grande, cada uma com sua própria cor e ícone."
+        "text": "De duas formas. Uma sequência de check-in pede um toque por dia — cada check-in estende sua corrente, e o calendário a desenha como uma linha colorida. Uma sequência de contagem progressiva só precisa de uma data de início e depois sobe para sempre, perfeita para contadores de \"dias desde que parei\". As duas vivem no mesmo calendário grande, cada uma com sua própria cor e ícone."
       }
     },
     {
@@ -98,7 +98,7 @@
       "name": "Meus dados são salvos? Posso mover para outro dispositivo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sem conta, nunca. Suas sequências ficam salvas no armazenamento local deste navegador, então continuam aqui quando você volta — mas vivem apenas neste dispositivo e nada é enviado para lugar nenhum. Para mover ou fazer backup dos seus dados, use Exportar para baixar um arquivo JSON e Importar para restaurá-lo em qualquer lugar; cada sequência também pode ser baixada como um CSV com suas datas."
+        "text": "Suas sequências ficam salvas neste navegador, então continuam aqui quando você volta. Para mover ou fazer backup dos seus dados, use Exportar para baixar um arquivo JSON e Importar para restaurá-lo em qualquer lugar; cada sequência também pode ser baixada como um CSV com suas datas."
       }
     },
     {
@@ -124,6 +124,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'streaks';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -435,13 +436,14 @@
 })();
 </script>
 <base target="_blank">
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -582,7 +584,7 @@
   <p>Uma sequência de check-in é um ritual diário — você marca cada dia em que apareceu, e perder um dia zera a contagem atual. Uma contagem progressiva é automática: defina o dia em que você começou (ou parou) algo e ela conta para cima para sempre, sem manutenção. Use check-ins para hábitos que você constrói, contagens para o que ficou para trás.</p>
 
   <h2>Meus dados são salvos? Posso mover para outro dispositivo?</h2>
-  <p>Sem conta, nunca. Suas sequências ficam salvas no armazenamento local deste navegador, então continuam aqui quando você volta — mas vivem apenas neste dispositivo e nada é enviado para lugar nenhum. Para mover ou fazer backup dos seus dados, use <strong>Exportar</strong> para baixar um arquivo JSON e <strong>Importar</strong> para restaurá-lo em qualquer lugar; cada sequência também pode ser baixada como um CSV com suas datas.</p>
+  <p>Suas sequências ficam salvas neste navegador, então continuam aqui quando você volta. Para mover ou fazer backup dos seus dados, use <strong>Exportar</strong> para baixar um arquivo JSON e <strong>Importar</strong> para restaurá-lo em qualquer lugar; cada sequência também pode ser baixada como um CSV com suas datas.</p>
 
   <h2>O que faz fixar uma sequência?</h2>
   <p>Fixar marca uma sequência como seu foco atual. Sua sequência fixada pode aparecer nas suas páginas de timer do TomatoTimers, então a corrente que você está construindo fica visível enquanto trabalha — e nos dias em que você ainda não fez check-in, ela está lá para lembrar você.</p>
@@ -658,7 +660,7 @@
   <div>
     Encontrou um bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Me envie um email</a>
   </div>
-  <div class="foot-note">Grátis e sem cadastro — suas sequências ficam neste navegador.</div>
+  <div class="foot-note">Grátis para sempre — suas sequências ficam neste navegador.</div>
 </footer>
 
 <script>
@@ -1414,6 +1416,7 @@ renderAll();
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;

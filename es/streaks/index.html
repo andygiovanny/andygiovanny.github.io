@@ -6,7 +6,7 @@
 <title>Streak Counter — Check-ins Diarios y Días Desde Cualquier Cosa | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Contador de rachas gratis con una gran vista de calendario: crea rachas de check-in diarias o cuenta días desde cualquier cosa. Colores, iconos, exportación JSON, sin registro — los datos se quedan en tu navegador.">
+<meta name="description" content="Contador de rachas gratis con una gran vista de calendario: crea rachas de check-in diarias o cuenta días desde cualquier cosa. Colores, iconos, exportación JSON — gratis para siempre.">
 <meta name="keywords" content="contador de rachas, seguimiento de hábitos, días seguidos, no rompas la cadena, contador de días desde, calendario de rachas">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -18,14 +18,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/streaks/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/streaks/">
 <meta property="og:title" content="Streak Counter — Check-ins Diarios y Días Desde Cualquier Cosa | TomatoTimers">
-<meta property="og:description" content="Contador de rachas gratis con una gran vista de calendario: crea rachas de check-in diarias o cuenta días desde cualquier cosa. Sin registro — los datos se quedan en tu navegador.">
+<meta property="og:description" content="Contador de rachas gratis con una gran vista de calendario: crea rachas de check-in diarias o cuenta días desde cualquier cosa. Gratis para siempre.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/es/streaks/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Streak Counter — Check-ins Diarios y Días Desde Cualquier Cosa">
-<meta name="twitter:description" content="Contador de rachas gratis con una gran vista de calendario: crea rachas de check-in diarias o cuenta días desde cualquier cosa. Sin registro — los datos se quedan en tu navegador.">
+<meta name="twitter:description" content="Contador de rachas gratis con una gran vista de calendario: crea rachas de check-in diarias o cuenta días desde cualquier cosa. Gratis para siempre.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Contador de rachas online gratis: crea rachas de check-in diarias o cuenta los días desde cualquier cosa, mira cómo cada racha dibuja su propia línea de color en un gran calendario, fija una en tus páginas de temporizador y exporta tus datos cuando quieras. Guardado solo en el navegador."
+  "description": "Contador de rachas online gratis: crea rachas de check-in diarias o cuenta los días desde cualquier cosa, mira cómo cada racha dibuja su propia línea de color en un gran calendario, fija una en tus páginas de temporizador y exporta tus datos cuando quieras. Guardado en tu navegador."
 }
 </script>
 <script type="application/ld+json">
@@ -74,7 +74,7 @@
       "name": "¿Cómo funciona el contador de rachas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De dos maneras. Una racha de check-in te pide tocar una vez al día — cada check-in extiende tu cadena, y el calendario la dibuja como una línea de color. Una racha de cuenta ascendente solo necesita una fecha de inicio y luego sube para siempre, perfecta para contadores de 'días desde que lo dejé'. Ambas viven en un mismo calendario grande, cada una con su propio color e icono."
+        "text": "De dos maneras. Una racha de check-in te pide tocar una vez al día — cada check-in extiende tu cadena, y el calendario la dibuja como una línea de color. Una racha de cuenta ascendente solo necesita una fecha de inicio y luego sube para siempre, perfecta para contadores de \"días desde que lo dejé\". Ambas viven en un mismo calendario grande, cada una con su propio color e icono."
       }
     },
     {
@@ -98,7 +98,7 @@
       "name": "¿Se guardan mis datos? ¿Puedo moverlos a otro dispositivo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sin cuenta, nunca. Tus rachas se guardan en el almacenamiento local de este navegador, así que siguen aquí cuando vuelves — pero viven solo en este dispositivo y nada se sube a ningún sitio. Para mover o respaldar tus datos, usa Exportar para descargar un archivo JSON e Importar para restaurarlo en cualquier lugar; cada racha también se puede descargar como un CSV con sus fechas."
+        "text": "Tus rachas se guardan en este navegador, así que siguen aquí cuando vuelves. Para mover o respaldar tus datos, usa Exportar para descargar un archivo JSON e Importar para restaurarlo en cualquier lugar; cada racha también se puede descargar como un CSV con sus fechas."
       }
     },
     {
@@ -124,6 +124,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'streaks';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -435,13 +436,14 @@
 })();
 </script>
 <base target="_blank">
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -582,7 +584,7 @@
   <p>Una racha de check-in es un ritual diario — marcas cada día que apareciste, y faltar un día reinicia la cuenta actual. Una cuenta ascendente es automática: defines el día en que empezaste (o dejaste) algo y cuenta hacia arriba para siempre sin mantenimiento. Usa check-ins para los hábitos que construyes, cuentas ascendentes para lo que dejaste atrás.</p>
 
   <h2>¿Se guardan mis datos? ¿Puedo moverlos a otro dispositivo?</h2>
-  <p>Sin cuenta, nunca. Tus rachas se guardan en el almacenamiento local de este navegador, así que siguen aquí cuando vuelves — pero viven solo en este dispositivo y nada se sube a ningún sitio. Para mover o respaldar tus datos, usa <strong>Exportar</strong> para descargar un archivo JSON e <strong>Importar</strong> para restaurarlo en cualquier lugar; cada racha también se puede descargar como un CSV con sus fechas.</p>
+  <p>Tus rachas se guardan en este navegador, así que siguen aquí cuando vuelves. Para mover o respaldar tus datos, usa <strong>Exportar</strong> para descargar un archivo JSON e <strong>Importar</strong> para restaurarlo en cualquier lugar; cada racha también se puede descargar como un CSV con sus fechas.</p>
 
   <h2>¿Qué hace fijar una racha?</h2>
   <p>Fijar marca una racha como tu enfoque actual. Tu racha fijada puede aparecer en tus páginas de temporizador de TomatoTimers, así la cadena que estás construyendo se mantiene visible mientras trabajas — y los días que aún no has hecho check-in, está ahí para recordártelo.</p>
@@ -658,7 +660,7 @@
   <div>
     ¿Encontraste un error? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Envíame un email</a>
   </div>
-  <div class="foot-note">Gratis y sin registro — tus rachas se quedan en este navegador.</div>
+  <div class="foot-note">Gratis para siempre — tus rachas se quedan en este navegador.</div>
 </footer>
 
 <script>
@@ -1414,6 +1416,7 @@ renderAll();
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Studio — TomatoTimers</title>
+<meta name="description" content="Design your own TomatoTimers theme: pick a background, text and button colours — contrast stays readable automatically. Free for everyone.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.tomatotimers.com/themes/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWPJH9V4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXWPJH9V4X', { 'page_path': window.location.pathname });
+</script>
+<script>window.TT_TECHNIQUE = 'themes';</script>
+<script src="/assets/js/tt-events.js?v=1.0"></script>
+<script src="/assets/js/tt-sync.js?v=1.5"></script>
+<script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+<script src="/assets/js/ttstats.js?v=1.1"></script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+<link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf2e9;
+    --panel: #FFFFFF;
+    --panel2: #FAF5EB;
+    --input: #FFFFFF;
+    --border: #E2D0AF;
+    --hairline: #EADFC8;
+    --text: #58240E;
+    --muted: #8C5A3E;
+    --accent: #DE4B3A;
+    --tomato: #DE4B3A;
+  }
+  html.theme-dark {
+    --bg: #14100c;
+    --panel: #1f1813;
+    --panel2: #241c15;
+    --input: #2a2018;
+    --border: #3a2d20;
+    --hairline: #3a2d20;
+    --text: #E8D9B8;
+    --muted: #A98F6F;
+    --accent: #DE4B3A;
+    --tomato: #DE4B3A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+         font-family: 'Baloo Tammudu', 'Segoe UI', sans-serif; }
+  .baloo { font-family: 'Baloo Tammudu', cursive; }
+
+  /* header (same pattern as support page; tt-sync chip mounts in .header-nav) */
+  .header { display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap; padding: 14px 20px; background: var(--bg);
+            border-bottom: 1px solid var(--hairline); }
+  .header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .header-logo { height: 44px; display: block; }
+  .header-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .button-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .button-style {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    font-family: 'Baloo Tammudu', cursive; text-transform: uppercase; letter-spacing: .5px;
+    font-size: 14px; padding: 8px 18px; border-radius: 10px;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    transition: color .15s, border-color .15s;
+  }
+  .button-style:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-select {
+    font-family: 'Baloo Tammudu', cursive; font-size: 13px;
+    padding: 7px 32px 7px 12px; border-radius: 10px;
+    background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%238C5A3E' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+    color: var(--text); border: 1px solid var(--border); appearance: none; cursor: pointer;
+  }
+  html.theme-dark .theme-select {
+    background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%23A98F6F' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+  }
+  .theme-select option { background: var(--input); color: var(--text); }
+
+  /* studio layout: controls panel on the left, preview on the right.
+     The panel follows the base theme — light panel in light mode, dark in
+     dark mode (no mixed contrast). */
+  .studio { max-width: none; margin: 28px 0 60px; padding: 0 24px 0 20px;
+            display: grid; grid-template-columns: 400px minmax(0,1fr); gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
+  /* no ads on this page — content rides the left edge; the preview column
+     still caps so the mockup don't stretch silly on ultrawide */
+  .main { max-width: 900px; }
+
+  .side { background: var(--panel); border: 1px solid var(--border);
+          border-radius: 18px; padding: 22px 20px 20px; }
+
+  /* mascot tab: selector (dropdowns) lives in the sidebar tab; the right
+     column flips to the card-grid preview (#mainMascots) */
+
+  /* theme list */
+  .list-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .list-head h2 { font-family: 'Baloo Tammudu', cursive; font-size: 17px; margin: 0; }
+  .new-btn { font-family: 'Baloo Tammudu', cursive; font-size: 12px; font-weight: 700; text-transform: uppercase;
+             letter-spacing: .5px; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+             background: var(--tomato); color: #fff; border: 1px solid var(--tomato); }
+  .new-btn:hover { filter: brightness(.92); }
+  .theme-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+  .theme-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+               background: var(--panel); border: 1px solid var(--border); cursor: pointer; transition: border-color .15s; }
+  .theme-row:hover { border-color: var(--accent); }
+  .theme-row.editing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .swatch { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 auto; }
+  .theme-row .name { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-row .active-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+  .theme-row .row-del { background: none; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+  .theme-row .row-del:hover { color: var(--tomato); background: rgba(222,75,58,.1); }
+  .list-empty { font-size: 12px; color: var(--muted); padding: 14px; border: 1px dashed var(--border); border-radius: 10px; text-align: center; }
+
+  /* editor */
+  .editor { border-top: 1px solid var(--hairline); padding-top: 18px; }
+  .editor h2 { font-family: 'Baloo Tammudu', cursive; font-size: 17px; margin: 0 0 12px; }
+  .fld { margin-bottom: 14px; }
+  .fld label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
+               text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: 5px; }
+  .fld label output { color: var(--text); font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .fld input[type=text] { width: 100%; background: var(--input); border: 1px solid var(--border); border-radius: 10px;
+                          color: var(--text); padding: 9px 12px; font-size: 14px; font-family: inherit; outline: none; }
+  .fld input[type=text]:focus { border-color: var(--accent); }
+  .fld input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 8px;
+                           background: var(--input); border: 1px solid var(--border); outline: none; margin: 0; }
+  .fld input[type=range].hue { background: linear-gradient(90deg,hsl(0 80% 55%),hsl(60 80% 55%),hsl(120 70% 45%),hsl(180 70% 45%),hsl(240 75% 65%),hsl(300 75% 60%),hsl(360 80% 55%)); }
+  .fld input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+                           border-radius: 50%; background: var(--text); border: 2px solid var(--bg); box-shadow: 0 1px 4px rgba(0,0,0,.4); cursor: pointer; }
+  .fld input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 2px solid var(--bg); cursor: pointer; }
+  .fld input[type=range]:disabled { opacity: .35; }
+  .auto-line { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin: -6px 0 14px; cursor: pointer; }
+  .auto-line input { accent-color: var(--accent); }
+  .seg { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .seg button { flex: 1; font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 10px; cursor: pointer;
+                background: var(--panel); color: var(--muted); border: 0; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .series-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .series-chip { font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 14px; cursor: pointer;
+                 border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--muted); }
+  .series-chip:hover { color: var(--text); border-color: var(--accent); }
+  .series-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .contrast-line { font-size: 12px; color: var(--muted); margin: -4px 0 14px; }
+  .contrast-line b { color: var(--text); }
+  .contrast-line.ok b { color: #3d8a4a; }
+  html.theme-dark .contrast-line.ok b { color: #7bc47f; }
+
+  /* tabs (Theme | Mascot selector) */
+  .tabbar { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 10px;
+            overflow: hidden; margin-bottom: 18px; }
+  .tabbar button { flex: 1; font-family: 'Baloo Tammudu', cursive; font-size: 13px; font-weight: 700;
+                   text-transform: uppercase; letter-spacing: .5px; padding: 9px 10px; cursor: pointer;
+                   background: var(--panel); color: var(--muted); border: 0; }
+  .tabbar button.on { background: var(--accent); color: #fff; }
+
+  /* mascot selector rows */
+  .masc-note { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--panel2);
+               border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 0 0 14px; }
+
+  /* collection (right column): compact CARD GRID — static thumbs at rest,
+     HOVER plays the live webp (nothing animates otherwise → CPU flat).
+     Compact on purpose: the roster will grow a lot. */
+  .masc-collection { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .masc-card { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 14px 12px 12px;
+               border-radius: 14px; background: var(--panel); border: 1px solid var(--border);
+               font-family: inherit; color: var(--text); }
+  .masc-card:hover { border-color: var(--accent); }
+  .masc-card-img { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center;
+                   background: var(--panel2); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+  .masc-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .masc-card-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-items: center; }
+  .masc-card-name { font-size: 13px; font-weight: 700; }
+  .masc-card-status { font-size: 10.5px; color: var(--muted); line-height: 1.35; min-height: 28px; text-align: center; }
+
+  /* ── unlock states (tt-mascot-unlocks.js) ── */
+  .masc-card.locked .masc-card-img img { filter: grayscale(.9) opacity(.55); }
+  .masc-card.locked:hover { border-color: var(--border); }
+  .masc-card.goal { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .masc-tier { display: inline-block; font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+               letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; margin-top: 2px;
+               background: var(--panel2); border: 1px solid var(--hairline); color: var(--muted); }
+  .masc-tier.common { color: #3a7d44; border-color: #3a7d4455; }
+  .masc-tier.rare { color: #2a5db0; border-color: #2a5db055; }
+  .masc-tier.epic { color: #8a4bc2; border-color: #8a4bc255; }
+  .masc-tier.legendary { color: #d4a017; border-color: #d4a01755; }
+  .masc-tier.supporter { color: #b8860b; border-color: #b8860b55; }
+  .masc-req { font-size: 10.5px; color: var(--muted); line-height: 1.3; min-height: 28px; text-align: center; }
+  .masc-bar { width: 100%; height: 5px; border-radius: 999px; background: var(--hairline); overflow: hidden; }
+  .masc-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent);
+                transition: width .3s ease; }
+  .masc-goal-btn { font-family: inherit; font-size: 10px; font-weight: 700; cursor: pointer;
+                   padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent);
+                   background: transparent; color: var(--accent); }
+  .masc-goal-btn:hover { background: var(--accent); color: #fff; }
+  .masc-goal-btn.on { background: var(--accent); color: #fff; cursor: default; }
+  /* pin-to-timer toggle (Andy 2026-12-15): small pushpin icon at the right
+     end of the progress bar row (days-until style, not a big pill). Lives on
+     LOCKED, non-supporter cards only — once a mascot is unlocked there is
+     nothing to track and the button is gone (the claim click-through on the
+     timer chip clears the pin). */
+  .masc-bar-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .masc-bar-row .masc-bar { flex: 1; }
+  .masc-pin-ico { background: none; border: 0; cursor: pointer; font-size: 14px; line-height: 1;
+                  padding: 2px 4px; border-radius: 6px; opacity: .4; filter: grayscale(1); }
+  .masc-pin-ico:hover { opacity: .85; }
+  .masc-pin-ico.on { opacity: 1; filter: none; }
+  /* claim deep-link flash: the card the chip click-through lands on */
+  .masc-card.masc-claim-flash { border-color: var(--accent);
+                                box-shadow: 0 0 0 2px var(--accent), 0 0 26px var(--accent); }
+  .masc-support-link { font-size: 10px; font-weight: 700; color: #b8860b; text-decoration: none;
+                       border-bottom: 1px dashed #b8860b88; }
+  .masc-new { position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 700; color: #fff;
+              background: var(--accent); border-radius: 999px; padding: 2px 7px; letter-spacing: .05em; }
+
+  /* assignment (sidebar tab): one dropdown row per timer slot */
+  .masc-assign h3 { font-family: 'Baloo Tammudu', cursive; font-size: 15px; margin: 0 0 10px; color: var(--accent); }
+  .slot-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px;
+              background: var(--panel); border: 1px solid var(--border); margin-bottom: 8px; }
+  .slot-row .pname { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
+  .slot-sel { font-family: 'Baloo Tammudu', cursive; font-size: 12px; max-width: 185px; flex: 0 0 auto;
+              padding: 6px 26px 6px 10px; border-radius: 8px; appearance: none; cursor: pointer; outline: none;
+              background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%238C5A3E' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 10px center;
+              color: var(--text); border: 1px solid var(--border); }
+  .slot-sel:focus { border-color: var(--accent); }
+  html.theme-dark .slot-sel {
+    background: var(--input) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%23A98F6F' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") no-repeat right 10px center;
+  }
+  .slot-sel option { background: var(--input); color: var(--text); }
+
+  .note { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--panel2);
+          border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 4px 0 14px; display: none; }
+  .note.show { display: block; }
+  .note a { color: var(--accent); }
+  .note .heart { color: var(--accent); }
+
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { font-family: 'Baloo Tammudu', cursive; font-size: 13px; font-weight: 700; text-transform: uppercase;
+         letter-spacing: .5px; border-radius: 10px; padding: 9px 16px; cursor: pointer;
+         background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--tomato); border-color: var(--tomato); color: #fff; }
+  .btn.primary:hover { filter: brightness(.92); color: #fff; }
+  .btn.danger { color: var(--tomato); }
+  .btn.danger:hover { border-color: var(--tomato); color: var(--tomato); }
+  .btn:disabled { opacity: .45; cursor: default; }
+
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px);
+           background: var(--panel); border: 1px solid var(--border); color: var(--text);
+           font-size: 13px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+           opacity: 0; transition: all .25s; z-index: 9999; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .toast a { color: var(--accent); font-weight: 700; }
+
+  /* ── mockup (right side) — colours come from --mk-* set by the editor ── */
+  .mockup-wrap { position: sticky; top: 20px; }
+  .mock-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+                color: var(--muted); margin: 0 0 8px; }
+  .mk { border-radius: 20px; border: 1px solid var(--mk-border, var(--border)); overflow: hidden;
+        background: var(--mk-bg, var(--bg)); color: var(--mk-text, var(--text));
+        box-shadow: 0 12px 40px rgba(0,0,0,.12); transition: background .12s; }
+  .mk-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; }
+  .mk-logo-dot { width: 34px; height: 34px; border-radius: 50%; background: var(--mk-accent); flex: 0 0 auto; }
+  .mk-nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .mk-pill { font-family: 'Baloo Tammudu', cursive; font-size: 10px; font-weight: 700; text-transform: uppercase;
+             letter-spacing: .5px; padding: 6px 12px; border-radius: 8px;
+             background: var(--mk-btn-bg); color: var(--mk-btn-text); border: 1px solid var(--mk-btn-border); }
+  .mk-pills { display: flex; gap: 6px; padding: 4px 18px 0; flex-wrap: wrap; }
+  .mk-stage { display: flex; flex-direction: column; align-items: center; padding: 22px 18px 18px; }
+  .mk-duck { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; overflow: visible; }
+  .mk-duck img { width: 96%; height: 96%; object-fit: contain; }
+  .mk-digits { font-family: 'Baloo Tammudu', cursive; font-size: 64px; font-weight: 700; line-height: 1.1;
+               color: var(--mk-bright); text-shadow: 0 0 26px var(--mk-glow); font-variant-numeric: tabular-nums; }
+  .mk-controls { display: flex; gap: 12px; margin: 14px 0; }
+  .mk-cbtn { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+             background: var(--mk-btn-bg); color: var(--mk-btn-text); border: 1px solid var(--mk-btn-border); }
+  .mk-cbtn svg { display: block; }
+  .mk-cbtn.play { background: #DE4B3A; border-color: #DE4B3A; color: #fff; }
+  .mk-amb { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+            background: var(--mk-card); border: 1px solid var(--mk-border); margin-top: 4px; }
+  .mk-amb .ico { color: var(--mk-text); font-size: 14px; }
+  .mk-amb .track { width: 90px; height: 5px; border-radius: 3px; background: var(--mk-border); position: relative; }
+  .mk-amb .track::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 55%; border-radius: 3px; background: var(--mk-accent); }
+  .mk-amb .tag { font-size: 11px; color: var(--mk-accent); font-weight: 700; }
+  .mk-band { background: var(--mk-panel); padding: 16px 18px; border-top: 1px solid var(--mk-border); }
+  .mk-band h4 { font-family: 'Baloo Tammudu', cursive; font-size: 14px; color: var(--mk-accent); margin: 0 0 10px; }
+  .mk-task { display: flex; align-items: center; gap: 10px; background: var(--mk-card);
+             border: 1px solid var(--mk-border); border-left: 4px solid var(--mk-accent);
+             border-radius: 10px; padding: 10px 12px; box-shadow: 0 2px 10px var(--mk-shadow); }
+  .mk-task .t { flex: 1; font-size: 13px; color: var(--mk-text); font-weight: 700; }
+  .mk-task .est { font-size: 10px; font-weight: 700; color: var(--mk-accent); background: var(--mk-a10); border-radius: 999px; padding: 3px 8px; }
+  .mk-task .ico { color: var(--mk-muted); font-size: 12px; }
+  .mk-band .muted-line { font-size: 11px; color: var(--mk-muted); margin-top: 10px; }
+
+  /* ═══════════════════ MASCOT UNLOCK EMBED (workbench widgets) ═══════════════════
+     ?embed=1&app=mascot&size=pin|card — same unlock data as the timer-page
+     chip (tt-mascot-unlocks.js): active chase = thumb + name + progress;
+     empty = "Click to unlock a mascot" → deep link. Two sizes:
+       pin  3×½ · 276×80  (chip like the stat pins)
+       card 5×1 · 468×160 (snippet with the mascot picture, Andy 2026-12-15) */
+  html.tt-embed-mascot, html.tt-embed-mascot body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  html.tt-embed-mascot body > *:not(#mascWidget) { display: none !important; }
+  #mascWidget { position: fixed; inset: 0; display: flex; font-family: 'Baloo Tammudu', cursive; cursor: pointer; }
+  .mw { flex: 1; display: flex; align-items: center; background: var(--panel); border: 1px solid var(--border);
+        border-radius: 14px; overflow: hidden; color: var(--text); }
+  .mw:hover { border-color: var(--accent); }
+  /* pin: one-line chip */
+  .mw-pin { gap: 10px; padding: 0 12px; }
+  .mw-pin .mw-ico { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; }
+  .mw-pin .mw-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .mw-pin .mw-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mw-pin .mw-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mw-pin .mw-pct { font-size: 12px; font-weight: 700; color: var(--accent); flex: 0 0 auto; }
+  .mw-bar { display: block; height: 4px; border-radius: 999px; background: var(--hairline); overflow: hidden; margin-top: 4px; }
+  .mw-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+  /* card: picture left, info right */
+  .mw-card { gap: 14px; padding: 14px; }
+  .mw-card .mw-art { width: 128px; height: 132px; flex: 0 0 auto; border-radius: 12px; overflow: hidden;
+                     background: var(--panel2); border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; }
+  .mw-card .mw-art img { width: 100%; height: 100%; object-fit: cover; }
+  .mw-card .mw-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .mw-card .mw-name { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mw-tier { align-self: flex-start; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+             padding: 2px 8px; border-radius: 999px; background: var(--panel2); color: var(--muted); border: 1px solid var(--border); }
+  .mw-tier.common    { color: #4C7A45; border-color: #4C7A45; }
+  .mw-tier.rare      { color: #2F6FBF; border-color: #2F6FBF; }
+  .mw-tier.epic      { color: #7A3FBF; border-color: #7A3FBF; }
+  .mw-tier.legendary { color: #C08A1E; border-color: #C08A1E; }
+  .mw-tier.supporter { color: var(--accent); border-color: var(--accent); }
+  .mw-card .mw-req { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mw-card .mw-left { font-size: 11px; font-weight: 700; color: var(--accent); }
+</style>
+<script>
+/* embed flag must land before first paint (the CSS above keys off the class) */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('embed') !== '1' || q.get('app') !== 'mascot') return;
+  var s = q.get('size') === 'pin' ? 'pin' : 'card';
+  window.__ttMascotEmbed = s;
+  document.documentElement.classList.add('tt-embed-mascot', 'tt-embed-mascot-' + s);
+})();
+</script>
+</head>
+<body>
+<script>
+  /* Studio chrome theme (Andy 2026-12-15): the page chrome — sidebar, cards,
+     chips, slot rows, header — FOLLOWS the active custom/seasonal theme
+     (previously the studio was always neutral). The MOCKUP still previews
+     the draft being edited (its --mk-* vars are untouched), so editing
+     feedback is unchanged. No active custom theme → neutral light/dark,
+     exactly as before. Runs before first paint; idempotent. */
+  window.__ttApplyStudioChrome = function () {
+    var E = window.TTCustomTheme;
+    var de = document.documentElement;
+    var STYLE_ID = 'tt-studio-chrome';
+    var el = document.getElementById(STYLE_ID);
+    var t = null;
+    if (E) {
+      var st = E.readState();
+      if (st.activeId && st.activeId.indexOf(E.BUILTIN_PREFIX) === 0) {
+        t = E.findBuiltin(st.activeId.slice(E.BUILTIN_PREFIX.length));
+      } else if (st.activeId) {
+        t = E.findTheme(st, st.activeId);
+      }
+    }
+    if (!E || !t) {
+      /* neutral: base light/dark from tt_theme_v1 (previous behavior) */
+      if (el) el.remove();
+      de.classList.remove('tt-studio-themed');
+      var base = 'light';
+      try { base = localStorage.getItem('tt_theme_v1') || 'light'; } catch (e) {}
+      de.classList.remove('theme-dark', 'theme-classic');
+      if (base === 'dark') de.classList.add('theme-dark');
+    } else {
+      var P = E.derive(t);
+      var dark = E.isDarkTheme(t);
+      de.classList.add('tt-studio-themed');
+      de.classList.toggle('theme-dark', dark);
+      de.classList.remove('theme-classic');
+      var arrow = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\'><path d=\'M1 1l4 4 4-4\' stroke=\'' +
+        P.mutedHex.replace('#', '%23') + '\' stroke-width=\'1.6\' fill=\'none\' stroke-linecap=\'round\'/></svg>")';
+      var css =
+        'html.tt-studio-themed{' +
+          '--bg:' + P.bg + ';--panel:' + P.panel + ';--panel2:' + P.panel2 + ';' +
+          '--input:' + P.card + ';--border:' + P.border + ';--hairline:' + P.border + ';' +
+          '--text:' + P.text + ';--muted:' + P.muted + ';--accent:' + P.accent + ';}' +
+        /* primary actions follow the theme's button style; danger stays red */
+        'html.tt-studio-themed .new-btn,html.tt-studio-themed .btn.primary{' +
+          'background:' + P.btnBg + ';border-color:' + P.btnBorder + ';color:' + P.btnText + ';}' +
+        'html.tt-studio-themed .new-btn:hover,html.tt-studio-themed .btn.primary:hover{' +
+          'filter:brightness(.92);color:' + P.btnText + ';}' +
+        /* select chevrons ride the muted ink */
+        'html.tt-studio-themed .theme-select,html.tt-studio-themed .slot-sel{' +
+          'background-image:' + arrow + ';}';
+      if (!el) {
+        el = document.createElement('style');
+        el.id = STYLE_ID;
+        (document.head || document.documentElement).appendChild(el);
+      }
+      el.textContent = css;
+    }
+    /* logo follows the derived base (no-op before the header exists) */
+    var dark2 = de.classList.contains('theme-dark');
+    var logo = document.getElementById('logo');
+    if (logo && /logo(-dark)?\.svg/.test(logo.src)) {
+      logo.src = logo.src.replace(/logo(-dark)?\.svg/, dark2 ? 'logo-dark.svg' : 'logo.svg');
+    }
+  };
+  window.__ttApplyStudioChrome();
+  /* live repaint: engine writes (same tab) + cross-tab edits */
+  window.addEventListener('tt-custom-theme-change', window.__ttApplyStudioChrome);
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'tt_theme_custom_v1') window.__ttApplyStudioChrome();
+  });
+  /* re-assert once the header logo exists */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.__ttApplyStudioChrome);
+  }
+</script>
+
+<div class="header">
+  <div class="header-left">
+    <a class="logo" href="https://www.tomatotimers.com/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
+      <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
+    </a>
+    <select id="theme-select" class="theme-select" aria-label="Choose site theme">
+      <option value="light">Light Theme</option>
+      <option value="dark">Dark Theme</option>
+    </select>
+  </div>
+  <div class="header-nav">
+    <div class="button-row">
+      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
+      <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
+    </div>
+  </div>
+</div>
+
+<main class="studio">
+  <aside class="side" aria-label="Studio controls">
+    <div class="tabbar">
+      <button type="button" data-tab="theme" class="on">Theme</button>
+      <button type="button" data-tab="mascot">Mascot selector</button>
+    </div>
+
+    <div id="tabTheme">
+      <div class="list-head">
+        <h2>My themes</h2>
+        <button type="button" class="new-btn" id="newBtn">＋ New theme</button>
+      </div>
+      <div class="theme-list" id="themeList"></div>
+
+      <div class="editor" id="editor" style="display:none">
+      <h2 id="editorTitle">New theme</h2>
+
+      <div class="fld">
+        <label>Theme name</label>
+        <input type="text" id="fName" maxlength="24" placeholder="My theme">
+      </div>
+
+      <div class="fld">
+        <label>Background hue <output id="oBh"></output></label>
+        <input type="range" class="hue" id="fBh" min="0" max="360" step="1">
+      </div>
+      <div class="fld">
+        <label>Background saturation <output id="oBs"></output></label>
+        <input type="range" id="fBs" min="0" max="100" step="1">
+      </div>
+      <div class="fld">
+        <label>Background brightness <output id="oBl"></output></label>
+        <input type="range" id="fBl" min="4" max="96" step="1">
+      </div>
+
+      <div class="fld">
+        <label>Text hue <output id="oTh"></output></label>
+        <input type="range" class="hue" id="fTh" min="0" max="360" step="1">
+      </div>
+      <div class="fld">
+        <label>Text saturation <output id="oTs"></output></label>
+        <input type="range" id="fTs" min="0" max="100" step="1">
+      </div>
+      <label class="auto-line"><input type="checkbox" id="fTextAuto" checked> Auto text colour (recommended — follows the background)</label>
+      <div class="contrast-line" id="contrastLine"></div>
+
+      <div class="fld">
+        <label>Accent hue <output id="oAh"></output></label>
+        <input type="range" class="hue" id="fAh" min="0" max="360" step="1">
+      </div>
+
+      <div class="fld">
+        <label>Glow <output id="oGl"></output></label>
+        <input type="range" id="fGl" min="0" max="100" step="1">
+      </div>
+
+      <div class="fld">
+        <label>Buttons</label>
+        <div class="seg" id="btnModeSeg">
+          <button type="button" data-v="accent" class="on">Follow accent</button>
+          <button type="button" data-v="custom">Custom colour</button>
+        </div>
+      </div>
+      <div id="btnCustom" style="display:none">
+        <div class="fld">
+          <label>Button hue <output id="oBtnh"></output></label>
+          <input type="range" class="hue" id="fBtnh" min="0" max="360" step="1">
+        </div>
+        <div class="fld">
+          <label>Button saturation <output id="oBtns"></output></label>
+          <input type="range" id="fBtns" min="0" max="90" step="1">
+        </div>
+        <div class="fld">
+          <label>Button style</label>
+          <div class="seg" id="btnStyleSeg">
+            <button type="button" data-v="fill" class="on">Solid fill</button>
+            <button type="button" data-v="outline">Outline</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" id="note"></div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="saveBtn">Save theme</button>
+        <button type="button" class="btn danger" id="delBtn" style="display:none">Delete</button>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+      </div><!-- /.editor -->
+    </div><!-- /#tabTheme -->
+
+    <div id="tabMascot" style="display:none">
+      <p class="masc-note">Pick a mascot for each timer below — every animation fits every page. Changes save instantly and apply site-wide. “Default” keeps each timer's own built-in mascot. The cards on the right preview the collection — hover one to see it move.</p>
+      <div class="masc-assign">
+        <h3>Assign to timers</h3>
+        <div id="slotRows"></div>
+        <div class="actions" style="margin-top:14px">
+          <button type="button" class="btn" id="mascotResetBtn">Reset all to default</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="main" aria-label="Preview">
+    <div class="mockup-wrap" id="mainTheme">
+      <p class="mock-label">Live preview — this is how the timer looks</p>
+    <div class="mk" id="mk">
+      <div class="mk-head">
+        <span class="mk-logo-dot"></span>
+        <span class="mk-nav">
+          <span class="mk-pill">My Workbench</span>
+          <span class="mk-pill">Custom Timer</span>
+          <span class="mk-pill">Ambience 🎵</span>
+        </span>
+      </div>
+      <div class="mk-pills">
+        <span class="mk-pill">Pomodoro</span>
+        <span class="mk-pill">Short Break</span>
+        <span class="mk-pill">Long Break</span>
+        <span class="mk-pill">Loop</span>
+      </div>
+      <div class="mk-stage">
+        <div class="mk-duck"><img id="mkDuckImg" src="/assets/mascots/thumbs/pomodoro-work.png" alt=""></div>
+        <div class="mk-digits">25:00</div>
+        <div class="mk-controls">
+          <span class="mk-cbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></span>
+          <span class="mk-cbtn play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="mk-cbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 5.5v13l8-6.5z"/><rect x="15.5" y="5.5" width="3" height="13" rx="1"/></svg></span>
+        </div>
+        <div class="mk-amb">
+          <span class="ico"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="track"></span>
+          <span class="tag">Rainy Focus</span>
+        </div>
+      </div>
+      <div class="mk-band">
+        <h4>To-do list</h4>
+        <div class="mk-task">
+          <span class="t">Finish the theme studio</span>
+          <span class="est">2 🍅 left</span>
+          <span class="ico">✎</span>
+          <span class="ico">🗑</span>
+        </div>
+        <div class="muted-line">3 tasks · estimates drain as you work</div>
+      </div>
+    </div>
+    </div><!-- /#mainTheme -->
+
+    <div class="mockup-wrap" id="mainMascots" style="display:none">
+      <p class="mock-label">Mascot preview — hover a card to animate</p>
+      <div class="series-chips" id="seriesChips" role="tablist" aria-label="Mascot series"></div>
+      <div class="masc-collection" id="mascCollection" aria-label="Mascot collection"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  if (window.__ttMascotEmbed) return; /* embed widget mode — studio boot skipped */
+  var E = window.TTCustomTheme;
+  if (!E) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    list: $('themeList'), newBtn: $('newBtn'), editor: $('editor'), editorTitle: $('editorTitle'),
+    name: $('fName'), bh: $('fBh'), bs: $('fBs'), bl: $('fBl'), th: $('fTh'), ts: $('fTs'),
+    textAuto: $('fTextAuto'), ah: $('fAh'), gl: $('fGl'),
+    oBh: $('oBh'), oBs: $('oBs'), oBl: $('oBl'), oTh: $('oTh'), oTs: $('oTs'), oAh: $('oAh'), oGl: $('oGl'),
+    btnModeSeg: $('btnModeSeg'), btnCustom: $('btnCustom'), btnh: $('fBtnh'), btns: $('fBtns'),
+    oBtnh: $('oBtnh'), oBtns: $('oBtns'), btnStyleSeg: $('btnStyleSeg'),
+    contrast: $('contrastLine'), note: $('note'),
+    save: $('saveBtn'), del: $('delBtn'), reset: $('resetBtn'),
+    mk: $('mk'), toast: $('toast')
+  };
+
+  var editingId = null;
+  var btnMode = 'accent';
+  var btnStyle = 'fill';
+
+  /* ── mascot selector state ──
+     GLOBAL user preference (Andy's model: "I change the mascot, the timer
+     changes") — NOT tied to theme editing. Saved instantly on every dropdown
+     change to tt_mascots_v1, sparse: {pageKey.state:itemId, pageKey:itemId};
+     absent keys = Default (state-aware). */
+  var MASCOT_KEY = 'tt_mascots_v1';
+  var mascotsDraft = {};
+  var MASCOT_MATRIX = (window.TTMascot && window.TTMascot.availability)
+    ? window.TTMascot.availability()
+    : { items: {}, pages: {} };
+  /* assignable timer slots (pomodoro splits into its 3 states) */
+  var MASCOT_SLOTS = [
+    { key: 'index.work',     label: 'Pomodoro — work' },
+    { key: 'index.short',    label: 'Pomodoro — short break' },
+    { key: 'index.long',     label: 'Pomodoro — long break' },
+    { key: '52-17',          label: MASCOT_MATRIX.pages['52-17'] ? MASCOT_MATRIX.pages['52-17'].label : '52/17 Sprint' },
+    { key: 'flowtime',       label: MASCOT_MATRIX.pages['flowtime'] ? MASCOT_MATRIX.pages['flowtime'].label : 'Flowtime' },
+    { key: 'custom-timer',   label: MASCOT_MATRIX.pages['custom-timer'] ? MASCOT_MATRIX.pages['custom-timer'].label : 'Custom Timer' },
+    { key: '20-20-20-rule',  label: MASCOT_MATRIX.pages['20-20-20-rule'] ? MASCOT_MATRIX.pages['20-20-20-rule'].label : '20-20-20 Eye Break' }
+  ];
+  function loadMascotsDraft() {
+    mascotsDraft = {};
+    try {
+      var m = JSON.parse(localStorage.getItem(MASCOT_KEY) || '{}');
+      Object.keys(m).forEach(function (k) { mascotsDraft[k] = m[k]; });
+    } catch (e) {}
+  }
+  function saveMascotsDraft() {
+    var m = {};
+    Object.keys(mascotsDraft).forEach(function (k) { if (mascotsDraft[k]) m[k] = mascotsDraft[k]; });
+    try { localStorage.setItem(MASCOT_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+
+  function itemLabel(id) { return MASCOT_MATRIX.items[id] ? MASCOT_MATRIX.items[id].label : id; }
+  function itemThumb(id) { return MASCOT_MATRIX.items[id] ? MASCOT_MATRIX.items[id].thumb : null; }
+  function pageDefaultId(pk) { return window.TTMascot && window.TTMascot.defaultItemId
+    ? window.TTMascot.defaultItemId(pk) : null; }
+
+  /* slots where item id plays (user pick or built-in default) */
+  function slotsUsing(id) {
+    var out = [];
+    MASCOT_SLOTS.forEach(function (s) {
+      var picked = mascotsDraft[s.key] || null;
+      var eff = picked || pageDefaultId(s.key);
+      if (eff === id) out.push(picked ? s.label : (s.label + ' (default)'));
+    });
+    return out;
+  }
+
+  /* RIGHT — the collection: compact CARD GRID, preview-only. Static thumbs
+     at rest; HOVER swaps in the live webp (only while hovered — nothing
+     animates otherwise, CPU stays flat). Cards don't select/assign; the
+     dropdowns in the sidebar tab do that. A series CHIP row filters the
+     grid (All / Default / Christmas / Japan / Hiking / Rain) so the page
+     never grows with the catalog. */
+  var SERIES_LABELS = { all: 'All', 'default': 'Default', christmas: 'Christmas', japan: 'Japan', hiking: 'Hiking', rain: 'Rain', museum: 'Museum', space: 'Space' };
+  var activeSeries = 'all';
+
+  function seriesIds() {
+    if (activeSeries === 'all') return null;              /* no filter */
+    return (MASCOT_MATRIX.series && MASCOT_MATRIX.series[activeSeries]) || null;
+  }
+
+  function renderSeriesChips() {
+    var wrap = document.getElementById('seriesChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    Object.keys(SERIES_LABELS).forEach(function (key) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'series-chip' + (key === activeSeries ? ' on' : '');
+      b.textContent = SERIES_LABELS[key];
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', key === activeSeries ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (activeSeries === key) return;
+        activeSeries = key;
+        renderSeriesChips();
+        renderCollection();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderCollection() {
+    var wrap = document.getElementById('mascCollection');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    var ids = seriesIds();
+    var U = window.TTMascotUnlocks || null;
+    var goalId = U ? U.goal() : null;
+    var newIds = {};
+    if (U) U.pending().forEach(function (pid) { newIds[pid] = 1; });
+    /* rarity ladder (Andy's call 2026-12-14): the collection reads like a
+       journey — owned starters first, then the climb, crown jewels last */
+    var TIER_RANK = { base: 0, common: 1, rare: 2, epic: 3, legendary: 4, supporter: 5 };
+    var ordered = Object.keys(MASCOT_MATRIX.items).map(function (id, i) { return { id: id, i: i }; });
+    if (U) ordered.sort(function (a, b) {
+      var ra = TIER_RANK[U.tierOf(a.id)] != null ? TIER_RANK[U.tierOf(a.id)] : 9;
+      var rb = TIER_RANK[U.tierOf(b.id)] != null ? TIER_RANK[U.tierOf(b.id)] : 9;
+      return ra !== rb ? ra - rb : a.i - b.i;
+    });
+    ordered.map(function (o) { return o.id; }).forEach(function (id) {
+      if (ids && ids.indexOf(id) === -1) return;
+      var it = MASCOT_MATRIX.items[id];
+      var tier = U ? U.tierOf(id) : 'base';
+      var unlocked = U ? U.isUnlocked(id) : true;
+      var card = document.createElement('div');
+      card.className = 'masc-card';
+      if (!unlocked) card.className += ' locked';
+      if (goalId === id && !unlocked) card.className += ' goal';
+      card.setAttribute('data-item', id);
+      var iw = document.createElement('span'); iw.className = 'masc-card-img';
+      var img = document.createElement('img');
+      img.src = it.thumb;
+      img.alt = it.label;
+      iw.appendChild(img);
+      if (unlocked && newIds[id]) {
+        var nw = document.createElement('span');
+        nw.className = 'masc-new';
+        nw.textContent = 'NEW';
+        iw.appendChild(nw);
+        /* dismiss the badge once the card has actually been seen */
+        U.markSeen(id);
+      }
+      card.appendChild(iw);
+      var txt = document.createElement('span'); txt.className = 'masc-card-txt';
+      var nm = document.createElement('span'); nm.className = 'masc-card-name'; nm.textContent = it.label;
+      txt.appendChild(nm);
+      var st = document.createElement('span');
+      if (!unlocked && U) {
+        st.className = 'masc-req';
+        if (tier === 'supporter') {
+          st.textContent = 'Supporter exclusive';
+        } else {
+          st.textContent = U.reqLabel(id) || '';
+        }
+      } else {
+        st.className = 'masc-card-status';
+        var used = slotsUsing(id);
+        st.textContent = used.length ? ('Plays on: ' + used.join(', ')) : 'Not assigned yet';
+      }
+      txt.appendChild(st);
+      /* tier badge + progress + goal controls for milestone items */
+      if (U && tier && tier !== 'base') {
+        var tb = document.createElement('span');
+        tb.className = 'masc-tier ' + tier;
+        tb.textContent = tier;
+        txt.appendChild(tb);
+        if (!unlocked && tier !== 'supporter') {
+          var p = U.progress(id);
+          if (p) {
+            /* progress bar row: bar fills the width, pushpin pins at the
+               right end (Andy 2026-12-15 — locked cards only) */
+            var prow = document.createElement('span');
+            prow.className = 'masc-bar-row';
+            var bar = document.createElement('span'); bar.className = 'masc-bar';
+            var fill = document.createElement('i');
+            fill.style.width = Math.round(p.pct * 100) + '%';
+            bar.appendChild(fill);
+            prow.appendChild(bar);
+            var pinned = U.pin && U.pin() === id;
+            var pb = document.createElement('button');
+            pb.type = 'button';
+            pb.className = 'masc-pin-ico' + (pinned ? ' on' : '');
+            pb.textContent = '📌';
+            pb.title = pinned ? 'Pinned to your timer chip — click to unpin' : 'Pin to your timer chip';
+            pb.setAttribute('aria-label', pb.title);
+            pb.addEventListener('click', function () {
+              if (U.pin() === id) { U.clearPin(); }
+              else {
+                U.setPin(id);
+                if (window.TTEvent) { try { TTEvent('mascot_pin', { tool: id, source: 'theme_studio' }); } catch (e) {} }
+              }
+              renderCollection();
+            });
+            prow.appendChild(pb);
+            txt.appendChild(prow);
+            var rem = document.createElement('span');
+            rem.className = 'masc-req';
+            rem.style.minHeight = '0';
+            rem.textContent = U.remainingLabel(id) || '';
+            txt.appendChild(rem);
+          }
+          var gb = document.createElement('button');
+          gb.type = 'button';
+          gb.className = 'masc-goal-btn' + (goalId === id ? ' on' : '');
+          gb.textContent = goalId === id ? '★ Unlocking…' : 'Unlock this';
+          gb.addEventListener('click', function () {
+            if (goalId === id) { U.clearGoal(); }
+            else {
+              U.setGoal(id);
+              if (window.TTEvent) { try { TTEvent('mascot_goal_set', { tool: id, source: 'theme_studio' }); } catch (e) {} }
+            }
+            renderCollection();
+          });
+          txt.appendChild(gb);
+        }
+        if (!unlocked && tier === 'supporter') {
+          var sl = document.createElement('a');
+          sl.className = 'masc-support-link';
+          sl.href = '/support/';
+          sl.textContent = 'Become a Supporter';
+          txt.appendChild(sl);
+        }
+      }
+      card.appendChild(txt);
+      card.addEventListener('mouseenter', function () { if (unlocked) img.src = it.file; });
+      card.addEventListener('mouseleave', function () { img.src = it.thumb; });
+      wrap.appendChild(card);
+    });
+  }
+
+  /* LEFT — assignment: one DROPDOWN row per timer slot (the V1 pattern Andy
+     locked). Instant save on change. The slot's own built-in default item is
+     excluded from explicit picks — picking it would silently strip special
+     behavior (e.g. Wilt Chick as an override = static, loses the wilt). */
+  function renderSlots() {
+    var wrap = document.getElementById('slotRows');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    MASCOT_SLOTS.forEach(function (s) {
+      var cur = mascotsDraft[s.key] || null;
+      var defId = pageDefaultId(s.key);
+      var row = document.createElement('div'); row.className = 'slot-row';
+      var nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = s.label;
+      row.appendChild(nm);
+      var sel = document.createElement('select');
+      sel.className = 'slot-sel';
+      sel.setAttribute('aria-label', s.label + ' mascot');
+      var o0 = document.createElement('option');
+      o0.value = '';
+      o0.textContent = 'Default — ' + itemLabel(defId);
+      sel.appendChild(o0);
+      Object.keys(MASCOT_MATRIX.items).forEach(function (id) {
+        if (id === defId) return;
+        var o = document.createElement('option');
+        o.value = id;
+        var locked = window.TTMascotUnlocks && window.TTMascotUnlocks.isUnlocked
+          ? !window.TTMascotUnlocks.isUnlocked(id) : false;
+        o.textContent = (locked ? '🔒 ' : '') + itemLabel(id);
+        if (locked) o.disabled = true;
+        sel.appendChild(o);
+      });
+      sel.value = cur || '';
+      sel.addEventListener('change', function () {
+        mascotsDraft[s.key] = sel.value || null;
+        saveMascotsDraft();
+        if (sel.value && window.TTEvent) {
+          try { TTEvent('mascot_assigned', { tool: sel.value, source: 'theme_studio', mode: s.key }); } catch (e) {}
+        }
+        renderCollection();   /* refresh card "Plays on" statuses */
+      });
+      row.appendChild(sel);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderMascotStudio() { renderSeriesChips(); renderCollection(); renderSlots(); }
+
+  /* ── live unlock bars (Andy 2026-12-15): a session finished on a timer
+     page must move these bars WITHOUT a reload. Three catchers:
+     same-tab engine events, cross-tab storage events, and a lazy 20 s
+     signature check (background tabs throttle timers, storage events
+     don't). Full re-render only when a value actually changed, so a
+     hover-animating card is never interrupted while nothing moved. ── */
+  var __mascBarsSig = '';
+  function mascotBarsSig() {
+    try {
+      var u = window.TTMascotUnlocks;
+      return 'pin:' + (u.pin() || '-') + '|' + u.lockedIds().map(function (id) {
+        var p = u.progress(id);
+        return id + ':' + (p ? p.current : '?');   /* supporter items: progress() → null */
+      }).join('|');
+    } catch (e) { return null; }
+  }
+  function refreshUnlockBars() {
+    var sig = mascotBarsSig();
+    if (sig === null || sig === __mascBarsSig) return;
+    __mascBarsSig = sig;
+    renderCollection();
+    renderSlots();
+  }
+  window.addEventListener('tt-mascot-unlocks-change', refreshUnlockBars);
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'tt_stats_v1' || e.key === 'tt_mascot_unlocks_v1' || e.key === 'tt_mascot_pin_v1') refreshUnlockBars();
+  });
+  setInterval(refreshUnlockBars, 20000);
+  __mascBarsSig = mascotBarsSig();   /* boot: don't re-render immediately */
+
+  function updateDuckPreview(pageKey) {
+    var img = document.getElementById('mkDuckImg');
+    if (!img) return;
+    var id = pageKey
+      ? (mascotsDraft[pageKey] || pageDefaultId(pageKey))
+      : pageDefaultId('index.work');
+    var thumb = itemThumb(id);
+    if (thumb) img.src = thumb;
+  }
+
+  /* ── draft ↔ inputs ── */
+  function collectDraft() {
+    var t = {
+      id: editingId || 'draft',
+      name: els.name.value.trim() || 'My theme',
+      bg: { h: +els.bh.value, s: +els.bs.value, l: +els.bl.value },
+      ah: +els.ah.value,
+      g: +els.gl.value,
+      createdAt: Date.now()
+    };
+    if (!els.textAuto.checked) t.text = { h: +els.th.value, s: +els.ts.value };
+    if (btnMode === 'custom') t.btn = { h: +els.btnh.value, s: +els.btns.value, style: btnStyle };
+    return t;
+  }
+
+  function fillInputs(t) {
+    els.name.value = t.name === 'My theme' ? '' : t.name;
+    els.bh.value = t.bg.h; els.bs.value = t.bg.s; els.bl.value = t.bg.l;
+    els.ah.value = t.ah;
+    els.gl.value = (typeof t.g === 'number') ? t.g : 100;  /* old themes = full glow, look unchanged */
+    if (t.text) {
+      /* v2 theme or fresh seed → text is custom, auto OFF by default */
+      els.textAuto.checked = false;
+      els.th.value = t.text.h; els.ts.value = t.text.s;
+    } else {
+      /* v1 theme without text — auto ON, sliders mirror the derived hue */
+      els.textAuto.checked = true;
+      els.th.value = t.bg.h; els.ts.value = Math.min(t.bg.s + 8, 45);
+    }
+    if (t.btn) {
+      btnMode = 'custom';
+      els.btnh.value = t.btn.h; els.btns.value = (t.btn.s == null ? 60 : t.btn.s);
+      btnStyle = t.btn.style || 'fill';
+    } else {
+      btnMode = 'accent';
+      els.btnh.value = t.ah; els.btns.value = 60;
+      btnStyle = 'fill';
+    }
+    syncSeg(els.btnModeSeg, btnMode);
+    syncSeg(els.btnStyleSeg, btnStyle);
+    els.btnCustom.style.display = btnMode === 'custom' ? '' : 'none';
+    /* mascot picks are global (tt_mascots_v1) — refresh the tab from storage */
+    loadMascotsDraft();
+    renderMascotStudio();
+    updateDuckPreview(null);
+    syncTextAuto();
+  }
+
+  function syncSeg(seg, v) {
+    var btns = seg.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-v') === v);
+  }
+
+  function syncTextAuto() {
+    /* sliders stay live even in auto mode — dragging one exits auto */
+    els.th.disabled = false; els.ts.disabled = false;
+  }
+
+  /* ── preview ── */
+  function preview() {
+    var t = collectDraft();
+    var P = E.derive(t);
+    var mk = els.mk.style;
+    mk.setProperty('--mk-bg', P.bg);
+    mk.setProperty('--mk-panel', P.panel);
+    mk.setProperty('--mk-card', P.card);
+    mk.setProperty('--mk-border', P.border);
+    mk.setProperty('--mk-text', P.text);
+    mk.setProperty('--mk-text2', P.text2);
+    mk.setProperty('--mk-muted', P.muted);
+    mk.setProperty('--mk-bright', P.bright);
+    mk.setProperty('--mk-accent', P.accent);
+    mk.setProperty('--mk-btn-bg', P.btnBg);
+    mk.setProperty('--mk-btn-text', P.btnText);
+    mk.setProperty('--mk-btn-border', P.btnBorder);
+    mk.setProperty('--mk-glow', P.glow);
+    mk.setProperty('--mk-shadow', P.shadow);
+    mk.setProperty('--mk-a10', P.a10);
+
+    els.oBh.textContent = Math.round(t.bg.h) + '°';
+    els.oBs.textContent = Math.round(t.bg.s) + '%';
+    els.oBl.textContent = Math.round(t.bg.l) + '% · ' + (E.isDarkTheme(t) ? 'dark base' : 'light base');
+    /* auto mode: sliders mirror the derived text hue live (no events fired) */
+    if (els.textAuto.checked) {
+      els.th.value = t.bg.h;
+      els.ts.value = Math.min(t.bg.s + 8, 45);
+    }
+    els.oTh.textContent = Math.round(+els.th.value) + '°';
+    els.oTs.textContent = Math.round(+els.ts.value) + '%';
+    els.oAh.textContent = Math.round(t.ah) + '°';
+    els.oGl.textContent = Math.round(+els.gl.value) + '%';
+    els.oBtnh.textContent = Math.round(+els.btnh.value) + '°';
+    els.oBtns.textContent = Math.round(+els.btns.value) + '%';
+
+    var bgRgb = E.hslToRgb.apply(null, parseHsl(P.bg));
+    var txRgb = E.hslToRgb.apply(null, parseHsl(P.text));
+    var c = E.contrast(bgRgb, txRgb);
+    var ok = c >= 4.5;
+    els.contrast.className = 'contrast-line' + (ok ? ' ok' : '');
+    els.contrast.innerHTML = 'Text contrast: <b>' + c.toFixed(1) + (ok ? ' ✓' : ' ⚠') + '</b>' +
+      (ok ? ' — always readable' : ' — brightness will be auto-adjusted');
+    refreshNote();
+  }
+
+  function refreshNote() {
+    var st = E.readState();
+    var premium = E.isPremium();
+    if (!editingId && !premium && st.themes.length >= E.FREE_LIMIT) {
+      els.note.innerHTML = 'Free plan includes <b>1 custom theme</b> — saving replaces «' +
+        esc(st.themes[0].name) + '». <a href="/support/">Supporters</a> save unlimited themes.';
+      els.note.classList.add('show');
+    } else if (!editingId && premium && st.themes.length >= E.MAX_THEMES) {
+      els.note.textContent = 'You have ' + E.MAX_THEMES + ' themes saved — delete one before saving another.';
+      els.note.classList.add('show');
+    } else if (premium) {
+      els.note.innerHTML = '<span class="heart">♥</span> Supporter — save as many themes as you like.';
+      els.note.classList.add('show');
+    } else {
+      els.note.classList.remove('show');
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ── theme list ── */
+  function renderList() {
+    var st = E.readState();
+    els.list.innerHTML = '';
+    if (!st.themes.length) {
+      var d = document.createElement('div');
+      d.className = 'list-empty';
+      d.textContent = 'No themes yet — click "＋ New theme" to design your first one.';
+      els.list.appendChild(d);
+      return;
+    }
+    st.themes.forEach(function (t) {
+      var row = document.createElement('div');
+      row.className = 'theme-row' + (t.id === editingId ? ' editing' : '');
+      var sw = document.createElement('span');
+      sw.className = 'swatch';
+      sw.style.background = 'hsl(' + t.bg.h + ' ' + t.bg.s + '% ' + t.bg.l + '%)';
+      var nm = document.createElement('span');
+      nm.className = 'name';
+      nm.textContent = t.name;
+      row.appendChild(sw); row.appendChild(nm);
+      if (st.activeId === t.id) {
+        var b = document.createElement('span');
+        b.className = 'active-badge';
+        b.textContent = '● on site';
+        row.appendChild(b);
+      }
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'row-del';
+      del.textContent = '✕';
+      del.title = 'Delete theme';
+      del.addEventListener('click', function (e) { e.stopPropagation(); deleteTheme(t.id); });
+      row.appendChild(del);
+      row.addEventListener('click', function () { loadTheme(t.id); });
+      els.list.appendChild(row);
+    });
+  }
+
+  function loadTheme(id) {
+    var st = E.readState();
+    var t = E.findTheme(st, id);
+    if (!t) return;
+    editingId = id;
+    els.editor.style.display = '';
+    els.editorTitle.textContent = 'Edit theme';
+    els.del.style.display = '';
+    fillInputs(t);
+    preview();
+  }
+
+  /* parse the engine's modern-syntax 'hsl(H S% L%)' string back to [h,s,l]
+     (used by the contrast meter in preview) */
+  function parseHsl(css) {
+    var m = /hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\s*\)/.exec(String(css));
+    return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+  }
+
+  /* factory defaults for Reset / New theme — warm cream + tomato accent in
+     light mode, the site's own dark base in dark mode, so the preview shows
+     what the timer ACTUALLY looks like right now (Andy 2026-12-15: "live
+     preview show current theme"). Text auto-derives from the bg (auto ON),
+     buttons follow the accent (accent mode). */
+  function seed() {
+    var dark = false;
+    try { dark = (localStorage.getItem('tt_theme_v1') || 'light') === 'dark'; } catch (e) {}
+    return dark
+      ? { id: null, name: 'My theme', bg: { h: 30, s: 25, l: 6 }, ah: 7, g: 100 }
+      : { id: null, name: 'My theme', bg: { h: 41, s: 53, l: 91 }, ah: 7, g: 100 };
+  }
+
+  /* a built-in seasonal preset (e.g. Christmas) is NOT editable, but the
+     preview should still show what's LIVE on the site — load its palette
+     into the editor as a fresh draft (saving makes it a custom copy). */
+  function loadBuiltinDraft(bt) {
+    editingId = null;
+    els.editor.style.display = '';
+    els.editorTitle.textContent = 'New theme';
+    els.del.style.display = 'none';
+    fillInputs({ id: null, name: 'My theme', bg: bt.bg, ah: bt.ah,
+                 g: (typeof bt.g === 'number' ? bt.g : 100), text: bt.text, btn: bt.btn });
+    preview();
+  }
+
+  function newTheme() {
+    editingId = null;
+    els.editor.style.display = '';
+    els.editorTitle.textContent = 'New theme';
+    els.del.style.display = 'none';
+    fillInputs(seed());
+    preview();
+  }
+
+  function showToast(html) {
+    els.toast.innerHTML = html;
+    els.toast.classList.add('show');
+    setTimeout(function () { els.toast.classList.remove('show'); }, 3200);
+  }
+
+  function save() {
+    var st = E.readState();
+    if (E.deactivateBuiltin) E.deactivateBuiltin(st);   /* leaving a seasonal preset → restore mascot picks */
+    st = E.readState();
+    var t = collectDraft();
+    var premium = E.isPremium();
+
+    if (editingId) {
+      var ex = E.findTheme(st, editingId);
+      if (!ex) { editingId = null; save(); return; }
+      ex.name = t.name; ex.bg = t.bg; ex.ah = t.ah;
+      if (t.text) ex.text = t.text; else delete ex.text;
+      if (t.btn) ex.btn = t.btn; else delete ex.btn;
+      E.writeState(st);
+      E.ga('custom_theme_save', { tool: 'custom_theme', theme: 'custom', source: 'theme_studio', mode: 'edit' });
+      showToast('Saved. <a href="/" target="_self">See it on the timer →</a>');
+    } else {
+      if (!premium && st.themes.length >= E.FREE_LIMIT) st.themes = [];
+      else if (premium && st.themes.length >= E.MAX_THEMES) { refreshNote(); return; }
+      t.id = 'ct' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+      st.themes.push(t);
+      st.activeId = t.id;
+      E.writeState(st);
+      editingId = t.id;
+      els.editorTitle.textContent = 'Edit theme';
+      els.del.style.display = '';
+      E.ga('custom_theme_save', { tool: 'custom_theme', theme: 'custom', source: 'theme_studio', mode: 'new' });
+      E.ga('theme_toggle', { theme: 'custom' });
+      showToast('Saved — it\'s live on the whole site. <a href="/" target="_self">See it on the timer →</a>');
+    }
+    renderList();
+    if (E.refreshSelect) E.refreshSelect();
+  }
+
+  function deleteTheme(id) {
+    if (!window.confirm('Delete this theme? This cannot be undone.')) return;
+    var st = E.readState();
+    st.themes = st.themes.filter(function (t) { return t.id !== id; });
+    if (st.activeId === id) st.activeId = null;
+    E.writeState(st);
+    if (editingId === id) { editingId = null; els.editor.style.display = 'none'; }
+    renderList();
+    if (E.refreshSelect) E.refreshSelect();
+    showToast('Theme deleted.');
+  }
+
+  /* ── events ── */
+  ['bh', 'bs', 'bl', 'th', 'ts', 'ah', 'gl', 'btnh', 'btns'].forEach(function (k) {
+    els[k].addEventListener('input', function () {
+      /* touching a text slider exits auto mode */
+      if ((k === 'th' || k === 'ts') && els.textAuto.checked) els.textAuto.checked = false;
+      preview();
+    });
+  });
+  els.textAuto.addEventListener('change', function () { syncTextAuto(); preview(); });
+  els.btnModeSeg.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (!v) return;
+    btnMode = v;
+    syncSeg(els.btnModeSeg, v);
+    els.btnCustom.style.display = v === 'custom' ? '' : 'none';
+    preview();
+  });
+  els.btnStyleSeg.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (!v) return;
+    btnStyle = v;
+    syncSeg(els.btnStyleSeg, v);
+    preview();
+  });
+  els.newBtn.addEventListener('click', newTheme);
+  els.save.addEventListener('click', save);
+  els.del.addEventListener('click', function () { deleteTheme(editingId); });
+  els.reset.addEventListener('click', function () {
+    fillInputs(seed()); preview();
+    /* full factory reset: also wipes mascot picks + duck preview */
+    mascotsDraft = {};
+    try { localStorage.removeItem('tt_mascots_v1'); } catch (e) {}
+    renderMascotStudio();
+    updateDuckPreview(null);
+  });
+  document.getElementById('mascotResetBtn').addEventListener('click', function () {
+    mascotsDraft = {};
+    try { localStorage.removeItem('tt_mascots_v1'); } catch (e) {}
+    renderMascotStudio();
+    updateDuckPreview(null);
+  });
+
+  /* tab switching (Theme | Mascot selector) */
+  var tabBtns = document.querySelectorAll('.tabbar button');
+  for (var ti = 0; ti < tabBtns.length; ti++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        for (var tj = 0; tj < tabBtns.length; tj++) tabBtns[tj].classList.remove('on');
+        b.classList.add('on');
+        var tab = b.getAttribute('data-tab');
+        document.getElementById('tabTheme').style.display = tab === 'theme' ? '' : 'none';
+        document.getElementById('tabMascot').style.display = tab === 'mascot' ? '' : 'none';
+        /* right column flips with the tab: theme mockup ↔ mascot card grid */
+        document.getElementById('mainTheme').style.display = tab === 'theme' ? '' : 'none';
+        document.getElementById('mainMascots').style.display = tab === 'mascot' ? '' : 'none';
+      });
+    })(tabBtns[ti]);
+  }
+
+  /* base theme select (light/dark) — same pattern as the support page */
+  var sel = document.getElementById('theme-select');
+  try { sel.value = localStorage.getItem('tt_theme_v1') || 'light'; } catch (e) {}
+  sel.addEventListener('change', function () {
+    var v = sel.value;
+    if (v.indexOf('tt-custom:') === 0) return; /* engine handles custom picks */
+    try { localStorage.setItem('tt_theme_v1', v); } catch (e) {}
+    document.documentElement.classList.toggle('theme-dark', v === 'dark');
+    var logo = document.getElementById('logo');
+    if (logo && /logo(-dark)?\.svg/.test(logo.src)) {
+      logo.src = logo.src.replace(/logo(-dark)?\.svg/, v === 'dark' ? 'logo-dark.svg' : 'logo.svg');
+    }
+    /* leaving a custom/seasonal theme → chrome reverts to neutral */
+    if (window.__ttApplyStudioChrome) window.__ttApplyStudioChrome();
+  });
+
+  /* cross-tab: another page edits themes → refresh the list */
+  window.addEventListener('storage', function (e) {
+    if (e.key === E.CUSTOM_KEY) renderList();
+  });
+
+  /* GA4: page view */
+  function fire() { if (window.TTEvent) TTEvent('tool_open', { tool: 'themes', source: 'page' }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fire);
+  else fire();
+
+  /* boot — the editor initializes from what's LIVE on the site (Andy
+     2026-12-15): explicit ?new=1 wins; then the ACTIVE seasonal preset
+     (preview as an editable draft copy); then the ACTIVE custom theme; then
+     the first saved theme; then a base-aware factory seed.
+     (renderMascotStudio + duck preview ride along inside fillInputs.) */
+  renderList();
+  var qs = new URLSearchParams(location.search);
+  var st0 = E.readState();
+  var bootBuiltin = null;
+  if (st0.activeId && st0.activeId.indexOf(E.BUILTIN_PREFIX) === 0) {
+    bootBuiltin = E.findBuiltin(st0.activeId.slice(E.BUILTIN_PREFIX.length));
+  }
+  if (qs.get('new') === '1') {
+    newTheme();
+  } else if (bootBuiltin) {
+    loadBuiltinDraft(bootBuiltin);
+  } else if (st0.activeId && E.findTheme(st0, st0.activeId)) {
+    loadTheme(st0.activeId);
+  } else if (st0.themes.length) {
+    loadTheme(st0.themes[0].id);
+  } else {
+    newTheme();
+  }
+  /* deep link: /themes/?tab=mascot opens the Mascot selector tab (goal pin
+     "Click to unlock" and other entries land here). &to=<id> = the CLAIM
+     click-through from the timer chip: the user unlocked a pinned mascot,
+     lands ON its card, and the landing CLEARS THE PIN (Andy 2026-12-15) */
+  if (qs.get('tab') === 'mascot') {
+    var mb = document.querySelector('button[data-tab="mascot"]');
+    if (mb) mb.click();
+    var toId = qs.get('to');
+    if (toId) {
+      var U0 = window.TTMascotUnlocks;
+      if (U0 && U0.pin && U0.pin() === toId) U0.clearPin();
+      setTimeout(function () {
+        var card = document.querySelector('.masc-card[data-item="' + toId.replace(/"/g, '') + '"]');
+        if (card) {
+          card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          card.classList.add('masc-claim-flash');
+          setTimeout(function () { card.classList.remove('masc-claim-flash'); }, 2600);
+        }
+      }, 300);
+    }
+  }
+})();
+</script>
+<script>
+/* ═══ Mascot unlock EMBED widget (workbench) — ?embed=1&app=mascot&size=pin|card ═══
+   Reads tt-mascot-unlocks + the mascot registry only; no studio UI. */
+(function () {
+  if (!window.__ttMascotEmbed) return;
+  var size = window.__ttMascotEmbed;
+  var root = document.createElement('div');
+  root.id = 'mascWidget';
+  document.body.appendChild(root);
+
+  function data() {
+    var U = window.TTMascotUnlocks, M = window.TTMascot;
+    var gid = (U && U.goal) ? U.goal() : null;   /* goal() banks a completed chase → null */
+    var pid = (U && U.pin) ? U.pin() : null;     /* user-pinned tracker — fallback when no chase */
+    /* CHASE WINS (Andy 2026-12-16): the widget tracks what you're unlocking
+       RIGHT NOW; the pin surfaces only when the chase slot is empty */
+    var lid = gid || pid || ((U && U.last) ? U.last() : null);
+    var it = null, p = null, tier = null;
+    if (lid && M && M.availability) {
+      try { it = M.availability().items[lid] || null; } catch (e) {}
+    }
+    if (lid && U) {
+      /* CLAIM state (Andy 2026-12-15): pinned mascot already unlocked → no
+         progress bar, just the CTA; the click-through lands on its card and
+         clears the pin at the studio */
+      var claim = !!(pid && U.isUnlocked && U.isUnlocked(pid));
+      if ((pid || gid) && !claim) p = U.progress(lid);   /* empty state shows no progress — the bar becomes the CTA */
+      tier = U.tierOf ? U.tierOf(lid) : null;
+    }
+    return { gid: gid, lid: lid, pinned: !!pid, item: it, p: p, tier: tier, claim: !!claim,
+             reqLabel: lid && U.reqLabel ? U.reqLabel(lid) : null,
+             left: lid && U.remainingLabel ? U.remainingLabel(lid) : null };
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  var widgetRendering = false;
+  function render() {
+    /* same re-entrancy guard as ttstatpins (2026-12-16): data() → engine
+       saves → synchronous change event → nested render would double-append */
+    if (widgetRendering) return;
+    widgetRendering = true;
+    try { renderWidget(); } finally { widgetRendering = false; }
+  }
+  var widgetCache = null;
+  function renderWidget() {
+    var d = data();
+    /* signature-guarded rebuild (Andy 2026-12-16: the 30s interval + every
+       engine/storage event tore down the whole widget — the card's hover
+       animation snapped back mid-hover = visible flicker. Structure changes
+       rebuild; progress-only updates the bar/labels in place.) */
+    var sig = [d.gid || '', d.lid || '', d.claim ? 'claim' : '', d.tier || '',
+               d.item ? d.item.thumb : '', d.reqLabel || '', d.p ? 'bar' : 'nobar'].join('|');
+    if (widgetCache && widgetCache.sig === sig) {
+      var pct = d.p ? Math.round(d.p.pct * 100) : 0;
+      if (widgetCache.fill) widgetCache.fill.style.width = pct + '%';
+      if (widgetCache.pctEl) widgetCache.pctEl.textContent = pct + '%';
+      if (widgetCache.leftEl && d.left != null) widgetCache.leftEl.textContent = d.left;
+      return;
+    }
+    root.textContent = '';
+    var w = el('div', 'mw ' + (size === 'pin' ? 'mw-pin' : 'mw-card'));
+    w.setAttribute('role', 'link');
+    w.tabIndex = 0;
+    w.title = d.claim ? 'Claim your unlocked mascot' : (d.gid ? 'Open the mascot selector' : 'Unlock a mascot');
+    var cacheFill = null, cachePct = null, cacheLeft = null;
+
+    if (size === 'pin') {
+      var ico = document.createElement('img');
+      ico.className = 'mw-ico';
+      ico.src = d.item ? d.item.thumb : '/assets/images/icons/duck-santa.png';
+      ico.alt = '';
+      var txt = el('div', 'mw-txt');
+      var row = el('div', 'mw-row');
+      row.appendChild(el('span', 'mw-name', d.item ? d.item.label : 'Mascot'));
+      var pctSpan = el('span', 'mw-pct', d.p ? Math.round(d.p.pct * 100) + '%' : 'Click to unlock');
+      row.appendChild(pctSpan);
+      if (d.p) cachePct = pctSpan;
+      txt.appendChild(row);
+      if (d.p) {
+        var bar = el('span', 'mw-bar');
+        var fill = el('i');
+        fill.style.width = Math.round(d.p.pct * 100) + '%';
+        bar.appendChild(fill);
+        txt.appendChild(bar);
+        cacheFill = fill;
+      }
+      w.appendChild(ico);
+      w.appendChild(txt);
+    } else {
+      var art = el('div', 'mw-art');
+      var img = document.createElement('img');
+      img.src = d.item ? d.item.thumb : '/assets/images/icons/duck-santa.png';
+      img.alt = d.item ? d.item.label : '';
+      /* hover → animated webp (studio-grid pattern; static thumb otherwise) */
+      if (d.item && d.item.file && /\.webp/.test(d.item.file)) {
+        w.addEventListener('mouseenter', function () { img.src = d.item.file; });
+        w.addEventListener('mouseleave', function () { img.src = d.item.thumb; });
+      }
+      art.appendChild(img);
+      var info = el('div', 'mw-info');
+      info.appendChild(el('div', 'mw-name', d.item ? d.item.label : 'Click to unlock a mascot'));
+      if (d.tier) info.appendChild(el('span', 'mw-tier ' + d.tier, d.tier));
+      info.appendChild(el('div', 'mw-req', d.gid ? (d.reqLabel || '') : 'Pick one to unlock and chase it here'));
+      if (d.p) {
+        var bar2 = el('span', 'mw-bar');
+        var fill2 = el('i');
+        fill2.style.width = Math.round(d.p.pct * 100) + '%';
+        bar2.appendChild(fill2);
+        info.appendChild(bar2);
+        cacheFill = fill2;
+      }
+      var leftDiv = el('div', 'mw-left', d.gid ? (d.left || '') : 'Open the mascot selector');
+      info.appendChild(leftDiv);
+      if (d.p) cacheLeft = leftDiv;
+      w.appendChild(art);
+      w.appendChild(info);
+    }
+    root.appendChild(w);
+    widgetCache = { sig: sig, fill: cacheFill, pctEl: cachePct, leftEl: cacheLeft };
+  }
+
+  var goThemes = function () {
+    var U = window.TTMascotUnlocks;
+    var pinId = (U && U.pin && U.pin()) || null;
+    var claim = pinId && U.isUnlocked && U.isUnlocked(pinId);
+    if (claim && window.TTEvent) {
+      try { TTEvent('mascot_claim', { tool: pinId, source: 'workbench_widget' }); } catch (e) {}
+    }
+    var url = claim ? '/themes/?tab=mascot&to=' + encodeURIComponent(pinId) : '/themes/?tab=mascot';
+    try { window.top.location.href = url; }
+    catch (e) { window.location.href = url; }
+  };
+  root.addEventListener('click', goThemes);
+  root.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); goThemes(); }
+  });
+  window.addEventListener('tt-mascot-unlocks-change', render);
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === 'tt_mascot_unlocks_v1' || ev.key === 'tt_stats_v1' || ev.key === 'tt_stats_live_v1') render();
+  });
+  setInterval(render, 30000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <title>Temporizador de la Técnica Flowtime — Trabaja Ahora, Gana tu Descanso | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Temporizador de técnica flowtime gratis: trabaja mientras estés en flujo mientras tu descanso se carga en tiempo real — cuanto más trabajas, más largo es el descanso que ganas. La alternativa al Pomodoro de Zoë Read-Bivens, gamificada con un pato que trabaja y duerme a tu lado. Sin registro.">
+<meta name="description" content="Temporizador de técnica flowtime gratis: trabaja mientras estés en flujo mientras tu descanso se carga en tiempo real — cuanto más trabajas, más largo es el descanso que ganas. La alternativa al Pomodoro de Zoë Read-Bivens, gamificada con un pato que trabaja y duerme a tu lado.">
 <meta name="keywords" content="flowtime technique, flowtime timer, flow time technique, flowtime method, pomodoro alternative, flexible pomodoro, work break timer, focus timer, flow state timer, free online flowtime timer">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flowtime Technique Timer — Work Now, Earn Your Break">
-<meta name="twitter:description" content="Trabaja en flujo mientras tu descanso se carga en tiempo real. La técnica flowtime con una mascota pato — gratis, sin registro.">
+<meta name="twitter:description" content="Trabaja en flujo mientras tu descanso se carga en tiempo real. La técnica flowtime con una mascota pato — gratis.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -57,15 +57,15 @@
       "name": "¿Qué es la técnica flowtime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La técnica flowtime es la evolución creativa del método Pomodoro de Zoë Read-Bivens. En lugar de cortar el día en cajas rígidas de 25 minutos, trabajas en una sola tarea mientras realmente estás en flujo y luego tomas un descanso a la medida del tiempo trabajado. No hay cuenta regresiva ni duración mínima: en el momento en que el foco cae, paras, y tu descanso ya está ganado."
+        "text": "La técnica flowtime es la evolución creativa del método Pomodoro creada por Zoë Read-Bivens. En lugar de cortar tu día en cajas rígidas de 25 minutos,trabajas en una sola tarea mientras realmente estás en flujo— 15 minutos o dos horas — y tomas descansos a la medida de cuánto trabajaste. No hay ninguna cuenta regresiva presionándote ni duración mínima: en el momento en que sientes que tu enfoque cae, paras, y tu descanso ya está ganado. Este temporizador hace visible el método: tu pato trabaja mientras tú trabajas, duerme mientras descansas, y la barra de descanso se carga en tiempo real — así \"¿cuánto descanso he ganado?\" siempre está a un vistazo."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Cómo se ganan los descansos en flowtime?",
+      "name": "¿Cómo se ganan los descansos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Por defecto, este temporizador usa la guía de la propia creadora: menos de 25 minutos de trabajo ganan un descanso de 5 minutos, 25–50 ganan 8, 50–90 ganan 10 y más de 90 ganan 15. También puedes cambiar a una razón simple (1 minuto de descanso por cada 5 de trabajo) o a carga continua, y el tiempo de descanso que no uses pasa a un banco para después."
+        "text": "Por defecto usamos la guía de la propia creadora, aplicada exactamente como la escribió: para con menos de 25 minutos de trabajo y has ganado un descanso de 5 minutos; para entre 25–50 minutos y has ganado 8; 50–90 ganan 10; más de 90 ganan 15. Ella los llama sugerencias, no reglas — la clave es que tu descanso siempre es a la medida del trabajo que realmente hiciste, nunca de un reloj fijo. ¿Prefieres que la barra cargue gradualmente mientras trabajas en lugar de saltar en los escalones? Marca\"cargar continuamente\"en Ajustes de Recompensa (interpolación estilo ratio entre los mismos anclajes). ¿Prefieres un ratio simple? Cambia el modo (predeterminado: 1 minuto de descanso por cada 5 minutos de trabajo, la opción popular de Super Productivity). Termina un descanso antes de tiempo y el sobrante pasa a tubanco de descansopara la próxima — parar a tiempo literalmente paga."
       }
     },
     {
@@ -73,7 +73,7 @@
       "name": "Flowtime vs Pomodoro — ¿cuál debería usar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usa Pomodoro cuando tu día se interrumpe a menudo y necesitas estructura para empezar. Usa flowtime cuando las tareas son impredecibles o profundamente creativas y una alarma fija rompería tu concentración. Mucha gente usa Pomodoro para los trámites y flowtime para el trabajo profundo."
+        "text": "Usa Pomodoro (nuestrotemporizador principal) cuando tu día se interrumpe a menudo y necesitas estructura para empezar. Usa flowtime cuando las tareas son impredecibles o profundamente creativas y una alarma fija rompería tu concentración. Mucha gente usa Pomodoro para los trámites y flowtime para el trabajo profundo — la lista de tareas compartida de arriba te acompaña entre ambos."
       }
     }
   ]
@@ -1054,6 +1054,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
 <!-- BuySellAds (the actual ad stack, same as the other pages) -->
 <script type="text/javascript">
 (function(){
+	try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 	var bsa_optimize=document.createElement('script');
 	bsa_optimize.type='text/javascript';
 	bsa_optimize.async=true;
@@ -1124,6 +1125,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
 </script>
     <script>window.TT_TECHNIQUE = 'flowtime';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
     <script src="https://apis.google.com/js/platform.js"></script> <!-- YT Subs button --><base target="_blank">
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/flowtime/">
 <link rel="alternate" hreflang="id" href="https://www.tomatotimers.com/id/flowtime/">
@@ -1138,13 +1140,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Suscribirse" style="height: 28px;"
@@ -1576,6 +1579,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         <option value="4">Notificación 4</option>
         <option value="5">Notificación 5</option>
         <option value="6">Notificación 6</option>
+        <option value="7">🎄 Merry Christmas</option>
       </select>
       <button type="button" id="ct_notify_test" class="ct-test-btn">▶ Probar</button>
     </div>
@@ -1680,7 +1684,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Mascota pollito del creador Crea Tu Propio Temporizador" loading="lazy">
       <div class="tt-card-text">
         <h3>Crea Tu Propio Temporizador</h3>
-        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos, guardado en este navegador.</p>
+        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos.</p>
       </div>
     </a>
   </div>
@@ -1721,7 +1725,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     <div>¿Encontraste un error?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Envíame un email</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copiar</button>
     </div>
-  <div class="foot-note">Gratis y sin registro — tu lista, banco y registro se quedan en este navegador hasta que los borres.</div>
+  <div class="foot-note">Gratis para siempre — tu lista, banco y registro se quedan en este navegador hasta que los borres.</div>
 </footer>
 
 <script>
@@ -1837,13 +1841,27 @@ var chimeAudio = new Audio('/assets/sounds/beep.mp3');
 chimeAudio.preload = 'auto';
 chimeAudio._n = 0; // 0 forces chime() to build the right file from the saved map on first play
 function currentChime() {
-  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 1; } catch (e) { return 1; }
+  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 7; } catch (e) { return 1; }
 }
 /* same file table as the other timers: selector value -> sound file */
 var CHIME_FILES = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                     3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
-                    5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3' };
-function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[1]; }
+                    5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3', 7: '/assets/sounds/merry-christmas.mp3' };
+
+    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
+       users who saved another chime — gets the Christmas chime this season.
+       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
+    (function () {
+        try {
+            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
+            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
+            m.flow = 7;
+            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
+            localStorage.setItem('tt_xmas_chime_2026', '1');
+        } catch (e) {}
+    })();
+
+function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[7]; }
 function beepFallback() {
   try {
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1910,6 +1928,13 @@ function tryLoadDuck(slot, list, i, tok) {
   duckVideo.src = '/assets/images/' + list[i];
   duckVideo.load();
 }
+/* Mascot engine bridge (tt-mascot.js): the engine owns the mascot in work
+   state (animated webp) and releases to this loader in break state. */
+window.__ttMascot = {
+  state: function () { return phase; },
+  repaint: function () { duckCurrentSlot = null; setDuckVideo(); }
+};
+
 new MutationObserver(function () { setDuckVideo(); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 setInterval(function () { if (duckVideo.error) setDuckVideo(); }, 2000);
@@ -2804,7 +2829,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 
@@ -3385,7 +3410,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=1.1"></script>
+<script src="/assets/js/ttstatpins.js?v=2.11"></script>
 <script>
 /* Stats wiring v1 — 1s poll over the page-published state snapshot
    (window.ftState set by the timer engine each paint). */
@@ -3450,5 +3475,8 @@ window.addEventListener('load', function () {
     }, true);
 });
 </script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { if (window.TTMascot) TTMascot.init('flowtime', { host: 'video', videoSelector: ['#duckVideo'] }); });</script>
 </body>
 </html>

@@ -15,6 +15,7 @@
     
     <script type="text/javascript">
     (function(){
+        try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
         var bsa_optimize=document.createElement('script');
         bsa_optimize.type='text/javascript';
         bsa_optimize.async=true;
@@ -71,18 +72,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "¿Qué es un generador de sonidos ambientales?",
+      "name": "¿Es gratis este generador de sonidos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un generador de sonidos ambientales es una herramienta que reproduce sonidos de fondo tranquilos como lluvia, olas del océano o ruido de cafetería para ayudarte a concentrarte, estudiar, relajarte o dormir. A diferencia de la música pregrabada, te permite mezclar múltiples capas de sonido para crear tu ambiente acústico perfecto."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Es gratis esta máquina de ruido blanco?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "¡Sí! TomatoTimers Ambience Studio funciona como una máquina de ruido blanco online gratuita. Puedes crear ruido blanco tradicional mezclando varios sonidos, o explorar texturas de ruido rosa y ruido marrón usando tonos más profundos como truenos y olas del océano."
+        "text": "¡Sí! TomatoTimers Ambience Studio es 100% gratuito — todos los sonidos y ajustes personalizados están disponibles al instante en tu navegador."
       }
     },
     {
@@ -90,15 +83,31 @@
       "name": "¿Puedo usar estos sonidos para dormir?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Por supuesto. Muchos usuarios usan nuestros sonidos de lluvia, olas del océano y ambiente de fogata como sonidos para dormir. El temporizador de apagado automático te permite programar una duración personalizada para que el audio se detenga automáticamente después de que te duermas."
+        "text": "Por supuesto. Muchos usuarios usan nuestros sonidos de lluvia, olas del océano y ambiente de fogata comosonidos para dormir. El temporizador de apagado automático te permite programar una duración personalizada para que el audio se detenga automáticamente después de que te duermas."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Cómo mezclo paisajes sonoros personalizados?",
+      "name": "¿Qué es el ruido blanco?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Simplemente haz clic en cualquier icono de sonido para activarlo y luego ajusta su control de volumen. Puedes superponer múltiples sonidos — por ejemplo, lluvia + truenos + cafetería. Guarda tus combinaciones favoritas como ajustes personalizados para acceso instantáneo."
+        "text": "El ruido blancoes un sonido constante que contiene todas las frecuencias con la misma intensidad — como un ventilador o estática. Enmascara ruidos molestos y te ayuda a concentrarte o dormirte. Nuestro mezclador te permite crear ruido blanco natural usando sonidos de lluvia, viento y cafetería en lugar de estática sintética áspera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo guardar mis mezclas de sonidos favoritas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "¡Sí! Haz clic en \"Ambiente Personalizado\" para abrir el editor de ajustes. Puedes guardar hasta 4 mezclas personalizadas con tus propios nombres y niveles de volumen. También se sincronizan con el temporizador Pomodoro principal de TomatoTimers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Añadirán más sonidos o música lofi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "¡Sí! Ampliamos constantemente nuestra biblioteca con nuevos sonidos ambientales y pistas de música lofi. Sigue nuestro canal de YouTube para enterarte de los nuevos lanzamientos."
       }
     },
     {
@@ -106,7 +115,7 @@
       "name": "¿Funciona en móvil?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, nuestro generador de sonidos ambientales es totalmente adaptable y funciona en iPhone, Android y tabletas directamente en tu navegador. No se requiere descargar ninguna aplicación."
+        "text": "Sí, nuestrogenerador de sonidos ambientales onlinefunciona en iPhone, Android y tabletas directamente en tu navegador. No requiere descargar ninguna app."
       }
     }
   ]
@@ -136,6 +145,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'ambience';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
     
     
     
@@ -325,11 +335,11 @@
         .pill-btn:hover {
             transform: translateY(-1px);
             background-color: #FFFFFF;
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         .pill-btn.active {
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         .mode-pills-row {
@@ -363,11 +373,11 @@
 
         .mode-pill:hover {
             transform: translateY(-1px);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         .mode-pill.active {
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         /* ─── Preset Modal Styles ─── */
@@ -395,10 +405,10 @@
         }
         .preset-tab:hover {
             transform: translateY(-1px);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
         .preset-tab.active {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
             color: #FFFFFF;
         }
         .preset-rename-row {
@@ -426,7 +436,7 @@
             min-width: 120px;
         }
         .preset-name-input:focus {
-            border-color: var(--accent-tomato);
+            border-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
             background: #FFFFFF;
             box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.15);
         }
@@ -520,7 +530,7 @@
 
         .icon-btn-circle:hover {
             transform: scale(1.1);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         .mascot-video {
@@ -546,7 +556,7 @@
 
         .btn-play-master:hover {
             transform: scale(1.05);
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         .hero-toolbar {
@@ -595,7 +605,7 @@
         }
 
         .sleep-input:focus {
-            border-color: var(--accent-tomato);
+            border-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
             background: #FFFFFF;
             box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.15);
         }
@@ -725,7 +735,7 @@
         }
 
         .sound-item.active .badge-status {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
             color: #FFFFFF;
         }
 
@@ -775,7 +785,7 @@
         }
 
         .sound-item.active input[type=range]::-webkit-slider-thumb {
-            background: var(--accent-tomato);
+            background: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
         }
 
         input[type=range]::-webkit-slider-thumb:hover {
@@ -866,7 +876,7 @@
         }
 
         .modal-close:hover {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
             color: #FFFFFF;
             transform: scale(1.08);
         }
@@ -883,7 +893,7 @@
         .modal-subheading {
             font-size: 19px;
             font-weight: 400;
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))));
             margin: 18px 0 6px 0;
         }
 
@@ -987,7 +997,7 @@
         border-color: #E0A458;
         color: #E0A458;
     }
-    body.theme-dark .preset-tab.active { background-color: var(--accent-tomato); color: #fff; border-color: var(--accent-tomato); }
+    body.theme-dark .preset-tab.active { background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); color: #fff; border-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); }
 
     body.theme-dark .sleep-timer-pill,
     body.theme-dark .master-vol-group {
@@ -1002,7 +1012,7 @@
         color: #E8D9B8;
     }
     body.theme-dark .sleep-input:focus,
-    body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent-tomato); }
+    body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); }
 
     body.theme-dark .sound-item {
         background-color: #1f1813;
@@ -1011,7 +1021,7 @@
     }
     body.theme-dark .sound-item.active { border-color: rgba(222, 75, 58, 0.45); }
     body.theme-dark .badge-status { background-color: #2a2018; }
-    body.theme-dark .sound-item.active .badge-status { background-color: var(--accent-tomato); color: #fff; }
+    body.theme-dark .sound-item.active .badge-status { background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); color: #fff; }
 
     body.theme-dark input[type=range]::-webkit-slider-runnable-track { background: #3a2d20; }
     body.theme-dark .sound-item.active input[type=range]::-webkit-slider-runnable-track { background: #4a3a28; }
@@ -1021,10 +1031,10 @@
     body.theme-dark .modal-overlay { background-color: rgba(10, 6, 3, 0.7); }
     body.theme-dark .modal-card { background-color: #1f1813; border: 1px solid #3a2d20; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
     body.theme-dark .modal-close { background-color: #2a2018; }
-    body.theme-dark .modal-close:hover { background-color: var(--accent-tomato); color: #fff; }
+    body.theme-dark .modal-close:hover { background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); color: #fff; }
     body.theme-dark .preset-sound-row { border-bottom-color: #3a2d20; }
 
-    body.theme-dark .btn-play-master { background-color: var(--accent-tomato); }
+    body.theme-dark .btn-play-master { background-color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); }
     body.theme-dark .btn-play-master:hover { background-color: #C23A2B; }
 
     /* Dark theme swaps in a cream-text logo variant (logo-ambience-dark.svg) — no badge */
@@ -1050,6 +1060,7 @@
 <link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/ambience/">
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/ambience/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/ambience/">
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 <script>
@@ -1113,7 +1124,23 @@
   </div>
 </div>
 
-    <div class="page-wrapper">
+    <div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/images/YT.png" alt="Subscribe" style="height: 28px;">
+    </a>
+    <span style="font-size: 15px; color: #fff;">
+      More sounds coming soon! Ambience videos list available down below!
+    </span>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
+
+<div class="page-wrapper">
 
         <!-- BSA Left Sidebar (inside page-wrapper so it scrolls with the page) -->
         <div class="bsa-left-sidebar-wrapper">
@@ -1376,7 +1403,7 @@
 
                     <div style="max-width: 700px; margin: 0 auto;">
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">¿Es gratis este generador de sonidos?</h3>
-                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">¡Sí! TomatoTimers Ambience Studio es 100% gratuito. Sin registro, sin descargas, sin nivel premium. Todos los sonidos y ajustes personalizados están disponibles al instante en tu navegador.</p>
+                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">¡Sí! TomatoTimers Ambience Studio es 100% gratuito — todos los sonidos y ajustes personalizados están disponibles al instante en tu navegador.</p>
 
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">¿Puedo usar estos sonidos para dormir?</h3>
                         <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Por supuesto. Muchos usuarios usan nuestros sonidos de lluvia, olas del océano y ambiente de fogata como<strong>sonidos para dormir</strong>. El temporizador de apagado automático te permite programar una duración personalizada para que el audio se detenga automáticamente después de que te duermas.</p>
@@ -1457,7 +1484,7 @@
       <img src="/assets/images/custom-timer-card.png" alt="Mascota pollito del creador Crea Tu Propio Temporizador" loading="lazy">
       <div class="tt-card-text">
         <h3>Crea Tu Propio Temporizador</h3>
-        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos, guardado en este navegador.</p>
+        <p>Apila, nombra y repite tus propias fases — un temporizador que armas desde cero para estudiar, entrenar o hacer intervalos.</p>
       </div>
     </a>
   </div>
@@ -1493,7 +1520,7 @@
     <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px;">
         <span>Estudio de Sonidos Ambientales Tomato Timer</span>
         <span>•</span>
-        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: var(--accent-tomato); text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Anuncia Aquí 🎯</a>
+        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))); text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Anuncia Aquí 🎯</a>
     </div>
 </footer>
         </div>
@@ -1521,7 +1548,7 @@
             <li><strong>Mezcla sonidos:</strong>Activa cualquier sonido y ajusta los controles de volumen individuales para mezclar tu paisaje sonoro personalizado.</li>
             <li><strong>Programa el temporizador de apagado:</strong>Elige una duración de cuenta regresiva personalizada para que el audio se detenga automáticamente cuando haces un descanso o te duermes.</li>
             <li><strong>Usa ajustes rápidos:</strong>Haz clic en ajustes de inicio rápido como<em>Lluvia para Concentrar</em>, <em>Café Acogedor</em>, <em>Noche de Fogata</em>, o<em>Brisa del Océano</em>para combinaciones de sonido instantáneas.</li>
-            <li><strong>100% gratis y basado en el navegador:</strong>Sin registro, descargas ni apps. Funciona continuamente en tu navegador.</li>
+            <li><strong>100% gratis y basado en el navegador:</strong>Sin descargas ni apps. Funciona continuamente en tu navegador.</li>
         </ul>
 
         <p class="modal-note">Se añadirá más ambiente poco a poco.</p>

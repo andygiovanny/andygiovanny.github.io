@@ -19,7 +19,7 @@
 <title>20-20-20 Rule Timer — Free Online Eye Break Reminder | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Free 20-20-20 rule timer that fights digital eye strain: every 20 minutes a window opens for a 20-second eye break. Look 20 feet away, rest your eyes. No sign-up, works right in your browser.">
+<meta name="description" content="Free 20-20-20 rule timer that fights digital eye strain: every 20 minutes a window opens for a 20-second eye break. Look 20 feet away, rest your eyes. Works right in your browser.">
 <meta name="keywords" content="20-20-20 rule, 20-20-20 timer, 20 20 20 rule timer, eye break timer, eye strain timer, eye rest reminder, digital eye strain, computer vision syndrome, reduce eye strain, screen break timer, free online eye timer, pomodoro for eyes">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -31,14 +31,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/20-20-20-rule/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/20-20-20-rule/">
 <meta property="og:title" content="20-20-20 Rule Timer — Free Online Eye Break Reminder | TomatoTimers">
-<meta property="og:description" content="Every 20 minutes, look at something 20 feet away for 20 seconds. A free, cute eye break timer that fights digital eye strain — no sign-up needed.">
+<meta property="og:description" content="Every 20 minutes, look at something 20 feet away for 20 seconds. A free, cute eye break timer that fights digital eye strain.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/20-20-20-rule/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="20-20-20 Rule Timer — Free Online Eye Break Reminder">
-<meta name="twitter:description" content="Every 20 minutes, look 20 feet away for 20 seconds. Free 20-20-20 eye timer that fights digital eye strain — no sign-up.">
+<meta name="twitter:description" content="Every 20 minutes, look 20 feet away for 20 seconds. Free 20-20-20 eye timer that fights digital eye strain.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -84,10 +84,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is the 20-20-20 rule for eyes?",
+      "name": "What is the 20-20-20 rule?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The 20-20-20 rule is an eye-care guideline: every 20 minutes of screen time, look at something about 20 feet (6 meters) away for at least 20 seconds. It relaxes the eye's focusing muscle and reminds you to blink, which reduces digital eye strain."
+        "text": "The 20-20-20 rule is the eye-care habit eye doctors recommend for anyone who works on screens: every 20 minutes, look at something about 20 feet (~6 meters) away for at least 20 seconds. Staring at a monitor locks your eye's focusing muscle at close range and cuts your blink rate by more than half — the two biggest drivers of digital eye strain (also called computer vision syndrome). A short distance break relaxes that muscle and lets your eyes re-moisten. This free 20-20-20 timer automates the whole thing: work for 20 minutes while the tomato's energy drains, then rest your eyes for 20 seconds when the window opens. Repeat, and your eyes make it to the end of the day."
       }
     },
     {
@@ -95,15 +95,15 @@
       "name": "Does the 20-20-20 rule really help with eye strain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Optometrists widely recommend the 20-20-20 rule to relieve symptoms of computer vision syndrome such as dry eyes, blurred vision and headaches. Regular distance breaks relax the ciliary muscle that locks up during close-up screen work."
+        "text": "Yes — it's the standard advice for tired, dry, or blurry screen eyes. Symptoms of computer vision syndrome (dry eyes, headaches, blurred vision, neck tension) build up quietly over long focus sessions, and regular 20-second distance breaks are the simplest proven counter. This eye break timer makes the habit stick: the mascot wilts as your eyes tire, the window break forces a real pause, and the whole thing loops forever with nothing to configure. No stats, no tracking — just open the page and rest your eyes."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I use this 20-20-20 eye timer?",
+      "name": "How to use this 20-20-20 eye timer",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Press play and work. The tomato's energy bar drains over 20 minutes; when it empties, a window opens for your 20-second break — look at the farthest point you can see until the ring finishes. The timer then loops automatically. You can customize the work and break lengths with the Custom Timer button."
+        "text": "⌨️ Keyboard shortcuts: Space — play / pause · → — skip to the break."
       }
     }
   ]
@@ -860,7 +860,7 @@
     cursor: pointer; box-shadow: 0 3px 10px rgba(88, 36, 14, .08); text-align: left; }
   .pin-chip:hover { border-color: var(--accent); }
     #streakChip { max-width: 260px; padding-right: 18px; }
-    #statsPins { display: inline; }
+    #statsPins { display: inline-flex; flex-wrap: nowrap; align-items: stretch; }
     #statsPins .pin-chip { margin: 0 0 0 6px; padding-right: 12px; max-width: 100%; min-width: 0; flex: 0 1 auto; }
     #statsPins .pin-chip { border-left-color: #F2C14E; }
     html.theme-dark #statsPins .pc-block i, body.theme-dark #statsPins .pc-block i { color: #E8D9B8; }
@@ -1020,6 +1020,7 @@ body.theme-classic .lang-globe { color: #c65e5e; }
              <!-- YT Subs button -->
 <script type="text/javascript">
 (function(){
+	try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 	var bsa_optimize=document.createElement('script');
 	bsa_optimize.type='text/javascript';
 	bsa_optimize.async=true;
@@ -1094,6 +1095,10 @@ body.theme-classic .lang-globe { color: #c65e5e; }
 </script>
     <script>window.TT_TECHNIQUE = '20-20-20';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
 <script>
 /* ── Workbench embed flag (?embed=1&size=s|m|l) — adds classes before paint,
    same pattern as the main page + 52-17. Spec: AGENTS.md "Workbench". ── */
@@ -1218,7 +1223,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip" class="tt-top-strip">
   <div class="yt-promo-left">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -1598,16 +1603,17 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
     <hr class="ct-divider">
     <div class="ct-section">🔔 Notification Sound</div>
-    <div class="ct-desc">Plays when the break window opens and when it closes. Notification 1 is the default beep.</div>
+    <div class="ct-desc">Plays when the break window opens and when it closes. Merry Christmas is the default for the season. 🎄</div>
     <label class="ct-label" for="ct_notify">CHIME</label>
     <div class="ct-chime-row">
       <select id="ct_notify" class="ct-input">
-        <option value="1">Notification 1 (Default Beep)</option>
+        <option value="1">Notification 1 (Beep)</option>
         <option value="2">Notification 2</option>
         <option value="3">Notification 3</option>
         <option value="4">Notification 4</option>
         <option value="5">Notification 5</option>
         <option value="6">Notification 6</option>
+        <option value="7">🎄 Merry Christmas</option>
       </select>
       <button type="button" id="ct_notify_test" class="ct-test-btn">▶ Test</button>
     </div>
@@ -1730,7 +1736,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     <h2>What is the 20-20-20 rule?</h2>
     <p>The 20-20-20 rule is the eye-care habit eye doctors recommend for anyone who works on screens: <strong>every 20 minutes, look at something about 20 feet (~6 meters) away for at least 20 seconds.</strong> Staring at a monitor locks your eye's focusing muscle at close range and cuts your blink rate by more than half — the two biggest drivers of digital eye strain (also called computer vision syndrome). A short distance break relaxes that muscle and lets your eyes re-moisten. This free 20-20-20 timer automates the whole thing: work for 20 minutes while the tomato's energy drains, then rest your eyes for 20 seconds when the window opens. Repeat, and your eyes make it to the end of the day.</p>
     <h2>Does the 20-20-20 rule really help with eye strain?</h2>
-    <p>Yes — it's the standard advice for tired, dry, or blurry screen eyes. Symptoms of computer vision syndrome (dry eyes, headaches, blurred vision, neck tension) build up quietly over long focus sessions, and regular 20-second distance breaks are the simplest proven counter. This eye break timer makes the habit stick: the mascot wilts as your eyes tire, the window break forces a real pause, and the whole thing loops forever with nothing to configure. No accounts, no stats, no tracking — just open the page and rest your eyes.</p>
+    <p>Yes — it's the standard advice for tired, dry, or blurry screen eyes. Symptoms of computer vision syndrome (dry eyes, headaches, blurred vision, neck tension) build up quietly over long focus sessions, and regular 20-second distance breaks are the simplest proven counter. This eye break timer makes the habit stick: the mascot wilts as your eyes tire, the window break forces a real pause, and the whole thing loops forever with nothing to configure. No stats, no tracking — just open the page and rest your eyes.</p>
     <h2>How to use this 20-20-20 eye timer</h2>
     <p>⌨️ <strong>Keyboard shortcuts:</strong> <strong>Space</strong> — play / pause &nbsp;·&nbsp; <strong>→</strong> — skip to the break.</p>
     <p>Press play and work. The tomato's energy bar drains over 20 minutes — when the window opens, look at the farthest point you can see until the ring finishes, blink slowly, drop your shoulders. Extend once if you're mid-thought; skip if you must, but your eyes keep the tired. Need a different rhythm? The <strong>Custom Timer</strong> button lets you set your own work, break, and extend amounts. Pair it with the to-do list above to give each 20-minute push a target, or add background sound from the <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer">Ambience Studio</a>.</p>
@@ -1788,7 +1794,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Chick mascot of the Build Your Own Timer custom timer builder" loading="lazy">
       <div class="tt-card-text">
         <h3>Build Your Own Timer</h3>
-        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals, saved right in your browser.</p>
+        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals.</p>
       </div>
     </a>
   </div>
@@ -1830,7 +1836,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
-  <div class="foot-note">Free &amp; no sign-up — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
+  <div class="foot-note">Free forever — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
 </footer>
 
 <script>
@@ -1931,7 +1937,9 @@ var CHICK_STATES = [1, 2, 3, 4, 5].map(function (i) { return '/assets/images/' +
 var chickCur = 0;
 function paintFace() {
   const pick = hp >= 80 ? 1 : hp >= 60 ? 2 : hp >= 40 ? 3 : hp >= 20 ? 4 : 5;
-  if (pick !== chickCur) { chickCur = pick; $('tomato').src = CHICK_STATES[pick - 1]; }
+  /* mascot engine owns the img while a custom item is picked for this page —
+     don't fight it; the vignette still tracks energy either way */
+  if (!window.__ttMascotOwns && pick !== chickCur) { chickCur = pick; $('tomato').src = CHICK_STATES[pick - 1]; }
   $('vignette').style.opacity = hp < 40 ? ((40 - hp) / 40 * .8).toFixed(2) : 0;
 }
 
@@ -2122,11 +2130,12 @@ function playChimeFile(src) {
 function playEyeChime() {
   try {
     var map = JSON.parse(localStorage.getItem('tt_notify_sounds_v1') || '{}');
-    var n = parseInt(map.eye) || 1;
+    var n = parseInt(map.eye) || 7;
     var files = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                   3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
-                  5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3' };
-    playChimeFile(files[n] || files[1]);
+                  5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3',
+                      7: '/assets/sounds/merry-christmas.mp3' };
+    playChimeFile(files[n] || files[7]);
   } catch (e) { beepFallback(); }
 }
 
@@ -2156,6 +2165,12 @@ window.startWork = function () {
   var RANGE = 420; // px from mascot center for full effect
 
   function onMove(e) {
+    /* mascot engine owns the art while a custom item is picked — the tilt
+       would fight it, so stand down (and clear any leftover transform) */
+    if (window.__ttMascotOwns) {
+      if (wrap.style.transform || img.style.transform) { wrap.style.transform = ''; img.style.transform = ''; }
+      return;
+    }
     if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     var r = wrap.getBoundingClientRect();
     var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / RANGE));
@@ -2173,6 +2188,20 @@ window.startWork = function () {
 })();
 </script>
 <script>
+/* ── mascot engine bridge (tt-mascot.js): the engine owns #tomato ONLY when
+   the user picked a custom item for this page in the Theme Studio
+   (overrideOnly — Default stays the 5-state wilt logic). state = mode so
+   the engine knows work vs break; repaint restores the correct wilt frame
+   after the engine releases. ── */
+window.__ttMascot = {
+  state: function () { return mode; },
+  repaint: function () { chickCur = 0; paintFace(); }
+};
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.TTMascot) TTMascot.init('20-20-20-rule', { host: 'img', imgSelector: '#tomato', keepBox: true });
+});
+</script>
+<script>
 /* ── custom timer modal: durations + chime; ambience dropdowns are wired
    by the ambience script (same element IDs as the main page modal) ── */
 (function () {
@@ -2180,7 +2209,19 @@ window.startWork = function () {
   var NOTIFY_KEY = 'tt_notify_sounds_v1';
   var CHIME_FILES = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                       3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
-                      5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3' };
+                      5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3',
+                      7: '/assets/sounds/merry-christmas.mp3' };
+  /* seasonal one-time override (Andy 2026-12-15): everyone gets the
+     Christmas chime this season — marker makes it once-ever */
+  (function () {
+    try {
+      if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
+      var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
+      m.eye = 7;
+      localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
+      localStorage.setItem('tt_xmas_chime_2026', '1');
+    } catch (e) {}
+  })();
   var overlay = document.getElementById('ctOverlay');
   if (!overlay) return;
 
@@ -2192,8 +2233,8 @@ window.startWork = function () {
     document.getElementById('ct_work').value = s.workMin || Math.round(WORK_S / 60);
     document.getElementById('ct_break').value = s.breakSec || BREAK_S;
     document.getElementById('ct_snooze').value = s.snoozeSec || SNOOZE_S;
-    var chime = 1;
-    try { chime = parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').eye) || 1; } catch (e) {}
+    var chime = 7;
+    try { chime = parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').eye) || 7; } catch (e) {}
     document.getElementById('ct_notify').value = String(chime);
     overlay.classList.add('open');
   }
@@ -2206,7 +2247,7 @@ window.startWork = function () {
 
   document.getElementById('ct_notify_test').addEventListener('click', function () {
     var n = document.getElementById('ct_notify').value;
-    playChimeFile(CHIME_FILES[n] || CHIME_FILES[1]);
+    playChimeFile(CHIME_FILES[n] || CHIME_FILES[7]);
   });
 
   document.getElementById('SaveSet').addEventListener('click', function () {
@@ -2217,7 +2258,7 @@ window.startWork = function () {
     WORK_S = Math.round(workMin * 60); BREAK_S = Math.round(breakSec); SNOOZE_S = Math.round(snoozeSec);
     if (!timer) { left = WORK_S; breakLeft = BREAK_S; }   // apply now if idle
     paintExtendBtn();
-    var n = parseInt(document.getElementById('ct_notify').value) || 1;
+    var n = parseInt(document.getElementById('ct_notify').value) || 7;
     try {
       var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
       map.eye = n;
@@ -2780,7 +2821,7 @@ window.startWork = function () {
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 
@@ -3415,7 +3456,7 @@ window.startWork = function () {
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=1.1"></script>
+<script src="/assets/js/ttstatpins.js?v=2.11"></script>
 <script>
 /* Stats wiring v1 — 1s poll: focus/break stints flow into the shared log.
    Kind switches flush the previous stint, so transitions that keep the

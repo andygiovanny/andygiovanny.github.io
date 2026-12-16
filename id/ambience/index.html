@@ -15,6 +15,7 @@
     
     <script type="text/javascript">
     (function(){
+        try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
         var bsa_optimize=document.createElement('script');
         bsa_optimize.type='text/javascript';
         bsa_optimize.async=true;
@@ -71,18 +72,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Apa itu generator suara ambience?",
+      "name": "Apakah generator suara ini gratis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Generator suara ambience adalah alat yang memutar suara latar menenangkan seperti hujan, ombak laut, atau suara kafe untuk membantu kamu fokus, belajar, bersantai, atau tidur. Berbeda dengan musik rekaman, alat ini memungkinkan kamu mencampur banyak lapisan suara untuk menciptakan lingkungan akustik yang sempurna."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah mesin white noise ini gratis?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ya! TomatoTimers Ambience Studio berfungsi sebagai mesin white noise online gratis. Kamu bisa membuat white noise tradisional dengan mencampur beberapa suara, atau menjelajahi tekstur pink noise dan brown noise menggunakan nada yang lebih dalam seperti guntur dan ombak laut."
+        "text": "Ya! TomatoTimers Ambience Studio 100% gratis — semua suara dan preset kustom tersedia langsung di browser kamu."
       }
     },
     {
@@ -90,15 +83,31 @@
       "name": "Bisakah saya menggunakan suara ini untuk tidur?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tentu saja. Banyak pengguna menggunakan suara hujan, ombak laut, dan api unggun kami sebagai suara tidur. Timer mati otomatis memungkinkan kamu mengatur durasi kustom agar audio berhenti otomatis setelah kamu tertidur."
+        "text": "Tentu saja. Banyak pengguna menggunakan suara hujan, ombak laut, dan api unggun kami sebagaisuara tidur. Timer mati otomatis memungkinkan kamu mengatur durasi kustom agar audio berhenti otomatis setelah kamu tertidur."
       }
     },
     {
       "@type": "Question",
-      "name": "Bagaimana cara mencampur lanskap suara kustom?",
+      "name": "Apa itu white noise?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cukup klik ikon suara apa pun untuk mengaktifkannya, lalu sesuaikan penggeser volumenya. Kamu bisa melapis banyak suara — misalnya hujan + guntur + kafe. Simpan kombinasi favoritmu sebagai preset kustom untuk akses instan."
+        "text": "White noiseadalah suara konsisten yang mengandung semua frekuensi dengan intensitas yang sama — seperti kipas angin atau statis. Suara ini menutupi kebisingan yang mengganggu, membantu kamu fokus atau tertidur. Pengcampur kami memungkinkan kamu membuat white noise alami menggunakan suara hujan, angin, dan kafe, bukan statis sintetis yang tajam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah saya menyimpan campuran suara favorit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya! Klik \"Ambience Kustom\" untuk membuka editor preset. Kamu bisa menyimpan hingga 4 campuran kustom dengan nama dan pengaturan volume sendiri. Mereka juga tersinkron dengan timer Pomodoro utama TomatoTimers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Akankah lebih banyak suara atau musik lofi ditambahkan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya! Kami terus memperluas perpustakaan dengan suara ambience baru dan trek musik lofi. Ikuti channel YouTube kami untuk update rilis terbaru."
       }
     },
     {
@@ -106,7 +115,7 @@
       "name": "Apakah berfungsi di ponsel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ya, generator suara ambience kami sepenuhnya responsif dan berfungsi di iPhone, Android, dan tablet langsung di browser. Tidak perlu mengunduh aplikasi."
+        "text": "Ya,generator suara ambience onlinekami berfungsi di iPhone, Android, dan tablet langsung di browser. Tidak perlu mengunduh aplikasi."
       }
     }
   ]
@@ -136,6 +145,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'ambience';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
     
     
     
@@ -325,11 +335,11 @@
         .pill-btn:hover {
             transform: translateY(-1px);
             background-color: #FFFFFF;
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .pill-btn.active {
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .mode-pills-row {
@@ -363,11 +373,11 @@
 
         .mode-pill:hover {
             transform: translateY(-1px);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .mode-pill.active {
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         /* ─── Preset Modal Styles ─── */
@@ -395,10 +405,10 @@
         }
         .preset-tab:hover {
             transform: translateY(-1px);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
         .preset-tab.active {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             color: #FFFFFF;
         }
         .preset-rename-row {
@@ -426,7 +436,7 @@
             min-width: 120px;
         }
         .preset-name-input:focus {
-            border-color: var(--accent-tomato);
+            border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             background: #FFFFFF;
             box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.15);
         }
@@ -520,7 +530,7 @@
 
         .icon-btn-circle:hover {
             transform: scale(1.1);
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .mascot-video {
@@ -546,7 +556,7 @@
 
         .btn-play-master:hover {
             transform: scale(1.05);
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         .hero-toolbar {
@@ -595,7 +605,7 @@
         }
 
         .sleep-input:focus {
-            border-color: var(--accent-tomato);
+            border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             background: #FFFFFF;
             box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.15);
         }
@@ -725,7 +735,7 @@
         }
 
         .sound-item.active .badge-status {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             color: #FFFFFF;
         }
 
@@ -775,7 +785,7 @@
         }
 
         .sound-item.active input[type=range]::-webkit-slider-thumb {
-            background: var(--accent-tomato);
+            background: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
         }
 
         input[type=range]::-webkit-slider-thumb:hover {
@@ -866,7 +876,7 @@
         }
 
         .modal-close:hover {
-            background-color: var(--accent-tomato);
+            background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             color: #FFFFFF;
             transform: scale(1.08);
         }
@@ -883,7 +893,7 @@
         .modal-subheading {
             font-size: 19px;
             font-weight: 400;
-            color: var(--accent-tomato);
+            color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A))))));
             margin: 18px 0 6px 0;
         }
 
@@ -987,7 +997,7 @@
         border-color: #E0A458;
         color: #E0A458;
     }
-    body.theme-dark .preset-tab.active { background-color: var(--accent-tomato); color: #fff; border-color: var(--accent-tomato); }
+    body.theme-dark .preset-tab.active { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); color: #fff; border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); }
 
     body.theme-dark .sleep-timer-pill,
     body.theme-dark .master-vol-group {
@@ -1002,7 +1012,7 @@
         color: #E8D9B8;
     }
     body.theme-dark .sleep-input:focus,
-    body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent-tomato); }
+    body.theme-dark .preset-name-input:focus { background: #1f1813; border-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); }
 
     body.theme-dark .sound-item {
         background-color: #1f1813;
@@ -1011,7 +1021,7 @@
     }
     body.theme-dark .sound-item.active { border-color: rgba(222, 75, 58, 0.45); }
     body.theme-dark .badge-status { background-color: #2a2018; }
-    body.theme-dark .sound-item.active .badge-status { background-color: var(--accent-tomato); color: #fff; }
+    body.theme-dark .sound-item.active .badge-status { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); color: #fff; }
 
     body.theme-dark input[type=range]::-webkit-slider-runnable-track { background: #3a2d20; }
     body.theme-dark .sound-item.active input[type=range]::-webkit-slider-runnable-track { background: #4a3a28; }
@@ -1021,10 +1031,10 @@
     body.theme-dark .modal-overlay { background-color: rgba(10, 6, 3, 0.7); }
     body.theme-dark .modal-card { background-color: #1f1813; border: 1px solid #3a2d20; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
     body.theme-dark .modal-close { background-color: #2a2018; }
-    body.theme-dark .modal-close:hover { background-color: var(--accent-tomato); color: #fff; }
+    body.theme-dark .modal-close:hover { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); color: #fff; }
     body.theme-dark .preset-sound-row { border-bottom-color: #3a2d20; }
 
-    body.theme-dark .btn-play-master { background-color: var(--accent-tomato); }
+    body.theme-dark .btn-play-master { background-color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); }
     body.theme-dark .btn-play-master:hover { background-color: #C23A2B; }
 
     /* Dark theme swaps in a cream-text logo variant (logo-ambience-dark.svg) — no badge */
@@ -1050,6 +1060,7 @@
 <link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/ambience/">
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/ambience/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/ambience/">
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 <script>
@@ -1113,7 +1124,23 @@
   </div>
 </div>
 
-    <div class="page-wrapper">
+    <div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/images/YT.png" alt="Subscribe" style="height: 28px;">
+    </a>
+    <span style="font-size: 15px; color: #fff;">
+      More sounds coming soon! Ambience videos list available down below!
+    </span>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
+
+<div class="page-wrapper">
 
         <!-- BSA Left Sidebar (inside page-wrapper so it scrolls with the page) -->
         <div class="bsa-left-sidebar-wrapper">
@@ -1376,7 +1403,7 @@
 
                     <div style="max-width: 700px; margin: 0 auto;">
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Apakah generator suara ini gratis?</h3>
-                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Ya! TomatoTimers Ambience Studio 100% gratis. Tanpa pendaftaran, tanpa unduhan, tanpa tingkat premium. Semua suara dan preset kustom tersedia langsung di browser kamu.</p>
+                        <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Ya! TomatoTimers Ambience Studio 100% gratis — semua suara dan preset kustom tersedia langsung di browser kamu.</p>
 
                         <h3 style="color:#58240E; font-size:1.15rem; margin-top: 18px; margin-bottom: 6px;">Bisakah saya menggunakan suara ini untuk tidur?</h3>
                         <p style="color:#8C5A3E; font-size:0.9rem; margin-bottom: 14px; line-height: 1.5;">Tentu saja. Banyak pengguna menggunakan suara hujan, ombak laut, dan api unggun kami sebagai<strong>suara tidur</strong>. Timer mati otomatis memungkinkan kamu mengatur durasi kustom agar audio berhenti otomatis setelah kamu tertidur.</p>
@@ -1457,7 +1484,7 @@
       <img src="/assets/images/custom-timer-card.png" alt="Maskot chick dari pembuat timer Bikin Timer Sendiri" loading="lazy">
       <div class="tt-card-text">
         <h3>Bikin Timer Sendiri</h3>
-        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval, tersimpan langsung di browser ini.</p>
+        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval.</p>
       </div>
     </a>
   </div>
@@ -1493,7 +1520,7 @@
     <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px;">
         <span>Studio Suara Ambience Tomato Timer</span>
         <span>•</span>
-        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: var(--accent-tomato); text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Pasang Iklan di Sini 🎯</a>
+        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: var(--accent, var(--accent, var(--accent, var(--accent, var(--accent, var(--accent-tomato, #DE4B3A)))))); text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Pasang Iklan di Sini 🎯</a>
     </div>
 </footer>
         </div>
@@ -1521,7 +1548,7 @@
             <li><strong>Campur Suara:</strong>Aktifkan suara apa pun dan sesuaikan penggeser volume individual untuk mencampur lanskap suaramu sendiri.</li>
             <li><strong>Atur Timer Mati Otomatis:</strong>Pilih durasi hitung mundur kustom agar audio berhenti otomatis saat kamu istirahat atau pergi tidur.</li>
             <li><strong>Gunakan Preset:</strong>Klik preset mulai-cepat seperti<em>Fokus Hujan</em>, <em>Kafe Nyaman</em>, <em>Malam Api Unggun</em>, atau<em>Angin Laut</em>untuk kombinasi suara instan.</li>
-            <li><strong>100% Gratis dan Berbasis Browser:</strong>Tanpa pendaftaran, unduhan, atau aplikasi. Berjalan terus di browser kamu.</li>
+            <li><strong>100% Gratis dan Berbasis Browser:</strong>Tanpa unduhan atau aplikasi. Berjalan terus di browser kamu.</li>
         </ul>
 
         <p class="modal-note">Lebih banyak ambience akan ditambahkan perlahan.</p>

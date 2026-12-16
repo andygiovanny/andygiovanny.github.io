@@ -6,7 +6,7 @@
 <title>My Workbench — Timers, Stats &amp; Countdowns on One Board | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Build your own focus dashboard: stack pomodoro timers, to-do lists, soundscapes, countdowns, streaks and stats on one clean board. Free, no sign-up, saved on your device.">
+<meta name="description" content="Build your own focus dashboard: stack pomodoro timers, to-do lists, soundscapes, countdowns, streaks and stats on one clean board. Free forever.">
 <meta name="keywords" content="personal dashboard, pomodoro board, focus workspace, timer widgets, productivity board">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -14,14 +14,14 @@
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/workbench/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/workbench/">
 <meta property="og:title" content="My Workbench — Timers, Stats &amp; Countdowns on One Board | TomatoTimers">
-<meta property="og:description" content="Stack pomodoro timers, soundscapes, countdowns, streaks and stats on one clean board. Free, no sign-up, saved on your device.">
+<meta property="og:description" content="Stack pomodoro timers, soundscapes, countdowns, streaks and stats on one clean board. Free forever.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/workbench/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="My Workbench — Timers, Stats &amp; Countdowns on One Board">
-<meta name="twitter:description" content="Stack pomodoro timers, soundscapes, countdowns, streaks and stats on one clean board. Free, no sign-up, saved on your device.">
+<meta name="twitter:description" content="Stack pomodoro timers, soundscapes, countdowns, streaks and stats on one clean board. Free forever.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -59,7 +59,7 @@
     {
       "@type": "Question",
       "name": "Where is my board saved? Do I need an account?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No account, ever. Your board layout and every widget's data live in this browser's local storage, on this device only. Nothing is uploaded anywhere." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Your board layout and every widget's data live in this browser's local storage, so your boards are exactly as you left them when you come back." }
     },
     {
       "@type": "Question",
@@ -79,6 +79,8 @@
 </script>
 <script>window.TT_TECHNIQUE = 'workbench';</script>
 <script src="/assets/js/tt-events.js?v=1.0"></script>
+<script src="/assets/js/tt-sync.js?v=1.5"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 <script src="/assets/js/ttstats.js?v=1.1"></script> <!-- next-task chip records completions like the main page -->
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
@@ -93,7 +95,14 @@
     --panel2: #FFFFFF;
     --input: #FFFFFF;
     --hairline: rgba(88, 36, 14, .10);
+    --wb-w: 1044px; /* free board: 11 cols × 96px pitch − gutter */
   }
+  /* premium (batch 3, 2026-12-09): ads gone → both 160px ad lanes become
+     board. 14 cols = 1332px (+27% width). Tiles never move — placements are
+     {c,r} indices at a fixed 96px pitch, the container just widens. */
+  body.tt-premium { --wb-w: 1332px; }
+  body.tt-premium .bsa-left-sidebar-wrapper,
+  body.tt-premium .bsa-right-sidebar-wrapper { display: none !important; }
   html.theme-dark {
     --bg: #14100c;
     --panel: #1f1813;
@@ -156,15 +165,23 @@
     line-height: 1.4;
   }
   .button-style:hover { color: var(--accent); border-color: var(--accent); }
+  .btn-suggest { font-size: 11.5px; padding: 8px 8px 4px; color: var(--muted); }
+  .btn-suggest:hover { color: var(--accent); }
+  .sheet-suggest-foot {
+    display: block; margin: 10px 4px 2px; padding: 12px 14px;
+    border: 1px dashed var(--border); border-radius: 10px;
+    font-size: 13px; color: var(--muted); text-decoration: none; text-align: center;
+  }
+  .sheet-suggest-foot b { color: var(--accent); font-weight: 600; }
 
   /* ---------- board bar ---------- */
   .board-bar {
-    max-width: 1044px; margin: 26px auto 18px; padding: 0 4px;
+    max-width: var(--wb-w); margin: 26px auto 18px; padding: 0 4px;
     display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .board-bar h1 { font-size: 30px; margin: 0; line-height: 1.1; }
   .board-bar .sub { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
-  .board-actions { display: flex; gap: 8px; }
+  .board-actions { display: flex; gap: 6px; margin-left: auto; }
   .btn-add {
     font-family: 'Baloo Tammudu', 'Segoe UI', system-ui, sans-serif;
     font-size: 16px; padding: 9px 20px 5px;
@@ -185,7 +202,7 @@
   body.wb-editing .board-scroll { padding-top: 18px; }
   #board {
     position: relative;
-    width: 1044px; margin: 0 auto;
+    width: var(--wb-w); margin: 0 auto;
     min-height: 520px;
     border-radius: 18px;
     transition: background-image .2s;
@@ -558,7 +575,7 @@
   /* ---------- board switcher (multi-board, iOS-style) ---------- */
   .bs-row {
     display: flex; align-items: center; gap: 16px;
-    width: 1044px; margin: 0 auto; padding: 12px 2px 10px;
+    width: var(--wb-w); margin: 0 auto; padding: 12px 2px 10px;
   }
   .bs-row .board-switch {
     display: flex; align-items: center; justify-content: flex-start; gap: 10px;
@@ -615,7 +632,7 @@
      overlay" moment was edit mode doing its job too quietly) */
   .edit-banner {
     display: none; align-items: center; gap: 8px;
-    width: 1044px; margin: 8px auto 14px; padding: 8px 14px;
+    width: var(--wb-w); margin: 8px auto 14px; padding: 8px 14px;
     background: rgba(222, 75, 58, .09); border: 1px dashed rgba(222, 75, 58, .5);
     border-radius: 12px; color: var(--accent);
     font-size: 13px; font-family: 'Baloo Tammudu', sans-serif;
@@ -641,6 +658,31 @@
     font-family: inherit; font-size: 12.5px; cursor: pointer;
   }
   .wb-toast-act:hover { background: var(--accent); color: #fff; }
+
+  /* premium-lapse reflow toast (batch 3, 2026-12-09): the board just tidied
+     itself after the wide premium grid shrank — explain + offer actions.
+     Stays until dismissed (this is a "your stuff moved" moment, not a hint) */
+  .prem-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(16px);
+    z-index: 121; max-width: 520px; padding: 14px 18px 12px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 12px 34px rgba(40, 16, 6, .3);
+    font-size: 13.5px; line-height: 1.5; color: var(--text);
+    font-family: 'Baloo Tammudu', sans-serif;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .prem-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  .prem-toast .prem-toast-msg b { color: var(--accent); }
+  .prem-toast .prem-toast-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .prem-toast button {
+    font-family: inherit; font-size: 12.5px; cursor: pointer;
+    padding: 4px 14px 1px; border-radius: 8px; line-height: 1.5;
+    border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+  }
+  .prem-toast button:hover { color: var(--accent); border-color: var(--accent); }
+  .prem-toast button.prem-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .prem-toast button.prem-primary:hover { filter: brightness(1.07); color: #fff; }
 
   /* ---------- welcome / How It Works modal (Andy's note) ---------- */
   #welcomeModal {
@@ -787,6 +829,24 @@
 </head>
 <body>
 
+<!-- Site top strip: permanent slot — today YouTube promo, later support CTA / announcements.
+     The sync sign-in chip anchors to .tt-top-strip on every page. -->
+<div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;">
+    </a>
+    <span style="font-size: 15px; color: #fff;">
+      Build your own focus board &mdash; timers, tasks and ambience as widgets!
+    </span>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
+
 <div class="header">
   <div class="header-left">
     <a class="logo" href="https://www.tomatotimers.com/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
@@ -816,9 +876,10 @@
 <div class="board-bar">
   <div>
     <h1 class="baloo" id="board-title">My Board</h1>
-    <p class="sub">Your timers and tools, your layout — saved on this device only.</p>
+    <p class="sub">Your timers and tools, your layout — saved in this browser.</p>
   </div>
   <div class="board-actions">
+    <a class="button-style btn-suggest" id="btn-suggest" href="https://forms.gle/cdJ2u1HFLpZ3pAJx8" target="_blank" rel="noopener">Can&#39;t find the widget you want? <b>Suggest it!</b></a>
     <button type="button" class="button-style" id="btn-settings" title="Set durations, chimes and ambience for every timer on this board">
       <svg viewBox="0 0 24 24" style="width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.4" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke-linecap="round"/></svg>
       Timer Settings
@@ -1032,7 +1093,7 @@
         <div class="st-section" style="margin-top:2px">Custom timers are built, not configured</div>
         <p class="st-desc" style="margin-top:6px">A custom timer is a stack of your own phases — name it, set each phase's length, sound and ambience, then loop it. That builder lives on the Custom Timer page, and every Custom Timer widget on this board follows the profile you save there.</p>
         <a class="st-open-link" href="../custom-timer/index.html" target="_blank" rel="noopener">Open the Custom Timer builder →</a>
-        <p class="st-note" style="margin-top:10px">Profiles are saved in this browser (same storage the widgets read) — no account, nothing uploaded.</p>
+        <p class="st-note" style="margin-top:10px">Profiles are saved in this browser (same storage the widgets read).</p>
       </div>
 
     </div>
@@ -1049,7 +1110,7 @@
   <div class="faq-q">What is the Workbench?</div>
   <p class="faq-a">The Workbench is your own page on TomatoTimers: a clean board where you arrange the timers and tools you actually use — a pomodoro next to a to-do list, a countdown pin, an ambience tile and your stats — each widget snapped neatly into place.</p>
   <div class="faq-q">Where is my board saved? Do I need an account?</div>
-  <p class="faq-a">No account, ever. Your board layout and every widget's data live in this browser's local storage, on this device only. Nothing is uploaded anywhere.</p>
+  <p class="faq-a">Your board layout and every widget's data live in this browser's local storage, so your boards are exactly as you left them when you come back.</p>
   <div class="faq-q">Do the widgets stay in sync with the timer pages?</div>
   <p class="faq-a">Yes. The widgets on the board are the same engines as the full pages, reading the same browser storage — a task you check off on the board is checked off on the timer page, and the streak you mark in the widget shows up in the streaks tracker.</p>
 </div>
@@ -1063,7 +1124,7 @@
     <a href="https://www.tomatotimers.com/custom-timer/">Custom Timer</a>
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Advertise Here &#127919;</a>
   </div>
-  <p class="f-note">TomatoTimers — free focus tools. No sign-up. Saved on your device.</p>
+  <p class="f-note">TomatoTimers — free focus tools. Free forever.</p>
 </div>
 
 <!-- Welcome / How It Works modal — Andy's note. First visit only (auto),
@@ -1158,9 +1219,33 @@
   })();
 
   /* ---------- grid math ---------- */
-  var COLS = 11, COLW = 84, HGUT = 12, PITCH = COLW + HGUT;      // 96 — PINNED: the small/medium widget tiles (468/564px) fill a 5/6-col span EXACTLY at pitch 96. Any narrower pitch makes adjacent tiles overlap (proven 2026-11-26: pitch 92 → 8px card overlap, and the algebra 7·P≤624 forbids fitting twelve 468px-5-spans under ~1092 with positive gutters). Route B (2026-11-26): cols cut 12→11 so content is 1044px and always clears the 160px side-ad lane (viewport ≥1400px); tiles untouched, zero ad-fill loss. Cost: M+M no longer fits side by side.
+  var FREE_COLS = 11, PREM_COLS = 14;
+  function isPremium() { try { return localStorage.getItem('tt_premium_v1') === '1'; } catch (e) { return false; } }
+  var COLS = isPremium() ? PREM_COLS : FREE_COLS;
+  var COLW = 84, HGUT = 12, PITCH = COLW + HGUT;      // 96 — PINNED: the small/medium widget tiles (468/564px) fill a 5/6-col span EXACTLY at pitch 96. Any narrower pitch makes adjacent tiles overlap (proven 2026-11-26: pitch 92 → 8px card overlap, and the algebra 7·P≤624 forbids fitting twelve 468px-5-spans under ~1092 with positive gutters). Route B (2026-11-26): cols cut 12→11 so content is 1044px and always clears the 160px side-ad lane (viewport ≥1400px); tiles untouched, zero ad-fill loss. Cost: M+M no longer fits side by side. PREMIUM (2026-12-09): 14 cols = 1332px — both ad lanes reclaimed; only COLS/COUNT change, tile px math untouched.
   var HALF_H = 80, VGUT = 8, HPITCH = HALF_H + VGUT;             // 88
-  var CONTENT_W = COLS * COLW + (COLS - 1) * HGUT;               // 1044
+  var CONTENT_W = COLS * COLW + (COLS - 1) * HGUT;               // 1044 free / 1332 premium
+  /* premium flip mid-session (tt-sync fires 'tt-premium-change'): widen =
+     pure width change (tiles keep {c,r} px); shrink = reflow via
+     clampToGrid so nothing ever sits under the returning ads. */
+  function applyPremiumFlip(premium) {
+    var next = premium ? PREM_COLS : FREE_COLS;
+    if (next === COLS) return;
+    COLS = next;
+    CONTENT_W = COLS * COLW + (COLS - 1) * HGUT;
+    if (premium) {
+      /* drop any zone nodes that rendered before the flip */
+      var zones = document.querySelectorAll('.bsa-left-sidebar-wrapper, .bsa-right-sidebar-wrapper');
+      for (var i = 0; i < zones.length; i++) zones[i].remove();
+    } else {
+      var moved = false;
+      boards.list.forEach(function (bd) { if (clampToGrid(bd.items)) moved = true; });
+      if (moved) { save(); render(); renderSwitch(); showPremReflowToast(); }
+    }
+  }
+  window.addEventListener('tt-premium-change', function (e) {
+    applyPremiumFlip(!!(e.detail && e.detail.premium));
+  });
   var STORE = 'tt_workbench_layout_v1';
 
   function spanW(w) { return w * PITCH - HGUT; }
@@ -1248,6 +1333,14 @@
   def('sk-cal', 'Streak Calendar', '9×4 · 828×640', [828, 640], [9, 8],
     '../streaks/index.html?embed=1&app=cal');
 
+  /* mascot unlock widgets (Andy's ask 2026-12-15): pin = chip like the stat
+     pins (name + % + bar), card = snippet with the mascot picture; both
+     show the active chase or the "Click to unlock" CTA → mascot selector */
+  def('masc-pin', 'Mascot Unlock · Pin', '3×½ · 276×80', [276, 80], [3, 1],
+    '../themes/index.html?embed=1&app=mascot&size=pin');
+  def('masc-card', 'Mascot Unlock', '5×1 · 468×160', [468, 160], [5, 2],
+    '../themes/index.html?embed=1&app=mascot&size=card');
+
   /* youtube focus player — b carries "id@start"; absent = curated default */
   def('yt-s', 'YouTube Player · S', '3×1 · 276×160', [276, 160], [3, 2],
     function (b) { return '../youtube/index.html?embed=1&size=s' + (b ? '&v=' + encodeURIComponent(b) : ''); },
@@ -1290,6 +1383,7 @@
     { name: 'Stats', kinds: ['st-pin', 'st-bars', 'st-donut', 'st-rhythm', 'st-heat', 'st-records'] },
     { name: 'Days Until', kinds: ['du-pin-s', 'du-pin-m', 'du-strip'] },
     { name: 'Streaks', kinds: ['sk-pin', 'sk-cal'] },
+    { name: 'Mascot', kinds: ['masc-pin', 'masc-card'] },
     { name: 'YouTube', kinds: ['yt-s', 'yt-m', 'yt-l'] },
     { name: 'Spotify', kinds: ['sp-s', 'sp-l'] },
     { name: 'Fun', kinds: ['dino-s', 'dino-m', 'dino-l'] }
@@ -1628,7 +1722,13 @@
           var cur = b.list.filter(function (bd) { return bd.id === b.current; })[0];
           if (cur) boards.current = cur.id;
           state = cur || b.list[0];
-          if (clamped) save(); /* persist the one-time Route B nudge */
+          if (clamped) {
+            save(); /* persist the one-time Route B nudge */
+            /* premium-lapse at LOAD (flag flipped on another device / signed
+               out): the stored layout held wide-grid items under a free
+               account — say so, never move stuff silently (Andy 2026-12-09) */
+            if (!isPremium()) showPremReflowToast();
+          }
           return;
         }
       }
@@ -1702,6 +1802,43 @@
     toastEl.classList.add('show');
     if (toastT) clearTimeout(toastT);
     toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 4200);
+  }
+  /* premium lapse: the board auto-tidied (clampToGrid) when the wide grid
+     shrank — per Andy 2026-12-09: reflow automatically, then prompt to
+     rearrange, or resubscribe. Never silent about moved widgets. */
+  var premToastEl = null;
+  function showPremReflowToast() {
+    if (premToastEl) return; /* once per page load is plenty */
+    premToastEl = document.createElement('div');
+    premToastEl.className = 'prem-toast';
+    premToastEl.setAttribute('role', 'status');
+    var msg = document.createElement('div');
+    msg.className = 'prem-toast-msg';
+    msg.textContent = 'Supporter status ended — we tidied your board to fit the free layout. Nothing was deleted, widgets from the extra columns just moved down.';
+    premToastEl.appendChild(msg);
+    var acts = document.createElement('div');
+    acts.className = 'prem-toast-acts';
+    var re = document.createElement('button');
+    re.type = 'button';
+    re.className = 'prem-primary';
+    re.textContent = 'Rearrange board';
+    re.addEventListener('click', function () {
+      setEditing(true);
+      premToastEl.classList.remove('show');
+    });
+    var go = document.createElement('button');
+    go.type = 'button';
+    go.textContent = 'Become a Supporter';
+    go.addEventListener('click', function () { window.open('/support/', '_blank', 'noopener'); });
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = 'Dismiss';
+    x.addEventListener('click', function () { premToastEl.classList.remove('show'); });
+    acts.appendChild(re); acts.appendChild(go); acts.appendChild(x);
+    premToastEl.appendChild(acts);
+    document.body.appendChild(premToastEl);
+    requestAnimationFrame(function () { premToastEl.classList.add('show'); });
+    try { if (typeof window.TTEvent === 'function') window.TTEvent('workbench_supporter_reflow', { tool: 'workbench', source: 'supporter_downgrade' }); } catch (e) {}
   }
   function renderSwitch() {
     switchEl.innerHTML = '';
@@ -2249,6 +2386,9 @@
     btnEdit.textContent = on ? 'Done' : 'Edit Board';
   }
   btnEdit.addEventListener('click', function () { setEditing(!document.body.classList.contains('wb-editing')); });
+  document.getElementById('btn-suggest').addEventListener('click', function () {
+    if (window.TTEvent) TTEvent('workbench_suggest_click', { tool: 'widget_suggestion', source: 'board_bar' });
+  });
 
   /* ---------- picker sheet ---------- */
   var sheet = document.getElementById('sheet');
@@ -2492,6 +2632,16 @@
         });
       });
     });
+    var foot = document.createElement('a');
+    foot.className = 'sheet-suggest-foot';
+    foot.href = 'https://forms.gle/cdJ2u1HFLpZ3pAJx8';
+    foot.target = '_blank';
+    foot.rel = 'noopener';
+    foot.innerHTML = 'Can&#39;t find the widget you want? <b>Suggest it!</b>';
+    foot.addEventListener('click', function () {
+      if (window.TTEvent) TTEvent('workbench_suggest_click', { tool: 'widget_suggestion', source: 'picker' });
+    });
+    sheetBody.appendChild(foot);
     applySheetFilter(''); /* fresh sheet = everything visible */
   }
 
@@ -2749,7 +2899,7 @@
     F52_KEY: 'tt_5217_minutes_v1',
     F20_KEY: 'tt_2020_settings_v1',
     FT_KEY: 'tt_flow_settings_v1',
-    NOTIFY_KEY: 'tt_notify_sounds_v1',           /* map: main / t5217 / eye / flow → 1..6 */
+    NOTIFY_KEY: 'tt_notify_sounds_v1',           /* map: main / t5217 / eye / flow → 1..7 */
     AMB_KEY: 'tt_timer_ambience_settings_v1',    /* slots: pomodoro / shortBreak / longBreak → '0'..'4' */
     PRESETS_KEY: 'tt_ambience_presets_v1',
     DEFAULT_PRESET_NAMES: { 1: 'Rainy Focus', 2: 'Cozy Cafe', 3: 'Campfire Night', 4: 'Ocean Breeze' },
@@ -2759,7 +2909,8 @@
       3: '/assets/sounds/Notification 2.mp3',
       4: '/assets/sounds/Notification 3.mp3',
       5: '/assets/sounds/Notification 4.mp3',
-      6: '/assets/sounds/Notification 5.mp3'
+      6: '/assets/sounds/Notification 5.mp3',
+      7: '/assets/sounds/merry-christmas.mp3'
     },
     ZOE_TIERS: [[25, 5], [50, 8], [90, 10], [null, 15]],
     /* tab → tile path that must reload after a save */
@@ -2781,7 +2932,18 @@
   function stEl(id) { return document.getElementById(id); }
 
   /* chime select options (shared markup across tabs) */
-  var CHIME_LABELS = ['Notification 1 (Default Beep)', 'Notification 2', 'Notification 3', 'Notification 4', 'Notification 5', 'Notification 6'];
+  var CHIME_LABELS = ['Notification 1 (Beep)', 'Notification 2', 'Notification 3', 'Notification 4', 'Notification 5', 'Notification 6', '🎄 Merry Christmas'];
+  /* seasonal one-time override (Andy 2026-12-15): every timer slot gets the
+     Christmas chime this season — marker makes it once-ever */
+  (function () {
+    try {
+      if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
+      var m = JSON.parse(localStorage.getItem(ST.NOTIFY_KEY) || '{}');
+      m.main = 7; m.t5217 = 7; m.eye = 7; m.flow = 7;
+      localStorage.setItem(ST.NOTIFY_KEY, JSON.stringify(m));
+      localStorage.setItem('tt_xmas_chime_2026', '1');
+    } catch (e) {}
+  })();
   Object.keys(ST.CHIME).forEach(function (tab) {
     var sel = stEl(ST.CHIME[tab][0]);
     if (!sel) return;
@@ -2831,7 +2993,7 @@
     stEl('st-pomo-s').value = d.shortMin || 5;
     stEl('st-pomo-l').value = d.longMin || 15;
     var n = stRead(ST.NOTIFY_KEY) || {};
-    stEl(ST.CHIME.pomo[0]).value = String(parseInt(n.main, 10) || 1);
+    stEl(ST.CHIME.pomo[0]).value = String(parseInt(n.main, 10) || 7);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.pomo.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
@@ -2842,7 +3004,7 @@
       longMin: stClamp(stEl('st-pomo-l').value, 1, 600, 15)
     });
     var n = stRead(ST.NOTIFY_KEY) || {};
-    n.main = stInt(stEl(ST.CHIME.pomo[0]).value, 1, 6, 1);
+    n.main = stInt(stEl(ST.CHIME.pomo[0]).value, 1, 7, 7);
     stWrite(ST.NOTIFY_KEY, n);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.pomo.forEach(function (pair) { a[pair[1]] = stEl(pair[0]).value; });
@@ -2854,7 +3016,7 @@
     stEl('st-f52-b').value = d.breakMin || 17;
     stEl('st-f52-e').value = d.extendMin || 5;
     var n = stRead(ST.NOTIFY_KEY) || {};
-    stEl(ST.CHIME.f52[0]).value = String(parseInt(n.t5217, 10) || 1);
+    stEl(ST.CHIME.f52[0]).value = String(parseInt(n.t5217, 10) || 7);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.f52.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
@@ -2865,7 +3027,7 @@
       extendMin: stClamp(stEl('st-f52-e').value, 1, 60, 5)
     });
     var n = stRead(ST.NOTIFY_KEY) || {};
-    n.t5217 = stInt(stEl(ST.CHIME.f52[0]).value, 1, 6, 1);
+    n.t5217 = stInt(stEl(ST.CHIME.f52[0]).value, 1, 7, 7);
     stWrite(ST.NOTIFY_KEY, n);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.f52.forEach(function (pair) { a[pair[1]] = stEl(pair[0]).value; });
@@ -2877,7 +3039,7 @@
     stEl('st-f20-b').value = d.breakSec || 20;
     stEl('st-f20-z').value = d.snoozeSec || 60;
     var n = stRead(ST.NOTIFY_KEY) || {};
-    stEl(ST.CHIME.f20[0]).value = String(parseInt(n.eye, 10) || 1);
+    stEl(ST.CHIME.f20[0]).value = String(parseInt(n.eye, 10) || 7);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.f20.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
@@ -2888,7 +3050,7 @@
       snoozeSec: stClamp(stEl('st-f20-z').value, 10, 600, 60)
     });
     var n = stRead(ST.NOTIFY_KEY) || {};
-    n.eye = stInt(stEl(ST.CHIME.f20[0]).value, 1, 6, 1);
+    n.eye = stInt(stEl(ST.CHIME.f20[0]).value, 1, 7, 7);
     stWrite(ST.NOTIFY_KEY, n);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.f20.forEach(function (pair) { a[pair[1]] = stEl(pair[0]).value; });
@@ -2956,7 +3118,7 @@
     stEl('st-ft-cap').value = (s.ratioCap === 0 ? 0 : (s.ratioCap || 15));
     stEl('st-ft-full').value = s.fullMin || 60;
     var n = stRead(ST.NOTIFY_KEY) || {};
-    stEl(ST.CHIME.ft[0]).value = String(parseInt(n.flow, 10) || 1);
+    stEl(ST.CHIME.ft[0]).value = String(parseInt(n.flow, 10) || 7);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.ft.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
@@ -2988,7 +3150,7 @@
     if (!Array.isArray(s.tiers)) s.tiers = ST.ZOE_TIERS.map(function (t) { return t.slice(); });
     stWrite(ST.FT_KEY, s);
     var n = stRead(ST.NOTIFY_KEY) || {};
-    n.flow = stInt(stEl(ST.CHIME.ft[0]).value, 1, 6, 1);
+    n.flow = stInt(stEl(ST.CHIME.ft[0]).value, 1, 7, 7);
     stWrite(ST.NOTIFY_KEY, n);
     var a = stRead(ST.AMB_KEY) || {};
     ST.AMB.ft.forEach(function (pair) { a[pair[1]] = stEl(pair[0]).value; });
@@ -3073,9 +3235,12 @@
 })();
 </script>
 <!-- BuySellAds loader — same as every page (Andy's call 2026-12-04:
-     the workbench earns its keep too; embeds strip ads via html.tt-embed) -->
+     the workbench earns its keep too; embeds strip ads via html.tt-embed)
+     SKIPPED for premium (batch 3, 2026-12-09): the whole premium point is
+     no ads — the flag comes from tt_premium_v1, reconciled by tt-sync -->
 <script>
 (function () {
+  try { if (localStorage.getItem('tt_premium_v1') === '1') return; } catch (e) {}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;
@@ -3123,6 +3288,8 @@
     </style>
     <div id="bsa-zone_1785233220314-9_123456"></div>
 </div>
+
+<script src="https://apis.google.com/js/platform.js"></script>
 
 </body>
 </html>

@@ -14,7 +14,7 @@
 <title>Dino Run — Free Chrome-Style Dinosaur Game in Your Browser | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Play the classic offline dinosaur runner online — jump cacti, duck birds, chase your high score. Free, no sign-up, no download. Works as a focus-break widget on your Workbench too.">
+<meta name="description" content="Play the classic offline dinosaur runner online — jump cacti, duck birds, chase your high score. Free, no download. Works as a focus-break widget on your Workbench too.">
 <meta name="keywords" content="dino game, dinosaur game, chrome dino, offline dinosaur game, t-rex runner, browser game free, focus break game">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -22,14 +22,14 @@
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/dino/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/dino/">
 <meta property="og:title" content="Dino Run — Free Chrome-Style Dinosaur Game in Your Browser | TomatoTimers">
-<meta property="og:description" content="Jump cacti, duck birds, chase your high score. Free, no sign-up, no download — and it lives on your Workbench as a widget.">
+<meta property="og:description" content="Jump cacti, duck birds, chase your high score. Free, no download — and it lives on your Workbench as a widget.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/dino/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dino Run — Free Chrome-Style Dinosaur Game in Your Browser">
-<meta name="twitter:description" content="Jump cacti, duck birds, chase your high score. Free, no sign-up, no download.">
+<meta name="twitter:description" content="Jump cacti, duck birds, chase your high score. Free, no download.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -45,7 +45,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "A free online dinosaur runner: jump over cacti, duck under birds and chase your high score. No sign-up, no download — your best run is saved in the browser and shared with the Dino Run workbench widget."
+  "description": "A free online dinosaur runner: jump over cacti, duck under birds and chase your high score. No download — your best run is saved in the browser and shared with the Dino Run workbench widget."
 }
 </script>
 <script type="application/ld+json">
@@ -86,7 +86,7 @@
       "name": "Is my high score saved?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Your best run is saved in this browser's local storage, on this device only — no account, no upload. It follows you between the full page and the workbench widget."
+        "text": "Yes. Your best run is saved in this browser's local storage. It follows you between the full page and the workbench widget."
       }
     },
     {
@@ -120,6 +120,8 @@
 </script>
     <script>window.TT_TECHNIQUE = 'dino';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 <script>
 /* embed flag: ?embed=1&size=s|m|l → tt-embed + tt-embed-dino-(s|m|l) */
 (function () {
@@ -327,13 +329,13 @@
 
   <section class="about" id="about">
     <h2>About Dino Run</h2>
-    <p>Dino Run is a tiny break game that lives right here in your browser — no download, no account, nothing to install. It's perfect for those 30 seconds between focus sessions when you want to stretch your brain, not your inbox.</p>
+    <p>Dino Run is a tiny break game that lives right here in your browser — no download, nothing to install. It's perfect for those 30 seconds between focus sessions when you want to stretch your brain, not your inbox.</p>
     <p>Your high score is saved in this browser's local storage and follows you onto the Workbench, where Dino Run is also a widget in three sizes — so your personal best is always the one to beat.</p>
 
     <div class="faq-q">How do I play Dino Run?</div>
     <p class="faq-a">Press Space, the up arrow, or tap the game to jump over cacti. Hold the down arrow to duck under birds. The longer you survive, the faster it runs — one hit ends the run.</p>
     <div class="faq-q">Is my high score saved?</div>
-    <p class="faq-a">Yes. Your best run is saved in this browser's local storage, on this device only — no account, no upload. It follows you between the full page and the workbench widget.</p>
+    <p class="faq-a">Yes. Your best run is saved in this browser's local storage. It follows you between the full page and the workbench widget.</p>
     <div class="faq-q">Can I put the dino game on my workbench board?</div>
     <p class="faq-a">Yes — open the Workbench, add a Dino Run widget in any of its three sizes, and it plays right on your board next to your timers. Your high score is shared everywhere.</p>
     <div class="faq-q">Is this the Chrome dinosaur game?</div>
@@ -347,7 +349,7 @@
     <span>&bull;</span>
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Advertise Here 🎯</a>
   </div>
-  <div class="foot-note">Free &amp; no sign-up — your high score stays in this browser.</div>
+  <div class="foot-note">Free forever — your high score stays in this browser.</div>
 </footer>
 
 <!-- Tomatotimers_S2S_Leftsidebar_ROS -->
@@ -378,6 +380,7 @@
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+    try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
     var bsa_optimize = document.createElement('script');
     bsa_optimize.type = 'text/javascript';
     bsa_optimize.async = true;

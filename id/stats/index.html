@@ -6,7 +6,7 @@
 <title>Focus Stats — Lacak Sesi Pomodoro, Waktu Fokus &amp; Tugas | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Statistik fokus gratis untuk timermu: total waktu fokus dan istirahat, sesi dan tugas selesai, rincian per teknik, dan grafik 14 hari. Tanpa daftar — data tersimpan di browser.">
+<meta name="description" content="Statistik fokus gratis untuk timermu: total waktu fokus dan istirahat, sesi dan tugas selesai, rincian per teknik, dan grafik 14 hari. Gratis selamanya.">
 <meta name="keywords" content="statistik pomodoro, pelacak waktu fokus, statistik belajar, statistik produktivitas, pelacak sesi, statistik tugas">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -18,14 +18,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/stats/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/stats/">
 <meta property="og:title" content="Focus Stats — Lacak Sesi Pomodoro, Waktu Fokus &amp; Tugas | TomatoTimers">
-<meta property="og:description" content="Statistik fokus gratis untuk timermu: total waktu fokus dan istirahat, sesi dan tugas selesai, rincian per teknik, dan grafik 14 hari. Tanpa daftar.">
+<meta property="og:description" content="Statistik fokus gratis untuk timermu: total waktu fokus dan istirahat, sesi dan tugas selesai, rincian per teknik, dan grafik 14 hari.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/id/stats/">
 <meta property="og:locale" content="id_ID">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Focus Stats — Lacak Sesi Pomodoro, Waktu Fokus &amp; Tugas">
-<meta name="twitter:description" content="Statistik fokus gratis untuk timermu: waktu fokus dan istirahat, sesi dan tugas selesai, rincian per teknik. Tanpa daftar.">
+<meta name="twitter:description" content="Statistik fokus gratis untuk timermu: waktu fokus dan istirahat, sesi dan tugas selesai, rincian per teknik.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Statistik fokus online gratis: setiap teknik timer TomatoTimers mencatat sesi fokus dan istirahat yang kamu selesaikan, sesi yang tuntas, dan tugas yang kamu centang ke dalam satu log privat. Lihat total hari ini, minggu ini, bulan ini, atau sepanjang waktu, grafik fokus 14 hari, dan rincian per teknik. Tersimpan hanya di browser, tanpa daftar."
+  "description": "Statistik fokus online gratis: setiap teknik timer TomatoTimers mencatat sesi fokus dan istirahat yang kamu selesaikan, sesi yang tuntas, dan tugas yang kamu centang ke dalam satu log. Lihat total hari ini, minggu ini, bulan ini, atau sepanjang waktu, grafik fokus 14 hari, dan rincian per teknik. Tersimpan di browser."
 }
 </script>
 <script type="application/ld+json">
@@ -74,7 +74,7 @@
       "name": "Dari mana data statistik berasal?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Setiap timer TomatoTimers mencatat sesi yang kamu selesaikan secara otomatis: waktu fokus, waktu istirahat, sesi yang selesai, dan tugas yang kamu centang. Semuanya tersimpan dalam satu log privat di browser ini — tidak ada yang diunggah dan tidak ada akun."
+        "text": "Setiap timer TomatoTimers mencatat sesi yang kamu selesaikan secara otomatis: waktu fokus, waktu istirahat, sesi yang selesai, dan tugas yang kamu centang. Semuanya tersimpan dalam satu log di browser ini, jadi selalu ada saat kamu kembali."
       }
     },
     {
@@ -106,7 +106,7 @@
       "name": "Apakah data saya tersimpan? Bisakah saya memindahkannya ke perangkat lain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tanpa akun, selamanya. Statistikmu tersimpan di local storage browser ini dan hanya ada di perangkat ini. Untuk memindahkan atau mencadangkannya, gunakan Ekspor untuk mengunduh file JSON dan Impor untuk memulihkannya di mana saja — impor akan digabung dengan yang sudah ada, tidak ada yang tertimpa."
+        "text": "Statistikmu tersimpan di browser ini, jadi selalu ada saat kamu kembali. Untuk memindahkan atau mencadangkannya, gunakan Ekspor untuk mengunduh file JSON dan Impor untuk memulihkannya di mana saja — impor akan digabung dengan yang sudah ada, tidak ada yang tertimpa."
       }
     }
   ]
@@ -124,6 +124,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'stats';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -487,13 +488,14 @@
   });
 })();
 </script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -693,7 +695,7 @@
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button type="button" class="ghost-btn" id="clearAll">Hapus semua statistik</button>
   </div>
-  <p class="data-note">Gratis &amp; tanpa daftar — statistikmu tetap di browser ini, di perangkat ini.</p>
+  <p class="data-note">Gratis selamanya — statistikmu tetap di browser ini.</p>
 
 </div>
 
@@ -701,8 +703,8 @@
   <h2>Cara Kerja</h2>
   <p><strong>Focus Stats</strong> adalah papan skor untuk setiap timer TomatoTimers. Setiap timer mencatat
     sesi yang kamu selesaikan secara otomatis — berapa lama kamu fokus, berapa lama istirahat, berapa sesi
-    yang kamu tuntaskan, dan tugas mana yang kamu centang — semuanya tersimpan dalam satu log privat di
-    browser ini. Tanpa akun, tanpa unggahan, tanpa pengaturan: jalankan timer apa pun dan halaman ini terisi
+    yang kamu tuntaskan, dan tugas mana yang kamu centang — semuanya tersimpan dalam satu log di
+    browser ini. Tanpa pengaturan: jalankan timer apa pun dan halaman ini terisi
     sendiri. Empat variabel yang sama diukur untuk setiap teknik (Fokus, Istirahat, Tugas Selesai, Sesi), jadi
     timer Pomodoro, 52/17, 20-20-20, Flowtime, dan Timer Kustom bisa dibandingkan dengan adil pada donut
     per teknik. Grafik ritme menunjukkan hari dan jam berapa fokusmu biasanya terjadi, dan heatmap aktivitas
@@ -710,7 +712,7 @@
     Sepanjang Waktu dengan tab di atas; grafik 14 hari selalu menampilkan dua minggu terakhir apa pun tabnya.</p>
 
   <h2>Dari mana data statistik berasal?</h2>
-  <p>Setiap timer TomatoTimers mencatat sesi yang kamu selesaikan secara otomatis: waktu fokus, waktu istirahat, sesi yang selesai, dan tugas yang kamu centang. Semuanya tersimpan dalam satu log privat di browser ini — tidak ada yang diunggah dan tidak ada akun.</p>
+  <p>Setiap timer TomatoTimers mencatat sesi yang kamu selesaikan secara otomatis: waktu fokus, waktu istirahat, sesi yang selesai, dan tugas yang kamu centang. Semuanya tersimpan dalam satu log di browser ini, jadi selalu ada saat kamu kembali.</p>
 
   <h2>Apa arti keempat angka ini?</h2>
   <p>Fokus adalah total waktu kerja fokusmu di periode terpilih, Istirahat adalah total waktu istirahat, Tugas Selesai menghitung to-do yang kamu centang, dan Sesi menghitung sesi fokus yang selesai. Empat variabel yang sama diukur untuk setiap teknik timer, jadi Pomodoro, 52/17, 20-20-20, Flowtime, dan Timer Kustom bisa dibandingkan dengan adil.</p>
@@ -722,7 +724,7 @@
   <p>Statistik mulai dihitung sejak kamu menggunakan timer yang mencatatnya — timer tidak menyimpan riwayat sebelum halaman ini ada, jadi tidak ada yang bisa diisi ulang. Untuk melihat tampilan grafik dengan riwayat yang ramai, gunakan tombol Muat contoh data; isinya enam minggu sesi demo realistis yang bisa kamu hapus kapan saja dengan Hapus semua statistik.</p>
 
   <h2>Apakah data saya tersimpan? Bisakah saya memindahkannya ke perangkat lain?</h2>
-  <p>Tanpa akun, selamanya. Statistikmu tersimpan di local storage browser ini dan hanya ada di perangkat ini. Untuk memindahkan atau mencadangkannya, gunakan Ekspor untuk mengunduh file JSON dan Impor untuk memulihkannya di mana saja — impor akan digabung dengan yang sudah ada, tidak ada yang tertimpa.</p>
+  <p>Statistikmu tersimpan di browser ini, jadi selalu ada saat kamu kembali. Untuk memindahkan atau mencadangkannya, gunakan Ekspor untuk mengunduh file JSON dan Impor untuk memulihkannya di mana saja — impor akan digabung dengan yang sudah ada, tidak ada yang tertimpa.</p>
 </div>
 
 <section id="other-rhythm" class="tt-cards" aria-label="Timer">
@@ -760,7 +762,7 @@
       <img src="/assets/images/custom-timer-card.png" alt="Maskot chick dari pembuat timer Bikin Timer Sendiri" loading="lazy">
       <div class="tt-card-text">
         <h3>Bikin Timer Sendiri</h3>
-        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval, tersimpan langsung di browser ini.</p>
+        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval.</p>
       </div>
     </a>
   </div>
@@ -795,7 +797,7 @@
   <div>
     Ada bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email saya</a>
   </div>
-  <div class="foot-note">Gratis &amp; tanpa daftar — statistikmu tetap tersimpan di browser ini.</div>
+  <div class="foot-note">Gratis selamanya — statistikmu tetap tersimpan di browser ini.</div>
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
@@ -1259,10 +1261,23 @@ function toast(msg) {
   var KEY = 'tt_stat_pins_v1';
   var MIGRATE = { today: 'focus:today', week: 'focus:week',
                   breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
-  var VALID = /^(focus|breaks|tasks|sessions):(today|week|month|custom|all)$/;
+  var VALID = /^(?:(?:focus|breaks|tasks|sessions):(?:today|week|month|custom|all)|mascot:unlock)$/;
+  var UNLOCK_PIN = 'mascot:unlock';
   if (localStorage.getItem(KEY) == null) {
-    try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today'] })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today', UNLOCK_PIN] })); } catch (e) {}
   }
+  /* same one-time slot-respecting migration as ttstatpins.js (a user may
+     visit this page without ever loading a timer page) */
+  try {
+    if (localStorage.getItem('tt_unlockpin_defaulted_v1') == null) {
+      var _m = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (_m && Array.isArray(_m.pins) && _m.pins.indexOf(UNLOCK_PIN) === -1 && _m.pins.length < 5) {
+        _m.pins.push(UNLOCK_PIN);
+        try { localStorage.setItem(KEY, JSON.stringify(_m)); } catch (e) {}
+      }
+      try { localStorage.setItem('tt_unlockpin_defaulted_v1', '1'); } catch (e) {}
+    }
+  } catch (e) {}
   function pins() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1313,6 +1328,40 @@ function toast(msg) {
     wrap.appendChild(chips);
     board.appendChild(wrap);
   });
+  /* mascot unlock chip row (v2.5): one toggle — pins/unpins the standalone
+     unlock chip on the timer pages. Takes one of the 5 slots. */
+  (function () {
+    var wrap = document.createElement('div');
+    wrap.className = 'pb-row';
+    var nm = document.createElement('span');
+    nm.className = 'pb-name';
+    nm.textContent = 'Mascot unlock';
+    wrap.appendChild(nm);
+    var chips = document.createElement('span');
+    chips.className = 'pb-chips';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pb-chip';
+    b.setAttribute('data-pin', UNLOCK_PIN);
+    b.textContent = 'Unlock chip';
+    b.addEventListener('click', function () {
+      var p = pins();
+      var i = p.indexOf(UNLOCK_PIN);
+      if (i === -1) {
+        if (p.length >= 5) { toast('Max 5 pins — unpin something first.'); return; }
+        p.push(UNLOCK_PIN);
+        toast('Pinned — check your timer pages.');
+      } else {
+        p.splice(i, 1);
+        toast('Unpinned.');
+      }
+      save(p);
+      paint();
+    });
+    chips.appendChild(b);
+    wrap.appendChild(chips);
+    board.appendChild(wrap);
+  })();
   function paint() {
     var p = pins();
     Array.prototype.forEach.call(board.querySelectorAll('.pb-chip'), function (b) {
@@ -1439,6 +1488,7 @@ if (!window.ttStats) {
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;
@@ -1499,5 +1549,7 @@ window.addEventListener('load', function () {
     }
 });
 </script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
 </body>
 </html>

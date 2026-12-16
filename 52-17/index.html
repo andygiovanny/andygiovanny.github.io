@@ -19,7 +19,7 @@
 <title>52/17 Timer — Free Deep-Work Sprint & Break Timer | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Free 52/17 timer based on real productivity data: work 52 focused minutes, then take a 17-minute break and truly unplug. Session sprint tracker, no sign-up.">
+<meta name="description" content="Free 52/17 timer based on real productivity data: work 52 focused minutes, then take a 17-minute break and truly unplug. Session sprint tracker.">
 <meta name="keywords" content="52/17 timer, 52 17 rule timer, 52 minute timer, 17 minute break timer, deep work timer, focus sprint timer, desktime method, work break timer, productivity timer, pomodoro alternative">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -38,7 +38,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="52/17 Timer — Free Deep-Work Sprint & Break Timer">
-<meta name="twitter:description" content="52 minutes of deep work, 17 minutes of real rest — the productivity rhythm from actual data. Free 52/17 timer, no sign-up.">
+<meta name="twitter:description" content="52 minutes of deep work, 17 minutes of real rest — the productivity rhythm from actual data. Free 52/17 timer.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -87,15 +87,15 @@
       "name": "What is the 52/17 rule?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The 52/17 rule is a deep-work rhythm: work with full focus for 52 minutes, then take a 17-minute break and truly unplug — stand up, walk, look far away, no screen. The sprints are long enough for real deep work and the breaks long enough to actually recover."
+        "text": "The 52/17 rule is a deep-work rhythm with one simple contract: work with full focus for 52 minutes, then take a 17-minute break — and during the break, truly unplug. Stand up, walk, look at something far away, make a drink, no screen. The sprints are long enough to actually get somewhere (write the section, fix the bug, finish the chapter), and the breaks are long enough to genuinely recover — not just stretch your wrists at the same desk. This free 52/17 timer runs the whole cycle: press play, watch the sprint energy drain over 52 minutes, and when the break window opens you get 17 minutes with rotating unplug ideas. Six sprints is about 6 hours 54 minutes of focused work — a full, honest day."
       }
     },
     {
       "@type": "Question",
-      "name": "Where does the 52/17 rule come from?",
+      "name": "Where does 52/17 come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "From data. In 2014 the time-tracking company DeskTime analyzed its most productive users — the top 10% by output — and found they naturally worked in 52-minute sprints separated by 17-minute breaks. It is the rhythm the most productive people were already keeping, not a rule invented on a whiteboard."
+        "text": "From data, not opinion. In 2014 the time-tracking company DeskTime analyzed the behavior of its most productive users — the top 10% by output — and found they naturally worked in 52-minute sprints separated by 17-minute breaks. Top performers treated the sprint like a race: intense, single-tasked, no distractions. Then they fully detached until the next one. That's what makes 52/17 different from most productivity methods: it isn't a rule someone invented on a whiteboard — it's the rhythm the most productive people were already keeping, measured from real work logs."
       }
     },
     {
@@ -103,15 +103,15 @@
       "name": "Is 52/17 better than the Pomodoro Technique?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They suit different jobs. Pomodoro's 25/5 rhythm is great for starting tasks and pushing through admin, but 25 minutes is short for deep work and a 5-minute break barely resets you. 52/17 fits deep work like writing, coding and studying: long enough to reach flow, with a break long enough to walk, eat or properly rest. Many people use Pomodoro to start the day and 52/17 for the heavy lifting."
+        "text": "Different jobs. Pomodoro's 25/5 rhythm is excellent for beating procrastination, starting tasks, and pushing through admin — but 25 minutes is short for deep work (you often reach flow just as it ends), and a 5-minute break barely resets your brain. 52/17 suits the heavy lifting: writing, coding, studying, designing — anything that needs a long runway. And the 17-minute break is a real break: time to walk, eat, or stare out a window. Many people run both: Pomodoro to warm up the day, 52/17 for the deep sessions. If you'd rather set your own pace entirely, try the Flowtime Technique timer."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I use this 52/17 timer?",
+      "name": "How to use this 52/17 timer",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Press play and work with full focus for 52 minutes while the energy bar drains. When the break window opens, walk away from the screen for 17 minutes — a rotating card suggests unplug ideas. When the break ends the next sprint starts automatically. The log counts sprints and real work time (pauses pause the log), and closing the tab saves the session to a local history."
+        "text": "⌨️ Keyboard shortcuts: Space — play / pause · → — skip to the break."
       }
     }
   ]
@@ -857,7 +857,7 @@
     cursor: pointer; box-shadow: 0 3px 10px rgba(88, 36, 14, .08); text-align: left; }
   .pin-chip:hover { border-color: var(--accent); }
     #streakChip { max-width: 260px; padding-right: 18px; }
-    #statsPins { display: inline; }
+    #statsPins { display: inline-flex; flex-wrap: nowrap; align-items: stretch; }
     #statsPins .pin-chip { margin: 0 0 0 6px; padding-right: 12px; max-width: 100%; min-width: 0; flex: 0 1 auto; }
     #statsPins .pin-chip { border-left-color: #F2C14E; }
     html.theme-dark #statsPins .pc-block i, body.theme-dark #statsPins .pc-block i { color: #E8D9B8; }
@@ -1017,6 +1017,7 @@ body.theme-classic .lang-globe { color: #c65e5e; }
              <!-- YT Subs button -->
 <script type="text/javascript">
 (function(){
+	try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
 	var bsa_optimize=document.createElement('script');
 	bsa_optimize.type='text/javascript';
 	bsa_optimize.async=true;
@@ -1211,6 +1212,8 @@ html.tt-embed-l .break-panel { max-width: 420px; margin-top: 6px; }
 </script>
     <script>window.TT_TECHNIQUE = '52-17';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
@@ -1228,7 +1231,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip" class="tt-top-strip">
   <div class="yt-promo-left">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -1649,16 +1652,17 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
     <hr class="ct-divider">
     <div class="ct-section">🔔 Notification Sound</div>
-    <div class="ct-desc">Plays when the sprint ends and when the break ends. Notification 1 is the default beep.</div>
+    <div class="ct-desc">Plays when the sprint ends and when the break ends. Merry Christmas is the default for the season. 🎄</div>
     <label class="ct-label" for="ct_notify">CHIME</label>
     <div class="ct-chime-row">
       <select id="ct_notify" class="ct-input">
-        <option value="1">Notification 1 (Default Beep)</option>
+        <option value="1">Notification 1 (Beep)</option>
         <option value="2">Notification 2</option>
         <option value="3">Notification 3</option>
         <option value="4">Notification 4</option>
         <option value="5">Notification 5</option>
         <option value="6">Notification 6</option>
+        <option value="7">🎄 Merry Christmas</option>
       </select>
       <button type="button" id="ct_notify_test" class="ct-test-btn">▶ Test</button>
     </div>
@@ -1767,7 +1771,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/custom-timer-card.png" alt="Chick mascot of the Build Your Own Timer custom timer builder" loading="lazy">
       <div class="tt-card-text">
         <h3>Build Your Own Timer</h3>
-        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals, saved right in your browser.</p>
+        <p>Stack, name and loop your own phases — a timer you assemble from scratch for study, workouts or intervals.</p>
       </div>
     </a>
   </div>
@@ -1809,7 +1813,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email me</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copy</button>
     </div>
-  <div class="foot-note">Free &amp; no sign-up — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
+  <div class="foot-note">Free forever — each tab keeps its own session log; your to-do list stays in this browser until you clear it.</div>
 </footer>
 
 <script>
@@ -1911,6 +1915,13 @@ new MutationObserver(function () { setChickVideo(); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 setInterval(function () { if (chickVideo && chickVideo.error) setChickVideo(); }, 2000);
 setChickVideo();
+
+/* Mascot engine bridge (tt-mascot.js): the engine owns the mascot in work
+   state (animated webp) and releases to this loader in break state. */
+window.__ttMascot = {
+  state: function () { return mode; },
+  repaint: function () { chickCurrentSlot = null; setChickVideo(); paintFace(); }
+};
 
 /* ── HUD ── */
 function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
@@ -2100,11 +2111,12 @@ function playChimeFile(src) {
 function playEyeChime() {
   try {
     var map = JSON.parse(localStorage.getItem('tt_notify_sounds_v1') || '{}');
-    var n = parseInt(map.t5217) || 1;
+    var n = parseInt(map.t5217) || 7;
     var files = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                   3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
-                  5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3' };
-    playChimeFile(files[n] || files[1]);
+                  5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3',
+                  7: '/assets/sounds/merry-christmas.mp3' };
+    playChimeFile(files[n] || files[7]);
   } catch (e) { beepFallback(); }
 }
 
@@ -2273,7 +2285,19 @@ window.startWork = function () {
   var NOTIFY_KEY = 'tt_notify_sounds_v1';
   var CHIME_FILES = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                       3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
-                      5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3' };
+                      5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3',
+                      7: '/assets/sounds/merry-christmas.mp3' };
+  /* seasonal one-time override (Andy 2026-12-15): everyone gets the
+     Christmas chime this season — marker makes it once-ever */
+  (function () {
+    try {
+      if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
+      var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
+      m.t5217 = 7;
+      localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
+      localStorage.setItem('tt_xmas_chime_2026', '1');
+    } catch (e) {}
+  })();
   var overlay = document.getElementById('ctOverlay');
   if (!overlay) return;
 
@@ -2285,8 +2309,8 @@ window.startWork = function () {
     document.getElementById('ct_work').value = s.workMin || Math.round(WORK_S / 60);
     document.getElementById('ct_break').value = s.breakMin || Math.round(BREAK_S / 60);
     document.getElementById('ct_snooze').value = s.extendMin || Math.round(EXTEND_S / 60);
-    var chime = 1;
-    try { chime = parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').t5217) || 1; } catch (e) {}
+    var chime = 7;
+    try { chime = parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').t5217) || 7; } catch (e) {}
     document.getElementById('ct_notify').value = String(chime);
     overlay.classList.add('open');
   }
@@ -2299,7 +2323,7 @@ window.startWork = function () {
 
   document.getElementById('ct_notify_test').addEventListener('click', function () {
     var n = document.getElementById('ct_notify').value;
-    playChimeFile(CHIME_FILES[n] || CHIME_FILES[1]);
+    playChimeFile(CHIME_FILES[n] || CHIME_FILES[7]);
   });
 
   document.getElementById('SaveSet').addEventListener('click', function () {
@@ -2310,7 +2334,7 @@ window.startWork = function () {
     WORK_S = Math.round(workMin * 60); BREAK_S = Math.round(breakMin * 60); EXTEND_S = Math.round(extendMin * 60);
     paintExtendBtn();
     if (!timer) { left = WORK_S; breakLeft = BREAK_S; }   // apply now if idle
-    var n = parseInt(document.getElementById('ct_notify').value) || 1;
+    var n = parseInt(document.getElementById('ct_notify').value) || 7;
     try {
       var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
       map.t5217 = n;
@@ -2874,7 +2898,7 @@ window.startWork = function () {
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved on this device until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
         queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
 
@@ -3509,7 +3533,7 @@ window.startWork = function () {
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=1.1"></script>
+<script src="/assets/js/ttstatpins.js?v=2.11"></script>
 <script>
 /* Stats wiring v1 — 1s poll: focus/break stints flow into the shared log.
    Kind switches flush the previous stint, so transitions that keep the
@@ -3581,5 +3605,8 @@ window.addEventListener('load', function () {
     }, true);
 });
 </script>
+<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+<script>TTMascot.init('52-17', { host: 'video', videoSelector: ['#chickVideo'], altSelector: '#tomato' });</script>
 </body>
 </html>

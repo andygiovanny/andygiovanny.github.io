@@ -6,7 +6,7 @@
 <title>Streak Counter — Check-in Harian &amp; Hitung Hari Sejak Apa Pun | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Penghitung streak gratis dengan tampilan kalender besar: bangun streak check-in harian atau hitung hari sejak apa pun. Warna, ikon, ekspor JSON, tanpa daftar — data tersimpan di browsermu.">
+<meta name="description" content="Penghitung streak gratis dengan tampilan kalender besar: bangun streak check-in harian atau hitung hari sejak apa pun. Warna, ikon, ekspor JSON — gratis selamanya.">
 <meta name="keywords" content="penghitung streak, pelacak streak kebiasaan, hitung hari berturut-turut, jangan putus rantai, penghitung hari sejak, kalender streak">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
@@ -18,14 +18,14 @@
 <link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/streaks/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/streaks/">
 <meta property="og:title" content="Streak Counter — Check-in Harian &amp; Hitung Hari Sejak Apa Pun | TomatoTimers">
-<meta property="og:description" content="Penghitung streak gratis dengan tampilan kalender besar: bangun streak check-in harian atau hitung hari sejak apa pun. Tanpa daftar — data tersimpan di browsermu.">
+<meta property="og:description" content="Penghitung streak gratis dengan tampilan kalender besar: bangun streak check-in harian atau hitung hari sejak apa pun. Gratis selamanya.">
 <meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/id/streaks/">
 <meta property="og:locale" content="id_ID">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Streak Counter — Check-in Harian &amp; Hitung Hari Sejak Apa Pun">
-<meta name="twitter:description" content="Penghitung streak gratis dengan tampilan kalender besar: bangun streak check-in harian atau hitung hari sejak apa pun. Tanpa daftar — data tersimpan di browsermu.">
+<meta name="twitter:description" content="Penghitung streak gratis dengan tampilan kalender besar: bangun streak check-in harian atau hitung hari sejak apa pun. Gratis selamanya.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
 {
@@ -74,7 +74,7 @@
       "name": "Bagaimana cara kerja penghitung streak?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dua cara. Streak check-in memintamu mengetuk sekali sehari — setiap check-in memperpanjang rantaimu, dan kalender menggambarnya sebagai garis berwarna. Streak count-up hanya butuh tanggal mulai lalu terus bertambah selamanya, cocok untuk pelacak 'hari sejak berhenti'. Keduanya tampil di satu kalender besar, masing-masing dengan warna dan ikon sendiri."
+        "text": "Dua cara. Streak check-in memintamu mengetuk sekali sehari — setiap check-in memperpanjang rantaimu, dan kalender menggambarnya sebagai garis berwarna. Streak count-up hanya butuh tanggal mulai lalu terus bertambah selamanya, cocok untuk pelacak \"hari sejak berhenti\". Keduanya tampil di satu kalender besar, masing-masing dengan warna dan ikon sendiri."
       }
     },
     {
@@ -98,7 +98,7 @@
       "name": "Apakah dataku tersimpan? Bisakah dipindah ke perangkat lain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tanpa akun, selamanya. Streak-mu tersimpan di local storage browser ini, jadi tetap ada saat kamu kembali — tapi hanya hidup di perangkat ini dan tidak ada yang diunggah ke mana pun. Untuk memindahkan atau mencadangkan data, gunakan Ekspor untuk mengunduh file JSON dan Impor untuk memulihkannya di mana saja; setiap streak juga bisa diunduh sebagai CSV berisi tanggal-tanggalnya."
+        "text": "Streak-mu tersimpan di browser ini, jadi tetap ada saat kamu kembali. Untuk memindahkan atau mencadangkan data, gunakan Ekspor untuk mengunduh file JSON dan Impor untuk memulihkannya di mana saja; setiap streak juga bisa diunduh sebagai CSV berisi tanggal-tanggalnya."
       }
     },
     {
@@ -124,6 +124,7 @@
 </script>
     <script>window.TT_TECHNIQUE = 'streaks';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
+    <script src="/assets/js/tt-sync.js?v=1.5"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -435,13 +436,14 @@
 })();
 </script>
 <base target="_blank">
+    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 </head>
 <body>
 
 <div id="toast"></div>
 
 <!-- YouTube Promo Banner -->
-<div id="yt-promo">
+<div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
@@ -582,7 +584,7 @@
   <p>Streak check-in adalah ritual harian — kamu menandai setiap hari kamu hadir, dan melewatkan sehari mengulang hitungan saat ini. Count-up otomatis: atur hari kamu mulai (atau berhenti) sesuatu dan dia menghitung terus tanpa perawatan. Pakai check-in untuk kebiasaan yang kamu bangun, count-up untuk hal yang kamu tinggalkan.</p>
 
   <h2>Apakah dataku tersimpan? Bisakah dipindah ke perangkat lain?</h2>
-  <p>Tanpa akun, selamanya. Streak-mu tersimpan di local storage browser ini, jadi tetap ada saat kamu kembali — tapi hanya hidup di perangkat ini dan tidak ada yang diunggah ke mana pun. Untuk memindahkan atau mencadangkan data, gunakan <strong>Ekspor</strong> untuk mengunduh file JSON dan <strong>Impor</strong> untuk memulihkannya di mana saja; setiap streak juga bisa diunduh sebagai CSV berisi tanggal-tanggalnya.</p>
+  <p>Streak-mu tersimpan di browser ini, jadi tetap ada saat kamu kembali. Untuk memindahkan atau mencadangkan data, gunakan <strong>Ekspor</strong> untuk mengunduh file JSON dan <strong>Impor</strong> untuk memulihkannya di mana saja; setiap streak juga bisa diunduh sebagai CSV berisi tanggal-tanggalnya.</p>
 
   <h2>Apa fungsi menyematkan streak?</h2>
   <p>Menyematkan menandai satu streak sebagai fokus utamamu. Streak yang disematkan bisa tampil di halaman-halaman timer TomatoTimers, jadi rantai yang sedang kamu bangun tetap terlihat saat kamu bekerja — dan di hari-hari kamu belum check-in, dia ada di sana untuk mengingatkanmu.</p>
@@ -658,7 +660,7 @@
   <div>
     Menemukan bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email saya</a>
   </div>
-  <div class="foot-note">Gratis &amp; tanpa daftar — streak-mu tetap tersimpan di browser ini.</div>
+  <div class="foot-note">Gratis selamanya — streak-mu tetap tersimpan di browser ini.</div>
 </footer>
 
 <script>
@@ -1414,6 +1416,7 @@ renderAll();
 <!-- BuySellAds loader — same as every page -->
 <script>
 (function () {
+  try{if(localStorage.getItem('tt_premium_v1')==='1'){function _ttKillAds(){var z=document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper,.ads-lg-only');for(var i=0;i<z.length;i++)z[i].style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ttKillAds);else _ttKillAds();return;}}catch(e){}
   var bsa_optimize = document.createElement('script');
   bsa_optimize.type = 'text/javascript';
   bsa_optimize.async = true;
