@@ -17,8 +17,12 @@
      (tt_supporter_pending_v1) so the return handler knows what was bought.
    - On success __ttSync.setPremium(true) applies instantly (ads off, wide
      workbench grid, supporter mascots) — no reload needed.
-   - GA4 (registered params ONLY: tool/source/mode): supporter_click,
-     supporter_activated, supporter_error.
+   - GA4: supporter_click, supporter_error use registered params ONLY
+     (tool/source/mode). supporter_activated carries GA4-reserved value +
+     currency for ONE-TIME orders (yearly/lifetime) — monthly revenue is
+     reported server-side via Measurement Protocol on every subscription
+     sale (first + renewals), so the client deliberately omits monthly value
+     to avoid double counting.
    ───────────────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -132,7 +136,16 @@
   /* ── success / error surfaces ── */
   function success(card, tier) {
     try { window.__ttSync && window.__ttSync.setPremium(true); } catch (e) {}
-    ga('supporter_activated', { tool: 'supporter', mode: tier });
+    /* Revenue attribution split: MONTHLY revenue is reported server-side via
+       the GA4 Measurement Protocol (covers the first payment AND renewals) —
+       sending value here too would double-count. One-time orders (yearly/
+       lifetime) always pass through this browser return, so they report here. */
+    var gaParams = { tool: 'supporter', mode: tier };
+    if (tier !== 'monthly') {
+      gaParams.value = parseFloat(TIERS[tier] && TIERS[tier].price) || 0;
+      gaParams.currency = 'USD';
+    }
+    ga('supporter_activated', gaParams);
     card.innerHTML =
       '<h3 class="baloo">Welcome, Supporter 💛</h3>' +
       '<p class="tt-supporter-msg good">Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!</p>' +

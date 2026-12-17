@@ -459,6 +459,27 @@
       if (HOST === 'video') {
         window.addEventListener('resize', function () { if (enabled) measureHost(); });
       }
+
+      /* Clicking the mascot opens the Mascot selector in a BACKGROUND tab so
+         the running timer is never interrupted. Wired on the live mascot
+         elements (engine img / page video / SVG fallback) — a released
+         state (e.g. 52-17 break video) keeps its listener. No visual hint,
+         per Andy: the announcement banner points people here. */
+      if (!/[?&]embed=1/.test(location.search)) {
+        var selUrl = '/themes/?tab=mascot';
+        var openSel = function (ev) {
+          if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+          try { if (window.TTEvent) window.TTEvent('mascot_opened', {
+            tool: 'mascot_click', source: 'timer_mascot'
+          }); } catch (e) {}
+          var w = window.open(selUrl, '_blank');
+          if (w) { try { w.blur(); } catch (e) {} window.focus(); }
+          else { location.href = selUrl; }  /* popup-blocked fallback */
+        };
+        [$img].concat($vids, [$alt]).forEach(function (el) {
+          if (el) el.addEventListener('click', openSel);
+        });
+      }
     },
 
     /* data for the Mascot selector tab: {items:{id:{label,file,thumb}}, pages:{key:{label,...}}} */

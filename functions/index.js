@@ -42,6 +42,8 @@ const PAYPAL_SECRET = defineSecret('PAYPAL_SECRET');
 const PAYPAL_WEBHOOK_ID = defineSecret('PAYPAL_WEBHOOK_ID');
 const PAYPAL_API = defineString('PAYPAL_API', { default: 'https://api-m.paypal.com' });
 const PAYPAL_PLAN_ID = defineString('PAYPAL_PLAN_ID', { default: '' });
+const GA_MP_SECRET = defineSecret('GA_MP_SECRET');
+const GA_MEASUREMENT_ID = 'G-XXWPJH9V4X';
 
 /* ── pricing (locked 2026-12-16: Pomofocus parity) ── */
 const TIERS = {
@@ -324,8 +326,36 @@ exports.cancelSupporter = onRequest(
 );
 
 /* ═══ paypalWebhook — subscription lifecycle, signature-verified ═══ */
+
+/* GA4 Measurement Protocol — subscription revenue (every $3 sale: the FIRST
+   payment AND all renewals). Yearly/lifetime are reported client-side, so
+   this is the ONLY monthly revenue source — no double counting. Idempotent
+   via payments/ga-<saleId> so PayPal webhook retries never double-report. */
+async function sendGaRevenue(saleId) {
+  if (!saleId) return;
+  const ref = db.collection('payments').doc('ga-' + saleId);
+  const snap = await ref.get();
+  if (snap.exists) return;
+  const secret = GA_MP_SECRET.value();
+  if (!secret) return; /* not configured yet — skip rather than break billing */
+  const resp = await fetch('https://www.google-analytics.com/mp/collect?measurement_id='
+    + GA_MEASUREMENT_ID + '&api_secret=' + secret, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      client_id: 'supporter-server',
+      events: [{ name: 'purchase', params: {
+        transaction_id: saleId, value: 3, currency: 'USD',
+        items: [{ item_id: 'supporter-monthly', item_name: 'TomatoTimers Supporter (monthly)', price: 3, quantity: 1 }]
+      } }]
+    })
+  });
+  if (!resp.ok) throw new Error('ga-mp ' + resp.status); /* 500 → PayPal retries */
+  await ref.set({ kind: 'ga4_revenue', saleId: saleId, at: Date.now() });
+}
+
 exports.paypalWebhook = onRequest(
-  { secrets: [PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_WEBHOOK_ID] },
+  { secrets: [PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_WEBHOOK_ID, GA_MP_SECRET] },
   async (req, res) => {
     try {
       const api = PAYPAL_API.value();
@@ -372,6 +402,7 @@ exports.paypalWebhook = onRequest(
           if (!d.data().premium) jobs.push(d.ref.set({ premium: true }, { merge: true }));
         });
         await Promise.all(jobs);
+        await sendGaRevenue(res_.id); /* $3 subscription revenue → GA4 */
       }
       return res.json({ ok: true, type: type });
     } catch (e) {

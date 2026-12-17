@@ -530,7 +530,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/YT.png';}">
     </a>
-    <span>Os atalhos de teclado já estão disponíveis, a lista de atalhos está abaixo! Apoie o canal e assista os vídeos!</span>
+    <a href="/themes/?tab=mascot" style="font-size: 15px; color: #fff; text-decoration: underline;" onclick="try{if(window.TTEvent)window.TTEvent('mascot_opened',{tool:'banner_click',source:'promo_banner'})}catch(e){}">New: Custom theme and unlock duck mascots by focusing! Click the mascot to start</a>
   </div>
   <div class="g-ytsubscribe"
        data-channelid="UC-u-z82nVkW81veR76iFx_w"
@@ -1922,7 +1922,7 @@ window.addEventListener('load', function () {
    engine always owns it (no state machine to mirror). */
 window.__ttMascot = { state: function () { return 'work'; }, repaint: function () {} };</script>
 
-<script src="/assets/js/tt-mascot.js?v=1.9"></script>
+<script src="/assets/js/tt-mascot.js?v=1.10"></script>
 <script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
 <script>TTMascot.init('custom-timer', { host: 'video', videoSelector: ['#mascot', '.mascot-dark'] });</script>
 </body>
