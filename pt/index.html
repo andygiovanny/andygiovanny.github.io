@@ -284,7 +284,7 @@
         cursor: pointer; box-shadow: 0 3px 10px rgba(88, 36, 14, .08); text-align: left; }
     .pin-chip:hover { border-color: #DE4B3A; }
     #streakChip { margin-left: 8px; max-width: 260px; padding-right: 18px; }
-    #statsPins { display: inline; }
+    #statsPins { display: inline-flex; flex-wrap: nowrap; align-items: stretch; }
     #statsPins .pin-chip { margin: 14px 0 2px 8px; padding-right: 18px; max-width: 100%; min-width: 0; flex: 0 1 auto; }
   .pin-host { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
     #statsPins .pin-chip { border-left-color: #F2C14E; }
@@ -1295,7 +1295,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <div class="theme-toggle-wrapper" style="padding-left: 30px !important;">
   <span style="position:relative; display:inline-block; margin-right:8px;">
   <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none;"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4h3.02a8.02 8.02 0 0 1-4.22 5.4z"/></svg>
-  <select id="lang-select" class="theme-select" aria-label="Escolher idioma" onchange="if(this.value){try{localStorage.setItem('tt_lang',this.value.replace(/\//g,'')||'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
+  <select id="lang-select" class="theme-select" aria-label="Escolher idioma" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
     <option value="/">English</option>
     <option value="/id/">Bahasa Indonesia</option>
     <option value="/es/">Español</option>
@@ -1580,7 +1580,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         <div class="col-12 col-lg-7 text-center d-flex flex-column align-items-center justify-content-start pt-1">
             
             <div style="min-height: 250px;" class="w-100 d-flex align-items-center justify-content-center">
-                <img src="assets/images/tomato-cartoon.svg" class="tomato-cartoon" id="tomato-cartoon" style="max-height: 300px; width: auto; margin: 0 auto;">
+                <img src="assets/images/tomato-cartoon.svg" class="tomato-cartoon" id="tomato-cartoon" style="max-height: 220px; width: auto; margin: 0 auto;">
             </div>
             
             <div class="w-100 p-1">
