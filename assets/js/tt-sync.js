@@ -417,6 +417,11 @@
       'body.tt-premium .tt-support-strip .tt-heart{display:block}' +
       'body.tt-premium .tt-support-strip{background:#E0A458;color:#58240E}' +
       'body.tt-premium .tt-support-strip:hover{background:#d2953f}' +
+      /* timer pages style their banner text white via "#yt-promo span" (e.g.
+         52-17 line ~156) — that rule (id+elem) outranks this class rule and
+         paints the label white-on-white. inherit keeps it on the strip's own
+         color, which handles light/dark/supporter already. Spec 111 > 101. */
+      '#yt-promo .tt-support-strip span{color:inherit}' +
       '.tt-sync-chip svg{display:block;flex:0 0 auto}' +
       '.tt-sync-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;' +
       'background:#fff;border:0;border-radius:14px;' +
