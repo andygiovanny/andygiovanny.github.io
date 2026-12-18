@@ -441,7 +441,7 @@
       /* overlay sits ABOVE the side ads (z-index 1000) so a user-triggered
          modal dims the whole viewport, ads included — the modal itself is
          centered and never overlaps the ad zones at ≥992px */
-      '.tt-sync-modal-ov{position:fixed;inset:0;background:rgba(30,10,5,.55);z-index:1200;' + +
+      '.tt-sync-modal-ov{position:fixed;inset:0;background:rgba(30,10,5,.55);z-index:1200;' +
       'display:flex;align-items:center;justify-content:center;padding:20px}' +
       '.tt-sync-modal{background:#fff;color:#3c4043;border-radius:18px;max-width:520px;width:100%;' +
       'max-height:82vh;overflow:auto;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35);' +
