@@ -417,6 +417,11 @@
       'body.tt-premium .tt-support-strip .tt-heart{display:block}' +
       'body.tt-premium .tt-support-strip{background:#E0A458;color:#58240E}' +
       'body.tt-premium .tt-support-strip:hover{background:#d2953f}' +
+      /* timer pages style their banner text white via "#yt-promo span" (e.g.
+         52-17 line ~156) — that rule (id+elem) outranks this class rule and
+         paints the label white-on-white. inherit keeps it on the strip's own
+         color, which handles light/dark/supporter already. Spec 111 > 101. */
+      '#yt-promo .tt-support-strip span{color:inherit}' +
       '.tt-sync-chip svg{display:block;flex:0 0 auto}' +
       '.tt-sync-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;' +
       'background:#fff;border:0;border-radius:14px;' +
@@ -433,7 +438,10 @@
       '.tt-sync-user .tt-sync-email{font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}' +
       '.tt-sync-menu .tt-sync-danger{color:#DE4B3A}' +
       '.tt-sync-menu .tt-sync-danger.armed{background:#DE4B3A;color:#fff;font-weight:700}' +
-      '.tt-sync-modal-ov{position:fixed;inset:0;background:rgba(30,10,5,.55);z-index:400;' +
+      /* overlay sits ABOVE the side ads (z-index 1000) so a user-triggered
+         modal dims the whole viewport, ads included — the modal itself is
+         centered and never overlaps the ad zones at ≥992px */
+      '.tt-sync-modal-ov{position:fixed;inset:0;background:rgba(30,10,5,.55);z-index:1200;' + +
       'display:flex;align-items:center;justify-content:center;padding:20px}' +
       '.tt-sync-modal{background:#fff;color:#3c4043;border-radius:18px;max-width:520px;width:100%;' +
       'max-height:82vh;overflow:auto;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35);' +
@@ -676,7 +684,32 @@
         await doSignIn();
       } else {
         menu.classList.toggle('open');
+        fitMenu();
       }
+    });
+    /* Keep the dropdown OUT of the right skyscraper's zone (Andy's bug
+       2026-12-17: ad wrappers are z-index 1000 and painted over the menu).
+       We reposition instead of z-index fighting — covering a live ad with
+       page content is an ad-policy violation, sliding left is free. The
+       shift is measured per page/window: no ad (workbench, supporter,
+       <992px) = no shift. `right: Npx` on the absolutely-positioned menu
+       moves it N px LEFT of its baseline, so the needed shift IS the
+       horizontal overlap with the ad's left edge. */
+    function fitMenu() {
+      menu.style.right = '0px';
+      if (!menu.classList.contains('open')) return;
+      var ad = document.querySelector('.bsa-right-sidebar-wrapper');
+      if (!ad) return;
+      var cs = getComputedStyle(ad);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      var ar = ad.getBoundingClientRect();
+      if (!ar.width) return;
+      var mr = menu.getBoundingClientRect();
+      var overlap = mr.right - (ar.left - 8);
+      if (overlap > 0) menu.style.right = Math.round(overlap) + 'px';
+    }
+    window.addEventListener('resize', function () {
+      if (menu.classList.contains('open')) fitMenu();
     });
     async function doSignIn() {
       chip.disabled = true;
