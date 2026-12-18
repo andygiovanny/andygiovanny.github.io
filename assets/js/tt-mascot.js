@@ -79,6 +79,8 @@
       'raining':               { label: 'Raining',               file: '/assets/mascots/raining.webp',               thumb: '/assets/mascots/thumbs/raining.png' },
       'study-duck':            { label: 'Study Duck',            file: '/assets/mascots/study-duck.webp',            thumb: '/assets/mascots/thumbs/study-duck.png' },
       'subway-duck':           { label: 'Subway Duck',           file: '/assets/mascots/subway-duck.webp',           thumb: '/assets/mascots/thumbs/subway-duck.png' },
+      'playing-in-the-rain':   { label: 'Playing in The Rain',   file: '/assets/mascots/playing-in-the-rain.webp',   thumb: '/assets/mascots/thumbs/playing-in-the-rain.png' },
+      'waiting-bus':           { label: 'Waiting Bus',           file: '/assets/mascots/waiting-bus.webp',           thumb: '/assets/mascots/thumbs/waiting-bus.png' },
       /* ── Museum Series (batch 5, 2026-12-14) ── */
       'art-and-portrait':  { label: 'Art and Portrait',  file: '/assets/mascots/art-and-portrait.webp',  thumb: '/assets/mascots/thumbs/art-and-portrait.png' },
       'dinosaur':          { label: 'Dinosaur',          file: '/assets/mascots/dinosaur.webp',          thumb: '/assets/mascots/thumbs/dinosaur.png' },
@@ -94,7 +96,33 @@
       'moon-and-duck':     { label: 'Moon and duck',     file: '/assets/mascots/moon-and-duck.webp',     thumb: '/assets/mascots/thumbs/moon-and-duck.png' },
       'riding-spaceship':  { label: 'Riding Spaceship',  file: '/assets/mascots/riding-spaceship.webp',  thumb: '/assets/mascots/thumbs/riding-spaceship.png' },
       'riding-star':       { label: 'Riding Star',       file: '/assets/mascots/riding-star.webp',       thumb: '/assets/mascots/thumbs/riding-star.png' },
-      'sitting-on-moon':   { label: 'Sitting on Moon',   file: '/assets/mascots/sitting-on-moon.webp',   thumb: '/assets/mascots/thumbs/sitting-on-moon.png' }
+      'sitting-on-moon':   { label: 'Sitting on Moon',   file: '/assets/mascots/sitting-on-moon.webp',   thumb: '/assets/mascots/thumbs/sitting-on-moon.png' },
+      /* ── Farm Series (batch 6, 2026-12-18) ── */
+      'duck-and-cow':    { label: 'Duck and Cow',    file: '/assets/mascots/duck-and-cow.webp',    thumb: '/assets/mascots/thumbs/duck-and-cow.png' },
+      'farm-duck':       { label: 'Farm Duck',       file: '/assets/mascots/farm-duck.webp',       thumb: '/assets/mascots/thumbs/farm-duck.png' },
+      'sleepin-on-cart': { label: 'Sleepin on Cart', file: '/assets/mascots/sleepin-on-cart.webp', thumb: '/assets/mascots/thumbs/sleepin-on-cart.png' },
+      'sleeping-on-hay': { label: 'Sleeping on Hay', file: '/assets/mascots/sleeping-on-hay.webp', thumb: '/assets/mascots/thumbs/sleeping-on-hay.png' },
+      'tea-break':       { label: 'Tea Break',       file: '/assets/mascots/tea-break.webp',       thumb: '/assets/mascots/thumbs/tea-break.png' },
+      'tractor':         { label: 'Tractor',         file: '/assets/mascots/tractor.webp',         thumb: '/assets/mascots/thumbs/tractor.png' },
+      /* ── Daily Series (batch 7, 2026-12-18) ── */
+      'cleaning-house':    { label: 'Cleaning House',    file: '/assets/mascots/cleaning-house.webp',    thumb: '/assets/mascots/thumbs/cleaning-house.png' },
+      'coffee-and-toast':  { label: 'Coffee and Toast',  file: '/assets/mascots/coffee-and-toast.webp',  thumb: '/assets/mascots/thumbs/coffee-and-toast.png' },
+      'exercise':          { label: 'Exercise',          file: '/assets/mascots/exercise.webp',          thumb: '/assets/mascots/thumbs/exercise.png' },
+      'laundry':           { label: 'Laundry',           file: '/assets/mascots/laundry.webp',           thumb: '/assets/mascots/thumbs/laundry.png' },
+      'working-on-laptop': { label: 'Working on Laptop', file: '/assets/mascots/working-on-laptop.webp', thumb: '/assets/mascots/thumbs/working-on-laptop.png' },
+      'reading-books':     { label: 'Reading Books',     file: '/assets/mascots/reading-books.webp',     thumb: '/assets/mascots/thumbs/reading-books.png' },
+      'sleeping':          { label: 'Sleeping',          file: '/assets/mascots/sleeping.webp',          thumb: '/assets/mascots/thumbs/sleeping.png' },
+      /* ── Airplane / Duck and Tomato Series (batch 8, 2026-12-18) ── */
+      'airplane-flying':                 { label: 'Flying',                 file: '/assets/mascots/airplane-flying.webp',                 thumb: '/assets/mascots/thumbs/airplane-flying.png' },
+      'airplane-landed':                 { label: 'Landed',                 file: '/assets/mascots/airplane-landed.webp',                 thumb: '/assets/mascots/thumbs/airplane-landed.png' },
+      'airplane-looking-out-the-window': { label: 'Looking out the window', file: '/assets/mascots/airplane-looking-out-the-window.webp', thumb: '/assets/mascots/thumbs/airplane-looking-out-the-window.png' },
+      'airplane-ticket':                 { label: 'Ticket',                 file: '/assets/mascots/airplane-ticket.webp',                 thumb: '/assets/mascots/thumbs/airplane-ticket.png' },
+      'airplane-working-in-the-sky':     { label: 'Working in the Sky',     file: '/assets/mascots/airplane-working-in-the-sky.webp',     thumb: '/assets/mascots/thumbs/airplane-working-in-the-sky.png' },
+      'chilling':                        { label: 'Chilling',               file: '/assets/mascots/chilling.webp',                        thumb: '/assets/mascots/thumbs/chilling.png' },
+      'duck-and-tomato-brainstorming':   { label: 'Brainstorming',          file: '/assets/mascots/duck-and-tomato-brainstorming.webp',   thumb: '/assets/mascots/thumbs/duck-and-tomato-brainstorming.png' },
+      'duck-and-tomato-chart':           { label: 'Chart',                  file: '/assets/mascots/duck-and-tomato-chart.webp',           thumb: '/assets/mascots/thumbs/duck-and-tomato-chart.png' },
+      'duck-and-tomato-high-five':       { label: 'High Five',              file: '/assets/mascots/duck-and-tomato-high-five.webp',       thumb: '/assets/mascots/thumbs/duck-and-tomato-high-five.png' },
+      'duck-and-tomato-working':         { label: 'Working',                file: '/assets/mascots/duck-and-tomato-working.webp',         thumb: '/assets/mascots/thumbs/duck-and-tomato-working.png' }
     },
 
     /* ── series grouping for the Studio's series picker (chips) ────── */
@@ -103,9 +131,13 @@
       'christmas': ['christmas-fireplace', 'christmas-tree', 'delivery-present', 'duck-and-friends', 'elf-factory', 'making-cookies', 'nice-list', 'santa', 'winter-duck'],
       'japan':     ['japan-bus-duck', 'japan-castle-duck', 'japan-cycling-duck', 'japan-duck', 'japan-travel-duck', 'kyoto-duck', 'sakura-duck', 'shinkansen-duck', 'tokyo-duck'],
       'hiking':    ['autumn-forest', 'climbing', 'climbing-together', 'dream-3', 'hiking', 'hiking-preparation', 'hiking-together', 'top-of-the-mountain', 'walking-in-the-forest'],
-      'rain':      ['eating-cookies', 'looking-out-a-window', 'opening-umbrella', 'rainbow', 'raining', 'study-duck', 'subway-duck'],
+      'rain':      ['eating-cookies', 'looking-out-a-window', 'opening-umbrella', 'rainbow', 'raining', 'study-duck', 'subway-duck', 'playing-in-the-rain', 'waiting-bus'],
       'museum':    ['art-and-portrait', 'dinosaur', 'knight-and-armor', 'museum-curator', 'museum-opening', 'pharaoh', 'seeing-stuff', 'statue'],
-      'space':     ['flag', 'floating-in-space', 'moon-and-duck', 'riding-spaceship', 'riding-star', 'sitting-on-moon']
+      'space':     ['flag', 'floating-in-space', 'moon-and-duck', 'riding-spaceship', 'riding-star', 'sitting-on-moon'],
+      'farm':      ['duck-and-cow', 'farm-duck', 'sleepin-on-cart', 'sleeping-on-hay', 'tea-break', 'tractor'],
+      'daily':     ['cleaning-house', 'coffee-and-toast', 'exercise', 'laundry', 'working-on-laptop', 'reading-books', 'sleeping', 'chilling'],
+      'airplane':  ['airplane-flying', 'airplane-landed', 'airplane-looking-out-the-window', 'airplane-ticket', 'airplane-working-in-the-sky'],
+      'duck-and-tomato': ['duck-and-tomato-brainstorming', 'duck-and-tomato-chart', 'duck-and-tomato-high-five', 'duck-and-tomato-working']
     },
 
     /* ── pages that can host an item ───────────────────────────────── */
