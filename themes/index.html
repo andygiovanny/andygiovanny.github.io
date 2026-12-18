@@ -1029,8 +1029,12 @@
     var st = E.readState();
     var premium = E.isPremium();
     if (!editingId && !premium && st.themes.length >= E.FREE_LIMIT) {
-      els.note.innerHTML = 'Free plan includes <b>1 custom theme</b> — saving replaces «' +
-        esc(st.themes[0].name) + '». <a href="/support/">Supporters</a> save unlimited themes.';
+      /* Andy's call 2026-12-18 ("dont be too asshole and wipe stuff"):
+         lapsed/premium-off users KEEP every theme they made — new saves
+         are simply blocked until they delete down to the free slot or
+         resubscribe. No silent replacement, ever. */
+      els.note.innerHTML = 'Free plan keeps <b>1 custom theme</b> — your ' + st.themes.length +
+        ' saved themes are safe, but new saves need a free slot. <a href="/support/">Supporters</a> save unlimited themes.';
       els.note.classList.add('show');
     } else if (!editingId && premium && st.themes.length >= E.MAX_THEMES) {
       els.note.textContent = 'You have ' + E.MAX_THEMES + ' themes saved — delete one before saving another.';
@@ -1165,7 +1169,9 @@
       E.ga('custom_theme_save', { tool: 'custom_theme', theme: 'custom', source: 'theme_studio', mode: 'edit' });
       showToast('Saved. <a href="/" target="_self">See it on the timer →</a>');
     } else {
-      if (!premium && st.themes.length >= E.FREE_LIMIT) st.themes = [];
+      /* premium-off & over the free limit: BLOCK the new save — the existing
+         themes are hers, nothing gets wiped (Andy's call 2026-12-18) */
+      if (!premium && st.themes.length >= E.FREE_LIMIT) { refreshNote(); return; }
       else if (premium && st.themes.length >= E.MAX_THEMES) { refreshNote(); return; }
       t.id = 'ct' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
       st.themes.push(t);
