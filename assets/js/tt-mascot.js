@@ -122,7 +122,43 @@
       'duck-and-tomato-brainstorming':   { label: 'Brainstorming',          file: '/assets/mascots/duck-and-tomato-brainstorming.webp',   thumb: '/assets/mascots/thumbs/duck-and-tomato-brainstorming.png' },
       'duck-and-tomato-chart':           { label: 'Chart',                  file: '/assets/mascots/duck-and-tomato-chart.webp',           thumb: '/assets/mascots/thumbs/duck-and-tomato-chart.png' },
       'duck-and-tomato-high-five':       { label: 'High Five',              file: '/assets/mascots/duck-and-tomato-high-five.webp',       thumb: '/assets/mascots/thumbs/duck-and-tomato-high-five.png' },
-      'duck-and-tomato-working':         { label: 'Working',                file: '/assets/mascots/duck-and-tomato-working.webp',         thumb: '/assets/mascots/thumbs/duck-and-tomato-working.png' }
+      'duck-and-tomato-working':         { label: 'Working',                file: '/assets/mascots/duck-and-tomato-working.webp',         thumb: '/assets/mascots/thumbs/duck-and-tomato-working.png' },
+      /* ── Arcade Series (batch 9, 2026-12-18) ── */
+      'crane':          { label: 'Crane',          file: '/assets/mascots/crane.webp',          thumb: '/assets/mascots/thumbs/crane.png' },
+      'duck-and-dolls': { label: 'Duck and Dolls', file: '/assets/mascots/duck-and-dolls.webp', thumb: '/assets/mascots/thumbs/duck-and-dolls.png' },
+      'losing-a-game':  { label: 'Losing a Game',  file: '/assets/mascots/losing-a-game.webp',  thumb: '/assets/mascots/thumbs/losing-a-game.png' },
+      'the-king':       { label: 'The King',       file: '/assets/mascots/the-king.webp',       thumb: '/assets/mascots/thumbs/the-king.png' },
+      'tired-duck':     { label: 'Tired Duck',     file: '/assets/mascots/tired-duck.webp',     thumb: '/assets/mascots/thumbs/tired-duck.png' },
+      'tired-rabbit':   { label: 'Tired Rabbit',   file: '/assets/mascots/tired-rabbit.webp',   thumb: '/assets/mascots/thumbs/tired-rabbit.png' },
+      'animation':      { label: 'Animation',      file: '/assets/mascots/animation.webp',      thumb: '/assets/mascots/thumbs/animation.png' },
+      'hammer-game':    { label: 'Hammer Game',    file: '/assets/mascots/hammer-game.webp',    thumb: '/assets/mascots/thumbs/hammer-game.png' },
+      /* ── Architect Series (batch 10, 2026-12-21) ── */
+      'architect-celebration':       { label: 'Celebration',       file: '/assets/mascots/architect-celebration.webp',       thumb: '/assets/mascots/thumbs/architect-celebration.png' },
+      'architect-coffee-break':      { label: 'Coffee Break',      file: '/assets/mascots/architect-coffee-break.webp',      thumb: '/assets/mascots/thumbs/architect-coffee-break.png' },
+      'architect-crane':             { label: 'Crane',             file: '/assets/mascots/architect-crane.webp',             thumb: '/assets/mascots/thumbs/architect-crane.png' },
+      'architect-making-plans':      { label: 'Making Plans',      file: '/assets/mascots/architect-making-plans.webp',      thumb: '/assets/mascots/thumbs/architect-making-plans.png' },
+      'architect-material-building': { label: 'Material Building', file: '/assets/mascots/architect-material-building.webp', thumb: '/assets/mascots/thumbs/architect-material-building.png' },
+      'architect-material-ready':    { label: 'Material Ready',    file: '/assets/mascots/architect-material-ready.webp',    thumb: '/assets/mascots/thumbs/architect-material-ready.png' },
+      'architect-meeting':           { label: 'Meeting',           file: '/assets/mascots/architect-meeting.webp',           thumb: '/assets/mascots/thumbs/architect-meeting.png' },
+      'architect-starting-to-build': { label: 'Starting to Build', file: '/assets/mascots/architect-starting-to-build.webp', thumb: '/assets/mascots/thumbs/architect-starting-to-build.png' },
+      'architect-working':           { label: 'Working',           file: '/assets/mascots/architect-working.webp',           thumb: '/assets/mascots/thumbs/architect-working.png' },
+      /* ── Overworked Series (batch 10, 2026-12-21) ── */
+      'all-done':         { label: 'All Done',         file: '/assets/mascots/all-done.webp',         thumb: '/assets/mascots/thumbs/all-done.png' },
+      'burned-out':       { label: 'Burned Out',       file: '/assets/mascots/burned-out.webp',       thumb: '/assets/mascots/thumbs/burned-out.png' },
+      'creative-writing': { label: 'Creative Writing', file: '/assets/mascots/creative-writing.webp', thumb: '/assets/mascots/thumbs/creative-writing.png' },
+      'omg':              { label: 'OMG',              file: '/assets/mascots/omg.webp',              thumb: '/assets/mascots/thumbs/omg.png' },
+      'ramen-break':      { label: 'Ramen Break',      file: '/assets/mascots/ramen-break.webp',      thumb: '/assets/mascots/thumbs/ramen-break.png' },
+      'sofa-nap':         { label: 'Sofa Nap',         file: '/assets/mascots/sofa-nap.webp',         thumb: '/assets/mascots/thumbs/sofa-nap.png' },
+      /* ── Camping Series (batch 11, 2026-12-21) ── */
+      'campfire':        { label: 'Campfire',        file: '/assets/mascots/campfire.webp',        thumb: '/assets/mascots/thumbs/campfire.png' },
+      'cooking-lunch':   { label: 'Cooking Lunch',   file: '/assets/mascots/cooking-lunch.webp',   thumb: '/assets/mascots/thumbs/cooking-lunch.png' },
+      'fishing':         { label: 'Fishing',         file: '/assets/mascots/fishing.webp',         thumb: '/assets/mascots/thumbs/fishing.png' },
+      'grilling-fish':   { label: 'Grilling Fish',   file: '/assets/mascots/grilling-fish.webp',   thumb: '/assets/mascots/thumbs/grilling-fish.png' },
+      'grilling-food':   { label: 'Grilling Food',   file: '/assets/mascots/grilling-food.webp',   thumb: '/assets/mascots/thumbs/grilling-food.png' },
+      'preparing-tent':  { label: 'Preparing Tent',  file: '/assets/mascots/preparing-tent.webp',  thumb: '/assets/mascots/thumbs/preparing-tent.png' },
+      'tent':            { label: 'Tent',            file: '/assets/mascots/tent.webp',            thumb: '/assets/mascots/thumbs/tent.png' },
+      'tent-and-coffee': { label: 'Tent and Coffee', file: '/assets/mascots/tent-and-coffee.webp', thumb: '/assets/mascots/thumbs/tent-and-coffee.png' },
+      'waking-up':       { label: 'Waking Up',       file: '/assets/mascots/waking-up.webp',       thumb: '/assets/mascots/thumbs/waking-up.png' }
     },
 
     /* ── series grouping for the Studio's series picker (chips) ────── */
@@ -137,7 +173,11 @@
       'farm':      ['duck-and-cow', 'farm-duck', 'sleepin-on-cart', 'sleeping-on-hay', 'tea-break', 'tractor'],
       'daily':     ['cleaning-house', 'coffee-and-toast', 'exercise', 'laundry', 'working-on-laptop', 'reading-books', 'sleeping', 'chilling'],
       'airplane':  ['airplane-flying', 'airplane-landed', 'airplane-looking-out-the-window', 'airplane-ticket', 'airplane-working-in-the-sky'],
-      'duck-and-tomato': ['duck-and-tomato-brainstorming', 'duck-and-tomato-chart', 'duck-and-tomato-high-five', 'duck-and-tomato-working']
+      'duck-and-tomato': ['duck-and-tomato-brainstorming', 'duck-and-tomato-chart', 'duck-and-tomato-high-five', 'duck-and-tomato-working'],
+      'arcade':    ['crane', 'duck-and-dolls', 'losing-a-game', 'the-king', 'tired-duck', 'tired-rabbit', 'animation', 'hammer-game'],
+      'architect': ['architect-celebration', 'architect-coffee-break', 'architect-crane', 'architect-making-plans', 'architect-material-building', 'architect-material-ready', 'architect-meeting', 'architect-starting-to-build', 'architect-working'],
+      'overworked': ['all-done', 'burned-out', 'creative-writing', 'omg', 'ramen-break', 'sofa-nap'],
+      'camping':   ['campfire', 'cooking-lunch', 'fishing', 'grilling-fish', 'grilling-food', 'preparing-tent', 'tent', 'tent-and-coffee', 'waking-up']
     },
 
     /* ── pages that can host an item ───────────────────────────────── */

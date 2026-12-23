@@ -20,8 +20,8 @@
 <script src="/assets/js/tt-sync.js?v=1.6"></script>
 <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/tt-mascot.js?v=1.13"></script>
-<script src="/assets/js/tt-mascot-unlocks.js?v=1.11"></script>
+<script src="/assets/js/tt-mascot.js?v=1.16"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.14"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -87,8 +87,8 @@
             display: grid; grid-template-columns: 400px minmax(0,1fr); gap: 28px; align-items: start; }
   @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
   /* no ads on this page — content rides the left edge; the preview column
-     still caps so the mockup don't stretch silly on ultrawide */
-  .main { max-width: 900px; }
+     fills the remaining width on widescreen */
+  .main { max-width: none; container-type: inline-size; }
 
   .side { background: var(--panel); border: 1px solid var(--border);
           border-radius: 18px; padding: 22px 20px 20px; }
@@ -268,20 +268,23 @@
              letter-spacing: .5px; padding: 6px 12px; border-radius: 8px;
              background: var(--mk-btn-bg); color: var(--mk-btn-text); border: 1px solid var(--mk-btn-border); }
   .mk-pills { display: flex; gap: 6px; padding: 4px 18px 0; flex-wrap: wrap; }
-  .mk-stage { display: flex; flex-direction: column; align-items: center; padding: 22px 18px 18px; }
-  .mk-duck { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; overflow: visible; }
+  .mk-stage { display: flex; flex-direction: column; align-items: center;
+               padding: clamp(22px, 3cqw, 42px) clamp(18px, 3cqw, 40px) clamp(18px, 2.5cqw, 34px); }
+  .mk-duck { width: clamp(110px, 11cqw, 220px); height: clamp(110px, 11cqw, 220px); display: flex;
+             align-items: center; justify-content: center; overflow: visible; }
   .mk-duck img { width: 96%; height: 96%; object-fit: contain; }
-  .mk-digits { font-family: 'Baloo Tammudu', cursive; font-size: 64px; font-weight: 700; line-height: 1.1;
+  .mk-digits { font-family: 'Baloo Tammudu', cursive; font-size: clamp(64px, 7.5cqw, 128px); font-weight: 700; line-height: 1.1;
                color: var(--mk-bright); text-shadow: 0 0 26px var(--mk-glow); font-variant-numeric: tabular-nums; }
-  .mk-controls { display: flex; gap: 12px; margin: 14px 0; }
-  .mk-cbtn { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  .mk-controls { display: flex; gap: clamp(12px, 1.5cqw, 20px); margin: clamp(14px, 2cqw, 28px) 0; }
+  .mk-cbtn { width: clamp(44px, 4.5cqw, 64px); height: clamp(44px, 4.5cqw, 64px); border-radius: 50%;
+             display: flex; align-items: center; justify-content: center;
              background: var(--mk-btn-bg); color: var(--mk-btn-text); border: 1px solid var(--mk-btn-border); }
-  .mk-cbtn svg { display: block; }
+  .mk-cbtn svg { display: block; width: clamp(18px, 2cqw, 26px); height: clamp(18px, 2cqw, 26px); }
   .mk-cbtn.play { background: #DE4B3A; border-color: #DE4B3A; color: #fff; }
   .mk-amb { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
             background: var(--mk-card); border: 1px solid var(--mk-border); margin-top: 4px; }
   .mk-amb .ico { color: var(--mk-text); font-size: 14px; }
-  .mk-amb .track { width: 90px; height: 5px; border-radius: 3px; background: var(--mk-border); position: relative; }
+  .mk-amb .track { width: clamp(90px, 12cqw, 220px); height: 5px; border-radius: 3px; background: var(--mk-border); position: relative; }
   .mk-amb .track::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 55%; border-radius: 3px; background: var(--mk-accent); }
   .mk-amb .tag { font-size: 11px; color: var(--mk-accent); font-weight: 700; }
   .mk-band { background: var(--mk-panel); padding: 16px 18px; border-top: 1px solid var(--mk-border); }
@@ -676,7 +679,7 @@
      dropdowns in the sidebar tab do that. A series CHIP row filters the
      grid (All / Default / Christmas / Japan / Hiking / Rain) so the page
      never grows with the catalog. */
-  var SERIES_LABELS = { all: 'All', 'default': 'Default', christmas: 'Christmas', japan: 'Japan', hiking: 'Hiking', rain: 'Rain', museum: 'Museum', space: 'Space', farm: 'Farm', daily: 'Daily', airplane: 'Airplane', 'duck-and-tomato': 'Duck and Tomato' };
+  var SERIES_LABELS = { all: 'All', 'default': 'Default', christmas: 'Christmas', japan: 'Japan', hiking: 'Hiking', rain: 'Rain', museum: 'Museum', space: 'Space', farm: 'Farm', daily: 'Daily', airplane: 'Airplane', 'duck-and-tomato': 'Duck and Tomato', arcade: 'Arcade', architect: 'Architect', overworked: 'Overworked', camping: 'Camping' };
   var activeSeries = 'all';
 
   function seriesIds() {

@@ -184,6 +184,20 @@
   }
   .wb-video { position: relative; background: #000; flex: 0 0 auto; }
   .wb-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* playlist-mode marker (Andy 2026-12-21): separates the playlist widget from
+     the plain player at a glance. CLICKABLE (2026-12-22): opens the playlist
+     on YouTube in a new tab. */
+  .wb-badge {
+    position: absolute; top: 8px; left: 8px; z-index: 3;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'Baloo Tammudu', sans-serif; font-size: 11px; line-height: 1;
+    letter-spacing: .6px; text-transform: uppercase;
+    color: #fff; background: rgba(12, 10, 8, .72);
+    padding: 5px 9px 3px; border: 0; border-radius: 20px; cursor: pointer;
+  }
+  .wb-badge:hover { background: rgba(12, 10, 8, .92); }
+  .wb-badge svg { width: 12px; height: 12px; }
+  .wb-badge[hidden] { display: none; }
   .wb-side {
     flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;
     align-items: flex-start; justify-content: center; gap: 6px; padding: 0 14px;
@@ -224,6 +238,19 @@
   .wb-row button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .wb-err { display: none; font-size: 13px; color: var(--accent); }
   .wb-err.show { display: block; }
+  /* blank playlist face (2026-12-21) — shown instead of the video until the
+     user pastes a playlist link */
+  .wb-empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; padding: 12px;
+  }
+  .wb-empty[hidden] { display: none; }
+  .wb-empty-txt { color: var(--muted); font-size: 14px; }
+  .wb-empty button {
+    font: inherit; font-size: 14px; cursor: pointer; border-radius: 10px; padding: 8px 14px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--accent);
+  }
+  .wb-empty button:hover { background: var(--bg); }
 
   /* size layouts — M (6×2·320) and L (9×3·480) are video-first: the player
      fills the frame at 16:9 with ~12–15px margins, no caption row (the video
@@ -276,7 +303,12 @@
 </div>
 
 <div class="wb-root" id="wbRoot">
-  <div class="wb-video" id="wbVideo"></div>
+  <div class="wb-video" id="wbVideo">
+    <button class="wb-badge" id="wbBadge" type="button" hidden title="Open playlist on YouTube">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h7"/><circle cx="12.5" cy="11.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+      <span>Playlist</span>
+    </button>
+  </div>
   <div class="wb-side">
     <div class="wb-brand">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.5 12 3.5 12 3.5s-4.6 0-7.8.4c-.4.1-1.4.1-2.3 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.4 7.6.4s4.6 0 7.8-.4c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.8 15.1V8.4l6.3 3.4-6.3 3.3z"/></svg>
@@ -288,10 +320,14 @@
   <button class="wb-edit" id="wbEdit" type="button" title="Change video" aria-label="Change video">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
   </button>
+  <div class="wb-empty" id="wbEmpty" hidden>
+    <div class="wb-empty-txt">No playlist yet</div>
+    <button id="wbPick" type="button">Paste a playlist link</button>
+  </div>
   <div class="wb-panel" id="wbPanel" role="dialog" aria-label="Change video">
     <div class="wb-card">
-      <label for="wbUrl">Paste any YouTube link</label>
-      <input id="wbUrl" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…">
+      <label for="wbUrl">Paste any YouTube link — videos and playlists both work</label>
+      <input id="wbUrl" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=… or playlist?list=…">
       <div class="wb-err" id="wbErr">That doesn't look like a YouTube link — try again.</div>
       <div class="wb-row">
         <button type="button" id="wbCancel">Cancel</button>
@@ -328,11 +364,16 @@
      New blocks: curated default. User-saved binding rides the ?v= param as
      "id@start" (the board persists it from tt-block-config). */
   var DEFAULT_ID = '6u2QZ5R6Bok', DEFAULT_START = 321;
+  /* curated default for new playlist blocks (Andy 2026-12-21): boots playing
+     this list instead of the blank face; user binding still wins */
+  var DEFAULT_PLAYLIST = 'PLeUr2UZVEPDN1MlyMqaCISeweTBKrzO34';
   var STANDALONE_KEY = 'tt_yt_page_v1';
 
   function parseBinding(str) {
     if (!str) return null;
-    var m = String(str).match(/^([A-Za-z0-9_-]{6,20})(?:@(\d{1,6}))?$/);
+    var m = String(str).match(/^list:([A-Za-z0-9_-]{6,64})$/);
+    if (m) return { list: m[1] };
+    m = String(str).match(/^([A-Za-z0-9_-]{6,20})(?:@(\d{1,6}))?$/);
     return m ? { id: m[1], start: m[2] ? parseInt(m[2], 10) : 0 } : null;
   }
   function parseLink(str) {
@@ -340,6 +381,9 @@
     str = String(str).trim();
     var id = null, start = 0;
     var m;
+    /* playlist links win (2026-12-21): /playlist?list=…, youtu.be/…?list=…,
+       watch?v=…&list=… all play the playlist via the videoseries embed */
+    if ((m = str.match(/[?&]list=([A-Za-z0-9_-]{6,64})/))) return { list: m[1] };
     if ((m = str.match(/^[A-Za-z0-9_-]{11}$/))) id = m[0];
     else if ((m = str.match(/[?&]v=([A-Za-z0-9_-]{11})/))) id = m[1];
     else if ((m = str.match(/youtu\.be\/([A-Za-z0-9_-]{11})/))) id = m[1];
@@ -350,14 +394,21 @@
     return { id: id, start: start || 0 };
   }
   function embedSrc(v) {
+    if (v.list) {
+      return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + v.list + '&rel=0';
+    }
     return 'https://www.youtube-nocookie.com/embed/' + v.id +
       '?rel=0' + (v.start ? '&start=' + v.start : '');
   }
 
-  var current;
+  var current, PL_MODE = false;
   if (EMBED) {
-    var bound = parseBinding(new URLSearchParams(location.search).get('v'));
-    current = bound || { id: DEFAULT_ID, start: DEFAULT_START };
+    var q0 = new URLSearchParams(location.search);
+    PL_MODE = q0.get('pl') === '1';
+    var bound = parseBinding(q0.get('v'));
+    /* playlist rows boot with the curated default playlist (Andy 2026-12-21);
+       user binding still wins, blank face stays as a safe fallback */
+    current = bound || (PL_MODE ? { list: DEFAULT_PLAYLIST } : { id: DEFAULT_ID, start: DEFAULT_START });
   } else {
     var saved = null;
     try { saved = parseBinding(localStorage.getItem(STANDALONE_KEY)); } catch (e) {}
@@ -377,7 +428,7 @@
     function savePage() {
       var v = parseLink(inp.value);
       if (!v) { inp.focus(); inp.style.outline = '2px solid var(--accent)'; setTimeout(function(){ inp.style.outline=''; }, 1600); return; }
-      try { localStorage.setItem(STANDALONE_KEY, v.id + '@' + v.start); } catch (e) {}
+      try { localStorage.setItem(STANDALONE_KEY, v.list ? ('list:' + v.list) : (v.id + '@' + v.start)); } catch (e) {}
       document.getElementById('pageFrame').src = embedSrc(v);
       inp.value = '';
       note.hidden = false;
@@ -390,28 +441,45 @@
   }
 
   /* ---------- embed widget ---------- */
-  var frame = document.createElement('iframe');
-  frame.title = 'YouTube video player';
-  frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-  frame.setAttribute('allowfullscreen', '');
-  frame.src = embedSrc(current);
-  document.getElementById('wbVideo').appendChild(frame);
+  if (PL_MODE) {
+    document.getElementById('wbBadge').hidden = false; /* playlist marker, both faces */
+    /* clickable badge → the playlist on YouTube in a new tab (Andy 2026-12-22) */
+    document.getElementById('wbBadge').addEventListener('click', function () {
+      if (!current || !current.list) return;
+      window.open('https://www.youtube.com/playlist?list=' + current.list, '_blank', 'noopener');
+      if (window.TTEvent) { try { TTEvent('tool_open', { tool: 'youtube', source: 'workbench_widget' }); } catch (e) {} }
+    });
+  }
+  if (current) {
+    var frame = document.createElement('iframe');
+    frame.title = 'YouTube video player';
+    frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    frame.setAttribute('allowfullscreen', '');
+    frame.src = embedSrc(current);
+    document.getElementById('wbVideo').appendChild(frame);
+  } else {
+    /* blank playlist face — no iframe at all until the user picks one */
+    document.getElementById('wbVideo').style.display = 'none';
+    document.getElementById('wbEmpty').hidden = false;
+  }
 
   var panel = document.getElementById('wbPanel'),
       urlIn = document.getElementById('wbUrl'),
       err = document.getElementById('wbErr');
-  document.getElementById('wbEdit').addEventListener('click', function () {
+  function openPanel() {
     err.classList.remove('show');
     urlIn.value = '';
     panel.classList.add('open');
     urlIn.focus();
-  });
+  }
+  document.getElementById('wbEdit').addEventListener('click', openPanel);
+  document.getElementById('wbPick').addEventListener('click', openPanel);
   document.getElementById('wbCancel').addEventListener('click', function () { panel.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') panel.classList.remove('open'); });
   function saveWb() {
     var v = parseLink(urlIn.value);
     if (!v) { err.classList.add('show'); urlIn.focus(); return; }
-    var value = v.id + '@' + v.start;
+    var value = v.list ? ('list:' + v.list) : (v.id + '@' + v.start);
     try { window.parent.postMessage({ tt: 'tt-block-config', block: 'yt', key: 'v', value: value }, '*'); } catch (e) {}
     var q = new URLSearchParams(location.search); q.set('v', value);
     location.search = q.toString();

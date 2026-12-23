@@ -347,6 +347,39 @@
   .clock-w .clk-t { font-size: 26px; }
   .clock-w .clk-d { font-size: 11.5px; align-self: flex-end; padding-bottom: 18px; }
   .clock-t .clk-t { font-size: 44px; } .clock-t .clk-d { font-size: 12px; margin-top: 4px; }
+  /* stopwatch (native, 2026-12-21) */
+  .native-fill.sw { flex-direction: column; gap: 5px; }
+  .sw .sw-time { line-height: 1.05; letter-spacing: .5px; font-variant-numeric: tabular-nums; }
+  .sw-q .sw-time { font-size: 28px; }
+  .sw-w { flex-direction: row !important; gap: 8px; }
+  .sw-w .sw-time { font-size: 17px; }
+  .sw .sw-btns { display: flex; gap: 6px; }
+  .sw .sw-btn {
+    width: 26px; height: 26px; border-radius: 14px; padding: 0; cursor: pointer;
+    border: 2px solid var(--border); background: transparent; color: var(--muted);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: border-color .12s ease, color .12s ease, opacity .12s ease;
+  }
+  .sw .sw-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .sw .sw-btn.on { border-color: var(--accent); color: var(--accent); }
+  .sw .sw-btn.off { opacity: .35; pointer-events: none; }
+  .sw .sw-btn svg { width: 12px; height: 12px; }
+  .sw-w .sw-btn { width: 22px; height: 22px; }
+  .sw .sw-laps { font-size: 10.5px; color: var(--muted); line-height: 1.3; min-height: 14px; }
+  /* tall (3x4, 276x320): big digits + lap list.
+     NO-laps state: content block vertically centers (empty list collapses);
+     WITH laps: wrap top-aligns and the list flex-fills + scrolls below. */
+  .sw-t { justify-content: center; padding: 12px; }
+  .sw-t.has-laps { justify-content: flex-start; }
+  .sw-t .sw-time { font-size: 44px; }
+  .sw .sw-laps-list {
+    width: 100%; overflow-y: auto; flex: 0 1 auto; min-height: 0;
+    display: flex; flex-direction: column; gap: 2px; padding-right: 2px;
+    font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .sw-t.has-laps .sw-laps-list { flex: 1 1 auto; }
+  .sw .sw-lap-row { display: flex; justify-content: space-between; align-items: baseline; line-height: 1.5; }
+  .sw .sw-lap-n { opacity: .7; }
 
 
   /* edit badges */
@@ -1293,6 +1326,12 @@
   def('clock-q', 'Clock · Square', '2×1 · 180×160', [180, 160], [2, 2], null, null, null, 'clock');
   def('clock-w', 'Clock · Wide', '3×½ · 276×80', [276, 80], [3, 1], null, null, null, 'clock');
   def('clock-t', 'Clock · Tall', '2×2 · 180×320', [180, 320], [2, 4], null, null, null, 'clock');
+  /* stopwatch (2026-12-21, Andy: native block, "stop, reset, lap" set) —
+     b carries {t0, acc, run, laps}: a RUNNING watch survives board reloads
+     (elapsed = acc + Date.now() − t0, caught up on next paint) */
+  def('sw-q', 'Stopwatch · Square', '2×1 · 180×160', [180, 160], [2, 2], null, null, null, 'sw');
+  def('sw-w', 'Stopwatch · Wide', '2×½ · 180×80', [180, 80], [2, 1], null, null, null, 'sw');
+  def('sw-t', 'Stopwatch · Tall', '3×4 · 276×320', [276, 320], [3, 4], null, null, null, 'sw');
 
   Object.keys(KINDS).forEach(function (k) {
     var fam = KINDS[k].fam;
@@ -1351,6 +1390,19 @@
   def('yt-l', 'YouTube Player · L', '9×3 · 828×480', [828, 480], [9, 6],
     function (b) { return '../youtube/index.html?embed=1&size=l' + (b ? '&v=' + encodeURIComponent(b) : ''); },
     null, 'v');
+  /* youtube PLAYLIST rows (2026-12-21, Andy: "list it below youtube widgets")
+     — same page, pl=1 = no curated video, blank prompt face until the user
+     pastes a playlist link; saved binding rides the same ?v= param as
+     "list:<playlistId>" (parseBinding in youtube/index.html) */
+  def('ytpl-s', 'YouTube Playlist · S', '3×1 · 276×160', [276, 160], [3, 2],
+    function (b) { return '../youtube/index.html?embed=1&size=s&pl=1' + (b ? '&v=' + encodeURIComponent(b) : ''); },
+    null, 'v');
+  def('ytpl-m', 'YouTube Playlist · M', '6×2 · 564×320', [564, 320], [6, 4],
+    function (b) { return '../youtube/index.html?embed=1&size=m&pl=1' + (b ? '&v=' + encodeURIComponent(b) : ''); },
+    null, 'v');
+  def('ytpl-l', 'YouTube Playlist · L', '9×3 · 828×480', [828, 480], [9, 6],
+    function (b) { return '../youtube/index.html?embed=1&size=l&pl=1' + (b ? '&v=' + encodeURIComponent(b) : ''); },
+    null, 'v');
 
   /* spotify player — b carries "type:id"; absent = BLANK prompt face
      (Andy's call 2026-11-30: no curated default, user pastes own link) */
@@ -1384,7 +1436,8 @@
     { name: 'Days Until', kinds: ['du-pin-s', 'du-pin-m', 'du-strip'] },
     { name: 'Streaks', kinds: ['sk-pin', 'sk-cal'] },
     { name: 'Mascot', kinds: ['masc-pin', 'masc-card'] },
-    { name: 'YouTube', kinds: ['yt-s', 'yt-m', 'yt-l'] },
+    { name: 'YouTube', kinds: ['yt-s', 'yt-m', 'yt-l', 'ytpl-s', 'ytpl-m', 'ytpl-l'] },
+    { name: 'Stopwatch', kinds: ['sw-q', 'sw-w', 'sw-t'] },
     { name: 'Spotify', kinds: ['sp-s', 'sp-l'] },
     { name: 'Fun', kinds: ['dino-s', 'dino-m', 'dino-l'] }
   ];
@@ -1629,6 +1682,124 @@
         var prev = tileEl._cleanup;
         tileEl._cleanup = function () { clearInterval(iv); if (prev) prev(); };
       }
+      card.appendChild(wrap);
+    },
+
+    /* stopwatch (2026-12-21, Andy: native block, start/pause + lap + reset).
+       b = {t0, acc, run, laps} — a running watch survives board reloads
+       because elapsed is always derived from wall-clock time. In-place
+       paints only — NEVER render() from a native click (iframe reloads). */
+    sw: function (card, it, d, tileEl, opts) {
+      var variant = (d.kind.split('-')[1] || 'q'); /* q | w | t */
+      var wide = variant === 'w', tall = variant === 't';
+      var wrap = document.createElement('div');
+      wrap.className = 'native-fill sw ' + d.kind;
+      var time = document.createElement('div');
+      time.className = 'sw-time';
+      wrap.appendChild(time);
+      var btns = document.createElement('div');
+      btns.className = 'sw-btns';
+      var SVG = {
+        play:  '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.4v11.2c0 .9 1 1.5 1.8 1L14 8.9c.8-.5.8-1.6 0-2.1L5.8 1.5C5 .9 4 1.5 4 2.4z"/></svg>',
+        pause: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1.2"/><rect x="9.4" y="2" width="3.6" height="12" rx="1.2"/></svg>',
+        lap:   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14V2.5"/><path d="M3.5 3h8l-2 3 2 3h-8"/></svg>',
+        reset: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.7 1.8v3h-3"/></svg>'
+      };
+      function dat() { return nativeData(it); }
+      function elapsed() { var x = dat(); return (x.acc || 0) + (x.run && x.t0 ? Date.now() - x.t0 : 0); }
+      function fmt(ms) {
+        var t = Math.max(0, Math.floor(ms / 100));
+        var tenths = t % 10, s = Math.floor(t / 10) % 60, m = Math.floor(t / 600) % 60, h = Math.floor(t / 36000);
+        return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s) + '.' + tenths;
+      }
+      var bStart = document.createElement('button');
+      bStart.type = 'button'; bStart.className = 'sw-btn sw-start'; bStart.setAttribute('aria-label', 'Start stopwatch');
+      var bLap = document.createElement('button');
+      bLap.type = 'button'; bLap.className = 'sw-btn sw-lap'; bLap.innerHTML = SVG.lap;
+      bLap.title = 'Lap'; bLap.setAttribute('aria-label', 'Lap');
+      var bReset = document.createElement('button');
+      bReset.type = 'button'; bReset.className = 'sw-btn sw-reset'; bReset.innerHTML = SVG.reset;
+      bReset.title = 'Reset'; bReset.setAttribute('aria-label', 'Reset stopwatch');
+      btns.appendChild(bStart);
+      if (!wide) btns.appendChild(bLap); /* wide chip: start/pause + reset only (laps live on square/tall) */
+      btns.appendChild(bReset);
+      wrap.appendChild(btns);
+      var lapsEl = null, lapsList = null;
+      if (tall) {
+        lapsList = document.createElement('div');
+        lapsList.className = 'sw-laps-list';
+        wrap.appendChild(lapsList);
+      } else if (!wide) {
+        lapsEl = document.createElement('div');
+        lapsEl.className = 'sw-laps';
+        wrap.appendChild(lapsEl);
+      }
+      var iv = null;
+      function stopTick() { if (iv) { clearInterval(iv); iv = null; } }
+      function paint() {
+        var x = dat();
+        time.textContent = fmt(elapsed());
+        bStart.innerHTML = x.run ? SVG.pause : SVG.play;
+        bStart.title = x.run ? 'Pause' : 'Start';
+        bStart.setAttribute('aria-label', x.run ? 'Pause stopwatch' : 'Start stopwatch');
+        bStart.classList.toggle('on', !!x.run);
+        var laps = Array.isArray(x.laps) ? x.laps : [];
+        bLap.classList.toggle('off', !x.run);
+        bReset.classList.toggle('off', !x.run && !(x.acc > 0));
+        if (tall) wrap.classList.toggle('has-laps', laps.length > 0);
+        if (lapsList) {
+          /* tall: newest first, scrollable, cap 20 (same cap as the engine) */
+          lapsList.innerHTML = '';
+          for (var li = 0; li < laps.length; li++) {
+            var row = document.createElement('div');
+            row.className = 'sw-lap-row';
+            var lab = document.createElement('span');
+            lab.className = 'sw-lap-n';
+            lab.textContent = 'L' + (laps.length - li);
+            var val = document.createElement('span');
+            val.textContent = fmt(laps[li]);
+            row.appendChild(lab); row.appendChild(val);
+            lapsList.appendChild(row);
+          }
+        } else if (lapsEl) {
+          lapsEl.textContent = laps.slice(0, 2).map(function (ms, i) {
+            return 'L' + (laps.length - i) + '  ' + fmt(ms);
+          }).join('   ·   ');
+        }
+      }
+      function startTick() {
+        if (iv || opts.preview) return;
+        iv = setInterval(paint, 100);
+        if (tileEl) {
+          var prev = tileEl._cleanup;
+          tileEl._cleanup = function () { stopTick(); if (prev) prev(); };
+        }
+      }
+      if (!opts.preview) {
+        bStart.addEventListener('click', function () {
+          var x = dat();
+          if (x.run) { x.acc = (x.acc || 0) + (Date.now() - x.t0); x.run = false; x.t0 = null; stopTick(); }
+          else { x.t0 = Date.now(); x.run = true; startTick(); }
+          setNativeData(it, x);
+          paint();
+        });
+        bLap.addEventListener('click', function () {
+          var x = dat();
+          if (!x.run) return;
+          x.laps = (Array.isArray(x.laps) ? x.laps : []);
+          x.laps.unshift(elapsed());
+          if (x.laps.length > 20) x.laps.length = 20;
+          setNativeData(it, x);
+          paint();
+        });
+        bReset.addEventListener('click', function () {
+          stopTick();
+          setNativeData(it, { t0: null, acc: 0, run: false, laps: [] });
+          paint();
+        });
+      }
+      paint();
+      if (dat().run) startTick(); /* reload catch-up: a running watch resumes */
       card.appendChild(wrap);
     }
   };

@@ -63,7 +63,11 @@
     farm:      'epic',
     daily:     'epic',
     airplane:  'common',
-    'duck-and-tomato': 'common'
+    'duck-and-tomato': 'common',
+    arcade:    'rare',
+    architect: 'rare',
+    overworked: 'epic',
+    camping:   'rare'
   };
   var SUPPORTER = [
     'japan-travel-duck', 'shinkansen-duck',   /* Japan     */
@@ -74,7 +78,11 @@
     'duck-and-cow', 'tractor',                /* Farm      */
     'coffee-and-toast', 'working-on-laptop',  /* Daily     */
     'airplane-ticket', 'airplane-working-in-the-sky', /* Airplane */
-    'duck-and-tomato-chart', 'duck-and-tomato-working' /* Duck and Tomato */
+    'duck-and-tomato-chart', 'duck-and-tomato-working', /* Duck and Tomato */
+    'duck-and-dolls', 'the-king'              /* Arcade    */,
+    'architect-coffee-break', 'architect-meeting', /* Architect */
+    'ramen-break', 'sofa-nap'                 /* Overworked */,
+    'tent', 'tent-and-coffee'                 /* Camping   */
   ];
   /* LEGENDARY (Andy's 4th tier): two on STREAK POINTS = the calendar floor
      that cannot be rushed, grinded or idled; the others mix long-run grinds
@@ -89,7 +97,11 @@
     'farm-duck':         { m: 'streaks', t: 25 },  /* Farm   */
     'exercise':          { m: 'streaks', t: 25 },  /* Daily  */
     'airplane-landed':   { m: 'focusMin', t: 1500 },/* Airplane */
-    'duck-and-tomato-high-five': { m: 'sessions', t: 60 } /* Duck and Tomato */
+    'duck-and-tomato-high-five': { m: 'sessions', t: 60 }, /* Duck and Tomato */
+    'hammer-game':       { m: 'sessions', t: 60 }, /* Arcade */
+    'architect-celebration': { m: 'sessions', t: 60 }, /* Architect */
+    'burned-out':        { m: 'streaks', t: 25 },  /* Overworked */
+    'campfire':          { m: 'streaks', t: 25 }   /* Camping */
   };
 
   /* Milestone schemes per tier — targets in display units (minutes for
@@ -145,7 +157,11 @@
       'farm':      ['duck-and-cow', 'farm-duck', 'sleepin-on-cart', 'sleeping-on-hay', 'tea-break', 'tractor'],
       'daily':     ['cleaning-house', 'coffee-and-toast', 'exercise', 'laundry', 'working-on-laptop', 'reading-books', 'sleeping', 'chilling'],
       'airplane':  ['airplane-flying', 'airplane-landed', 'airplane-looking-out-the-window', 'airplane-ticket', 'airplane-working-in-the-sky'],
-      'duck-and-tomato': ['duck-and-tomato-brainstorming', 'duck-and-tomato-chart', 'duck-and-tomato-high-five', 'duck-and-tomato-working']
+      'duck-and-tomato': ['duck-and-tomato-brainstorming', 'duck-and-tomato-chart', 'duck-and-tomato-high-five', 'duck-and-tomato-working'],
+      'arcade':    ['crane', 'duck-and-dolls', 'losing-a-game', 'the-king', 'tired-duck', 'tired-rabbit', 'animation', 'hammer-game'],
+      'architect': ['architect-celebration', 'architect-coffee-break', 'architect-crane', 'architect-making-plans', 'architect-material-building', 'architect-material-ready', 'architect-meeting', 'architect-starting-to-build', 'architect-working'],
+      'overworked': ['all-done', 'burned-out', 'creative-writing', 'omg', 'ramen-break', 'sofa-nap'],
+      'camping':   ['campfire', 'cooking-lunch', 'fishing', 'grilling-fish', 'grilling-food', 'preparing-tent', 'tent', 'tent-and-coffee', 'waking-up']
     };
   }
 
