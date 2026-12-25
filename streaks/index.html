@@ -329,6 +329,13 @@
     box-shadow: 0 3px 10px rgba(222,75,58,.3); width: 100%; }
   .checkin-btn:hover { transform: scale(1.03); }
   .checkin-btn.done { background: #7FA653; box-shadow: none; }
+  /* check-in micro-reward (2026-12-24): fires ONLY when a day is marked on,
+     never on uncheck. transform-only, off in embed + reduced-motion. */
+  @keyframes stCellPop { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  .cal-day.st-pop { animation: stCellPop .18s ease-out; }
+  @keyframes stNumBump { 0% { transform: scale(1); } 40% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  .stat .num.st-bump { animation: stNumBump .22s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .cal-day.st-pop, .stat .num.st-bump { animation: none; } }
   .stat-note { font-size: 13.5px; color: var(--muted); text-align: center; width: 100%; padding: 6px 10px; }
 
   /* manage list */
@@ -1057,6 +1064,7 @@ function toggleToday(s) {
     toast('Check-in removed.');
   } else {
     s.checkins[k] = true;
+    pendingCheckinFx = k;
     save();
     renderAll();
     var n = currentStreak(s);
@@ -1116,13 +1124,30 @@ $('calToday').addEventListener('click', function () {
   view.y = n.getFullYear(); view.m = n.getMonth();
   renderAll();
 });
+/* ── check-in FX (2026-12-24): pending day pop + streak-number bump ── */
+var stMotionOK = !/[?&]embed=1/.test(location.search) &&
+  !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var pendingCheckinFx = null; /* day key that was just marked on */
+function applyCheckinFx() {
+  if (!pendingCheckinFx) return;
+  var key = pendingCheckinFx;
+  pendingCheckinFx = null;
+  if (!stMotionOK) return;
+  var cell = document.querySelector('.cal-day[data-key="' + key + '"]');
+  if (cell) cell.classList.add('st-pop');
+  var statsBox = $('stats');
+  if (statsBox) {
+    var num = statsBox.querySelector('.num'); /* first stat = current streak */
+    if (num) num.classList.add('st-bump');
+  }
+}
 function toggleDay(s, key) {
   if (s.mode !== 'checkin') return;
   var t = todayKey();
   if (key > t) return;
   if (key < s.start) { toast('This streak starts ' + humanDate(s.start) + '.'); return; }
   if (s.checkins[key]) delete s.checkins[key];
-  else s.checkins[key] = true;
+  else { s.checkins[key] = true; pendingCheckinFx = key; }
   save();
   renderAll();
 }
@@ -1139,6 +1164,7 @@ function renderCal() {
     var key = toKey(d);
     var cell = document.createElement('div');
     cell.className = 'cal-day';
+    cell.dataset.key = key;   /* check-in FX target (2026-12-24) */
     if (d.getMonth() !== view.m) cell.className += ' other';
     if (key === t) cell.className += ' today';
     if (key > t) cell.className += ' future';
@@ -1505,6 +1531,7 @@ function renderAll() {
   renderChips();
   renderStats();
   renderManage();
+  applyCheckinFx();
 }
 
 /* ── boot ── */

@@ -70,7 +70,7 @@
       "name": "How do estimates work with the pomodoro timer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Give any task an estimate like \"45m\" or \"1h 30m\", then press Start on it and run a timer on any TomatoTimers timer page. Every completed work minute drains the estimate while breaks never drain it, so the remaining time always shows how much focus the task still needs."
+        "text": "Give any task an estimate like \"45m\" or \"1h 30m\", then press Start on it and run a timer on any TomatoTimers timer page. Every completed work minute drains the estimate while breaks never drain it, so the remaining time always shows how much focus the task still needs. At the same time every focused second is banked on the task, and its card shows a small progress bar of time focused vs the estimate — going over counts too, and tasks without an estimate still track a \"Focused\" total. You can reset the banked time from the estimate editor without touching the estimate itself."
       }
     },
     {
@@ -95,6 +95,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Open any task's repeat control (the ↻ chip on the card, or Repeat inside the due-date editor) to choose Daily, Weekly, Monthly, or Specific days of the week — pick the exact weekdays you want. When you check a repeating task off, that completion is saved in Complete and the next open instance appears automatically with its notes, tags, color, estimate, and subtask list carried over (subtasks reset to unchecked). Next due dates advance past today, so skipping a few days never creates a pile of overdue copies, and monthly tasks on the 31st use the last day of short months then return to the 31st. Unchecking a completed repeating task removes its still-open next copy. You can also set a repeat rule right in the top add-task form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Calendar button show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calendar opens a month grid above your list. Tasks appear on their due date, your Days Until countdowns appear on their target date, and repeating tasks show dashed preview chips for their future occurrences (a real copy only appears when you complete the current one). Drag a task chip onto another day to reschedule it — a linked countdown moves along. Tap the small + on a day to quick-add a task for that date, and use the layer pills to switch tasks, countdowns, or repeat previews on and off. On narrow screens the chips become color dots — tap a day to see its full list."
       }
     },
     {
@@ -267,6 +275,45 @@
     border: 1px solid var(--border); border-radius: 50px; padding: 4px 10px 2px; cursor: pointer;
     white-space: nowrap; }
   .tm-chip:hover { border-color: var(--accent); color: var(--accent); }
+  /* focus progress: thin track + caption under the chips row (2026-12-24) */
+  .tm-prog { margin-top: 7px; display: flex; align-items: center; gap: 8px; }
+  .tm-prog-track { flex: 0 1 160px; height: 5px; background: var(--input);
+    border: 1px solid var(--border); border-radius: 50px; overflow: hidden; }
+  .tm-prog-fill { height: 100%; background: var(--accent); border-radius: 50px;
+    transition: width .25s ease-out; }
+  .tm-prog-fill.over { background: #5FA46A; }
+  .tm-prog-cap { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .kb-card .tm-prog-track { flex: 1 1 auto; }
+  .tm-est-edit { display: inline-flex; align-items: center; gap: 7px; }
+  .tm-est-reset { font-family: inherit; font-size: 11px; color: var(--muted);
+    background: none; border: none; border-bottom: 1px dashed var(--border);
+    cursor: pointer; padding: 0; }
+  .tm-est-reset:hover { color: var(--accent); border-color: var(--accent); }
+  /* ---------- motion pass (2026-12-24) ----------
+     FLIP card glides + calendar open/month-slide + new-card settle.
+     transform/opacity only; disabled in embed + prefers-reduced-motion. */
+  @keyframes tmCardIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+  .tm-motion-in { animation: tmCardIn .18s ease-out; }
+  /* outer height-collapse wrapper: has NO border/padding so height 0 truly
+     disappears. overflow:hidden is applied inline ONLY while animating and
+     removed once settled open so .cal-pop day popovers never get clipped. */
+  .cal-collapse { overflow: visible; }
+  .cal-collapse[hidden] { display: none; }
+  @keyframes calIn { from { opacity: 0; } to { opacity: 1; } }
+  .cal-wrap.cal-in { animation: calIn .24s ease-out; }
+  .cal-wrap.cal-out { opacity: 0; transition: opacity .16s ease-in; }
+  @keyframes calSlideR { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes calSlideL { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+  .cal-grid.cal-slide-r { animation: calSlideR .16s ease-out; }
+  .cal-grid.cal-slide-l { animation: calSlideL .16s ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-motion-in, .cal-wrap.cal-in, .cal-grid.cal-slide-r, .cal-grid.cal-slide-l { animation: none; }
+    .cal-wrap.cal-out { opacity: 1; transition: none; }
+  }
+  html.tt-embed .tm-motion-in, html.tt-embed .cal-wrap.cal-in,
+  html.tt-embed .cal-grid.cal-slide-r, html.tt-embed .cal-grid.cal-slide-l { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .tm-prog-fill { transition: none; } }
+  html.tt-embed .tm-prog-fill { transition: none; }
   .tm-chip.tm-est-empty { opacity: .7; }
   .tm-chip.due-today { color: var(--accent); border-color: var(--accent); }
   .tm-chip.due-over { color: #fff; background: var(--tomato); border-color: var(--tomato); }
@@ -298,10 +345,17 @@
     border: none; border-radius: 50px; padding: 5px 14px 4px; cursor: pointer; }
   .repeat-cancel { font-family: inherit; font-size: 12px; color: var(--muted); background: transparent;
     border: 1px solid var(--border); border-radius: 50px; padding: 4px 10px 3px; cursor: pointer; }
-  .add-repeat { font-family: inherit; font-size: 12.5px; color: var(--text); background: var(--input);
-    border: 1px solid var(--border); border-radius: 50px; padding: 7px 8px 6px; outline: none; flex: 0 0 auto; }
-  #addEstimate { max-width: 138px !important; }
-  @media (max-width: 760px) { #addRepeat { display: none; } }
+  #addEstimate { max-width: 158px !important; }
+  .add-repeat-btn { flex: 0 0 auto; }
+  .add-repeat-btn.on, .rep-pill.sel, .repeat-day.sel { color: var(--accent); border-color: var(--accent); background: transparent; }
+  .add-repeat-panel { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
+  .rep-pill { font-family: inherit; font-size: 12px; color: var(--muted); background: var(--input);
+    border: 1px solid var(--border); border-radius: 50px; padding: 6px 12px 4px; cursor: pointer;
+    white-space: nowrap; line-height: 1.2; }
+  .rep-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .rep-sep { width: 1px; height: 20px; background: var(--border); margin: 0 3px; flex: 0 0 auto; }
+  .rep-mode-row { display: flex; flex-wrap: wrap; gap: 6px; flex: 0 0 auto; }
+  @media (max-width: 760px) { #addRepeatBtn, #addRepeatPanel { display: none !important; } }
 
   /* flag / urgent toggles + countdown chip (2026-12-22, Apple Reminders pass) */
   .tm-flag, .tm-urgent { font-family: inherit; background: transparent;
@@ -385,7 +439,8 @@
   .sb-toggle svg { width: 15px; height: 15px; display: block; }
   .sb-toggle:hover { color: var(--accent); border-color: var(--accent); }
   .task-layout.sb-off .sb-toggle { color: var(--accent); border-color: var(--accent); }
-  .tb-title-wrap { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; overflow: hidden; }
+  .tb-title-wrap { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; overflow: hidden;
+    transform: translateY(4px); /* Baloo ink rides ~4.8px above the 32px icon glyph's center under baseline alignment */ }
   .tb-title { font-size: 19px; white-space: nowrap; }
   .tb-stat { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sort-select { font-size: 12.5px !important; padding: 4px 26px 2px 12px !important;
@@ -397,6 +452,86 @@
   .vt-btn svg { width: 14px; height: 14px; display: block; }
   .vt-btn:hover { color: var(--accent); }
   .vt-btn.sel { background: var(--text); color: var(--bg); }
+
+  /* calendar dropdown — collapsible month grid between the add form and the
+     list/board. Layers (tasks / countdowns / repeat previews) toggle per user
+     and persist in tt_tasks_calendar_v1. Hidden entirely in embed widgets. */
+  .cal-toggle { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+    font-family: inherit; font-size: 12.5px; color: var(--muted); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 9px; cursor: pointer; flex: 0 0 auto; }
+  .cal-toggle svg { width: 14px; height: 14px; display: block; }
+  .cal-toggle span { padding-bottom: 1px; }
+  .cal-toggle:hover, .cal-toggle.on { color: var(--accent); border-color: var(--accent); }
+  .cal-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px 14px; margin: 0 0 12px; }
+  .cal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .cal-nav { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; }
+  .cal-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    font-family: inherit; font-size: 15px; line-height: 1; color: var(--muted); background: transparent;
+    border: 1px solid var(--border); border-radius: 8px; cursor: pointer; padding: 0 0 2px; }
+  .cal-nav-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .cal-month { font-size: 15px; white-space: nowrap; min-width: 128px; text-align: center; }
+  .cal-today-btn { font-family: inherit; font-size: 12px; color: var(--muted); background: transparent;
+    border: 1px solid var(--border); border-radius: 50px; padding: 4px 12px 2px; cursor: pointer; }
+  .cal-today-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .cal-layers { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cal-layer { font-family: inherit; font-size: 12px; color: var(--muted); background: var(--input);
+    border: 1px solid var(--border); border-radius: 50px; padding: 4px 12px 2px; cursor: pointer; }
+  .cal-layer:hover { border-color: var(--accent); }
+  .cal-layer.sel { color: var(--accent); border-color: var(--accent); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-dow { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+    text-align: center; padding-bottom: 2px; }
+  .cal-day { position: relative; min-height: 92px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 3px 4px 4px; display: flex; flex-direction: column; gap: 3px; }
+  .cal-day.dim { opacity: .45; }
+  .cal-day.today, .cal-day.drop { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .cal-day-top { display: flex; align-items: center; justify-content: space-between; min-height: 15px; flex: 0 0 auto; }
+  .cal-daynum { font-size: 11px; line-height: 1.2; color: var(--muted); padding: 1px 2px 0; }
+  .cal-day.today .cal-daynum { color: var(--accent); font-weight: 700; }
+  .cal-add { font-family: inherit; font-size: 13px; line-height: 1; width: 16px; height: 16px;
+    display: inline-flex; align-items: center; justify-content: center; color: var(--muted);
+    background: transparent; border: none; border-radius: 50%; cursor: pointer; padding: 0 0 1px;
+    opacity: 0; }
+  .cal-day:hover .cal-add, .cal-add:focus-visible { opacity: 1; }
+  .cal-add:hover { color: var(--accent); background: var(--input); }
+  .cal-chips { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
+  .cal-chip { display: flex; align-items: center; gap: 5px; font-family: inherit; font-size: 11px;
+    line-height: 1.3; text-align: left; text-decoration: none; color: var(--text);
+    background: var(--input); border: 1px solid var(--border); border-radius: 6px;
+    padding: 1px 5px 0 6px; cursor: grab; overflow: hidden; width: 100%; }
+  .cal-chip .cal-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto;
+    background: var(--chipc, var(--border)); }
+  .cal-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
+  .cal-chip.cd { cursor: pointer; }
+  .cal-chip.cd:hover, .cal-chip.task:hover { border-color: var(--accent); }
+  .cal-chip.ghost { border-style: dashed; opacity: .7; cursor: default; }
+  .cal-more { font-family: inherit; font-size: 10.5px; line-height: 1.4; color: var(--muted);
+    background: transparent; border: none; cursor: pointer; padding: 0 2px; text-align: left; }
+  .cal-more:hover { color: var(--accent); }
+  .cal-quick { width: 100%; font-family: inherit; font-size: 11px; color: var(--text);
+    background: var(--input); border: 1px solid var(--accent); border-radius: 6px;
+    padding: 2px 6px 1px; outline: none; }
+  .cal-pop { z-index: 500; display: flex; flex-direction: column; gap: 3px; padding: 8px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(88,36,14,.18); max-height: 280px; overflow-y: auto; }
+  .cal-pop-head { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+    padding: 0 2px 4px; }
+  .cal-pop .cal-chip { cursor: pointer; }
+  .cal-pop .cal-chip.ghost { cursor: default; }
+  .cal-pop-empty { font-size: 12px; color: var(--muted); padding: 2px; }
+  .cal-flash { box-shadow: 0 0 0 2px var(--accent) !important; transition: box-shadow .3s ease; }
+  /* narrow screens: chips collapse to color dots, tapping a day opens its list */
+  @media (max-width: 900px) {
+    .cal-grid { gap: 4px; }
+    .cal-day { min-height: 46px; padding: 2px 3px 3px; }
+    .cal-chips { flex-direction: row; flex-wrap: wrap; gap: 3px; }
+    .cal-chip { width: 10px; height: 10px; padding: 0; border-radius: 50%;
+      background: var(--chipc, var(--accent)); border-color: transparent; }
+    .cal-chip span, .cal-chip .cal-dot { display: none; }
+    .cal-chip.ghost { opacity: .5; border: 1px dashed var(--muted); background: transparent; }
+    .cal-more { font-size: 9.5px; }
+  }
 
   /* tag pills on cards + inline tag editor */
   .tm-tag { display: inline-flex; align-items: center; gap: 4px; font-family: inherit; font-size: 11.5px;
@@ -598,6 +733,7 @@
   /* embed widgets stay single-column: sidebar + its toggle never render there */
   html.tt-embed .sb, html.tt-embed .sb-toggle, html.tt-embed .sb-backdrop { display: none !important; }
   html.tt-embed #addRepeat { display: none !important; }
+  html.tt-embed .cal-toggle, html.tt-embed .cal-collapse, html.tt-embed .cal-wrap, html.tt-embed .cal-pop { display: none !important; }
   html.tt-embed .task-layout { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   html.tt-embed .tm-zone { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
   html.tt-embed .tb-toolbar { flex: 0 0 auto; margin-bottom: 8px; }
@@ -701,6 +837,10 @@
           <option value="az">Title A–Z</option>
           <option value="color">Color</option>
         </select>
+        <button class="cal-toggle" id="calToggle" type="button" aria-expanded="false" title="Show / hide the calendar" aria-label="Show or hide the calendar">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="1.6" y="2.6" width="12.8" height="11.8" rx="2.2"/><path d="M1.6 6.2h12.8M5.2 1.4v2.6M10.8 1.4v2.6"/></svg>
+          <span>Calendar</span>
+        </button>
         <div class="view-toggle" role="group" aria-label="Switch view">
           <button class="vt-btn sel" id="vtList" type="button" title="List view" aria-label="List view">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12"/></svg>
@@ -723,15 +863,33 @@
           <input id="addDue" type="date" aria-label="Due date (optional)">
           <button class="quick-date" id="qdToday" type="button">Today</button>
           <button class="quick-date" id="qdTomorrow" type="button">Tomorrow</button>
-          <select class="add-repeat" id="addRepeat" aria-label="Repeat task" title="Repeat task">
-            <option value="">Repeat: Off</option>
-            <option value="daily">Repeat: Daily</option>
-            <option value="weekdays">Repeat: Mon–Fri</option>
-            <option value="weekly">Repeat: Weekly</option>
-            <option value="monthly">Repeat: Monthly</option>
-          </select>
+          <button class="quick-date add-repeat-btn" id="addRepeatBtn" type="button" aria-expanded="false">↻ Repeat</button>
         </div>
+        <div class="add-repeat-panel" id="addRepeatPanel" style="display:none"></div>
       </form>
+
+      <!-- Calendar dropdown: collapsible month grid. Tasks land on their due
+           day, countdowns (tt_countdowns_v1) on their target day, and repeating
+           tasks project dashed ghost chips for future occurrences. Drag a task
+           chip to another day to reschedule it. -->
+      <div class="cal-collapse" id="calCollapse" hidden>
+        <div class="cal-wrap" id="calWrap" hidden>
+          <div class="cal-head">
+            <div class="cal-nav">
+              <button class="cal-nav-btn" id="calPrev" type="button" aria-label="Previous month">‹</button>
+              <span class="cal-month" id="calMonth"></span>
+              <button class="cal-nav-btn" id="calNext" type="button" aria-label="Next month">›</button>
+              <button class="cal-today-btn" id="calTodayBtn" type="button">Today</button>
+            </div>
+            <div class="cal-layers" id="calLayers" role="group" aria-label="Calendar layers">
+              <button class="cal-layer sel" data-layer="tasks" type="button" title="Tasks on their due dates">Tasks</button>
+              <button class="cal-layer sel" data-layer="cds" type="button" title="Days-until countdowns on their target dates">Countdowns</button>
+              <button class="cal-layer sel" data-layer="repeats" type="button" title="Future occurrences of repeating tasks (preview)">Repeats</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
 
       <div class="kb-wrap" id="boardWrap">
         <div class="kb" id="board" style="display:none;"></div>
@@ -757,7 +915,10 @@
   <h2>How do estimates work with the pomodoro timer?</h2>
   <p>Give any task an estimate like "45m" or "1h 30m", then press Start on it and run a timer on any
     TomatoTimers timer page. Every completed work minute drains the estimate while breaks never drain
-    it, so the remaining time always shows how much focus the task still needs.</p>
+    it, so the remaining time always shows how much focus the task still needs. At the same time every
+    focused second is banked on the task, and its card shows a small progress bar of time focused vs the
+    estimate — going over counts too, and tasks without an estimate still track a "Focused" total. You
+    can reset the banked time from the estimate editor without touching the estimate itself.</p>
   <h2>What is the difference between this page and the task list on the timer?</h2>
   <p>The timer page keeps a quick list for adding a task and starting focus. This page is the deep
     manager: drag tasks into your own order, set due dates, write longer notes and build subtask
@@ -769,6 +930,8 @@
     flags the task.</p>
   <h2>How do repeating tasks work?</h2>
   <p>Open any task's repeat control (the ↻ chip on the card, or Repeat inside the due-date editor) to choose Daily, Weekly, Monthly, or Specific days of the week — pick the exact weekdays you want. When you check a repeating task off, that completion is saved in Complete and the next open instance appears automatically with its notes, tags, color, estimate, and subtask list carried over (subtasks reset to unchecked). Next due dates advance past today, so skipping a few days never creates a pile of overdue copies, and monthly tasks on the 31st use the last day of short months then return to the 31st. Unchecking a completed repeating task removes its still-open next copy. You can also set a repeat rule right in the top add-task form.</p>
+  <h2>What does the Calendar button show?</h2>
+  <p>Calendar opens a month grid above your list. Tasks appear on their due date, your Days Until countdowns appear on their target date, and repeating tasks show dashed preview chips for their future occurrences (a real copy only appears when you complete the current one). Drag a task chip onto another day to reschedule it — a linked countdown moves along. Tap the small + on a day to quick-add a task for that date, and use the layer pills to switch tasks, countdowns, or repeat previews on and off. On narrow screens the chips become color dots — tap a day to see its full list.</p>
   <h2>How do tags, search, and sorting work?</h2>
   <p>Type #tag right inside a task title (or use the + tag pill on any card) and the task is tagged.
     The sidebar lists every tag in use — click one or more to filter, or type #tag straight into the
@@ -891,6 +1054,57 @@
         if (h && m) return h + 'h ' + (m < 10 ? '0' + m : m) + 'm';
         if (h) return h + 'h';
         return m + 'm';
+    }
+    /* floor variant for "spent" captions — fmtMs ceils so 0 would read "1m" */
+    function fmtSpent(ms) {
+        var totalMin = Math.floor(ms / 60000);
+        var h = Math.floor(totalMin / 60), m = totalMin % 60;
+        if (h && m) return h + 'h ' + (m < 10 ? '0' + m : m) + 'm';
+        if (h) return h + 'h';
+        return m + 'm';
+    }
+
+    /* ---------- focus time banked (spentMs) ----------
+       estMs = remaining (drains per pomodoro second on the timer page),
+       spentMs = banked focused time (index.html tick, 2026-12-24 — counts
+       every focused second, incl. no-estimate tasks and overtime past a
+       zeroed estimate), estTotalMs = the progress bar's target.
+       Old tasks without estTotalMs derive the target as spent + remaining. */
+    function focusTargetMs(task) {
+        if (task.estTotalMs) return task.estTotalMs;
+        if (task.estMs) return (task.spentMs || 0) + task.estMs;
+        return 0;
+    }
+    function makeFocusBar(task) {
+        var spent = task.spentMs || 0;
+        var target = focusTargetMs(task);
+        if (!spent && !target) return null;
+        var wrap = document.createElement('div');
+        wrap.className = 'tm-prog';
+        if (target) {
+            var over = spent > target;
+            var track = document.createElement('div');
+            track.className = 'tm-prog-track';
+            var fill = document.createElement('div');
+            fill.className = 'tm-prog-fill' + (over ? ' over' : '');
+            fill.style.width = Math.min(100, Math.round(spent / target * 100)) + '%';
+            track.appendChild(fill);
+            wrap.appendChild(track);
+            var cap = document.createElement('span');
+            cap.className = 'tm-prog-cap';
+            cap.textContent = over
+                ? fmtSpent(spent) + ' focused · +' + fmtSpent(spent - target) + ' over ' + fmtSpent(target)
+                : fmtSpent(spent) + ' of ' + fmtSpent(target) + ' focused';
+            wrap.appendChild(cap);
+            wrap.title = 'Focus time banked on this task vs its estimate';
+        } else {
+            var solo = document.createElement('span');
+            solo.className = 'tm-prog-cap tm-prog-solo';
+            solo.textContent = 'Focused: ' + fmtSpent(spent);
+            solo.title = 'Focus time banked on this task (no estimate set)';
+            wrap.appendChild(solo);
+        }
+        return wrap;
     }
 
     // ---------- due dates (new on this page; timer pages ignore the field) ----------
@@ -1187,7 +1401,48 @@
         return parts.join(' · ');
     }
 
+    /* ---------- card motion (2026-12-24) ----------
+       render() rebuilds the DOM from scratch, so without this every
+       complete / drop / sort teleports cards. FLIP: snapshot positions
+       before the rebuild, glide to the new spots after. transform+opacity
+       only, ≤60 cards, never in embed, never with prefers-reduced-motion,
+       never on the first render (page load). */
+    var motionOK = !EMBED && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var motionSeenRender = false;
+    var flipDragId = null;   /* the card under the cursor: it tracks 1:1, no glide, no pop */
+    function flipSnapshot() {
+        if (!motionOK || !motionSeenRender) return null;
+        var map = {};
+        var n = 0;
+        document.querySelectorAll('.tm-card[data-id], .kb-card[data-id]').forEach(function (el) {
+            if (el.classList.contains('dragging')) return;
+            var r = el.getBoundingClientRect();
+            map[el.dataset.id] = r.left + ',' + r.top;
+            n++;
+        });
+        return n > 60 ? null : map;
+    }
+    function flipPlay(map) {
+        if (!map) return;
+        document.querySelectorAll('.tm-card[data-id], .kb-card[data-id]').forEach(function (el) {
+            if (el.dataset.id === flipDragId) return; /* just dropped under the cursor */
+            var before = map[el.dataset.id];
+            if (!before) { el.classList.add('tm-motion-in'); return; } /* new card: tiny settle */
+            var r = el.getBoundingClientRect();
+            var xy = before.split(',');
+            var dx = +xy[0] - r.left, dy = +xy[1] - r.top;
+            if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+            el.style.transition = 'none';
+            el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+            void el.offsetWidth; /* commit the start state before the transition */
+            el.style.transition = 'transform .22s cubic-bezier(.2,0,.4,1)';
+            el.style.transform = '';
+            setTimeout(function () { el.style.transition = ''; el.style.transform = ''; }, 260);
+        });
+    }
+
     function render() {
+        var _flip = flipSnapshot();
         healCountdownLinks(); /* chip flips off if its countdown vanished elsewhere */
         reconcileRepeats(); /* spawns next instance if completed on a timer page or widget */
         var queued = state.tasks.filter(function (t) { return !t.done; });
@@ -1244,6 +1499,12 @@
         var dueToday = queued.filter(function (x) { return x.due && x.due <= t; }).length;
         statLineEl.textContent = queued.length + ' open · ' + done.length + ' done' +
             (dueToday ? ' · ' + dueToday + ' due today or overdue' : '');
+
+        renderCalendar(); /* no-op while the panel is closed or in embed mode */
+
+        flipPlay(_flip);
+        flipDragId = null;
+        motionSeenRender = true;
     }
 
     /* ================= kanban board =================
@@ -1452,6 +1713,43 @@
         boardWrapEl.classList.toggle('at-end', can && boardEl.scrollLeft >= max - 4);
     }
 
+    /* ---------- kanban drag auto-scroll (horizontal, 2026-12-24) ----------
+       Safari does NOT auto-scroll a scrollable div during HTML5 drag, so a
+       card dragged to the board's edge was a dead end. While a card drag is
+       live, hovering the left/right edge zone glides the board; speed ramps
+       with depth into the zone. Stops on dragend, drop, Escape, or the
+       pointer leaving the window. */
+    var kbAutoScroll = { active: false, x: -9999, raf: 0 };
+    function kbAutoTick() {
+        if (!kbAutoScroll.active || !boardEl) { kbAutoScroll.raf = 0; return; }
+        var r = boardEl.getBoundingClientRect();
+        var zone = Math.min(80, r.width * 0.15);
+        var dx = 0;
+        if (kbAutoScroll.x >= r.left - 1 && kbAutoScroll.x < r.left + zone) {
+            dx = -Math.ceil((1 - (kbAutoScroll.x - r.left) / zone) * 12);
+        } else if (kbAutoScroll.x <= r.right + 1 && kbAutoScroll.x > r.right - zone) {
+            dx = Math.ceil((1 - (r.right - kbAutoScroll.x) / zone) * 12);
+        }
+        if (dx) { boardEl.scrollLeft += dx; syncScrollFx(); }
+        kbAutoScroll.raf = requestAnimationFrame(kbAutoTick);
+    }
+    function kbAutoTrack(e) { kbAutoScroll.x = e.clientX; }
+    function kbAutoLeave(e) { if (!e.relatedTarget) kbAutoScroll.x = -9999; } /* pointer left the window */
+    function kbAutoStart() {
+        if (kbAutoScroll.active) return;
+        kbAutoScroll.active = true;
+        document.addEventListener('dragover', kbAutoTrack);
+        document.addEventListener('dragleave', kbAutoLeave);
+        kbAutoScroll.raf = requestAnimationFrame(kbAutoTick);
+    }
+    function kbAutoStop() {
+        kbAutoScroll.active = false;
+        kbAutoScroll.x = -9999;
+        document.removeEventListener('dragover', kbAutoTrack);
+        document.removeEventListener('dragleave', kbAutoLeave);
+        if (kbAutoScroll.raf) { cancelAnimationFrame(kbAutoScroll.raf); kbAutoScroll.raf = 0; }
+    }
+
     /* Trello-style height: never squeezed to 560 on shorter screens, and GROWS
        with card content so tall columns show more cards instead of scrolling
        inside a tiny box. Floor = max(680, remaining viewport); ceiling = 1100px
@@ -1654,6 +1952,10 @@
 
         renderTagChips(meta, task);
 
+        /* focus-time progress bar (spentMs banked by the Pomodoro tick) */
+        var kbFocus = makeFocusBar(task);
+        if (kbFocus) card.appendChild(kbFocus);
+
         /* notes + subtasks — the exact same expandable pane as list view
            (shared buildDetail / tm-* classes), auto-open when content exists */
         var hasDetail = (task.notes && task.notes.trim()) || (task.subs && task.subs.length);
@@ -1679,11 +1981,14 @@
         card.draggable = true;
         card.addEventListener('dragstart', function (e) {
             card.classList.add('dragging');
+            flipDragId = task.id;
+            kbAutoStart(); /* edge auto-scroll while dragging (Safari won't) */
             e.dataTransfer.effectAllowed = 'move';
             e.dataTransfer.setData('text/plain', task.id);
         });
         card.addEventListener('dragend', function () {
             card.classList.remove('dragging');
+            kbAutoStop();
             boardEl.querySelectorAll('.kb-col.drop').forEach(function (c) { c.classList.remove('drop'); });
             commitBoardOrder();
         });
@@ -1889,6 +2194,10 @@
 
         renderTagChips(row, task);
 
+        /* focus-time progress bar (spentMs banked by the Pomodoro tick) */
+        var focusBar = makeFocusBar(task);
+        if (focusBar) main.appendChild(focusBar);
+
         // --- detail (notes + subtasks) ---
         var hasDetail = (task.notes && task.notes.trim()) || (task.subs && task.subs.length);
         var detail = document.createElement('div');
@@ -1915,6 +2224,7 @@
             card.draggable = true;
             card.addEventListener('dragstart', function (e) {
                 card.classList.add('dragging');
+                flipDragId = task.id;
                 e.dataTransfer.effectAllowed = 'move';
                 e.dataTransfer.setData('text/plain', task.id);
             });
@@ -2083,14 +2393,36 @@
         input.className = 'tm-est-input';
         input.value = task.estMs ? fmtMs(task.estMs) : '';
         input.placeholder = '45m, 1h 30m';
-        chipEl.replaceWith(input);
-        input.focus(); input.select();
         var committed = false;
+        var wrapEl = document.createElement('span');
+        wrapEl.className = 'tm-est-edit';
+        wrapEl.appendChild(input);
+        if (task.spentMs > 0) {
+            var rst = document.createElement('button');
+            rst.type = 'button';
+            rst.className = 'tm-est-reset';
+            rst.textContent = 'Reset';
+            rst.title = 'Reset tracked focus time on this task (estimate untouched)';
+            rst.addEventListener('mousedown', function (e) { e.preventDefault(); }); /* don't blur-commit first */
+            rst.addEventListener('click', function () {
+                committed = true;
+                task.spentMs = 0;
+                save(); render();
+            });
+            wrapEl.appendChild(rst);
+        }
+        chipEl.replaceWith(wrapEl);
+        input.focus(); input.select();
         function commit() {
             if (committed) return; committed = true;
             var v = input.value.trim();
-            if (!v) { task.estMs = null; }
-            else { var ms = parseTime(v); if (ms && ms > 0) task.estMs = ms; }
+            if (!v) { task.estMs = null; task.estTotalMs = null; }
+            else {
+                var ms = parseTime(v);
+                /* user edits REMAINING time — progress target = banked focus
+                   + new remaining budget (spentMs keeps accumulating) */
+                if (ms && ms > 0) { task.estMs = ms; task.estTotalMs = (task.spentMs || 0) + ms; }
+            }
             save(); render();
         }
         input.addEventListener('blur', commit);
@@ -2258,20 +2590,18 @@
         return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
     }
     function daysInMonth(y, m0) { return new Date(y, m0 + 1, 0).getDate(); }
-    function nextRepeatDue(task) {
-        var today = todayStr();
-        var base = task.due || today;
-        /* early completion anchors from due date; late completion from today →
-           finishing Monday's daily task on Thursday lands on Friday, never Tue/Wed copies */
-        var ref = base > today ? base : today;
-        var d = ymdToDate(ref);
+    /* pure step: the occurrence strictly after refYMD, with no today clamp.
+       nextRepeatDue clamps its anchor for spawning; the calendar iterates the
+       whole future chain from the clamped ref, so the clamp lives in one place */
+    function repeatStepAfter(task, refYMD) {
+        var d = ymdToDate(refYMD);
         if (task.repeat === 'daily') { d.setDate(d.getDate() + 1); return dateToYMD(d); }
         if (task.repeat === 'weekly') { d.setDate(d.getDate() + 7); return dateToYMD(d); }
         if (task.repeat === 'monthly') {
-            var target = task.repeatMDay || parseInt(base.split('-')[2], 10) || d.getDate();
+            var target = task.repeatMDay || parseInt((task.due || refYMD).split('-')[2], 10) || d.getDate();
             var y = d.getFullYear(), m = d.getMonth();
             var cand = new Date(y, m, Math.min(target, daysInMonth(y, m)));
-            if (dateToYMD(cand) > ref) return dateToYMD(cand);
+            if (dateToYMD(cand) > refYMD) return dateToYMD(cand);
             m += 1; if (m > 11) { m = 0; y += 1; }
             return dateToYMD(new Date(y, m, Math.min(target, daysInMonth(y, m))));
         }
@@ -2285,7 +2615,15 @@
                 if (days.indexOf(c.getDay()) !== -1) return dateToYMD(c);
             }
         }
-        return today;
+        return null;
+    }
+    function nextRepeatDue(task) {
+        var today = todayStr();
+        var base = task.due || today;
+        /* early completion anchors from due date; late completion from today →
+           finishing Monday's daily task on Thursday lands on Friday, never Tue/Wed copies */
+        var ref = base > today ? base : today;
+        return repeatStepAfter(task, ref) || today;
     }
     function applyRepeatToTask(task, type, daysArr) {
         if (!type || type === 'none') {
@@ -2338,6 +2676,7 @@
             notes: parent.notes || '',
             subs: (parent.subs || []).map(function (s) { return { id: uid(), title: s.title, done: false }; }),
             estMs: parent.estMs || null,
+            estTotalMs: parent.estMs || null,   /* fresh instance = fresh target; spentMs starts at 0 */
             color: parent.color || null,
             due: nextRepeatDue(parent),
             done: false,
@@ -2393,15 +2732,24 @@
         dueInput.value = task.due || '';
         dueInput.title = 'Due date for the next occurrence';
 
-        var sel = document.createElement('select');
-        sel.className = 'repeat-select';
-        sel.setAttribute('aria-label', 'Repeat frequency');
-        [['never', 'Does not repeat'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['weekdays', 'Specific days of week']].forEach(function (o) {
-            var opt = document.createElement('option');
-            opt.value = o[0]; opt.textContent = o[1];
-            sel.appendChild(opt);
+        var modeRow = document.createElement('div');
+        modeRow.className = 'rep-mode-row';
+        var modeBtns = [];
+        [['never', 'Off'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']].forEach(function (o) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'rep-pill rep-mode-pill';
+            b.dataset.rep = o[0];
+            b.textContent = o[1];
+            b.addEventListener('click', function () {
+                applyRepeatToTask(task, o[0]);
+                if (!task.due) dueInput.value = task.due;
+                if (task.cdId) syncCountdown(task);
+                save(); refreshUI(); syncBoardHeight();
+            });
+            modeBtns.push(b);
+            modeRow.appendChild(b);
         });
-        sel.value = task.repeat || 'never';
 
         var daysWrap = document.createElement('div');
         daysWrap.className = 'repeat-days';
@@ -2413,14 +2761,16 @@
                 b.className = 'repeat-day';
                 b.dataset.day = String(dayNum);
                 b.textContent = REPEAT_DAY_NAMES[dayNum];
-                b.title = 'Repeat on ' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayNum];
+                b.title = 'Toggle repeat on ' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayNum];
                 b.addEventListener('click', function () {
-                    var cur = Array.isArray(task.repeatDays) ? task.repeatDays.slice() : [];
+                    /* each weekday is an independent toggle; starting from another mode begins fresh */
+                    var cur = task.repeat === 'weekdays' && Array.isArray(task.repeatDays) ? task.repeatDays.slice() : [];
                     var at = cur.indexOf(dayNum);
                     if (at !== -1) cur.splice(at, 1); else cur.push(dayNum);
-                    if (!cur.length) { refreshUI(); return; } /* keep at least one weekday selected */
-                    task.repeatDays = cur.sort(function (a, b) { return a - b; });
-                    save(); refreshUI();
+                    if (!cur.length) applyRepeatToTask(task, 'never');
+                    else applyRepeatToTask(task, 'weekdays', cur);
+                    if (task.cdId) syncCountdown(task);
+                    save(); refreshUI(); syncBoardHeight();
                 });
                 dayBtns.push(b);
                 daysWrap.appendChild(b);
@@ -2442,16 +2792,18 @@
         btnRow.appendChild(cancelBtn); btnRow.appendChild(doneBtn);
 
         wrap.appendChild(dueInput);
-        wrap.appendChild(sel);
+        wrap.appendChild(modeRow);
         wrap.appendChild(daysWrap);
         wrap.appendChild(hint);
         wrap.appendChild(btnRow);
 
         function refreshUI() {
-            sel.value = task.repeat || 'never';
-            daysWrap.style.display = task.repeat === 'weekdays' ? 'flex' : 'none';
+            var curMode = task.repeat || 'never';
+            modeBtns.forEach(function (b) {
+                b.classList.toggle('sel', b.dataset.rep === curMode);
+            });
             dayBtns.forEach(function (b, i) {
-                b.classList.toggle('sel', Array.isArray(task.repeatDays) && task.repeatDays.indexOf(i) !== -1);
+                b.classList.toggle('sel', curMode === 'weekdays' && Array.isArray(task.repeatDays) && task.repeatDays.indexOf(i) !== -1);
             });
             if (task.repeat) {
                 hint.textContent = 'Next after completing: ' + nextRepeatDue(task);
@@ -2470,12 +2822,7 @@
             if (task.cdId) syncCountdown(task);
             save(); refreshUI(); syncBoardHeight();
         });
-        sel.addEventListener('change', function () {
-            applyRepeatToTask(task, sel.value);
-            if (!task.due) dueInput.value = task.due;
-            if (task.cdId) syncCountdown(task);
-            save(); refreshUI();
-        });
+
 
         function close(commit) {
             document.removeEventListener('click', onDocClick, true);
@@ -2510,14 +2857,479 @@
         }, 0);
     }
 
+    // ---------- calendar dropdown ----------
+    /* Collapsible month grid between the add form and the list/board.
+       Layers: tasks on their due date (open tasks only), countdowns from
+       tt_countdowns_v1 on their target day, and dashed ghost chips for the
+       FUTURE occurrences of repeating tasks (virtual previews — a real copy
+       only ever spawns when the current one is completed). Dragging a task
+       chip onto another day reschedules it (and its linked countdown).
+       Open/layers/month persist in tt_tasks_calendar_v1 — an own new key,
+       no existing key is renamed or reshaped. Never rendered in embed mode. */
+    var CAL_KEY = 'tt_tasks_calendar_v1';
+    var calState = { open: false, layers: { tasks: true, cds: true, repeats: true }, month: null };
+    var calEls = null;
+    var calDragId = null; /* module-level drag payload — WebKit protects dataTransfer reads mid-drag */
+    var calPopEl = null;
+
+    function calLoad() {
+        try {
+            var s = JSON.parse(localStorage.getItem(CAL_KEY));
+            if (s && typeof s === 'object') {
+                calState.open = !!s.open;
+                if (s.layers && typeof s.layers === 'object') {
+                    ['tasks', 'cds', 'repeats'].forEach(function (k) {
+                        if (typeof s.layers[k] === 'boolean') calState.layers[k] = s.layers[k];
+                    });
+                }
+                if (typeof s.month === 'string' && /^\d{4}-\d{2}$/.test(s.month)) calState.month = s.month;
+            }
+        } catch (e) {}
+    }
+    function calSave() {
+        try { localStorage.setItem(CAL_KEY, JSON.stringify(calState)); } catch (e) {}
+    }
+    function calEvent(mode) {
+        try { if (window.TTEvent) TTEvent('tasks_calendar', { tool: 'tasks', mode: mode }); } catch (e) {}
+    }
+    function calGrab() {
+        if (calEls) return !!calEls.wrap;
+        var els = {
+            toggle: document.getElementById('calToggle'),
+            wrap: document.getElementById('calWrap'),
+            grid: document.getElementById('calGrid'),
+            month: document.getElementById('calMonth'),
+            prev: document.getElementById('calPrev'),
+            next: document.getElementById('calNext'),
+            todayBtn: document.getElementById('calTodayBtn'),
+            layers: document.getElementById('calLayers')
+        };
+        if (!els.wrap) return false;
+        els.toggle.addEventListener('click', function () {
+            calState.open = !calState.open;
+            calSave(); renderCalendar();
+            calEvent(calState.open ? 'open' : 'close');
+        });
+        els.prev.addEventListener('click', function () { calShiftMonth(-1); });
+        els.next.addEventListener('click', function () { calShiftMonth(1); });
+        els.todayBtn.addEventListener('click', function () {
+            calState.month = todayStr().slice(0, 7);
+            calSave(); renderCalendar();
+        });
+        els.layers.addEventListener('click', function (e) {
+            var b = e.target.closest('.cal-layer');
+            if (!b) return;
+            var k = b.dataset.layer;
+            calState.layers[k] = !calState.layers[k];
+            calSave(); renderCalendar();
+            calEvent('layer_' + k + (calState.layers[k] ? '_on' : '_off'));
+        });
+        calEls = els;
+        return true;
+    }
+    function calShiftMonth(dir) {
+        var cur = calState.month || todayStr().slice(0, 7);
+        var d = new Date(+cur.slice(0, 4), +cur.slice(5, 7) - 1 + dir, 1);
+        calState.month = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        calSave(); renderCalendar();
+        /* direction slide: future enters from the right, past from the left */
+        if (motionOK && calEls && calEls.grid && calState.open) {
+            var g = calEls.grid;
+            g.classList.remove('cal-slide-l', 'cal-slide-r');
+            void g.offsetWidth;
+            g.classList.add(dir > 0 ? 'cal-slide-r' : 'cal-slide-l');
+        }
+    }
+
+    /* date → items map over the visible 6-week grid range */
+    function calItems(rangeStart, rangeEnd) {
+        var map = {};
+        function add(ymd, it) { if (!map[ymd]) map[ymd] = []; map[ymd].push(it); }
+        if (calState.layers.tasks) {
+            state.tasks.forEach(function (t) {
+                if (t.done || !t.due) return;
+                if (t.due >= rangeStart && t.due <= rangeEnd) {
+                    add(t.due, { kind: 'task', task: t, label: t.title, color: t.color });
+                }
+            });
+        }
+        if (calState.layers.cds) {
+            cdLoad().countdowns.forEach(function (c) {
+                /* target may carry a time ('YYYY-MM-DDTHH:MM') — the date prefix is the day */
+                var d = String(c.target || '').slice(0, 10);
+                if (d.length === 10 && d >= rangeStart && d <= rangeEnd) {
+                    add(d, { kind: 'cd', label: c.name || 'Countdown', color: c.color });
+                }
+            });
+        }
+        if (calState.layers.repeats) {
+            var today = todayStr();
+            state.tasks.forEach(function (t) {
+                if (t.done || !t.repeat) return;
+                /* ghosts start where the real next copy would: after the later
+                   of the current due date and today (the spawn anchor) */
+                var cur = (t.due && t.due > today) ? t.due : today;
+                var guard = 0;
+                while (guard++ < 90) {
+                    var n = repeatStepAfter(t, cur);
+                    if (!n || n > rangeEnd) break;
+                    if (n >= rangeStart) add(n, { kind: 'ghost', task: t, label: t.title, color: t.color });
+                    cur = n;
+                }
+            });
+        }
+        return map;
+    }
+
+    function calChip(it) {
+        var el;
+        if (it.kind === 'cd') {
+            el = document.createElement('a');
+            el.href = '/days-until/';
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+            el.title = 'Countdown — open Days Until';
+        } else {
+            el = document.createElement('button');
+            el.type = 'button';
+        }
+        el.className = 'cal-chip ' + it.kind;
+        var dot = document.createElement('span');
+        dot.className = 'cal-dot';
+        el.appendChild(dot);
+        var txt = document.createElement('span');
+        txt.textContent = (it.kind === 'ghost' ? '↻ ' : '') + it.label;
+        el.appendChild(txt);
+        if (it.color) el.style.setProperty('--chipc', it.color);
+        /* ≤900px chips render as plain dots — taps bubble to the day cell,
+           which opens the full day list (a 10px chip is no touch target) */
+        var MOBILE = '(max-width: 900px)';
+        if (it.kind === 'task') {
+            var id = it.task.id;
+            el.title = it.label + ' — click to find it in the list, drag to reschedule';
+            el.draggable = true;
+            el.addEventListener('dragstart', function (e) {
+                calDragId = id;
+                e.dataTransfer.effectAllowed = 'move';
+                try { e.dataTransfer.setData('text/plain', id); } catch (err) {}
+            });
+            el.addEventListener('dragend', function () {
+                calDragId = null;
+                if (calEls && calEls.grid) {
+                    calEls.grid.querySelectorAll('.cal-day.drop').forEach(function (c) { c.classList.remove('drop'); });
+                }
+            });
+            el.addEventListener('click', function (e) {
+                if (window.matchMedia(MOBILE).matches) return;
+                e.stopPropagation();
+                calClosePop();
+                calJumpToTask(id);
+            });
+        } else if (it.kind === 'ghost') {
+            el.title = 'Repeats ' + repeatShortLabel(it.task) + ' — preview only; the real copy appears when you complete the current one';
+        } else {
+            el.addEventListener('click', function (e) {
+                if (window.matchMedia(MOBILE).matches) { e.preventDefault(); return; }
+                e.stopPropagation();
+            });
+        }
+        return el;
+    }
+
+    function calJumpToTask(id) {
+        var card = document.querySelector('.tm-card[data-id="' + id + '"], .kb-card[data-id="' + id + '"]');
+        if (!card) {
+            showToast('That task is hidden by the current view or filter.');
+            return;
+        }
+        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        card.classList.add('cal-flash');
+        setTimeout(function () { card.classList.remove('cal-flash'); }, 1600);
+    }
+
+    function calDayCell(ymd, dim, dayNum, items, today) {
+        var cell = document.createElement('div');
+        cell.className = 'cal-day' + (dim ? ' dim' : '') + (ymd === today ? ' today' : '');
+        cell.dataset.day = ymd;
+        var top = document.createElement('div');
+        top.className = 'cal-day-top';
+        var addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'cal-add';
+        addBtn.textContent = '+';
+        addBtn.title = 'Quick-add a task due ' + ymdToDate(ymd).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        addBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            calQuickAdd(cell, ymd);
+        });
+        var num = document.createElement('span');
+        num.className = 'cal-daynum';
+        num.textContent = dayNum;
+        top.appendChild(addBtn);
+        top.appendChild(num);
+        cell.appendChild(top);
+        var chips = document.createElement('div');
+        chips.className = 'cal-chips';
+        cell.appendChild(chips);
+        var MAXV = 3;
+        items.slice(0, MAXV).forEach(function (it) { chips.appendChild(calChip(it)); });
+        if (items.length > MAXV) {
+            var more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'cal-more';
+            more.textContent = '+' + (items.length - MAXV) + ' more';
+            more.addEventListener('click', function (e) {
+                e.stopPropagation();
+                calDayPopover(cell, ymd, items);
+            });
+            chips.appendChild(more);
+        }
+        /* drag-to-reschedule: any day cell accepts task chips */
+        cell.addEventListener('dragover', function (e) {
+            if (!calDragId) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            cell.classList.add('drop');
+        });
+        cell.addEventListener('dragleave', function () { cell.classList.remove('drop'); });
+        cell.addEventListener('drop', function (e) {
+            e.preventDefault();
+            cell.classList.remove('drop');
+            if (!calDragId) return;
+            var t = getTask(calDragId);
+            calDragId = null;
+            if (t && t.due !== ymd) {
+                t.due = ymd;
+                delete t.repeatMDay; /* re-anchor monthly repeats to the new day-of-month */
+                if (t.repeat === 'monthly') t.repeatMDay = parseInt(ymd.split('-')[2], 10) || 1;
+                if (t.cdId) syncCountdown(t);
+                save(); render();
+                calEvent('move');
+            }
+        });
+        /* narrow screens show dots only — tapping the day opens its full list
+           (chip taps bubble here; the chips' own handlers step aside ≤900px) */
+        cell.addEventListener('click', function (e) {
+            if (!window.matchMedia('(max-width: 900px)').matches) return;
+            if (e.target.closest('.cal-add, .cal-quick, .cal-more')) return;
+            calDayPopover(cell, ymd, items);
+        });
+        return cell;
+    }
+
+    function calQuickAdd(cell, ymd) {
+        if (cell.querySelector('.cal-quick')) return;
+        var inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'cal-quick';
+        inp.maxLength = 200;
+        inp.placeholder = 'Task for ' + ymdToDate(ymd).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '…';
+        inp.setAttribute('aria-label', 'Quick-add a task due ' + ymd);
+        cell.querySelector('.cal-chips').appendChild(inp);
+        inp.focus();
+        var finished = false; /* removing a focused input fires blur — guard the double-done */
+        function done(commit) {
+            if (finished) return;
+            finished = true;
+            var v = inp.value;
+            inp.remove();
+            if (!commit) return;
+            var parsed = parseTagsFromText(v);
+            if (!parsed.text) return;
+            addTask(parsed.text, null, null, ymd, null, parsed.tags);
+            calEvent('quickadd');
+        }
+        inp.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); done(true); }
+            else if (e.key === 'Escape') { e.stopPropagation(); done(false); }
+        });
+        inp.addEventListener('blur', function () { done(true); });
+        inp.addEventListener('click', function (e) { e.stopPropagation(); });
+    }
+
+    /* +N more / mobile day tap → floating list of everything on that day */
+    function calClosePop() {
+        if (!calPopEl) return;
+        calPopEl.remove();
+        calPopEl = null;
+        document.removeEventListener('click', calPopDoc, true);
+        document.removeEventListener('keydown', calPopKey, true);
+    }
+    function calPopDoc(e) { if (calPopEl && !calPopEl.contains(e.target)) calClosePop(); }
+    function calPopKey(e) { if (e.key === 'Escape') { e.stopPropagation(); calClosePop(); } }
+    function calDayPopover(cell, ymd, items) {
+        calClosePop();
+        var pop = document.createElement('div');
+        pop.className = 'cal-pop';
+        var head = document.createElement('div');
+        head.className = 'cal-pop-head';
+        head.textContent = ymdToDate(ymd).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        pop.appendChild(head);
+        if (!items.length) {
+            var empty = document.createElement('div');
+            empty.className = 'cal-pop-empty';
+            empty.textContent = 'Nothing on this day.';
+            pop.appendChild(empty);
+        }
+        items.forEach(function (it) { pop.appendChild(calChip(it)); });
+        document.body.appendChild(pop);
+        var r = cell.getBoundingClientRect();
+        var pw = 240;
+        pop.style.position = 'fixed';
+        pop.style.width = pw + 'px';
+        pop.style.left = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8) + 'px';
+        pop.style.top = (r.bottom + 6) + 'px';
+        var ph = pop.offsetHeight;
+        if (r.bottom + 6 + ph > window.innerHeight - 8) {
+            pop.style.top = Math.max(8, r.top - ph - 6) + 'px';
+        }
+        calPopEl = pop;
+        setTimeout(function () {
+            if (calPopEl === pop) {
+                document.addEventListener('click', calPopDoc, true);
+                document.addEventListener('keydown', calPopKey, true);
+            }
+        }, 0);
+    }
+
+    /* Height-accordion open/close (2026-12-24, Batch 1). The outer
+       #calCollapse wrapper owns the height transition so the page content
+       below glides down/up instead of jumping ~480px in one frame.
+       Phases: 'closed' | 'open' | 'opening' | 'closing' — repeated renders
+       from the task list NEVER restart an in-flight animation. */
+    var calBox = null, calAnimPhase = 'closed', calAnimTimer = null, calBootDone = false;
+    function calClearBoxStyles() {
+        if (!calBox) return;
+        calBox.style.height = '';
+        calBox.style.transition = '';
+        calBox.style.overflow = '';
+    }
+    function calSyncPanelVisibility() {
+        if (!calBox) calBox = document.getElementById('calCollapse');
+        if (!calBox) return;
+        var wrap = calEls.wrap;
+        var allowAnim = motionOK && calBootDone;
+        clearTimeout(calAnimTimer);
+
+        if (!calState.open) {
+            calClosePop();
+            if (calAnimPhase === 'closed' || calBox.hidden) {
+                calBox.hidden = true; wrap.hidden = true;
+                calClearBoxStyles();
+                wrap.classList.remove('cal-in', 'cal-out');
+                calAnimPhase = 'closed';
+                return;
+            }
+            if (!allowAnim) {
+                calBox.hidden = true; wrap.hidden = true;
+                calClearBoxStyles();
+                wrap.classList.remove('cal-in', 'cal-out');
+                calAnimPhase = 'closed';
+                return;
+            }
+            /* close from CURRENT rendered height (works mid-open too) */
+            var curH = calBox.getBoundingClientRect().height;
+            calAnimPhase = 'closing';
+            calBox.style.transition = 'none';
+            calBox.style.height = curH + 'px';
+            calBox.style.overflow = 'hidden';
+            wrap.classList.remove('cal-in');
+            wrap.classList.add('cal-out');
+            void calBox.offsetHeight;
+            calBox.style.transition = 'height .2s cubic-bezier(.4,0,.2,1)';
+            calBox.style.height = '0px';
+            calAnimTimer = setTimeout(function () {
+                calAnimTimer = null;
+                if (calState.open || !calBox) return;
+                calBox.hidden = true; wrap.hidden = true;
+                calClearBoxStyles();
+                wrap.classList.remove('cal-out');
+                calAnimPhase = 'closed';
+            }, 230);
+            return;
+        }
+
+        /* open: first paint with persisted open snaps instantly (no load anim) */
+        if (calAnimPhase === 'open' && !wrap.hidden && !calBox.hidden) {
+            if (!allowAnim) { calClearBoxStyles(); }
+            return; /* already open or opening — never restart */
+        }
+        if (!allowAnim) {
+            calAnimPhase = 'open';
+            calBox.hidden = false; wrap.hidden = false;
+            calClearBoxStyles();
+            wrap.classList.remove('cal-out', 'cal-in');
+            return;
+        }
+
+        /* user open (or reopen mid-close) */
+        var fromH = (calAnimPhase === 'closing') ? calBox.getBoundingClientRect().height : 0;
+        calAnimPhase = 'opening';
+        calBox.hidden = false; wrap.hidden = false;
+        wrap.classList.remove('cal-out', 'cal-in');
+        calBox.style.transition = 'none';
+        calBox.style.height = 'auto';
+        var fullH = calBox.offsetHeight;
+        calBox.style.height = fromH + 'px';
+        calBox.style.overflow = 'hidden';
+        void calBox.offsetHeight;
+        wrap.classList.add('cal-in');
+        calBox.style.transition = 'height .26s cubic-bezier(.2,.7,.3,1)';
+        calBox.style.height = fullH + 'px';
+        calAnimTimer = setTimeout(function () {
+            calAnimTimer = null;
+            if (!calState.open || !calBox) return;
+            calClearBoxStyles();   /* hand back to natural height (overflow visible for popovers) */
+            calAnimPhase = 'open';
+        }, 290);
+    }
+
+    function renderCalendar() {
+        if (EMBED) return; /* the calendar never renders inside workbench widgets */
+        if (!calGrab()) return;
+        calEls.toggle.classList.toggle('on', calState.open);
+        calEls.toggle.setAttribute('aria-expanded', calState.open ? 'true' : 'false');
+        calSyncPanelVisibility();
+        calBootDone = true;
+        if (!calState.open) return;
+        var today = todayStr();
+        if (!calState.month) calState.month = today.slice(0, 7);
+        var y = +calState.month.slice(0, 4), m0 = +calState.month.slice(5, 7) - 1;
+        calEls.month.textContent = new Date(y, m0, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        calEls.layers.querySelectorAll('.cal-layer').forEach(function (b) {
+            b.classList.toggle('sel', !!calState.layers[b.dataset.layer]);
+        });
+        var first = new Date(y, m0, 1);
+        var gridStart = new Date(y, m0, 1 - first.getDay()); /* weeks run Sun → Sat */
+        var rangeStart = dateToYMD(gridStart);
+        var gridEnd = new Date(gridStart);
+        gridEnd.setDate(gridEnd.getDate() + 41);
+        var items = calItems(rangeStart, dateToYMD(gridEnd));
+        var g = calEls.grid;
+        g.innerHTML = '';
+        REPEAT_DAY_NAMES.forEach(function (n) {
+            var h = document.createElement('div');
+            h.className = 'cal-dow';
+            h.textContent = n;
+            g.appendChild(h);
+        });
+        for (var i = 0; i < 42; i++) {
+            var d = new Date(gridStart);
+            d.setDate(d.getDate() + i);
+            var ymd = dateToYMD(d);
+            g.appendChild(calDayCell(ymd, d.getMonth() !== m0, d.getDate(), items[ymd] || [], today));
+        }
+    }
+
     // ---------- actions ----------
-    function addTask(title, estMs, color, due, col, tags, repeatType) {
+    function addTask(title, estMs, color, due, col, tags, repeatType, repeatDays) {
         var task = {
             id: uid(),
             title: title,
             notes: '',
             subs: [],
             estMs: estMs || null,
+            estTotalMs: estMs || null,
             color: color || null,
             due: due || null,
             done: false,
@@ -2529,7 +3341,7 @@
         /* tags arrive pre-normalized from parseTagsFromText (inline #tag in the
            title); timer pages and widgets ignore the field entirely */
         if (tags && tags.length) task.tags = tags.slice(0, 10);
-        if (repeatType) applyRepeatToTask(task, repeatType);
+        if (repeatType) applyRepeatToTask(task, repeatType, repeatDays);
         state.tasks.push(task);
         save(); render();
     }
@@ -2764,6 +3576,7 @@
             document.body.classList.remove('sb-drawer');
         });
 
+        calLoad(); /* calendar open/layers/month before the first render */
         load();
         render();
 
@@ -2771,7 +3584,63 @@
         var titleInput = document.getElementById('addTitle');
         var estInput = document.getElementById('addEstimate');
         var dueInput = document.getElementById('addDue');
-        var addRepeatEl = document.getElementById('addRepeat');
+        var addRepeatBtn = document.getElementById('addRepeatBtn');
+        var addRepeatPanel = document.getElementById('addRepeatPanel');
+        var addRepState = { type: '', days: [] };
+        function addRepeatBtnLabel() {
+            if (!addRepState.type) return '↻ Repeat';
+            if (addRepState.type === 'weekdays') {
+                var ds = addRepState.days.slice().sort(function (a, b) { return a - b; });
+                if (ds.join(',') === '1,2,3,4,5') return '↻ Mon–Fri';
+                return '↻ ' + ds.map(function (d) { return REPEAT_DAY_NAMES[d]; }).join(', ');
+            }
+            return '↻ ' + addRepState.type.charAt(0).toUpperCase() + addRepState.type.slice(1);
+        }
+        function renderAddRepeatPanel() {
+            addRepeatPanel.innerHTML = '';
+            [['', 'Off'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']].forEach(function (o) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'rep-pill add-rep-mode' + (addRepState.type === o[0] ? ' sel' : '');
+                b.dataset.rep = o[0] || 'none';
+                b.textContent = o[1];
+                b.addEventListener('click', function () {
+                    addRepState = { type: o[0], days: [] };
+                    renderAddRepeatPanel();
+                });
+                addRepeatPanel.appendChild(b);
+            });
+            var sep = document.createElement('span');
+            sep.className = 'rep-sep';
+            addRepeatPanel.appendChild(sep);
+            for (var d = 0; d < 7; d++) {
+                (function (dayNum) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'rep-pill add-rep-day' + (addRepState.type === 'weekdays' && addRepState.days.indexOf(dayNum) !== -1 ? ' sel' : '');
+                    b.dataset.day = String(dayNum);
+                    b.textContent = REPEAT_DAY_NAMES[dayNum];
+                    b.title = 'Toggle repeat on ' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayNum];
+                    b.addEventListener('click', function () {
+                        var ds = addRepState.type === 'weekdays' ? addRepState.days.slice() : [];
+                        var at = ds.indexOf(dayNum);
+                        if (at !== -1) ds.splice(at, 1); else ds.push(dayNum);
+                        ds.sort(function (a, b) { return a - b; });
+                        addRepState = ds.length ? { type: 'weekdays', days: ds } : { type: '', days: [] };
+                        renderAddRepeatPanel();
+                    });
+                    addRepeatPanel.appendChild(b);
+                })(d);
+            }
+            addRepeatBtn.textContent = addRepeatBtnLabel();
+            addRepeatBtn.classList.toggle('on', !!addRepState.type);
+        }
+        renderAddRepeatPanel();
+        addRepeatBtn.addEventListener('click', function () {
+            var open = addRepeatPanel.style.display === 'none';
+            addRepeatPanel.style.display = open ? 'flex' : 'none';
+            addRepeatBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
 
         var PALETTE = [
             { c: null, label: 'No color' },
@@ -2807,11 +3676,15 @@
             var title = parsed.text;
             if (!title) { titleInput.focus(); return; }
             var est = parseTime(estInput.value);
-            addTask(title, est, selectedColor, dueInput.value || null, null, parsed.tags, addRepeatEl.value);
-            titleInput.value = '';
-            estInput.value = '';
-            dueInput.value = '';
-            addRepeatEl.value = '';
+            var rt = addRepState.type, rd = addRepState.type === 'weekdays' ? addRepState.days.slice() : null;
+            addTask(title, est, selectedColor, dueInput.value || null, null, parsed.tags, rt, rd);
+            /* native form.reset() — assigning dueInput.value='' by hand leaves WebKit's
+               internal date validity stuck false so the NEXT date-less submit is silently blocked */
+            form.reset();
+            addRepState = { type: '', days: [] };
+            renderAddRepeatPanel();
+            addRepeatPanel.style.display = 'none';
+            addRepeatBtn.setAttribute('aria-expanded', 'false');
             titleInput.focus();
         });
 

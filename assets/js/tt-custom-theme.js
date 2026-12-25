@@ -577,8 +577,52 @@
     }
   }
 
-  /* ────────────────────── theme-select patching ───────────────────── */
+  /* ────────────────────── user-pick cross-fade (2026-12-24, v2 native VT) ──────────────────────
+     v1 put a 100%-opaque sheet of the OLD background color over the whole
+     page and faded it out — the page's content vanished behind a flat solid
+     frame for ~30ms, which Andy saw as a bright flicker at the start.
+     v2 uses the browser's native View Transitions API: it snapshots the OLD
+     page, applies the new theme inside the transition callback, and cross-
+     fades old snapshot -> new page with plain opacity (mix-blend-mode normal
+     so light themes never overshoot brightness). NEVER a blank frame.
+     Fallback (no startViewTransition / reduced motion / embed / studio /
+     hidden tab): run the theme change directly — an instant switch, zero
+     flash. User picks ONLY: never on load, never on storage sync. */
+  var activeThemeVt = null;
+  var inPageThemeReapply = false;   /* guard: re-dispatched change for the page's own handler must skip our capture handler */
 
+  function vtStyleInject() {
+    if (document.getElementById('tt-theme-vt-style')) return;
+    var s = document.createElement('style');
+    s.id = 'tt-theme-vt-style';
+    s.textContent =
+      '::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.25s;animation-timing-function:ease-in-out}' +
+      '::view-transition-old(root){animation-name:tt-vt-old}' +
+      '::view-transition-new(root){animation-name:tt-vt-new}' +
+      '@keyframes tt-vt-old{from{opacity:1}to{opacity:0}}' +
+      '@keyframes tt-vt-new{from{opacity:0}to{opacity:1}}';
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function runThemeSwitch(mutate) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return mutate();
+      if (IS_EMBED || IS_STUDIO || document.hidden) return mutate();
+      if (typeof document.startViewTransition !== 'function') return mutate();
+      vtStyleInject();
+      if (activeThemeVt) { try { activeThemeVt.skipTransition(); } catch (e) {} }
+      var vt = document.startViewTransition(function () { mutate(); });
+      activeThemeVt = vt;
+      var done = function () { if (activeThemeVt === vt) activeThemeVt = null; };
+      if (vt.finished) vt.finished.then(done, done);
+      /* safety: never leave a transition stuck if a frame stalls */
+      setTimeout(function () { try { vt.skipTransition(); } catch (e) {} }, 1500);
+    } catch (e) {
+      return mutate();
+    }
+  }
+
+  /* ────────────────────── theme-select patching ───────────────────── */
   function getSelect() { return document.getElementById('theme-select'); }
 
   function rebuildOptions(sel) {
@@ -637,6 +681,7 @@
      options never reach the page's applyTheme — which would otherwise
      stomp tt_theme_v1 back to 'light'. */
   document.addEventListener('change', function (e) {
+    if (inPageThemeReapply) return;   /* re-dispatched event: let the page's own handler run */
     var t = e.target;
     if (!t || t.id !== 'theme-select') return;
     var v = t.value;
@@ -654,17 +699,28 @@
       e.preventDefault();
       activateBuiltin(v.slice('tt-builtin:'.length), 'theme_menu');
     } else {
-      /* built-in theme picked → deactivate the custom overlay (and any
-         seasonal preset + its mascot map), let the page's own handler
-         apply the base theme */
-      var st = readState();
-      if (st.activeId && st.activeId.indexOf(BUILTIN_PREFIX) === 0) deactivateBuiltin(st);
-      st = readState();
-      if (st.activeId) {
-        st.activeId = null;
-        writeState(st);
-      }
-      removeOverlay();   /* no-op if nothing was applied */
+      /* Plain built-in (Light / Dark / Classic) picked. Take over the change
+         and re-dispatch it INSIDE the View Transition callback so the page's
+         own applyTheme mutates the DOM inside the cross-fade, never before
+         the old-page snapshot is taken. */
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      runThemeSwitch(function () {
+        var st = readState();
+        if (st.activeId && st.activeId.indexOf(BUILTIN_PREFIX) === 0) deactivateBuiltin(st);
+        st = readState();
+        if (st.activeId) {
+          st.activeId = null;
+          writeState(st);
+        }
+        removeOverlay();   /* no-op if nothing was applied */
+        inPageThemeReapply = true;
+        try {
+          t.dispatchEvent(new Event('change', { bubbles: true }));
+        } finally {
+          inPageThemeReapply = false;
+        }
+      });
     }
   }, true);
 
@@ -674,33 +730,39 @@
     var st = readState();
     /* already on this preset → nothing to do */
     if (st.activeId === BUILTIN_PREFIX + id) { syncSelectDisplay(); return; }
-    deactivateBuiltin(st);                       /* tidy a previous preset */
-    st = readState();
-    st.activeId = BUILTIN_PREFIX + id;
-    writeState(st);
-    if (t.mascots) mascotBackupSave(t.mascots);
-    if (!IS_STUDIO) {
-      applyCustom(t);
-      ensureBase(t);
-    }
-    syncSelectDisplay();
+    runThemeSwitch(function () {
+      deactivateBuiltin(st);                       /* tidy a previous preset */
+      st = readState();
+      st.activeId = BUILTIN_PREFIX + id;
+      writeState(st);
+      if (t.mascots) mascotBackupSave(t.mascots);
+      if (!IS_STUDIO) {
+        applyCustom(t);
+        ensureBase(t);
+      }
+      syncSelectDisplay();
+    });
     ga('theme_toggle', { theme: 'preset' });
     ga('custom_theme_apply', { tool: 'custom_theme', theme: t.name.toLowerCase(), source: source || 'theme_menu', mode: 'builtin_preset' });
   }
 
   function activateTheme(id, source) {
-    var st = readState();
-    deactivateBuiltin(st);   /* leaving a seasonal preset → restore mascots */
-    st = readState();
-    var t = findTheme(st, id);
-    if (!t) { syncSelectDisplay(); return; }
-    st.activeId = id;
-    writeState(st);
-    if (!IS_STUDIO) {
-      applyCustom(t);
-      ensureBase(t);
-    }
-    syncSelectDisplay();
+    var st0 = readState();
+    if (!findTheme(st0, id)) { syncSelectDisplay(); return; }
+    runThemeSwitch(function () {
+      var st = readState();
+      deactivateBuiltin(st);   /* leaving a seasonal preset → restore mascots */
+      st = readState();
+      var t = findTheme(st, id);
+      if (!t) return;
+      st.activeId = id;
+      writeState(st);
+      if (!IS_STUDIO) {
+        applyCustom(t);
+        ensureBase(t);
+      }
+      syncSelectDisplay();
+    });
     ga('theme_toggle', { theme: 'custom' });
     ga('custom_theme_apply', { tool: 'custom_theme', theme: 'custom', source: source || 'theme_menu' });
   }

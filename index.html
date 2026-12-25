@@ -214,17 +214,43 @@
     .ambience-preset-label .preset-name {
         color: #58240E;
     }
-    .ambience-sel {
+    /* Ghost / borderless select inside the ambience capsule (Apple-style nested-chrome
+       rule: outer pill IS the frame — no box inside a box). Hairline divider via a
+       1px×20px gradient layer so custom-theme `background:` shorthand can't wipe it.
+       High-specificity + !important beats tt-custom-theme.js `PB .ambience-sel` bg rule.
+       Single down chevron via appearance:none (kills Safari's native square bezel + spinner arrows). */
+    html body .ambience-master-pill select.ambience-sel {
+        appearance: none;
+        -webkit-appearance: none;
         font-family: 'Baloo Tammudu', cursive;
-        font-size: 13px;
-        padding: 4px 10px 2px;
+        font-size: 14px;
+        padding: 5px 25px 3px 13px;
+        line-height: 1.2;
+        border: none;
         border-radius: 50px;
-        border: 2px solid #E2D0AF;
-        background: #FAF5EB;
+        background-color: transparent !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%238C5A3E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+        background-size: 11px 7px !important;
+        background-position: right 9px center !important;
+        background-repeat: no-repeat !important;
         color: #58240E;
         cursor: pointer;
         outline: none;
-        max-width: 150px;
+        max-width: 170px;
+        transition: background-color .15s ease;
+    }
+    html body .ambience-master-pill select.ambience-sel:hover {
+        background-color: rgba(88, 36, 14, 0.06) !important;
+    }
+    html body .ambience-master-pill select.ambience-sel:focus-visible {
+        box-shadow: 0 0 0 2px rgba(222, 75, 58, 0.55);
+    }
+    .ambience-master-pill .amb-pill-sep {
+        width: 1px;
+        height: 18px;
+        background: rgba(88, 36, 14, 0.16);
+        flex: 0 0 auto;
+        border-radius: 1px;
     }
 
     /* ── timer controls: round icon buttons (same style as the other pages) ── */
@@ -686,7 +712,8 @@
     }
     html.tt-embed-s body.theme-dark .ambience-master-pill { border-color: rgba(232,217,184,.3); }
     html.tt-embed-s .ambience-master-pill input,
-    html.tt-embed-s .ambience-master-pill select { display: none !important; }
+    html.tt-embed-s .ambience-master-pill select,
+    html.tt-embed-s .ambience-master-pill .amb-pill-sep { display: none !important; }
     html.tt-embed-s .ambience-master-pill svg { width: 21px; height: 21px; cursor: pointer; }
     html.tt-embed-s .tm-active-line { display: none !important; }
 
@@ -1081,6 +1108,36 @@
     text-align: center;
     margin: 6px 0 16px;
 }
+/* Full Tasks bridge (2026-12-24): title left + one pill right in the SAME
+   row (margins live on the row so net vertical height is unchanged). */
+.tm-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 6px 0 16px;
+}
+.tm-title-row .tm-section-title { margin: 0; text-align: left; }
+.tm-ft-link {
+    margin: 0 0 0 auto !important;
+    background-color: #FBF6EE;   /* soft warm fill so the pill reads on the white task panel */
+    border: 1px solid #DCC7A0;   /* custom-theme / dark rules use !important and still win */
+    width: auto !important;
+    padding: 10px 16px 7px !important;   /* beats .button-style 14px/8px so pill fits inside the heading band */
+    font-size: 15px !important;
+    text-transform: none !important;
+    gap: 5px;
+    flex: 0 0 auto;
+}
+.tm-ft-link svg { width: 14px; height: 14px; flex: 0 0 auto; transform: translateY(-4px); }
+.tm-ft-link.tt-ft-nudge { animation: tt-wb-nudge 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+    .tm-ft-link.tt-ft-nudge { animation: none; box-shadow: 0 0 0 3px rgba(222,75,58,.45); }
+}
+/* workbench task widgets: keep exact-fit geometry + no outbound links */
+html.tt-embed .tm-title-row, html.tt-embed-tasks .tm-title-row { display: contents; margin: 0; }
+html.tt-embed .tm-ft-link, html.tt-embed-tasks .tm-ft-link { display: none !important; }
 .tm-color-picker { display: flex; gap: 6px; align-items: center; flex-shrink: 0; padding-right: 2px; }
 .tm-swatch {
     width: 22px;
@@ -1468,9 +1525,18 @@ body.theme-dark .ambience-select {
     border-color: #3a2d20 !important;
 }
 body.theme-dark .ambience-sel {
-    background: #2a2018;
+    background-color: transparent;
     color: #E8D9B8;
-    border-color: #3a2d20;
+    border-color: transparent;
+}
+body.theme-dark .ambience-master-pill select.ambience-sel {
+    color: #E8D9B8 !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%23A98F6F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+body.theme-dark .ambience-master-pill .amb-pill-sep { background: rgba(232, 217, 184, 0.18); }
+body.theme-dark .ambience-master-pill select.ambience-sel:hover {
+    background-color: rgba(232, 217, 184, 0.08) !important;
 }
 body.theme-dark .cbtn.secondary { background: #2a2018; color: #E8D9B8; border-color: #3a2d20; }
 body.theme-dark .cbtn.secondary:hover { color: #F4845F; border-color: #F4845F; }
@@ -2031,6 +2097,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
         </svg>
         <input type="range" id="ambienceVolSlider" min="0" max="100" value="80" title="Ambience Volume">
+        <span class="amb-pill-sep" aria-hidden="true"></span>
         <select id="ambiencePresetSel" class="ambience-sel" aria-label="Ambience sound"></select>
     </div>
     <div class="tm-active-line" id="tm_active_line" aria-live="polite"></div>
@@ -2067,7 +2134,28 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     <div class="container" style="max-width: 1200px;">
         <div class="row justify-content-center">
             <div class="col-12">
-                <h2 class="tm-section-title">Your To-Do List</h2>
+                <div class="tm-title-row">
+                    <h2 class="tm-section-title">Your To-Do List</h2>
+                    <a class="btn button-style rounded-pill tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="Tags, kanban board, repeats &amp; calendar — open Full Tasks">
+                        <span>Full Task</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+                    </a>
+                </div>
+                <script>
+                (function () {
+                    try {
+                        var KEY = 'tt_tasks_full_link_seen_v1';
+                        var btn = document.getElementById('tm_fulltasks_link');
+                        if (!btn) return;
+                        if (localStorage.getItem(KEY) == null) btn.classList.add('tt-ft-nudge');
+                        btn.addEventListener('click', function () {
+                            try { localStorage.setItem(KEY, '1'); } catch (e) {}
+                            btn.classList.remove('tt-ft-nudge');
+                            try { if (window.TTEvent) window.TTEvent('tool_open', { tool: 'tasks', source: 'main_timer' }); } catch (e) {}
+                        });
+                    } catch (e) {}
+                })();
+                </script>
                 <div class="todo-list-min-height" id="task_manager">
                     <form id="tm_add_form" autocomplete="off">
                         <div class="tm-color-picker" id="tm_color_picker" role="radiogroup" aria-label="Task color">
@@ -4233,10 +4321,12 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             committed = true;
             if (saveIt) {
                 var v = input.value.trim();
-                if (!v) { task.estMs = null; }
+                if (!v) { task.estMs = null; task.estTotalMs = null; }
                 else {
                     var ms = parseTime(v);
-                    if (ms && ms > 0) task.estMs = ms;
+                    /* user edits REMAINING time — progress target =
+                       already-banked focus + new remaining budget */
+                    if (ms && ms > 0) { task.estMs = ms; task.estTotalMs = (task.spentMs || 0) + ms; }
                 }
                 task._zeroPrompted = false;
                 save();
@@ -4258,6 +4348,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             notes: '',
             subs: [],
             estMs: estMs || null,
+            estTotalMs: estMs || null,
             color: color || null,
             done: false,
             created: Date.now()
@@ -4358,6 +4449,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         if (!task) return;
         if (d.action === 'add' && d.ms > 0) {
             task.estMs = d.ms;
+            task.estTotalMs = (task.spentMs || 0) + d.ms;
             task._zeroPrompted = false;
             zeroPromptFor = null;
             save(); render();
@@ -4387,6 +4479,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             var ms = parseTime(zeroInputEl.value);
             if (!ms || ms <= 0) { zeroInputEl.focus(); zeroInputEl.style.borderColor = '#DE4B3A'; return; }
             task.estMs = ms;
+            task.estTotalMs = (task.spentMs || 0) + ms;
             task._zeroPrompted = false;
             zeroPromptFor = null;
             hideZeroOverlay();
@@ -4490,9 +4583,18 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     function tick() {
         if (!window.isPomClicked) return;   // breaks never drain; claim stales out on pause
         var t = state.activeId ? getTask(state.activeId) : null;
-        if (!t || t.done || !t.estMs) return;
+        if (!t || t.done) return;
         syncClaim();
         if (!ownsTaskClock()) return;   // another timer widget started first -> it counts
+
+        /* spentMs banks every focused second — including tasks with NO
+           estimate and overtime past a zeroed estimate (estMs clamps at 0,
+           spentMs keeps counting). estMs (remaining) behavior unchanged. */
+        t.spentMs = (t.spentMs || 0) + 1000;
+        if (!t.estMs) {
+            if (Math.round(t.spentMs / 1000) % 15 === 0) save();
+            return;
+        }
 
         t.estMs = Math.max(0, t.estMs - 1000);
 

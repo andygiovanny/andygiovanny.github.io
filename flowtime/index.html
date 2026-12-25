@@ -553,6 +553,18 @@
     text-align: center;
     margin: 6px 0 16px;
 }
+/* Full Task bridge (2026-12-24): h2 left + pill right in same row, zero added height */
+.tm-title-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 16px; }
+.tm-title-row .tm-section-title { margin: 0; text-align: left; }
+.tm-ft-link { margin: 0 0 0 auto !important; background-color: #FBF6EE; border: 1px solid #DCC7A0; width: auto !important; padding: 10px 16px 7px !important; font-size: 15px !important; text-transform: none !important; gap: 5px; flex: 0 0 auto; }
+.tm-ft-link svg { width: 14px; height: 14px; flex: 0 0 auto; transform: translateY(-1.75px); }
+.tm-ft-link.tt-ft-nudge { animation: tt-wb-nudge 2.2s ease-in-out infinite; }
+html.theme-dark .tm-ft-link { background-color: #2a2018; color: #E8D9B8; border-color: #3a2d20; box-shadow: none; }
+html.theme-dark .tm-ft-link:hover { background-color: #2a2018; color: #E0A458; border-color: #E0A458; }
+@media (prefers-reduced-motion: reduce) { .tm-ft-link.tt-ft-nudge { animation: none; box-shadow: 0 0 0 3px rgba(222,75,58,.45); } }
+html.tt-embed .tm-title-row { display: contents; margin: 0; }
+html.tt-embed .tm-title-row .tm-section-title { margin: 6px 0 16px; }
+html.tt-embed .tm-ft-link { display: none !important; }
 .tm-color-picker { display: flex; gap: 6px; align-items: center; flex-shrink: 0; padding-right: 2px; }
 .tm-swatch {
     width: 22px;
@@ -876,14 +888,18 @@
   .pin-chip .pc-time .pc-days { color: var(--tomato); }
   html.theme-dark .pin-chip { box-shadow: 0 3px 10px rgba(0,0,0,.3); }
 
-  .tm-band { background: #FFF6EC; padding: 30px 20px 40px; }
-  .tm-wrap { max-width: 900px; margin: 0 auto; }
+  .tm-band { background: #FFFFFF; padding: 2%; box-sizing: border-box; line-height: 1.5; }   /* main index.html standard (white band, 2% pad, Bootstrap 1.5 line-height) */
+  .tm-band button, .tm-band input, .tm-band select, .tm-band textarea { line-height: inherit; }
+  .tm-band .tm-icon-btn { line-height: 1; }
+  .tm-band .tm-section-title { line-height: 1.2; }
+  .tm-wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px; box-sizing: border-box; }
   .tm-add-btn {
     background: #DE4B3A; color: #fff; border: none; border-radius: 50px;
     padding: 10px 22px; font-family: inherit; font-size: 0.95rem; cursor: pointer;
     flex-shrink: 0; transition: transform .12s ease;
   }
-  .tm-add-btn:hover { transform: scale(1.05); }
+  #tm_add_form .tm-input { height: 54px; }
+  .tm-add-btn, .tm-add-btn:hover { background: #CF433B; color: #fff; border: 1px solid transparent; }   /* main's to-do-button color */
   .site-footer {
     background: var(--panel); border-top: 1px solid var(--border);
     text-align: center; padding: 26px 16px; font-size: 15px; color: var(--muted);
@@ -1721,7 +1737,28 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <!-- ══ TO-DO LIST (same list as the other timers — shared storage) ══ -->
 <section class="tm-band">
   <div class="tm-wrap">
-    <h2 class="tm-section-title">Your To-Do List 🍅</h2>
+    <div class="tm-title-row">
+      <h2 class="tm-section-title">Your To-Do List</h2>
+      <a class="btn button-style rounded-pill tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="Tags, kanban board, repeats &amp; calendar — open Full Tasks">
+        <span>Full Task</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <script>
+    (function () {
+        try {
+            var KEY = 'tt_tasks_full_link_seen_v1';
+            var btn = document.getElementById('tm_fulltasks_link');
+            if (!btn) return;
+            if (localStorage.getItem(KEY) == null) btn.classList.add('tt-ft-nudge');
+            btn.addEventListener('click', function () {
+                try { localStorage.setItem(KEY, '1'); } catch (e) {}
+                btn.classList.remove('tt-ft-nudge');
+                try { if (window.TTEvent) window.TTEvent('tool_open', { tool: 'tasks', source: 'timer_flowtime' }); } catch (e) {}
+            });
+        } catch (e) {}
+    })();
+    </script>
     <div id="task_manager">
         <form id="tm_add_form" autocomplete="off">
             <div class="tm-color-picker" id="tm_color_picker" role="radiogroup" aria-label="Task color">
@@ -1733,7 +1770,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
                 <button type="button" class="tm-swatch" data-color="#9B59B6" style="background:#9B59B6" title="Purple" aria-label="Purple"></button>
             </div>
             <input type="text" id="tm_add_title" class="tm-input" placeholder="Add a task…" maxlength="120" aria-label="Task title">
-            <input type="text" id="tm_add_estimate" class="tm-input tm-estimate-input" placeholder="est. e.g. 45m" maxlength="12" aria-label="Estimated time (optional)">
+            <input type="text" id="tm_add_estimate" class="tm-input tm-estimate-input" placeholder="est time" maxlength="12" aria-label="Estimated time (optional)">
             <button type="submit" class="tm-add-btn">Add</button>
         </form>
         <div id="tm_cards" class="tm-cards"></div>
