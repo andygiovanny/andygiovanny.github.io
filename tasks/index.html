@@ -3,31 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Task Manager — To-Do List with Pomodoro Estimates &amp; Due Dates | TomatoTimers</title>
+<title>Task Manager — To-Do List, Kanban &amp; Pomodoro | TomatoTimers</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-<meta name="description" content="Free online task manager with pomodoro estimates, due dates, drag-to-reorder, notes and subtasks. Stays in sync with your TomatoTimers timer pages — free forever.">
-<meta name="keywords" content="online todo list, task manager with pomodoro, pomodoro task list, todo list with estimates, due date todo list, drag to reorder tasks">
+<meta name="description" content="Free online task manager with to-do lists, Kanban boards, due dates, tags and repeating tasks. Set pomodoro estimates and focus from your timer.">
+<meta name="keywords" content="online todo list, task manager, kanban board online, repeating tasks, task manager with pomodoro, pomodoro task list, due date todo list, tags and notes">
 <meta name="robots" content="index, follow">
 <meta name="author" content="TomatoTimers">
 <link rel="canonical" href="https://www.tomatotimers.com/tasks/">
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/tasks/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/tasks/">
-<meta property="og:title" content="Task Manager — To-Do List with Pomodoro Estimates &amp; Due Dates | TomatoTimers">
-<meta property="og:description" content="Free online task manager with pomodoro estimates, due dates, drag-to-reorder, notes and subtasks. In sync with your timer pages — free forever.">
-<meta property="og:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<meta property="og:title" content="Task Manager — To-Do List, Kanban &amp; Pomodoro | TomatoTimers">
+<meta property="og:description" content="Free online task manager with to-do lists, Kanban boards, due dates, tags and repeating tasks. Set pomodoro estimates and focus from your timer.">
+<meta property="og:image" content="https://www.tomatotimers.com/assets/images/tasks-og-image.png">
 <meta property="og:url" content="https://www.tomatotimers.com/tasks/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Task Manager — To-Do List with Pomodoro Estimates &amp; Due Dates">
-<meta name="twitter:description" content="Free online task manager with pomodoro estimates, due dates, drag-to-reorder, notes and subtasks. In sync with your timer pages.">
-<meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
+<meta name="twitter:title" content="Task Manager — To-Do List, Kanban &amp; Pomodoro">
+<meta name="twitter:description" content="Free online task manager with to-do lists, Kanban boards, due dates, tags and repeating tasks. Set pomodoro estimates and focus from your timer.">
+<meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/tasks-og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Task Manager — To-Do List with Pomodoro Estimates | TomatoTimers",
+  "name": "Task Manager \u2014 To-Do List, Kanban & Pomodoro | TomatoTimers",
   "url": "https://www.tomatotimers.com/tasks/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -37,7 +37,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Free online task manager: drag to reorder, set due dates, add pomodoro estimates, notes and subtasks, and mark work done. Shares the same task list as the TomatoTimers timer pages, stored in the browser only."
+  "description": "Free online task manager: to-do lists, Kanban boards, due dates, tags, repeating tasks and pomodoro estimates. Shares the same task list as the TomatoTimers timer pages, stored in the browser."
 }
 </script>
 <script type="application/ld+json">
@@ -744,6 +744,59 @@
   html.tt-embed body.tt-board-view .stage { max-width: none; }
   html.tt-embed .done-wrap { flex: 0 0 auto; margin-top: 10px; }
   html.tt-embed .done-wrap .list-wrap { max-height: 180px; }
+
+  /* ── embed ?view=board: the Kanban as a workbench widget (2026-12-26).
+        Compact toolbar/form, 250px columns; everything interactive. ── */
+  html.tt-embed-view-board .stage { padding: 12px !important; }
+  html.tt-embed-view-board .tb-toolbar { margin-bottom: 6px !important; padding: 4px 8px; }
+  html.tt-embed-view-board .tb-toolbar .cal-toggle, html.tt-embed-view-board .tb-toolbar .sort-select,
+  html.tt-embed-view-board .view-toggle { display: none !important; }
+  html.tt-embed-view-board .add-form { margin-bottom: 8px !important; }
+  html.tt-embed-view-board .add-form .add-row { gap: 6px !important; margin-bottom: 5px !important; align-items: center; }
+  html.tt-embed-view-board .add-form .add-row:last-child { margin-bottom: 0 !important; }
+  html.tt-embed-view-board #addTitle { padding: 5px 10px !important; font-size: 13px !important; height: 32px; box-sizing: border-box; }
+  html.tt-embed-view-board #addEstimate { max-width: 92px !important; padding: 5px 8px !important; height: 32px; font-size: 12px !important; box-sizing: border-box; }
+  html.tt-embed-view-board #addDue { max-width: 128px !important; padding: 4px 6px !important; height: 30px; font-size: 12px !important; }
+  html.tt-embed-view-board .quick-date, html.tt-embed-view-board .add-repeat-btn { padding: 4px 8px !important; font-size: 11.5px !important; }
+  html.tt-embed-view-board .add-btn { padding: 5px 14px !important; font-size: 13px !important; }
+  html.tt-embed-view-board .dot-row { gap: 4px !important; }
+  html.tt-embed-view-board .dot-row > * { width: 15px !important; height: 15px !important; }
+  html.tt-embed-view-board .kb { grid-auto-columns: 250px !important; gap: 10px !important; }
+  /* the embed column-flex chain must STRETCH to the frame, otherwise the
+     board grid sizes itself to content and the document clips columns */
+  html.tt-embed-view-board .task-layout { align-items: stretch; }
+  html.tt-embed-view-board .tm-zone, html.tt-embed-view-board .kb-wrap { width: 100%; min-width: 0; }
+  html.tt-embed-view-board .kb-col { padding: 8px !important; gap: 6px !important; }
+  html.tt-embed-view-board .kb-col-head { padding: 0 !important; }
+  html.tt-embed-view-board .kb-col-name { font-size: 12.5px !important; }
+  html.tt-embed-view-board .kb-add { font-size: 12px !important; padding: 4px 6px !important; }
+
+  /* ── embed ?view=calendar: the month grid IS the widget (2026-12-26).
+        Base embed hides the calendar; here it comes back, always open. ── */
+  html.tt-embed-view-calendar .stage { padding: 12px 14px !important; }
+  html.tt-embed-view-calendar .tb-toolbar { margin-bottom: 4px !important; padding: 4px 8px; }
+  html.tt-embed-view-calendar .sort-select, html.tt-embed-view-calendar .cal-toggle,
+  html.tt-embed-view-calendar .view-toggle { display: none !important; }
+  html.tt-embed-view-calendar .add-form, html.tt-embed-view-calendar .list-wrap,
+  html.tt-embed-view-calendar .done-wrap, html.tt-embed-view-calendar .kb-wrap { display: none !important; }
+  html.tt-embed-view-calendar .cal-collapse { display: block !important; }
+  html.tt-embed-view-calendar .cal-wrap { display: block !important; margin-top: 0 !important; }
+  html.tt-embed-view-calendar .cal-pop { display: flex !important; } /* day popover — fixed-position,
+        viewport-clamped, works inside the iframe */
+  html.tt-embed-view-calendar .cal-head { margin-bottom: 6px !important; gap: 6px !important; flex-wrap: wrap; }
+  html.tt-embed-view-calendar .cal-month { font-size: 15px !important; }
+  html.tt-embed-view-calendar .cal-grid { gap: 5px !important; }
+  html.tt-embed-view-calendar .cal-day { min-height: 66px !important; height: 66px; padding: 2px 3px 3px !important; overflow: hidden; }
+  @media (min-width: 1000px) {
+    html.tt-embed-view-calendar .cal-day { min-height: 72px !important; height: 72px; }
+  }
+  /* undo the <900px dot-ification — the widget shows real text chips */
+  html.tt-embed-view-calendar .cal-chips { flex-direction: column !important; overflow: hidden; }
+  html.tt-embed-view-calendar .cal-chip { width: auto !important; max-width: 100%; height: auto !important;
+    border-radius: 5px !important; font-size: 10px !important; padding: 1px 4px !important;
+    background: var(--input) !important; border: 1px solid var(--border) !important; }
+  html.tt-embed-view-calendar .cal-chip span { display: inline !important; }
+  html.tt-embed-view-calendar .cal-chip .cal-dot { display: block !important; }
 </style>
 </head>
 <body>
@@ -995,10 +1048,14 @@
 
     var STORE_KEY = 'tt_tasks_v1';
     var EMBED = /[?&]embed=1/.test(location.search);
+    var EMBED_VIEW = '';
     if (EMBED) {
         var qs = new URLSearchParams(location.search);
         var size = (qs.get('size') || 'l').toLowerCase();
+        EMBED_VIEW = (qs.get('view') || '').toLowerCase();
+        if (EMBED_VIEW !== 'board' && EMBED_VIEW !== 'calendar') EMBED_VIEW = '';
         document.documentElement.classList.add('tt-embed', 'tt-embed-' + (size === 'm' ? 'm' : 'l'));
+        if (EMBED_VIEW) document.documentElement.classList.add('tt-embed-view-' + EMBED_VIEW);
     }
 
     // ---------- state ----------
@@ -1155,7 +1212,8 @@
         taskLayoutEl, viewTitleEl, sbListsEl, sbTagsEl, sbTagsSecEl, searchInputEl, sbSearchEl,
         sortSelectEl, sbToggleEl, sbColorsEl, sbColorsSecEl;
     var filter = 'all';
-    var view = 'list'; /* session-only toggle — list is the default every visit */
+    var view = (EMBED && EMBED_VIEW === 'board') ? 'board' : 'list'; /* session-only toggle —
+        list is the default every visit; embed widgets may pin it via ?view=board */
     /* tag filter + search are session-only (reset every visit — no stale "where
        did my tasks go" confusion); sort + sidebar collapse persist */
     var selectedTags = {};
@@ -1957,18 +2015,21 @@
         if (kbFocus) card.appendChild(kbFocus);
 
         /* notes + subtasks — the exact same expandable pane as list view
-           (shared buildDetail / tm-* classes), auto-open when content exists */
+           (shared buildDetail / tm-* classes), auto-open when content exists;
+           the embed board widget starts them collapsed (approved mockup
+           2026-12-26 — compact cards, expand on demand) */
         var hasDetail = (task.notes && task.notes.trim()) || (task.subs && task.subs.length);
+        var openDet = hasDetail && !(EMBED && EMBED_VIEW === 'board');
         var detail = document.createElement('div');
         detail.className = 'tm-detail';
-        detail.style.display = hasDetail ? 'block' : 'none';
+        detail.style.display = openDet ? 'block' : 'none';
         buildDetail(detail, task);
         card.appendChild(detail);
 
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'tm-detail-toggle';
-        toggle.textContent = hasDetail ? '▾ notes / subtasks' : '▸ notes / subtasks';
+        toggle.textContent = openDet ? '▾ notes / subtasks' : '▸ notes / subtasks';
         toggle.addEventListener('click', function (e) {
             e.stopPropagation();
             var open = detail.style.display !== 'none';
@@ -3285,7 +3346,8 @@
     }
 
     function renderCalendar() {
-        if (EMBED) return; /* the calendar never renders inside workbench widgets */
+        if (EMBED && EMBED_VIEW !== 'calendar') return; /* list/board widgets skip the
+            calendar; the ?view=calendar widget renders it below */
         if (!calGrab()) return;
         calEls.toggle.classList.toggle('on', calState.open);
         calEls.toggle.setAttribute('aria-expanded', calState.open ? 'true' : 'false');
@@ -3510,6 +3572,8 @@
 
         var vtList = document.getElementById('vtList');
         var vtBoard = document.getElementById('vtBoard');
+        vtList.classList.toggle('sel', view === 'list');
+        vtBoard.classList.toggle('sel', view === 'board');
         function setView(v) {
             if (v === view) return;
             view = v;
@@ -3577,6 +3641,8 @@
         });
 
         calLoad(); /* calendar open/layers/month before the first render */
+        if (EMBED && EMBED_VIEW === 'calendar') calState.open = true; /* the calendar
+            widget has no toggle — it is the whole widget */
         load();
         render();
 

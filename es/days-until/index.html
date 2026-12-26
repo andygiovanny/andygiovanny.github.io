@@ -248,6 +248,15 @@
   .icon-pick-btn:hover { border-color: var(--accent); }
   .icon-pick-btn img { width: 40px; height: 40px; object-fit: contain; }
   .icon-panel { background: var(--input); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+  /* ── motion pass (2026-12-24): icon popover pop + card FLIP glides ── */
+  @keyframes cdPopIn { from { opacity: 0; transform: translateY(-6px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); } }
+  .icon-panel.cd-pop { animation: cdPopIn .15s ease-out; }
+  @keyframes cdCardIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+  .cd-motion-in { animation: cdCardIn .18s ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .icon-panel.cd-pop, .cd-motion-in { animation: none; }
+  }
   .icon-sec-label { font-size: 11.5px; color: var(--muted); margin: 2px 0 6px 4px;
     text-transform: uppercase; letter-spacing: .5px; }
   .icon-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -559,6 +568,13 @@
 <section id="tools" class="tt-cards" aria-label="Herramientas">
   <h2 class="tt-cards-title">Herramientas</h2>
   <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Mascota de pollito trabajando en un escritorio con una laptop y un tomate, la herramienta Gestor de tareas" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Gestor de tareas</h3>
+        <p>Organiza tu día con tareas, plazos, etiquetas y repeticiones — abre un tablero Kanban completo cuando lo necesites y empieza cualquier tarea en tu temporizador con un clic.</p>
+      </div>
+    </a>
     <a class="tt-card" href="https://www.tomatotimers.com/es/streaks/">
       <img src="/assets/images/streaks-card.png" alt="Mascota de pollito con monóculo del Streak Counter, rastreador de hábitos diario" loading="lazy">
       <div class="tt-card-text">
@@ -760,12 +776,15 @@ var selColor = COLORS[0];
 var iconPanelOpen = false;
 function openIconPanel() {
   iconPanelOpen = true;
-  $('iconPanel').style.display = 'block';
+  var p = $('iconPanel');
+  p.style.display = 'block';
+  if (duMotionOK) { p.classList.remove('cd-pop'); void p.offsetWidth; p.classList.add('cd-pop'); }
   $('iconPickBtn').setAttribute('aria-expanded', 'true');
 }
 function closeIconPanel() {
   iconPanelOpen = false;
   $('iconPanel').style.display = 'none';
+  $('iconPanel').classList.remove('cd-pop');
   $('iconPickBtn').setAttribute('aria-expanded', 'false');
 }
 
@@ -933,10 +952,47 @@ function fallbackCopy(text) {
 /* ── render ── */
 var tickables = []; /* [{cd, daysEl, clockEl, card}] rebuilt on every render */
 
+/* ── card motion (2026-12-24): renderBoard rebuilds the grid from scratch,
+   so without FLIP every add/delete/reorder teleports cards. Snapshot
+   positions before, glide after. transform only, ≤60 cards, never in
+   embed, never with prefers-reduced-motion, never on first render. ── */
+var duMotionOK = !/[?&]embed=1/.test(location.search) &&
+  !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var duSeenRender = false;
+function duFlipSnapshot() {
+  if (!duMotionOK || !duSeenRender) return null;
+  var map = {};
+  var n = 0;
+  document.querySelectorAll('.cd-card[data-cid]').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    map[el.dataset.cid] = r.left + ',' + r.top;
+    n++;
+  });
+  return n > 60 ? null : map;
+}
+function duFlipPlay(map) {
+  if (!map) return;
+  document.querySelectorAll('.cd-card[data-cid]').forEach(function (el) {
+    var before = map[el.dataset.cid];
+    if (!before) { el.classList.add('cd-motion-in'); return; }
+    var r = el.getBoundingClientRect();
+    var xy = before.split(',');
+    var dx = +xy[0] - r.left, dy = +xy[1] - r.top;
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+    el.style.transition = 'none';
+    el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    void el.offsetWidth;
+    el.style.transition = 'transform .22s cubic-bezier(.2,0,.4,1)';
+    el.style.transform = '';
+    setTimeout(function () { el.style.transition = ''; el.style.transform = ''; }, 260);
+  });
+}
+
 function makeCard(cd) {
   var t = parseTarget(cd.target);
   var card = document.createElement('div');
   card.className = 'cd-card';
+  card.dataset.cid = cd.id;   /* FLIP motion key */
   card.style.borderLeftColor = cd.color;
   card.style.setProperty('--cd', cd.color);
 
@@ -1052,6 +1108,7 @@ function paintCard(tk, now) {
 }
 
 function renderBoard() {
+  var _flip = duFlipSnapshot();
   var board = $('board');
   board.innerHTML = '';
   tickables = [];
@@ -1065,6 +1122,8 @@ function renderBoard() {
     board.appendChild(tk.el);
   });
   $('emptyState').style.display = list.length ? 'none' : 'block';
+  duFlipPlay(_flip);
+  duSeenRender = true;
 }
 
 /* ── single global ticker — never start a second interval without clearing ── */

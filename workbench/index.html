@@ -1306,6 +1306,13 @@
     def('adeck-' + s, 'Studio Deck · ' + S, spec, dims, span, '../ambience/index.html?embed=1&app=deck&size=' + s, 'adeck');
     def('dino-' + s, 'Dino Run · ' + S, spec, dims, span, '../dino/index.html?embed=1&size=' + s, 'dino');
   });
+  /* task manager widgets (2026-12-26): the /tasks/ page itself in embed
+     mode — Kanban board and month calendar, two widths each. 11-wide spans
+     the full 1044px board content width between the ads (Route B grid). */
+  def('tasks-kb',   'Kanban Board',        '9×4 · 828×640',  [828, 640],  [9, 8],  '../tasks/index.html?embed=1&view=board&size=l');
+  def('tasks-kb-w', 'Kanban Board · Wide', '11×4 · 1044×640', [1044, 640], [11, 8], '../tasks/index.html?embed=1&view=board&size=l');
+  def('tasks-cal',   'Task Calendar',        '9×4 · 828×640',  [828, 640],  [9, 8],  '../tasks/index.html?embed=1&view=calendar&size=l');
+  def('tasks-cal-w', 'Task Calendar · Wide', '11×4 · 1044×640', [1044, 640], [11, 8], '../tasks/index.html?embed=1&view=calendar&size=l');
   /* native filler blocks (2026-11-27, Andy's gap-fillers) — iframe-free,
      rendered by NATIVE[<native>] straight into the tile card, so they cost
      ~zero performance vs a full widget page. Sizes map to the real grid
@@ -1427,6 +1434,7 @@
   var GROUPS = [
     { name: 'Board Extras', kinds: ['duck-s', 'duck-m', 'note-s', 'note-m', 'note-l', 'next-s', 'next-m', 'clock-c', 'clock-q', 'clock-w', 'clock-t'] },
     { name: 'Pomodoro Timer', kinds: ['pomo-s', 'pomo-m', 'pomo-l', 'tasks-s', 'tasks-m', 'tasks-l'] },
+    { name: 'Task Manager', kinds: ['tasks-kb', 'tasks-kb-w', 'tasks-cal', 'tasks-cal-w'] },
     { name: '52/17 Timer', kinds: ['f52-s', 'f52-m', 'f52-l'] },
     { name: '20-20-20 Rule', kinds: ['f20-s', 'f20-m', 'f20-l'] },
     { name: 'Flowtime', kinds: ['ft-s', 'ft-m', 'ft-l'] },
@@ -2820,6 +2828,7 @@
      Widgets postMessage the board; the board persists bindings and answers
      acks. Mirrors the stand-in listener in _work/embed-preview.html. */
   var TOOL_PAGES = {
+    'tasks': '../tasks/index.html',
     'days-until': '../days-until/index.html',
     'streaks': '../streaks/index.html',
     'stats': '../stats/index.html',

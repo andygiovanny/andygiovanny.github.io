@@ -592,18 +592,57 @@
     <script>
     /* TASKS SMALL + MEDIUM widget chrome (embed-s|m + tasks only): wraps
        the add form and the cards in a single full-width column (the CSS
-       stacks them — add box top, task rows below, list flex-grows). */
+       stacks them — add box top, task rows below, list flex-grows).
+       2026-12-26 refresh: M moves the color swatches into the title row;
+       M+L auto-collapse open notes/subtasks after every engine re-render
+       (MutationObserver) and M tucks the detail toggle onto the tag row;
+       L's Full Task pill asks the board to open /tasks/ in a real tab
+       instead of navigating inside the widget iframe. */
     window.addEventListener('DOMContentLoaded', function () {
         var root = document.documentElement;
         if (!root.classList.contains('tt-embed-tasks')) return;
-        if (!root.classList.contains('tt-embed-s') && !root.classList.contains('tt-embed-m')) return;
-        var mgr = document.getElementById('task_manager');
-        if (!mgr) return;
-        var col = document.createElement('div');
-        col.className = 'tt-tasks-col';
-        col.appendChild(document.getElementById('tm_add_form'));
-        col.appendChild(document.getElementById('tm_cards'));
-        mgr.insertBefore(col, mgr.firstChild);
+        var isS = root.classList.contains('tt-embed-s');
+        var isM = root.classList.contains('tt-embed-m');
+        var isL = root.classList.contains('tt-embed-l');
+        if (isS || isM) {
+            var mgr = document.getElementById('task_manager');
+            if (!mgr) return;
+            var col = document.createElement('div');
+            col.className = 'tt-tasks-col';
+            col.appendChild(document.getElementById('tm_add_form'));
+            col.appendChild(document.getElementById('tm_cards'));
+            mgr.insertBefore(col, mgr.firstChild);
+        }
+        if (isM) {
+            var picker = document.getElementById('tm_color_picker');
+            var trow = document.querySelector('.tm-title-row');
+            if (picker && trow) trow.appendChild(picker);
+        }
+        if (isL) {
+            var ft = document.getElementById('tm_fulltasks_link');
+            if (ft) ft.addEventListener('click', function (e) {
+                e.preventDefault();
+                try { window.parent.postMessage({ tt: 'tt-open-tool', tool: 'tasks' }, '*'); } catch (err) {}
+            });
+        }
+        if (isM || isL) {
+            var cards = document.getElementById('tm_cards');
+            if (!cards) return;
+            var sweep = function () {
+                cards.querySelectorAll('.tm-card').forEach(function (card) {
+                    var det = card.querySelector(':scope > .tm-card-detail');
+                    var tog = card.querySelector(':scope > .tm-detail-toggle') ||
+                              card.querySelector('.tm-tagrow > .tm-detail-toggle');
+                    if (det && tog && det.style.display !== 'none') tog.click();
+                    if (isM && tog) {
+                        var tr = card.querySelector(':scope > .tm-tagrow');
+                        if (tr && tog.parentElement !== tr) tr.appendChild(tog);
+                    }
+                });
+            };
+            new MutationObserver(sweep).observe(cards, { childList: true });
+            setTimeout(sweep, 80);
+        }
     });
     </script>
     <style>
@@ -873,6 +912,53 @@
     html.tt-embed-tasks.tt-embed-s #tm_done_wrap,
     html.tt-embed-tasks.tt-embed-s .tm-toolbar { display: none !important; }
 
+    /* TASKS — M refresh (2026-12-26, approved mockup): swatches move into
+       the title row (JS), the add form becomes ONE line (title · est · Add),
+       cards compact to 2 lines (title+buttons / chips), open notes/subtasks
+       auto-collapse (JS) and the detail toggle tucks onto the tag row. */
+    html.tt-embed-tasks.tt-embed-m .tm-title-row { display: flex !important; align-items: center !important; gap: 8px; margin: 0 0 8px !important; justify-content: flex-start; }
+    html.tt-embed-tasks.tt-embed-m .tm-title-row .tm-section-title { margin: 0 !important; transform: translateY(4px); flex: 0 0 auto; }
+    html.tt-embed-tasks.tt-embed-m .tm-color-picker { display: flex !important; gap: 5px !important; margin: 0 !important; align-items: center; flex: 0 0 auto; padding-right: 0; }
+    html.tt-embed-tasks.tt-embed-m .tm-swatch { width: 17px !important; height: 17px !important; }
+    html.tt-embed-tasks.tt-embed-m .tt-tasks-col #tm_add_form { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 8px; margin: 0 0 10px !important; }
+    html.tt-embed-tasks.tt-embed-m #tm_add_title { flex: 1 1 auto; min-width: 0; width: auto; }
+    html.tt-embed-tasks.tt-embed-m #tm_add_estimate { display: block !important; flex: 0 0 74px; width: 74px; padding: 7px 8px; font-size: 13px; }
+    html.tt-embed-tasks.tt-embed-m .tt-tasks-col .tm-add-btn { flex: 0 0 auto; }
+    html.tt-embed-tasks.tt-embed-m .tm-card { padding: 8px 10px 7px 12px; margin-bottom: 8px; }
+    html.tt-embed-tasks.tt-embed-m .tm-card-top { flex-wrap: wrap; row-gap: 5px; column-gap: 5px; align-items: center; }
+    html.tt-embed-tasks.tt-embed-m .tm-title { order: 1; flex: 1 1 40px !important; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+    html.tt-embed-tasks.tt-embed-m .tm-flag, html.tt-embed-tasks.tt-embed-m .tm-urgent,
+    html.tt-embed-tasks.tt-embed-m .tm-start-btn, html.tt-embed-tasks.tt-embed-m .tm-icon-btn { order: 2; flex: 0 0 auto; }
+    html.tt-embed-tasks.tt-embed-m .tm-flag, html.tt-embed-tasks.tt-embed-m .tm-urgent { width: 22px; height: 22px; }
+    html.tt-embed-tasks.tt-embed-m .tm-start-btn { padding: 3px 10px; font-size: 11.5px; line-height: 1.2; }
+    html.tt-embed-tasks.tt-embed-m .tm-icon-btn { font-size: 13px; padding: 0 3px; }
+    html.tt-embed-tasks.tt-embed-m .tm-card-top::after { content: ""; order: 3; flex: 0 0 100%; height: 0; }
+    html.tt-embed-tasks.tt-embed-m .tm-est-chip, html.tt-embed-tasks.tt-embed-m .tm-due-chip,
+    html.tt-embed-tasks.tt-embed-m .tm-repeat-chip { order: 4; }
+    html.tt-embed-tasks.tt-embed-m .tm-due-chip, html.tt-embed-tasks.tt-embed-m .tm-repeat-chip { height: 23px; font-size: 11px; }
+    html.tt-embed-tasks.tt-embed-m .tm-prow { margin-top: 5px; }
+    html.tt-embed-tasks.tt-embed-m .tm-tagrow { margin-top: 4px; gap: 4px; display: flex !important; align-items: center; flex-wrap: wrap; }
+    html.tt-embed-tasks.tt-embed-m .tm-tagchip { font-size: 10.5px; padding: 0 7px; }
+    html.tt-embed-tasks.tt-embed-m .tm-tagrow .tm-detail-toggle { font-size: 10.5px; margin: 0 0 0 auto !important; line-height: 1.3; padding: 2px 0; }
+    html.tt-embed-tasks.tt-embed-m .tm-card:not(:has(.tm-tagrow)) > .tm-detail-toggle { font-size: 10.5px; margin: 3px 0 0; padding: 0; }
+    html.tt-embed-tasks.tt-embed-m #tm_done_cards { display: none; }
+    html.tt-embed-tasks.tt-embed-m .tm-done-wrap { padding-top: 2px !important; padding-bottom: 2px !important; margin-top: 6px !important; }
+
+    /* TASKS — L refresh (2026-12-26): the title row carries the Filter
+       button + Full Task pill (both un-hidden), popover anchors to the
+       iframe viewport so it can never clip sideways. */
+    html.tt-embed-tasks.tt-embed-l .tm-title-row { display: flex !important; align-items: center !important; gap: 8px; margin: 0 0 10px !important; }
+    html.tt-embed-tasks.tt-embed-l .tm-title-row .tm-section-title { font-size: 23px; margin: 0 !important; transform: translateY(4px); flex: 1 1 auto; }
+    html.tt-embed-tasks.tt-embed-l .tm-filter-host { display: inline-flex !important; }
+    html.tt-embed-tasks.tt-embed-l .tm-ft-link { display: inline-flex !important; height: 30px; font-size: 13px !important; padding: 0 12px !important; margin: 0 !important; flex: 0 0 auto; }
+    html.tt-embed-tasks.tt-embed-l .tm-fpopover { position: fixed !important; top: 44px !important; right: 16px !important; left: auto !important; bottom: auto !important; max-height: 560px; overflow-y: auto; z-index: 9999; }
+    html.tt-embed-tasks.tt-embed-l #tm_add_title { flex: 1 1 auto; min-width: 120px; }
+    html.tt-embed-tasks.tt-embed-l .tm-estimate-input { flex: 0 0 84px; width: 84px; }
+    html.tt-embed-tasks.tt-embed-l .tm-card { margin-bottom: 8px; }
+    html.tt-embed-tasks.tt-embed-l .tm-cards { scroll-padding-bottom: 20px; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: #D8C3A0 transparent; }
+    html.tt-embed-tasks.tt-embed-l .tm-cards::-webkit-scrollbar { width: 5px; }
+    html.tt-embed-tasks.tt-embed-l .tm-cards::-webkit-scrollbar-thumb { background: #D8C3A0; }
+
     /* never show scrollbars inside the widget frame */
     html.tt-embed-s, html.tt-embed-m, html.tt-embed-l { overflow: hidden; }
     /* fill the whole iframe with the theme background — .header-background
@@ -917,7 +1003,7 @@
     aspect-ratio: 16 / 9; /* Ensures uniform size */
     border-radius: 12px;
     overflow: hidden;
-    background-color: #000;
+    background-color: transparent;   /* no black box behind unloaded videos */
     text-decoration: none;
     transition: transform 0.2s;
   }
@@ -934,6 +1020,11 @@
     object-fit: cover; 
     display: block;
   }
+  /* 2026-12-26: videos stay invisible until their first frame exists —
+     kills Safari's big grey "play" placeholder on preload="none" clips
+     and blends the grid into every theme. Fade in once playback starts. */
+  .video-card video { opacity: 0; transition: opacity 0.4s ease; }
+  .video-card video.tt-vid-ready { opacity: 1; }
 
   /* Responsive: Switch to 1 column only on very small mobile screens */
   @media (max-width: 576px) {
@@ -1118,19 +1209,24 @@
     gap: 6px 16px;
     margin: 6px 0 16px;
 }
-.tm-title-row .tm-section-title { margin: 0; text-align: left; }
+.tm-title-row .tm-section-title { margin: 0; text-align: left; transform: translateY(8px); }
 .tm-ft-link {
     margin: 0 0 0 auto !important;
     background-color: #FBF6EE;   /* soft warm fill so the pill reads on the white task panel */
     border: 1px solid #DCC7A0;   /* custom-theme / dark rules use !important and still win */
     width: auto !important;
-    padding: 10px 16px 7px !important;   /* beats .button-style 14px/8px so pill fits inside the heading band */
+    height: 34px;
+    padding: 0 16px !important;   /* symmetric — flex centers label + arrow exactly */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 15px !important;
     text-transform: none !important;
     gap: 5px;
     flex: 0 0 auto;
 }
-.tm-ft-link svg { width: 14px; height: 14px; flex: 0 0 auto; transform: translateY(-4px); }
+.tm-ft-link svg { width: 14px; height: 14px; flex: 0 0 auto; }
 .tm-ft-link.tt-ft-nudge { animation: tt-wb-nudge 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
     .tm-ft-link.tt-ft-nudge { animation: none; box-shadow: 0 0 0 3px rgba(222,75,58,.45); }
@@ -1138,6 +1234,177 @@
 /* workbench task widgets: keep exact-fit geometry + no outbound links */
 html.tt-embed .tm-title-row, html.tt-embed-tasks .tm-title-row { display: contents; margin: 0; }
 html.tt-embed .tm-ft-link, html.tt-embed-tasks .tm-ft-link { display: none !important; }
+/* ---- timer-card upgrade: focus filter popover + enriched task cards ---- */
+html.tt-embed .tm-filter-host, html.tt-embed-tasks .tm-filter-host { display: none !important; }
+.tm-filter-host { display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.tm-filter-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 34px; line-height: 1;                 /* same geometry as .tm-ft-link — aligned row */
+    background: transparent; border: 1px solid #DCC7A0; border-radius: 999px;
+    color: #8A6B45; font-family: 'Baloo Tammudu 2', sans-serif; font-size: 13px; font-weight: 600;
+    padding: 0 12px; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.tm-filter-btn svg { width: 12px; height: 12px; flex: 0 0 auto; }
+.tm-filter-btn:hover, .tm-filter-btn.on { background-color: #FBF0DF; border-color: #C9A875; color: #6B4E2E; }
+.tm-filter-badge {
+    min-width: 16px; height: 16px; border-radius: 8px; background: #DE4B3A; color: #fff;
+    font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; padding: 0 4px;
+}
+.tm-filter-showing {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'Baloo Tammudu 2', sans-serif; font-size: 12.5px; color: #A07C4F;
+    background: #FBF0DF; border: 1px solid #EBD6B4; border-radius: 999px; padding: 2px 8px 1px;
+}
+.tm-filter-x {
+    background: none; border: 0; color: #A07C4F; font-size: 14px; line-height: 1;
+    cursor: pointer; padding: 0 1px; font-family: inherit;
+}
+.tm-filter-x:hover { color: #DE4B3A; }
+.tm-fpopover {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+    width: min(320px, calc(100vw - 24px));
+    background: #FFFDF9; border: 1px solid #EBD6B4; border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(88, 36, 14, .18);
+    padding: 12px 14px; font-family: 'Baloo Tammudu 2', sans-serif;
+    animation: tm-fpop .16s ease;
+}
+/* narrow screens: the title row sits far right — anchor the popover to the
+   viewport so it can never slide off-screen (fixed escapes any clipping) */
+@media (max-width: 560px) {
+    .tm-fpopover { position: fixed; top: auto; left: 12px; right: 12px; width: auto; }
+}
+@keyframes tm-fpop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-fpopover { animation: none; } }
+.tm-fsearch {
+    width: 100%; border: 1px solid #E3CBA6; border-radius: 10px; background: #FBF6EE;
+    font-family: inherit; font-size: 13px; color: #6B4E2E; padding: 5px 10px 3px; margin: 0 0 10px;
+    outline: none; box-sizing: border-box;
+}
+.tm-fsearch:focus { border-color: #C9A875; background: #FFFDF9; }
+.tm-fseg-label { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #B08C5E; margin: 8px 0 4px; }
+.tm-fseg { display: flex; flex-wrap: wrap; gap: 5px; }
+.tm-fseg.grid { display: grid; grid-template-columns: 1fr 1fr; }
+.tm-fpill {
+    border: 1px solid #E3CBA6; background: #FBF6EE; border-radius: 999px;
+    font-family: inherit; font-size: 12.5px; font-weight: 600; color: #8A6B45;
+    padding: 3px 10px 1px; cursor: pointer; line-height: 1.5; transition: all .12s ease;
+}
+.tm-fpill:hover { border-color: #C9A875; }
+.tm-fpill.on { background: #DE4B3A; border-color: #DE4B3A; color: #fff; }
+.tm-fdot {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent;
+    padding: 0; cursor: pointer; position: relative; transition: transform .12s ease;
+}
+.tm-fdot:hover { transform: scale(1.12); }
+.tm-fdot.on { border-color: #6B4E2E; box-shadow: 0 0 0 2px #FFFDF9, 0 0 0 3.5px currentColor; }
+.tm-fdot.none-dot { border: 2px dashed #C9A875; background: transparent; }
+.tm-fdot.none-dot.on { border-color: #6B4E2E; border-style: solid; }
+.tm-ftag {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid #E3CBA6; background: #FBF6EE; border-radius: 999px;
+    font-family: inherit; font-size: 12px; color: #8A6B45; padding: 2px 9px 1px; cursor: pointer;
+}
+.tm-ftag .tm-ftag-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.tm-ftag.on { background: #6B4E2E; border-color: #6B4E2E; color: #FFF6E8; }
+.tm-fsort {
+    width: 100%; border: 1px solid #E3CBA6; border-radius: 10px; background: #FBF6EE;
+    font-family: inherit; font-size: 13px; color: #6B4E2E; padding: 4px 8px 2px; outline: none;
+}
+.tm-ffoot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid #F0E2CB; }
+.tm-fcount { font-size: 12px; color: #B08C5E; }
+.tm-fclear {
+    background: none; border: 0; font-family: inherit; font-size: 12.5px; font-weight: 700;
+    color: #DE4B3A; cursor: pointer; padding: 0;
+}
+.tm-fclear:hover { text-decoration: underline; }
+.tm-fnoresult {
+    padding: 14px 10px; font-family: 'Baloo Tammudu 2', sans-serif; font-size: 13.5px;
+    color: #A07C4F; text-align: center;
+}
+.tm-fnoresult button {
+    display: inline-block; margin-left: 6px; border: 1px solid #DE4B3A; background: none;
+    color: #DE4B3A; border-radius: 999px; font-family: inherit; font-size: 12.5px;
+    font-weight: 700; padding: 2px 10px 1px; cursor: pointer;
+}
+/* card chips: due / repeat / flag / urgent */
+.tm-due-chip, .tm-repeat-chip {
+    display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+    border: 1px solid #E3CBA6; background: #FBF6EE; border-radius: 999px;
+    font-family: inherit; font-size: 12px; font-weight: 600; color: #8A6B45;
+    padding: 0 9px; height: 26px; box-sizing: border-box; cursor: pointer; line-height: 1; transition: border-color .12s ease;
+}
+.tm-due-chip svg, .tm-repeat-chip svg { width: 11px; height: 11px; flex: 0 0 auto; }
+.tm-chip-txt { display: inline-block; transform: translateY(2.5px); }
+.tm-due-chip:hover, .tm-repeat-chip:hover { border-color: #C9A875; }
+.tm-due-chip.due-today { background: #EAF3EC; border-color: #8FBE9A; color: #3F7A4D; }
+.tm-due-chip.due-over { background: #FBEAE7; border-color: #E4A195; color: #B3402F; }
+.tm-due-chip.tm-due-empty { border-style: dashed; color: #B99B72; }
+body.theme-dark .tm-due-chip, body.theme-dark .tm-repeat-chip { background: #2A2018; border-color: #4A3A28; color: #C9AE85; }
+body.theme-dark .tm-due-chip.due-today { background: #1E2B21; border-color: #3F7A4D; color: #7FC790; }
+body.theme-dark .tm-due-chip.due-over { background: #301D18; border-color: #B3402F; color: #E8937F; }
+.tm-flag, .tm-urgent {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 26px; height: 26px; border-radius: 50%; border: 1px solid #E3CBA6;
+    background: #FBF6EE; color: #B99B72; cursor: pointer; padding: 0; line-height: 1; transition: all .12s ease;
+}
+.tm-flag svg { width: 12px; height: 12px; }
+.tm-urgent { font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1; padding-top: 7px; }
+.tm-flag:hover, .tm-urgent:hover { border-color: #C9A875; color: #8A6B45; }
+.tm-flag.on { background: #DE4B3A; border-color: #DE4B3A; color: #fff; }
+.tm-urgent.on { background: #FFA900; border-color: #FFA900; color: #5C3A00; }
+body.theme-dark .tm-flag, body.theme-dark .tm-urgent { background: #2A2018; border-color: #4A3A28; color: #8A7455; }
+/* focus progress bar + tag row */
+.tm-prow { display: flex; align-items: center; gap: 8px; margin: 7px 2px 0; }
+.tm-pbar { flex: 1 1 auto; height: 5px; border-radius: 3px; background: #F0E2CB; overflow: hidden; }
+.tm-pbar > i {
+    display: block; height: 100%; border-radius: 3px; background: var(--tm-pbar-c, #DE4B3A);
+    transition: width .35s ease; min-width: 0;
+}
+.tm-ptxt { flex: 0 0 auto; font-family: 'Baloo Tammudu 2', sans-serif; font-size: 11.5px; font-weight: 600; color: #B08C5E; }
+body.theme-dark .tm-pbar { background: #3A2E20; }
+.tm-tagrow { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 2px 0; }
+.tm-tagchip {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid #EBD6B4; background: #FBF6EE; border-radius: 999px;
+    font-family: 'Baloo Tammudu 2', sans-serif; font-size: 11.5px; color: #8A6B45; padding: 1px 8px 0;
+}
+.tm-tagchip .tm-tagchip-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+body.theme-dark .tm-tagchip { background: #2A2018; border-color: #4A3A28; color: #C9AE85; }
+body.theme-dark .tm-filter-btn { border-color: #4A3A28; color: #C9AE85; }
+body.theme-dark .tm-filter-btn:hover, body.theme-dark .tm-filter-btn.on { background: #33271A; border-color: #6B5335; color: #E0C79B; }
+body.theme-dark .tm-filter-showing { background: #33271A; border-color: #4A3A28; color: #C9AE85; }
+body.theme-dark .tm-filter-x { color: #C9AE85; }
+body.theme-dark .tm-filter-x:hover { color: #E8937F; }
+body.theme-dark .tm-fpopover { background: #241C12; border-color: #4A3A28; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+body.theme-dark .tm-fsearch { background: #2A2018; border-color: #4A3A28; color: #E0C79B; }
+body.theme-dark .tm-fsearch:focus { border-color: #6B5335; background: #241C12; }
+body.theme-dark .tm-fseg-label { color: #8A7455; }
+body.theme-dark .tm-fpill { background: #2A2018; border-color: #4A3A28; color: #C9AE85; }
+body.theme-dark .tm-fpill:hover { border-color: #6B5335; }
+body.theme-dark .tm-fpill.on { background: #DE4B3A; border-color: #DE4B3A; color: #fff; }
+body.theme-dark .tm-fdot.none-dot { border-color: #6B5335; }
+body.theme-dark .tm-fdot.on { box-shadow: 0 0 0 2px #241C12, 0 0 0 3.5px currentColor; }
+body.theme-dark .tm-ftag { background: #2A2018; border-color: #4A3A28; color: #C9AE85; }
+body.theme-dark .tm-ftag.on { background: #C9AE85; border-color: #C9AE85; color: #241C12; }
+body.theme-dark .tm-fsort { background: #2A2018; border-color: #4A3A28; color: #E0C79B; }
+body.theme-dark .tm-ffoot { border-top-color: #3A2E20; }
+body.theme-dark .tm-fcount { color: #8A7455; }
+/* compact inline due editor */
+.tm-due-edit { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.tm-date-input {
+    border: 1px solid #C9A875; border-radius: 999px; background: #FFFDF9;
+    font-family: inherit; font-size: 12px; color: #6B4E2E; padding: 2px 8px 1px; outline: none;
+    max-width: 128px;
+}
+.quick-date {
+    border: 1px solid #E3CBA6; background: #FBF6EE; border-radius: 999px;
+    font-family: inherit; font-size: 11px; font-weight: 700; color: #8A6B45;
+    padding: 2px 7px 1px; cursor: pointer; line-height: 1.5;
+}
+.quick-date:hover { border-color: #C9A875; color: #6B4E2E; }
+body.theme-dark .tm-date-input { background: #2A2018; border-color: #6B5335; color: #E0C79B; }
+body.theme-dark .quick-date { background: #2A2018; border-color: #4A3A28; color: #C9AE85; }
 .tm-color-picker { display: flex; gap: 6px; align-items: center; flex-shrink: 0; padding-right: 2px; }
 .tm-swatch {
     width: 22px;
@@ -1167,7 +1434,7 @@ html.tt-embed .tm-ft-link, html.tt-embed-tasks .tm-ft-link { display: none !impo
 .tm-card:active { cursor: grabbing; }
 .tm-card.dragging { opacity: 0.45; }
 .tm-card.dragover { box-shadow: 0 -3px 0 0 #DE4B3A, 0 2px 8px rgba(88, 36, 14, 0.08); }
-.tm-card.tm-active { border-left-color: #DE4B3A; }
+.tm-card.tm-active { border-left-color: var(--tm-card-c, #DE4B3A); }
 .tm-card.tm-done {
     border-left-color: #5FA46A;
     cursor: default;
@@ -1192,9 +1459,10 @@ html.tt-embed .tm-ft-link, html.tt-embed-tasks .tm-ft-link { display: none !impo
 }
 .tm-color-edge:hover { box-shadow: inset 0 0 0 2px rgba(88, 36, 14, 0.25); }
 
-.tm-card-top { display: flex; align-items: center; gap: 8px; }
+.tm-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 4px; }
 .tm-title {
-    flex: 1;
+    flex: 1 1 140px;   /* never squeeze below readability — chips wrap to the next line instead */
+    min-width: 0;
     font-size: 0.95rem;
     font-weight: 600;
     color: #58240E;
@@ -1226,7 +1494,7 @@ html.tt-embed .tm-ft-link, html.tt-embed-tasks .tm-ft-link { display: none !impo
     color: #8C5A3E;
     background: rgba(140, 90, 62, 0.10);
     border-radius: 50px;
-    padding: 3px 10px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px 0; height: 26px; box-sizing: border-box; line-height: 1;
     cursor: pointer;
     white-space: nowrap;
     border: none;
@@ -1573,7 +1841,7 @@ body.theme-dark .tm-card {
 }
 body.theme-dark .tm-card .tm-input { background: #1f1813; }
 body.theme-dark .tm-card.dragover { box-shadow: 0 -3px 0 0 #DE4B3A, 0 2px 8px rgba(0, 0, 0, 0.4); }
-body.theme-dark .tm-card.tm-active { border-left-color: #DE4B3A; }
+body.theme-dark .tm-card.tm-active { border-left-color: var(--tm-card-c, #DE4B3A); }
 body.theme-dark .tm-card.tm-done {
     background: #241c14;
     border-color: rgba(232, 217, 184, 0.06);
@@ -1630,7 +1898,7 @@ body.theme-dark .tm-zero-btn.tm-zero-done:hover { background: rgba(169, 143, 111
 body.theme-dark .tm-toast { background: #2a2018; border: 1px solid #3a2d20; color: #E8D9B8; }
 
 /* ── Video section ── */
-body.theme-dark #video-section { background-color: #1f1813 !important; }
+body.theme-dark #video-section { background-color: transparent !important; }
 body.theme-dark #video-section h2 { color: #E0A458 !important; }
 
 /* ── SEO / guide section (amber-tinted dark, nods to the classic yellow) ── */
@@ -2136,6 +2404,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             <div class="col-12">
                 <div class="tm-title-row">
                     <h2 class="tm-section-title">Your To-Do List</h2>
+                    <div class="tm-filter-host" id="tm_filter_host">
+                        <button type="button" class="tm-filter-btn" id="tm_filter_btn" aria-expanded="false" title="Filter &amp; sort this list">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h12l-4.5 5.3v4.2L6.5 14V8.3L2 3z"/></svg>
+                            <span>Filter</span><b class="tm-filter-badge d-none" id="tm_filter_badge">1</b>
+                        </button>
+                        <span class="tm-filter-showing d-none" id="tm_filter_showing"><span id="tm_filter_showtxt">Showing 3 of 8</span><button type="button" class="tm-filter-x" id="tm_filter_clear" title="Show all tasks">×</button></span>
+                        <div class="tm-fpopover d-none" id="tm_fpopover" role="dialog" aria-label="Filter and sort tasks"></div>
+                    </div>
                     <a class="btn button-style rounded-pill tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="Tags, kanban board, repeats &amp; calendar — open Full Tasks">
                         <span>Full Task</span>
                         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
@@ -2188,7 +2464,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </div>
 
 
-<div class="container" id="video-section" style="background-color: #fff; padding: 0.5rem 1rem; border-radius: 12px; margin-top: 1rem; margin-bottom: 1rem;">
+<div class="container" id="video-section" style="padding: 0.5rem 1rem; border-radius: 12px; margin-top: 1rem; margin-bottom: 1rem;">
   <h2 class="text-center" style="color: #000000; font-size: 1.5rem; margin-bottom: 0.5rem;"> 
     Animated Video Timers 🎨
   </h2>
@@ -2819,6 +3095,13 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Tools">
   <h2 class="tt-cards-title">Tools</h2>
   <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Chick mascot working at a desk with a laptop and a tomato, the Task Manager tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Task Manager</h3>
+        <p>Plan your day with to-dos, due dates, tags and repeats — open a full Kanban board when you need it, and start any task on your timer in one click.</p>
+      </div>
+    </a>
     <a class="tt-card" href="https://www.tomatotimers.com/days-until/">
       <img src="/assets/images/days-until-card.png" alt="Chick mascot of the Days Until deadline countdown tool" loading="lazy">
       <div class="tt-card-text">
@@ -3064,11 +3347,21 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
    ============================================================ */
 (function () {
     var vids = document.querySelectorAll('.video-card video[data-src]');
+    function markReady(v) { v.classList.add('tt-vid-ready'); }
     function start(v) {
         if (v.src) return;
         v.src = v.dataset.src;
         var p = v.play();
         if (p && p.catch) { p.catch(function () {}); }
+    }
+    /* fade a clip in only when playback actually starts (first frame exists),
+       so Safari never paints its grey play-placeholder for empty <video>s */
+    for (var k = 0; k < vids.length; k++) {
+        vids[k].addEventListener('playing', function () { markReady(this); });
+        vids[k].addEventListener('loadeddata', function () {
+            /* if the browser blocked play() but frames exist, still show it */
+            if (this.readyState >= 2 && !this.paused) markReady(this);
+        });
     }
     if (!('IntersectionObserver' in window)) {
         for (var i = 0; i < vids.length; i++) { start(vids[i]); }
@@ -3996,6 +4289,521 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         return m + 'm';
     }
 
+    // ---------- dates / repeats / tags (mirror /tasks/ semantics) ----------
+    var REPEAT_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function todayStr() {
+        var d = new Date();
+        var m = '' + (d.getMonth() + 1), day = '' + d.getDate();
+        return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+    }
+    function ymdToDate(ymd) {
+        var p = String(ymd || '').split('-');
+        return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1);
+    }
+    function addDays(ymd, n) {
+        var d = ymdToDate(ymd);
+        d.setDate(d.getDate() + n);
+        var m = '' + (d.getMonth() + 1), day = '' + d.getDate();
+        return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+    }
+    function shortDate(ymd) {
+        var d = ymdToDate(ymd);
+        return MONTH_NAMES[d.getMonth()] + ' ' + d.getDate();
+    }
+    function fmtDue(due) {
+        if (!due) return { txt: '+ due', cls: '' };
+        var t = todayStr();
+        if (due < t) return { txt: 'Overdue · ' + shortDate(due), cls: ' due-over' };
+        if (due === t) return { txt: 'Due today', cls: ' due-today' };
+        return { txt: 'Due ' + shortDate(due), cls: '' };
+    }
+    function tagHue(tag) {
+        var h = 0;
+        for (var i = 0; i < tag.length; i++) h = (h * 31 + tag.charCodeAt(i)) % 360;
+        return h;
+    }
+    /* /tasks/ once wrote repeat:'never' from its Off pill — treat it as off. */
+    function repVal(task) {
+        var r = task.repeat;
+        return (r && r !== 'none' && r !== 'never') ? r : null;
+    }
+    function applyRepeatToTask(task, type, daysArr) {
+        if (type === 'none') {
+            delete task.repeat;
+            delete task.repeatDays;
+            delete task.repeatMDay;
+            return;
+        }
+        task.repeat = type;
+        if (type === 'weekdays') task.repeatDays = (daysArr && daysArr.length) ? daysArr.slice().sort() : [1, 2, 3, 4, 5];
+        else delete task.repeatDays;
+        if (type === 'monthly') {
+            var base = task.due || todayStr();
+            task.repeatMDay = ymdToDate(base).getDate();
+        } else delete task.repeatMDay;
+    }
+    function repeatShortLabel(task) {
+        var r = repVal(task);
+        if (!r) return null;
+        if (r === 'daily') return 'Daily';
+        if (r === 'weekly') return 'Weekly';
+        if (r === 'monthly') return 'Monthly';
+        if (r === 'weekdays') {
+            var d = (task.repeatDays || []).slice().sort();
+            if (d.length === 5 && d.join() === '1,2,3,4,5') return 'Mon–Fri';
+            if (d.length === 7) return 'Every day';
+            return d.map(function (n) { return REPEAT_DAY_NAMES[n]; }).join(', ');
+        }
+        return null;
+    }
+
+    // ---------- focus filter (memory-only; resets on reload) ----------
+    var filterState = {
+        search: '',
+        list: null,                 // 'today' | 'tomorrow' | 'flagged' | 'urgent'
+        colors: {},                 // hex (lowercase) or 'none' -> true
+        tags: {},                   // tag -> true
+        sort: 'manual'              // 'manual' | 'priority' | 'due' | 'color'
+    };
+    var FILTER_COLOR_ORDER = ['none', '#de4b3a', '#ffa900', '#5fa46a', '#4a90d9', '#9b59b6'];
+
+    function anyFilter() {
+        if (filterState.search.trim()) return true;
+        if (filterState.list) return true;
+        for (var k in filterState.colors) if (filterState.colors[k]) return true;
+        for (var t in filterState.tags) if (filterState.tags[t]) return true;
+        return false;
+    }
+    function canDrag() {
+        return filterState.sort === 'manual' && !anyFilter();
+    }
+    function taskMatches(task) {
+        var s = filterState.search.trim().toLowerCase();
+        if (s) {
+            var tokens = s.split(/\s+/);
+            var title = (task.title || '').toLowerCase();
+            var tags = (task.tags || []).map(function (g) { return g.toLowerCase(); });
+            for (var i = 0; i < tokens.length; i++) {
+                var tok = tokens[i];
+                if (tok.charAt(0) === '#') {
+                    if (tags.indexOf(tok.slice(1)) === -1) return false;
+                } else if (title.indexOf(tok) === -1) return false;
+            }
+        }
+        if (filterState.list === 'today') {
+            if (!task.due || task.due > todayStr()) return false;   // due today + overdue
+        } else if (filterState.list === 'tomorrow') {
+            if (task.due !== addDays(todayStr(), 1)) return false;
+        } else if (filterState.list === 'flagged') {
+            if (!task.flagged) return false;
+        } else if (filterState.list === 'urgent') {
+            if (!task.urgent) return false;
+        }
+        var colorOn = false;
+        for (var c in filterState.colors) if (filterState.colors[c]) { colorOn = true; break; }
+        if (colorOn) {
+            var tc = (task.color || 'none').toLowerCase();
+            if (!filterState.colors[tc]) return false;
+        }
+        var tagOn = false;
+        for (var g in filterState.tags) if (filterState.tags[g]) { tagOn = true; break; }
+        if (tagOn) {
+            var hit = false;
+            (task.tags || []).forEach(function (g2) { if (filterState.tags[g2]) hit = true; });
+            if (!hit) return false;
+        }
+        return true;
+    }
+    function applyFilterSort(queued) {
+        var out = queued.filter(function (t) { return t.id === state.activeId || taskMatches(t); });
+        if (filterState.sort === 'priority') {
+            out.sort(function (a, b) {
+                var pa = (a.urgent ? 2 : 0) + (a.flagged ? 1 : 0);
+                var pb = (b.urgent ? 2 : 0) + (b.flagged ? 1 : 0);
+                if (pa !== pb) return pb - pa;
+                return (a.created || 0) - (b.created || 0);
+            });
+        } else if (filterState.sort === 'due') {
+            out.sort(function (a, b) {
+                var da = a.due || '9999', db = b.due || '9999';
+                if (da !== db) return da < db ? -1 : 1;
+                return (a.created || 0) - (b.created || 0);
+            });
+        } else if (filterState.sort === 'color') {
+            out.sort(function (a, b) {
+                var ca = FILTER_COLOR_ORDER.indexOf((a.color || 'none').toLowerCase());
+                var cb = FILTER_COLOR_ORDER.indexOf((b.color || 'none').toLowerCase());
+                if (ca === -1) ca = 0;
+                if (cb === -1) cb = 0;
+                if (ca !== cb) return ca - cb;
+                return (a.created || 0) - (b.created || 0);
+            });
+        }
+        // the task you're focusing pins to the top even while filtered
+        out.sort(function (a, b) {
+            var aa = a.id === state.activeId ? 0 : 1;
+            var bb = b.id === state.activeId ? 0 : 1;
+            return aa - bb;
+        });
+        return out;
+    }
+    function filterGroupCount() {
+        var n = 0;
+        if (filterState.search.trim()) n++;
+        if (filterState.list) n++;
+        var anyC = false; for (var c in filterState.colors) if (filterState.colors[c]) { anyC = true; break; }
+        if (anyC) n++;
+        var anyT = false; for (var g in filterState.tags) if (filterState.tags[g]) { anyT = true; break; }
+        if (anyT) n++;
+        if (filterState.sort !== 'manual') n++;
+        return n;
+    }
+    function updateFilterBadge(total, shown) {
+        var btn = document.getElementById('tm_filter_btn');
+        var badge = document.getElementById('tm_filter_badge');
+        var showing = document.getElementById('tm_filter_showing');
+        var showtxt = document.getElementById('tm_filter_showtxt');
+        if (!btn || !badge || !showing || !showtxt) return;
+        var n = filterGroupCount();
+        badge.classList.toggle('d-none', n === 0);
+        badge.textContent = n;
+        btn.classList.toggle('on', n > 0);
+        var filtering = anyFilter();
+        showing.classList.toggle('d-none', !filtering);
+        if (filtering) showtxt.textContent = 'Showing ' + shown + ' of ' + total;
+    }
+    function collectTags() {
+        var seen = {}, out = [];
+        state.tasks.forEach(function (t) {
+            (t.tags || []).forEach(function (g) { if (!seen[g]) { seen[g] = true; out.push(g); } });
+        });
+        return out;
+    }
+    function fireFilterEvent(mode) {
+        try {
+            if (window.TTEvent) window.TTEvent('tm_filter', { tool: 'tasks', source: 'timer_filter', mode: mode });
+        } catch (e) {}
+    }
+    function buildFilterUI() {
+        var btn = document.getElementById('tm_filter_btn');
+        var pop = document.getElementById('tm_fpopover');
+        if (!btn || !pop) return;
+        pop.innerHTML =
+            '<input class="tm-fsearch" id="tm_fsearch" type="text" placeholder="Search tasks or #tag…" aria-label="Search tasks">' +
+            '<div class="tm-fseg-label">List</div>' +
+            '<div class="tm-fseg grid" id="tm_flists">' +
+                '<button type="button" class="tm-fpill" data-list="">All</button>' +
+                '<button type="button" class="tm-fpill" data-list="today">Today</button>' +
+                '<button type="button" class="tm-fpill" data-list="tomorrow">Tomorrow</button>' +
+                '<button type="button" class="tm-fpill" data-list="flagged">Flagged</button>' +
+                '<button type="button" class="tm-fpill" data-list="urgent">Urgent</button>' +
+            '</div>' +
+            '<div class="tm-fseg-label">Color</div>' +
+            '<div class="tm-fseg" id="tm_fcolors">' +
+                '<button type="button" class="tm-fdot none-dot" data-color="none" title="No color" aria-label="No color"></button>' +
+                '<button type="button" class="tm-fdot" data-color="#de4b3a" style="background:#DE4B3A;color:#DE4B3A" title="Red" aria-label="Red"></button>' +
+                '<button type="button" class="tm-fdot" data-color="#ffa900" style="background:#FFA900;color:#FFA900" title="Orange" aria-label="Orange"></button>' +
+                '<button type="button" class="tm-fdot" data-color="#5fa46a" style="background:#5FA46A;color:#5FA46A" title="Green" aria-label="Green"></button>' +
+                '<button type="button" class="tm-fdot" data-color="#4a90d9" style="background:#4A90D9;color:#4A90D9" title="Blue" aria-label="Blue"></button>' +
+                '<button type="button" class="tm-fdot" data-color="#9b59b6" style="background:#9B59B6;color:#9B59B6" title="Purple" aria-label="Purple"></button>' +
+            '</div>' +
+            '<div class="tm-fseg-label">Tags</div>' +
+            '<div class="tm-fseg" id="tm_ftags"></div>' +
+            '<div class="tm-fseg-label">Sort</div>' +
+            '<select class="tm-fsort" id="tm_fsort" aria-label="Sort tasks">' +
+                '<option value="manual">Manual (drag order)</option>' +
+                '<option value="priority">Priority (urgent first)</option>' +
+                '<option value="due">Due date</option>' +
+                '<option value="color">Color</option>' +
+            '</select>' +
+            '<div class="tm-ffoot"><span class="tm-fcount" id="tm_fcount"></span>' +
+            '<button type="button" class="tm-fclear" id="tm_fclear">Clear</button></div>';
+
+        var search = pop.querySelector('#tm_fsearch');
+        var sortSel = pop.querySelector('#tm_fsort');
+
+        function syncTagsCloud() {
+            var wrap = pop.querySelector('#tm_ftags');
+            wrap.innerHTML = '';
+            var tags = collectTags();
+            if (!tags.length) {
+                var none = document.createElement('span');
+                none.className = 'tm-fcount';
+                none.textContent = 'No tags yet — add them in Full Tasks';
+                wrap.appendChild(none);
+                return;
+            }
+            tags.forEach(function (g) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tm-ftag' + (filterState.tags[g] ? ' on' : '');
+                b.dataset.tag = g;
+                var dot = document.createElement('i');
+                dot.className = 'tm-ftag-dot';
+                dot.style.background = 'hsl(' + tagHue(g) + ' 45% 55%)';
+                b.appendChild(dot);
+                b.appendChild(document.createTextNode('#' + g));
+                wrap.appendChild(b);
+            });
+        }
+        function refreshFilterState() {
+            pop.querySelectorAll('#tm_flists .tm-fpill').forEach(function (p) {
+                p.classList.toggle('on', p.dataset.list === (filterState.list || ''));
+            });
+            pop.querySelectorAll('#tm_fcolors .tm-fdot').forEach(function (d) {
+                d.classList.toggle('on', !!filterState.colors[d.dataset.color]);
+            });
+            syncTagsCloud();
+            sortSel.value = filterState.sort;
+            var total = state.tasks.filter(function (t) { return !t.done; }).length;
+            var shown = applyFilterSort(state.tasks.filter(function (t) { return !t.done; })).length;
+            pop.querySelector('#tm_fcount').textContent = shown + ' of ' + total + ' shown';
+        }
+        window._tmRefreshFilter = refreshFilterState;
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = pop.classList.contains('d-none');
+            if (open) {
+                refreshFilterState();
+                pop.classList.remove('d-none');
+                btn.setAttribute('aria-expanded', 'true');
+                fireFilterEvent('open');
+                setTimeout(function () { search.focus(); }, 30);
+            } else {
+                pop.classList.add('d-none');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+        pop.addEventListener('click', function (e) { e.stopPropagation(); });
+        document.addEventListener('click', function () {
+            if (!pop.classList.contains('d-none')) {
+                pop.classList.add('d-none');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !pop.classList.contains('d-none')) {
+                pop.classList.add('d-none');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.focus();
+            }
+        });
+        search.addEventListener('input', function () {
+            filterState.search = search.value;
+            refreshFilterState();
+            render();
+        });
+        pop.querySelector('#tm_flists').addEventListener('click', function (e) {
+            var p = e.target.closest('.tm-fpill');
+            if (!p) return;
+            var v = p.dataset.list || null;
+            filterState.list = (filterState.list === v) ? null : v;
+            refreshFilterState();
+            render();
+            fireFilterEvent('list_' + (filterState.list || 'all'));
+        });
+        pop.querySelector('#tm_fcolors').addEventListener('click', function (e) {
+            var d = e.target.closest('.tm-fdot');
+            if (!d) return;
+            var c = d.dataset.color;
+            if (filterState.colors[c]) delete filterState.colors[c];
+            else filterState.colors[c] = true;
+            refreshFilterState();
+            render();
+            fireFilterEvent('color');
+        });
+        pop.querySelector('#tm_ftags').addEventListener('click', function (e) {
+            var b = e.target.closest('.tm-ftag');
+            if (!b) return;
+            var g = b.dataset.tag;
+            if (filterState.tags[g]) delete filterState.tags[g];
+            else filterState.tags[g] = true;
+            refreshFilterState();
+            render();
+            fireFilterEvent('tag');
+        });
+        sortSel.addEventListener('change', function () {
+            filterState.sort = sortSel.value;
+            refreshFilterState();
+            render();
+            fireFilterEvent('sort_' + filterState.sort);
+        });
+        function clearAll() {
+            filterState.search = '';
+            filterState.list = null;
+            filterState.colors = {};
+            filterState.tags = {};
+            filterState.sort = 'manual';
+            search.value = '';
+            refreshFilterState();
+            render();
+            fireFilterEvent('clear');
+        }
+        pop.querySelector('#tm_fclear').addEventListener('click', clearAll);
+        var xBtn = document.getElementById('tm_filter_clear');
+        if (xBtn) xBtn.addEventListener('click', clearAll);
+    }
+
+    // ---------- card chips: due / repeat / flag / urgent / progress / tags ----------
+    function fireCardEvent(mode) {
+        try {
+            if (window.TTEvent) window.TTEvent('tm_card', { tool: 'tasks', source: 'timer_card', mode: mode });
+        } catch (e) {}
+    }
+    function makeDueChip(task) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var f = fmtDue(task.due);
+        b.className = 'tm-due-chip' + f.cls + (task.due ? '' : ' tm-due-empty');
+        b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>' + '<span class="tm-chip-txt">' + esc(f.txt) + '</span>';
+        b.title = 'Set due date';
+        b.addEventListener('click', function () { editDueInline(b, task); });
+        return b;
+    }
+    function editDueInline(chip, task) {
+        var wrap = document.createElement('span');
+        wrap.className = 'tm-due-edit';
+        var input = document.createElement('input');
+        input.type = 'date';
+        input.className = 'tm-date-input';
+        input.value = task.due || '';
+        input.setAttribute('aria-label', 'Due date');
+        var todayBtn = document.createElement('button');
+        todayBtn.type = 'button';
+        todayBtn.className = 'quick-date';
+        todayBtn.textContent = 'Today';
+        var tomorrowBtn = document.createElement('button');
+        tomorrowBtn.type = 'button';
+        tomorrowBtn.className = 'quick-date';
+        tomorrowBtn.textContent = 'Tomorrow';
+        wrap.appendChild(input);
+        wrap.appendChild(todayBtn);
+        wrap.appendChild(tomorrowBtn);
+        chip.replaceWith(wrap);
+        var committed = false;
+        function commit(saveIt) {
+            if (committed) return;
+            committed = true;
+            if (saveIt) {
+                var v = input.value;
+                task.due = v || null;
+                save();
+                fireCardEvent('due');
+            }
+            render();
+        }
+        function quick(n) {
+            return function (e) {
+                e.preventDefault();
+                input.value = addDays(todayStr(), n);
+                commit(true);
+            };
+        }
+        todayBtn.addEventListener('mousedown', quick(0));
+        tomorrowBtn.addEventListener('mousedown', quick(1));
+        input.addEventListener('change', function () { commit(true); });
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); commit(true); }
+            else if (e.key === 'Escape') commit(false);
+        });
+        input.addEventListener('blur', function () { commit(true); });
+        input.focus();
+    }
+    function cycleRepeat(task) {
+        var order = [null, 'daily', 'weekly', 'weekdays', 'monthly'];
+        var cur = repVal(task);
+        var i = order.indexOf(cur);
+        var next = order[(i + 1) % order.length];
+        if (next === 'weekdays') {
+            applyRepeatToTask(task, 'weekdays', [ymdToDate(todayStr()).getDay()]);
+        } else if (next) {
+            applyRepeatToTask(task, next);
+        } else {
+            applyRepeatToTask(task, 'none');
+        }
+        save();
+        fireCardEvent('repeat_' + (next || 'off'));
+        render();
+    }
+    function makeRepeatChip(task) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var label = repeatShortLabel(task);
+        b.className = 'tm-repeat-chip' + (label ? '' : ' tm-due-empty');
+        b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.8 1.8v2.7h-2.7"/></svg>' + '<span class="tm-chip-txt">' + esc(label || 'Repeat') + '</span>';
+        b.title = label ? 'Repeats: ' + label + ' — click to change' : 'Click to repeat this task';
+        b.addEventListener('click', function () { cycleRepeat(task); });
+        return b;
+    }
+    function makeFlagBtn(task) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tm-flag' + (task.flagged ? ' on' : '');
+        b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14V2.5"/><path d="M3.5 3h8.5l-2 3 2 3H3.5"/></svg>';
+        b.title = task.flagged ? 'Unflag' : 'Flag this task';
+        b.setAttribute('aria-pressed', task.flagged ? 'true' : 'false');
+        b.addEventListener('click', function () {
+            task.flagged = !task.flagged;
+            save();
+            fireCardEvent(task.flagged ? 'flag_on' : 'flag_off');
+            render();
+        });
+        return b;
+    }
+    function makeUrgentBtn(task) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tm-urgent' + (task.urgent ? ' on' : '');
+        b.textContent = '!';
+        b.title = task.urgent ? 'Remove urgent' : 'Mark urgent';
+        b.setAttribute('aria-pressed', task.urgent ? 'true' : 'false');
+        b.addEventListener('click', function () {
+            task.urgent = !task.urgent;
+            save();
+            fireCardEvent(task.urgent ? 'urgent_on' : 'urgent_off');
+            render();
+        });
+        return b;
+    }
+    function makeProgressRow(task) {
+        var row = document.createElement('div');
+        row.className = 'tm-prow';
+        var bar = document.createElement('div');
+        bar.className = 'tm-pbar';
+        if (task.color) bar.style.setProperty('--tm-pbar-c', task.color);
+        var fill = document.createElement('i');
+        var spent = task.spentMs || 0;
+        var pct = (task.estTotalMs && task.estTotalMs > 0) ? Math.min(100, Math.round(spent / task.estTotalMs * 100)) : 0;
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+        var txt = document.createElement('span');
+        txt.className = 'tm-ptxt';
+        txt.textContent = task.estTotalMs
+            ? fmtMs(spent) + ' of ' + fmtMs(task.estTotalMs) + ' focused'
+            : fmtMs(spent) + ' focused';
+        row.appendChild(bar);
+        row.appendChild(txt);
+        return row;
+    }
+    function makeTagRow(task) {
+        var row = document.createElement('div');
+        row.className = 'tm-tagrow';
+        (task.tags || []).forEach(function (g) {
+            var chip = document.createElement('span');
+            chip.className = 'tm-tagchip';
+            var dot = document.createElement('i');
+            dot.className = 'tm-tagchip-dot';
+            dot.style.background = 'hsl(' + tagHue(g) + ' 45% 55%)';
+            chip.appendChild(dot);
+            chip.appendChild(document.createTextNode('#' + g));
+            row.appendChild(chip);
+        });
+        return row;
+    }
+
     function getTask(id) {
         for (var i = 0; i < state.tasks.length; i++) {
             if (state.tasks[i].id === id) return state.tasks[i];
@@ -4014,7 +4822,23 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         if (!queued.length && !done.length) {
             cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
         }
-        queued.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
+        var visible = applyFilterSort(queued);
+        updateFilterBadge(queued.length, visible.length);
+        visible.forEach(function (t) { cardsEl.appendChild(renderCard(t)); });
+        if (queued.length && !visible.length) {
+            var noneEl = document.createElement('div');
+            noneEl.className = 'tm-fnoresult';
+            noneEl.appendChild(document.createTextNode('No tasks match this filter.'));
+            var clearB = document.createElement('button');
+            clearB.type = 'button';
+            clearB.textContent = 'Clear filter';
+            clearB.addEventListener('click', function () {
+                var c = document.getElementById('tm_fclear');
+                if (c) c.click();
+            });
+            noneEl.appendChild(clearB);
+            cardsEl.appendChild(noneEl);
+        }
 
         doneWrapEl.classList.toggle('d-none', !done.length);
         doneCountEl.textContent = done.length ? '(' + done.length + ')' : '';
@@ -4069,6 +4893,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         var isActive = task.id === state.activeId && !task.done;
         var card = document.createElement('div');
         card.className = 'tm-card' + (isActive ? ' tm-active' : '') + (task.done ? ' tm-done' : '');
+        if (task.color && !task.done) card.style.setProperty('--tm-card-c', task.color);
         if (task.color && !isActive && !task.done) card.style.borderLeftColor = task.color;
         card.dataset.id = task.id;
 
@@ -4085,9 +4910,12 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
             if (!isActive && !task.done) {
                 card.style.borderLeftColor = task.color || '#E8D5C0';
             }
+            var pbVar = card.querySelector('.tm-pbar');
+            if (pbVar) { if (task.color) pbVar.style.setProperty('--tm-pbar-c', task.color); else pbVar.style.removeProperty('--tm-pbar-c'); }
+            if (!task.done) { if (task.color) card.style.setProperty('--tm-card-c', task.color); else card.style.removeProperty('--tm-card-c'); }
         });
         card.appendChild(edge);
-        if (!task.done) card.draggable = true;
+        if (!task.done) card.draggable = canDrag();
 
         // --- top row ---
         var top = document.createElement('div');
@@ -4108,6 +4936,12 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
         top.appendChild(title);
         if (!task.done) top.appendChild(chip);  // estimates are irrelevant once done
+        if (!task.done) {
+            top.appendChild(makeDueChip(task));
+            top.appendChild(makeRepeatChip(task));
+            top.appendChild(makeFlagBtn(task));
+            top.appendChild(makeUrgentBtn(task));
+        }
 
         if (!task.done) {
             var startBtn = document.createElement('button');
@@ -4147,6 +4981,12 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         top.appendChild(delBtn);
         card.appendChild(top);
 
+        // focus progress bar + existing tags (non-done cards only)
+        if (!task.done) {
+            card.appendChild(makeProgressRow(task));
+            if (task.tags && task.tags.length) card.appendChild(makeTagRow(task));
+        }
+
         // --- detail (notes + subtasks) ---
         var hasDetail = (task.notes && task.notes.trim()) || (task.subs && task.subs.length);
         var detail = document.createElement('div');
@@ -4169,6 +5009,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         // --- drag to reorder (queued cards only) ---
         if (!task.done) {
             card.addEventListener('dragstart', function (e) {
+                if (!canDrag()) { e.preventDefault(); return; }
                 card.classList.add('dragging');
                 e.dataTransfer.effectAllowed = 'move';
                 e.dataTransfer.setData('text/plain', task.id);
@@ -4591,6 +5432,23 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
            estimate and overtime past a zeroed estimate (estMs clamps at 0,
            spentMs keeps counting). estMs (remaining) behavior unchanged. */
         t.spentMs = (t.spentMs || 0) + 1000;
+
+        /* live progress bar (2026-12-26, Andy): two property writes on the
+           active card only — no re-render, storage still saves every 15s */
+        var liveCard = cardsEl.querySelector('.tm-card[data-id="' + t.id + '"]');
+        if (liveCard) {
+            var liveFill = liveCard.querySelector('.tm-pbar > i');
+            if (liveFill && t.estTotalMs) {
+                liveFill.style.width = Math.min(100, Math.round((t.spentMs || 0) / t.estTotalMs * 100)) + '%';
+            }
+            var liveTxt = liveCard.querySelector('.tm-ptxt');
+            if (liveTxt) {
+                liveTxt.textContent = t.estTotalMs
+                    ? fmtMs(t.spentMs || 0) + ' of ' + fmtMs(t.estTotalMs) + ' focused'
+                    : fmtMs(t.spentMs || 0) + ' focused';
+            }
+        }
+
         if (!t.estMs) {
             if (Math.round(t.spentMs / 1000) % 15 === 0) save();
             return;
@@ -4675,6 +5533,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
     // ---------- drag order commit ----------
     function commitDomOrder() {
+        if (!canDrag()) return;   // DOM order is not the source of truth while filtered/sorted
         var ids = Array.prototype.map.call(
             cardsEl.querySelectorAll('.tm-card'),
             function (c) { return c.dataset.id; }
@@ -4698,6 +5557,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
         load();
         wireZeroOverlay();
+        buildFilterUI();
         render();
 
         var form = document.getElementById('tm_add_form');
