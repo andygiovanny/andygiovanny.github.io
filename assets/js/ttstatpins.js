@@ -1,4 +1,4 @@
-/* TomatoTimers Stats Pins v2.5 — shared stats pin chip for timer pages.
+/* TomatoTimers Stats Pins v2.14 — shared stats pin chip for timer pages.
    A pin is a METRIC x TIMEFRAME combo: 4 metrics (focus/breaks/tasks/sessions)
    x 5 timeframes (today/week/month/custom/all) = 20 options, max 5 pinned,
    stored in tt_stat_pins_v1 as e.g. 'focus:today'. Renders ONE combined
@@ -16,6 +16,7 @@
 (function () {
     var KEY = 'tt_stat_pins_v1';
     var UNLOCK_PIN = 'mascot:unlock';
+    var REWARD_PIN = 'reward:goal';
     /* v2.3 cleanup: the mascot goal used to live INSIDE the pins store as
        'goal:active' (v2.1/v2.2). Strip any leftover so it never renders. */
     try {
@@ -61,16 +62,37 @@
     }
     var L = {
         en: { focus: 'Focus',  breaks: 'Breaks', tasks: 'Tasks',    sessions: 'Sessions',
-              today: 'Today', week: 'This week', month: 'This month', custom: 'Custom', all: 'All time' },
+              today: 'Today', week: 'This week', month: 'This month', custom: 'Custom', all: 'All time',
+              unlocking: 'Unlocking', mascot: 'Mascot', clickToUnlock: 'Click to unlock',
+              claimMascotTitle: 'Claim your unlocked mascot', unlockMascotTitle: 'Unlock a mascot',
+              reward: 'Reward', claim: 'Claim!', inProgress: 'In progress',
+              claimRewardTitle: 'Claim your reward', rewardYourself: 'Reward Yourself', stats: 'Stats' },
         id: { focus: 'Fokus',  breaks: 'Istirahat', tasks: 'Tugas', sessions: 'Sesi',
-              today: 'Hari ini', week: 'Minggu ini', month: 'Bulan ini', custom: 'Kustom', all: 'Sepanjang waktu' },
+              today: 'Hari ini', week: 'Minggu ini', month: 'Bulan ini', custom: 'Kustom', all: 'Sepanjang waktu',
+              unlocking: 'Membuka', mascot: 'Maskot', clickToUnlock: 'Klik untuk membuka',
+              claimMascotTitle: 'Klaim maskot yang terbuka', unlockMascotTitle: 'Buka maskot',
+              reward: 'Hadiah', claim: 'Klaim!', inProgress: 'Berjalan',
+              claimRewardTitle: 'Klaim hadiahmu', rewardYourself: 'Hadiah untuk Diri Sendiri', stats: 'Statistik' },
         es: { focus: 'Enfoque', breaks: 'Descansos', tasks: 'Tareas', sessions: 'Sesiones',
-              today: 'Hoy', week: 'Esta semana', month: 'Este mes', custom: 'Personalizado', all: 'Todo el tiempo' },
+              today: 'Hoy', week: 'Esta semana', month: 'Este mes', custom: 'Personalizado', all: 'Todo el tiempo',
+              unlocking: 'Desbloqueando', mascot: 'Mascota', clickToUnlock: 'Toca para desbloquear',
+              claimMascotTitle: 'Reclama tu mascota desbloqueada', unlockMascotTitle: 'Desbloquea una mascota',
+              reward: 'Premio', claim: '¡Reclamar!', inProgress: 'En curso',
+              claimRewardTitle: 'Reclama tu premio', rewardYourself: 'Prémiate', stats: 'Estadísticas' },
         pt: { focus: 'Foco',   breaks: 'Pausas', tasks: 'Tarefas', sessions: 'Sessões',
-              today: 'Hoje', week: 'Esta semana', month: 'Este mês', custom: 'Personalizado', all: 'Todo o tempo' },
+              today: 'Hoje', week: 'Esta semana', month: 'Este mês', custom: 'Personalizado', all: 'Todo o tempo',
+              unlocking: 'Desbloqueando', mascot: 'Mascote', clickToUnlock: 'Toque para desbloquear',
+              claimMascotTitle: 'Resgate seu mascote desbloqueado', unlockMascotTitle: 'Desbloqueie um mascote',
+              reward: 'Recompensa', claim: 'Resgatar!', inProgress: 'Em andamento',
+              claimRewardTitle: 'Resgate sua recompensa', rewardYourself: 'Recompense-se', stats: 'Estatísticas' },
         vi: { focus: 'Tập trung', breaks: 'Nghỉ', tasks: 'Việc', sessions: 'Phiên',
-              today: 'Hôm nay', week: 'Tuần này', month: 'Tháng này', custom: 'Tùy chọn', all: 'Mọi lúc' }
+              today: 'Hôm nay', week: 'Tuần này', month: 'Tháng này', custom: 'Tùy chọn', all: 'Mọi lúc',
+              unlocking: 'Đang mở khóa', mascot: 'Linh vật', clickToUnlock: 'Nhấn để mở khóa',
+              claimMascotTitle: 'Nhận linh vật đã mở khóa', unlockMascotTitle: 'Mở khóa linh vật',
+              reward: 'Phần thưởng', claim: 'Nhận!', inProgress: 'Đang làm',
+              claimRewardTitle: 'Nhận phần thưởng', rewardYourself: 'Tự Thưởng Cho Mình', stats: 'Thống kê' }
     };
+    var T = L[lang()] || L.en;   /* chip strings (v2.14) — html lang is static per page */
     function fmtDur(sec) {
         sec = Math.round(sec);
         if (sec <= 0) return '0m';
@@ -116,6 +138,7 @@
                     breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
     function valid(id) {
         if (id === UNLOCK_PIN) return true;   /* the unlock chip's own pin (v2.5) */
+        if (id === REWARD_PIN) return true;   /* Reward Yourself chip (2026-12-27) */
         var p = id.split(':');
         return p.length === 2 && METRICS[p[0]] && /^(today|week|month|custom|all)$/.test(p[1]);
     }
@@ -148,7 +171,7 @@
         var lid = gid || pid || ((U && U.last && U.last()) || null);
         var info = mascotInfo(lid);
         var st = { id: lid || 'none',
-                   label: (info && info.label) || (gid ? 'Unlocking' : 'Mascot'),
+                   label: (info && info.label) || (gid ? T.unlocking : T.mascot),
                    thumb: (info && info.thumb) || null,
                    pct: 0, hasBar: false, claim: false, mode: 'cta' };
         if (gid && U) {
@@ -160,7 +183,7 @@
             if (pp && !pp.met) { st.mode = 'pin'; st.hasBar = true; st.pct = Math.round(pp.pct * 100); }
             else { st.mode = 'claim'; st.claim = true; }   /* pinned + unlocked → CTA state */
         }
-        st.valueText = st.hasBar ? (st.pct + '%') : 'Click to unlock';
+        st.valueText = st.hasBar ? (st.pct + '%') : T.clickToUnlock;
         return st;
     }
     var unlockCache = null; /* {node, sig, vEl, fillEl} */
@@ -169,7 +192,7 @@
         uchip.className = 'pin-chip pc-unlock';
         uchip.setAttribute('role', 'link');
         uchip.tabIndex = 0;
-        uchip.title = st.claim ? 'Claim your unlocked mascot' : 'Unlock a mascot';
+        uchip.title = st.claim ? T.claimMascotTitle : T.unlockMascotTitle;
         var uic = document.createElement('span');
         uic.className = 'pc-icon';
         /* live snippet: the CHASED mascot's thumb wins, then pinned, then
@@ -224,6 +247,78 @@
         });
         return { node: uchip, sig: sig, vEl: st.hasBar ? v : null, fillEl: st.hasBar ? fill : null };
     }
+    /* reward chip state (2026-12-27, Reward Yourself): the user's OWN treat
+       goal — pin-controlled via 'reward:goal' like the mascot chip. Engine
+       lives in assets/js/tt-rewards.js (window.TTRewards); any page without it
+       simply never renders the chip. Met goal =
+       "Claim!" CTA → claim modal; otherwise progress bar → editor modal. */
+    function rewardState() {
+        var R = window.TTRewards;
+        if (!R || !R.hasGoal || !R.hasGoal()) return null;
+        /* master switch (2026-12-27): Rewards Off = chip hidden even when
+           pinned (pin preference is kept — it returns when switched on) */
+        if (R.enabled && !R.enabled()) return null;
+        var o = R.load();
+        var p = R.progress();
+        var st = { label: (o.goal && o.goal.label) || T.reward, pct: 0, hasBar: true,
+                   claim: false, valueText: '0%' };
+        if (p && p.met) { st.claim = true; st.hasBar = false; st.valueText = T.claim; }
+        else if (p) {
+            st.pct = Math.round((p.pct || 0) * 100);
+            st.valueText = p.kind === 'task' ? T.inProgress : (st.pct + '%');
+        }
+        return st;
+    }
+    var rewardCache = null;
+    function buildRewardChip(st, sig) {
+        var rchip = document.createElement('div');
+        rchip.className = 'pin-chip pc-unlock';
+        rchip.setAttribute('role', 'link');
+        rchip.tabIndex = 0;
+        rchip.title = st.claim ? T.claimRewardTitle : T.rewardYourself;
+        var ric = document.createElement('span');
+        ric.className = 'pc-icon';
+        setIcon(ric, 'img:duck-sunglasses');
+        var rbody = document.createElement('span');
+        rbody.className = 'pc-body';
+        var rtm = document.createElement('span');
+        rtm.className = 'pc-time';
+        var block = document.createElement('span');
+        block.className = 'pc-block pc-goal pc-first';
+        var lab = document.createElement('i');
+        lab.textContent = st.label;
+        var v = document.createElement('b');
+        v.textContent = st.valueText;
+        var bar = document.createElement('span');
+        bar.className = 'pc-goal-bar';
+        var fill = document.createElement('i');
+        fill.style.width = st.pct + '%';
+        bar.appendChild(fill);
+        if (!st.hasBar) bar.style.display = 'none';
+        block.appendChild(lab);
+        block.appendChild(v);
+        block.appendChild(bar);
+        rtm.appendChild(block);
+        rbody.appendChild(rtm);
+        rchip.appendChild(ric);
+        rchip.appendChild(rbody);
+        var act = function () {
+            var R = window.TTRewards;
+            if (!R) return;
+            if (st.claim) {
+                R.claim._source = 'timer_chip';
+                var r = R.claim();
+                if (r) { R.openClaim(r); return; }
+            }
+            R.openEditor();
+        };
+        rchip.addEventListener('click', act);
+        rchip.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(); }
+        });
+        return { node: rchip, sig: sig, vEl: v, fillEl: st.hasBar ? fill : null };
+    }
+
     function readPins() {
         try {
             var o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -260,11 +355,11 @@
     function renderInner() {
         var wrap = document.getElementById('statsPins');
         if (!wrap || !window.ttStats) return;
-        var all = readPins(); /* up to 5 metric pins + the unlock pin (own chip) */
-        var metric = all.filter(function (id) { return id !== UNLOCK_PIN; }).slice(0, 5);
+        var all = readPins(); /* up to 5 metric pins + unlock/reward chips */
+        var metric = all.filter(function (id) { return id !== UNLOCK_PIN && id !== REWARD_PIN; }).slice(0, 5);
         var unlockOn = all.indexOf(UNLOCK_PIN) !== -1;
+        var rewardOn = all.indexOf(REWARD_PIN) !== -1;
         wrap.innerHTML = '';
-        var T = L[lang()] || L.en;
 
         /* ── stats chip (metric pins only; hidden when none are pinned) ── */
         if (metric.length) {
@@ -273,7 +368,7 @@
             chip.className = 'pin-chip';
             chip.setAttribute('role', 'link');
             chip.tabIndex = 0;
-            chip.title = 'Stats';
+            chip.title = T.stats;
             var ic = document.createElement('span');
             ic.className = 'pc-icon';
             setIcon(ic, (METRICS[firstMetric] || METRICS.focus).icon);
@@ -323,9 +418,26 @@
         } else {
             unlockCache = null;
         }
+
+        /* ── reward chip (2026-12-27) — same standalone-chip pattern ── */
+        if (rewardOn) {
+            var rst = rewardState();
+            if (rst) {
+                var rsig = rst.label + '|' + rst.valueText + '|' + rst.claim;
+                if (!rewardCache || rewardCache.sig !== rsig) {
+                    rewardCache = buildRewardChip(rst, rsig);
+                } else {
+                    if (rewardCache.vEl) rewardCache.vEl.textContent = rst.valueText;
+                    if (rewardCache.fillEl) rewardCache.fillEl.style.width = rst.pct + '%';
+                }
+                wrap.appendChild(rewardCache.node);
+            }
+        } else {
+            rewardCache = null;
+        }
     }
     window.addEventListener('storage', function (ev) {
-        if (ev.key === KEY || ev.key === 'tt_stats_v1' || ev.key === 'tt_stats_live_v1' || ev.key === 'tt_stats_custom_range' || ev.key === 'tt_mascot_unlocks_v1') render();
+        if (ev.key === KEY || ev.key === 'tt_stats_v1' || ev.key === 'tt_stats_live_v1' || ev.key === 'tt_stats_custom_range' || ev.key === 'tt_mascot_unlocks_v1' || ev.key === 'tt_rewards_v1') render();
     });
     /* Same-tab instant refresh: the timer page announces live segment
        start/stop so the chip reacts immediately instead of waiting for the
@@ -333,6 +445,8 @@
     document.addEventListener('ttstats-live-change', render);
     /* goal set/cleared in another tab surface (Theme Studio) */
     window.addEventListener('tt-mascot-unlocks-change', render);
+    /* reward goal/pool edits + claims (same-tab instant refresh) */
+    window.addEventListener('tt-rewards-change', render);
     /* Adaptive tick: every second while any timer is running (report() counts
        live partials, so values move), every 30 s when idle. */
     function schedule() {

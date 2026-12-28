@@ -59,14 +59,30 @@
     japan:     'rare',
     hiking:    'rare',
     museum:    'epic',
-    space:     'epic'
+    space:     'epic',
+    farm:      'epic',
+    daily:     'epic',
+    airplane:  'common',
+    'duck-and-tomato': 'common',
+    arcade:    'rare',
+    architect: 'rare',
+    overworked: 'epic',
+    camping:   'rare'
   };
   var SUPPORTER = [
     'japan-travel-duck', 'shinkansen-duck',   /* Japan     */
     'top-of-the-mountain', 'dream-3',         /* Hiking    */
     'opening-umbrella', 'rainbow',            /* Rain      */
     'museum-opening', 'pharaoh',              /* Museum    */
-    'riding-spaceship', 'flag'                /* Space     */
+    'riding-spaceship', 'flag',               /* Space     */
+    'duck-and-cow', 'tractor',                /* Farm      */
+    'coffee-and-toast', 'working-on-laptop',  /* Daily     */
+    'airplane-ticket', 'airplane-working-in-the-sky', /* Airplane */
+    'duck-and-tomato-chart', 'duck-and-tomato-working', /* Duck and Tomato */
+    'duck-and-dolls', 'the-king'              /* Arcade    */,
+    'architect-coffee-break', 'architect-meeting', /* Architect */
+    'ramen-break', 'sofa-nap'                 /* Overworked */,
+    'tent', 'tent-and-coffee'                 /* Camping   */
   ];
   /* LEGENDARY (Andy's 4th tier): two on STREAK POINTS = the calendar floor
      that cannot be rushed, grinded or idled; the others mix long-run grinds
@@ -77,7 +93,15 @@
     'sitting-on-moon':   { m: 'streaks', t: 25 },  /* Space  */
     'hiking-together':   { m: 'sessions', t: 60 }, /* Hiking */
     'study-duck':        { m: 'focusMin', t: 1500 },/* Rain  */
-    'museum-curator':    { m: 'days', t: 30 }      /* Museum */
+    'museum-curator':    { m: 'days', t: 30 },     /* Museum */
+    'farm-duck':         { m: 'streaks', t: 25 },  /* Farm   */
+    'exercise':          { m: 'streaks', t: 25 },  /* Daily  */
+    'airplane-landed':   { m: 'focusMin', t: 1500 },/* Airplane */
+    'duck-and-tomato-high-five': { m: 'sessions', t: 60 }, /* Duck and Tomato */
+    'hammer-game':       { m: 'sessions', t: 60 }, /* Arcade */
+    'architect-celebration': { m: 'sessions', t: 60 }, /* Architect */
+    'burned-out':        { m: 'streaks', t: 25 },  /* Overworked */
+    'campfire':          { m: 'streaks', t: 25 }   /* Camping */
   };
 
   /* Milestone schemes per tier — targets in display units (minutes for
@@ -127,9 +151,17 @@
       'christmas': ['christmas-fireplace', 'christmas-tree', 'delivery-present', 'duck-and-friends', 'elf-factory', 'making-cookies', 'nice-list', 'santa', 'winter-duck'],
       'japan':     ['japan-bus-duck', 'japan-castle-duck', 'japan-cycling-duck', 'japan-duck', 'japan-travel-duck', 'kyoto-duck', 'sakura-duck', 'shinkansen-duck', 'tokyo-duck'],
       'hiking':    ['autumn-forest', 'climbing', 'climbing-together', 'dream-3', 'hiking', 'hiking-preparation', 'hiking-together', 'top-of-the-mountain', 'walking-in-the-forest'],
-      'rain':      ['eating-cookies', 'looking-out-a-window', 'opening-umbrella', 'rainbow', 'raining', 'study-duck', 'subway-duck'],
+      'rain':      ['eating-cookies', 'looking-out-a-window', 'opening-umbrella', 'rainbow', 'raining', 'study-duck', 'subway-duck', 'playing-in-the-rain', 'waiting-bus'],
       'museum':    ['art-and-portrait', 'dinosaur', 'knight-and-armor', 'museum-curator', 'museum-opening', 'pharaoh', 'seeing-stuff', 'statue'],
-      'space':     ['flag', 'floating-in-space', 'moon-and-duck', 'riding-spaceship', 'riding-star', 'sitting-on-moon']
+      'space':     ['flag', 'floating-in-space', 'moon-and-duck', 'riding-spaceship', 'riding-star', 'sitting-on-moon'],
+      'farm':      ['duck-and-cow', 'farm-duck', 'sleepin-on-cart', 'sleeping-on-hay', 'tea-break', 'tractor'],
+      'daily':     ['cleaning-house', 'coffee-and-toast', 'exercise', 'laundry', 'working-on-laptop', 'reading-books', 'sleeping', 'chilling'],
+      'airplane':  ['airplane-flying', 'airplane-landed', 'airplane-looking-out-the-window', 'airplane-ticket', 'airplane-working-in-the-sky'],
+      'duck-and-tomato': ['duck-and-tomato-brainstorming', 'duck-and-tomato-chart', 'duck-and-tomato-high-five', 'duck-and-tomato-working'],
+      'arcade':    ['crane', 'duck-and-dolls', 'losing-a-game', 'the-king', 'tired-duck', 'tired-rabbit', 'animation', 'hammer-game'],
+      'architect': ['architect-celebration', 'architect-coffee-break', 'architect-crane', 'architect-making-plans', 'architect-material-building', 'architect-material-ready', 'architect-meeting', 'architect-starting-to-build', 'architect-working'],
+      'overworked': ['all-done', 'burned-out', 'creative-writing', 'omg', 'ramen-break', 'sofa-nap'],
+      'camping':   ['campfire', 'cooking-lunch', 'fishing', 'grilling-fish', 'grilling-food', 'preparing-tent', 'tent', 'tent-and-coffee', 'waking-up']
     };
   }
 

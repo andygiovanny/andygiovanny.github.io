@@ -128,7 +128,7 @@
     <script>window.TT_TECHNIQUE = 'stats';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.6"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -933,6 +933,13 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Tools">
   <h2 class="tt-cards-title">Tools</h2>
   <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Chick mascot working at a desk with a laptop and a tomato, the Task Manager tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Task Manager</h3>
+        <p>Plan your day with to-dos, due dates, tags and repeats — open a full Kanban board when you need it, and start any task on your timer in one click.</p>
+      </div>
+    </a>
     <a class="tt-card" href="https://www.tomatotimers.com/days-until/">
       <img src="/assets/images/days-until-card.png" alt="Chick mascot of the Days Until deadline countdown tool" loading="lazy">
       <div class="tt-card-text">
@@ -963,8 +970,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/tt-mascot.js?v=1.10"></script>
-<script src="/assets/js/tt-mascot-unlocks.js?v=1.8"></script>
+<script src="/assets/js/tt-mascot.js?v=1.16"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.14"></script>
 <script>
 (function () {
 'use strict';
@@ -1425,8 +1432,11 @@ function toast(msg) {
   var KEY = 'tt_stat_pins_v1';
   var MIGRATE = { today: 'focus:today', week: 'focus:week',
                   breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
-  var VALID = /^(?:(?:focus|breaks|tasks|sessions):(?:today|week|month|custom|all)|mascot:unlock)$/;
+  var VALID = /^(?:(?:focus|breaks|tasks|sessions):(?:today|week|month|custom|all)|mascot:unlock|reward:goal)$/;
   var UNLOCK_PIN = 'mascot:unlock';
+  /* reward:goal stays VALID so a pin set from /reward/ counts toward the 5;
+     its pinboard row was removed 2026-12-27 — pin management lives on the
+     /reward/ page itself, not scattered here (Andy's call). */
   if (localStorage.getItem(KEY) == null) {
     try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today', UNLOCK_PIN] })); } catch (e) {}
   }

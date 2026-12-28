@@ -325,6 +325,13 @@
     box-shadow: 0 3px 10px rgba(222,75,58,.3); width: 100%; }
   .checkin-btn:hover { transform: scale(1.03); }
   .checkin-btn.done { background: #7FA653; box-shadow: none; }
+  /* check-in micro-reward (2026-12-24): fires ONLY when a day is marked on,
+     never on uncheck. transform-only, off in embed + reduced-motion. */
+  @keyframes stCellPop { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  .cal-day.st-pop { animation: stCellPop .18s ease-out; }
+  @keyframes stNumBump { 0% { transform: scale(1); } 40% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  .stat .num.st-bump { animation: stNumBump .22s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .cal-day.st-pop, .stat .num.st-bump { animation: none; } }
   .stat-note { font-size: 13.5px; color: var(--muted); text-align: center; width: 100%; padding: 6px 10px; }
 
   /* manage list */
@@ -436,7 +443,7 @@
 })();
 </script>
 <base target="_blank">
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 </head>
 <body>
 
@@ -460,7 +467,7 @@
 
 <div class="header">
   <div class="header-left">
-    <a class="logo" href="https://www.tomatotimers.com/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
+    <a class="logo" href="https://www.tomatotimers.com/pt/" target="_self" style="text-decoration:none; display:flex; align-items:center;">
       <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
     </a>
@@ -486,8 +493,8 @@
       <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers</button>
     </div>
     <div class="button-row">
-      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Timer Pomodoro</a>
-      <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
+      <a href="https://www.tomatotimers.com/pt/" target="_self" class="button-style">Timer Pomodoro</a>
+      <a href="https://www.tomatotimers.com/pt/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
     </div>
   </div>
 </div>
@@ -593,35 +600,35 @@
 <section id="other-rhythm" class="tt-cards" aria-label="Timers">
   <h2 class="tt-cards-title">Timers</h2>
   <div class="tt-card-row">
-    <a class="tt-card" href="https://www.tomatotimers.com/">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/">
       <img src="/assets/images/tomato-cartoon.svg" alt="Mascote de tomate do timer Pomodoro" loading="lazy">
       <div class="tt-card-text">
         <h3>Timer Pomodoro</h3>
         <p>O clássico ritmo de foco de 25 minutos com pausas curtas e longas — nosso timer principal para trabalho profundo e sessões de estudos.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/52-17/">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/52-17/">
       <img src="/assets/images/52-17-card.png" alt="Mascote de pintinho com timer de sprint e descanso 52/17" loading="lazy">
       <div class="tt-card-text">
         <h3>Timer 52/17</h3>
         <p>Trabalhe 52 minutos focado, depois tire 17 para desconectar de verdade — o ritmo de trabalho profundo medido a partir das pessoas mais produtivas.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/20-20-20-rule/">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/20-20-20-rule/">
       <img src="/assets/images/1.svg" alt="Mascote de pintinho do timer de pausa ocular 20-20-20" loading="lazy">
       <div class="tt-card-text">
         <h3>Timer Visual 20-20-20</h3>
         <p>A cada 20 minutos, olhe para 6 metros de distância por 20 segundos — um ritmo de pausa ocular suave que combate a fadiga visual digital.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/flowtime/">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/flowtime/">
       <img src="/assets/images/flowtime-card.png" alt="Mascote de pintinho trabalhando no notebook para o timer flowtime" loading="lazy">
       <div class="tt-card-text">
         <h3>Timer da Técnica Flowtime</h3>
         <p>Trabalhe enquanto estiver no fluxo enquanto sua pausa carrega em tempo real — ganhe descanso no tamanho do trabalho que você realmente fez.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/custom-timer/">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/custom-timer/">
       <img src="/assets/images/custom-timer-card.png" alt="Mascote de pintinho montando um timer personalizado" loading="lazy">
       <div class="tt-card-text">
         <h3>Crie Seu Próprio Timer</h3>
@@ -634,6 +641,13 @@
 <section id="tools" class="tt-cards" aria-label="Ferramentas">
   <h2 class="tt-cards-title">Ferramentas</h2>
   <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Mascote de pintinho trabalhando em uma mesa com notebook e um tomate, a ferramenta Gerenciador de tarefas" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Gerenciador de tarefas</h3>
+        <p>Organize seu dia com tarefas, prazos, tags e repetições — abra um quadro Kanban completo quando precisar e inicie qualquer tarefa no seu cronômetro com um clique.</p>
+      </div>
+    </a>
     <a class="tt-card" href="https://www.tomatotimers.com/pt/days-until/">
       <img src="/assets/images/days-until-card.png" alt="Mascote de pintinho da ferramenta de contagem regressiva Days Until" loading="lazy">
       <div class="tt-card-text">
@@ -653,7 +667,7 @@
 
 <footer class="site-footer">
   <div class="foot-links">
-    <a class="foot-brand" href="https://www.tomatotimers.com/" target="_self">Tomato Timer</a>
+    <a class="foot-brand" href="https://www.tomatotimers.com/pt/" target="_self">Tomato Timer</a>
     <span>&bull;</span>
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Anuncie Aqui &#127919;</a>
   </div>
@@ -953,6 +967,7 @@ function toggleToday(s) {
     toast('Check-in removido.');
   } else {
     s.checkins[k] = true;
+    pendingCheckinFx = k;
     save();
     renderAll();
     var n = currentStreak(s);
@@ -1012,13 +1027,30 @@ $('calToday').addEventListener('click', function () {
   view.y = n.getFullYear(); view.m = n.getMonth();
   renderAll();
 });
+/* ── check-in FX (2026-12-24): pending day pop + streak-number bump ── */
+var stMotionOK = !/[?&]embed=1/.test(location.search) &&
+  !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var pendingCheckinFx = null; /* day key that was just marked on */
+function applyCheckinFx() {
+  if (!pendingCheckinFx) return;
+  var key = pendingCheckinFx;
+  pendingCheckinFx = null;
+  if (!stMotionOK) return;
+  var cell = document.querySelector('.cal-day[data-key="' + key + '"]');
+  if (cell) cell.classList.add('st-pop');
+  var statsBox = $('stats');
+  if (statsBox) {
+    var num = statsBox.querySelector('.num'); /* first stat = current streak */
+    if (num) num.classList.add('st-bump');
+  }
+}
 function toggleDay(s, key) {
   if (s.mode !== 'checkin') return;
   var t = todayKey();
   if (key > t) return;
   if (key < s.start) { toast('Esta sequência começa em ' + humanDate(s.start) + '.'); return; }
   if (s.checkins[key]) delete s.checkins[key];
-  else s.checkins[key] = true;
+  else { s.checkins[key] = true; pendingCheckinFx = key; }
   save();
   renderAll();
 }
@@ -1035,6 +1067,7 @@ function renderCal() {
     var key = toKey(d);
     var cell = document.createElement('div');
     cell.className = 'cal-day';
+    cell.dataset.key = key;   /* check-in FX target */
     if (d.getMonth() !== view.m) cell.className += ' other';
     if (key === t) cell.className += ' today';
     if (key > t) cell.className += ' future';
@@ -1401,6 +1434,7 @@ function renderAll() {
   renderChips();
   renderStats();
   renderManage();
+  applyCheckinFx();
 }
 
 /* ── boot ── */
