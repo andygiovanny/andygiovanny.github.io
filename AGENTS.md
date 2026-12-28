@@ -727,6 +727,8 @@ belong in the work log below.
 
 ## Work log (newest on top)
 
+- **CLAUDE CLOUD PUSH TEST (2026-12-28, Light — Andy: "Why don't you push something? Just update your agent MD… let's test it out").** Work is moving from Kimi Work to Claude, which runs in the cloud and pushes to `development` itself; Andy pulls in GitHub Desktop and still moves `development` → `master` himself. This entry is the first test push. No site files changed. The two local-only AGENTS.md mirrors in `workbench/_work/` do not exist in the cloud copy, so they were not synced.
+
 - **CLAUDE HANDOVER DOCS ADDED (2026-12-28 — Andy: "for january i want to try Claude, can you make a handover document to migrate to claude").** Two new root files, uncommitted for Andy's review: `CLAUDE.md` (auto-loaded by Claude Code — golden-rules digest, model mapping Light/Medium/Heavy → Haiku/Sonnet/Opus, site invariants, AGENTS.md mirror ritual, probe gotchas) and `CLAUDE-HANDOVER.md` (migration guide for Andy + paste-into-memory block, current state & branch status, engine/version/localStorage table, Supporter/Firebase backend notes incl. Kimi-only node-shim quirk not applying to Claude, mascot pipeline spec, local-only folder warning, open-items backlog, standing lessons). No product code changed. AGENTS.md remains the master brain (this entry logged + mirrors synced).
 
 - **BATCH B + LIGHT DEFAULT RESTORED (2026-12-28, Medium — Andy: "do it now this is medium, go. Also make the light mode the default theme").** Backup `_backups/2026-12-28-batchB-lightmode/` (both JS engines + sample pages). TWO jobs, all verified:
