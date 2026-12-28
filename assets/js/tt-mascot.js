@@ -470,10 +470,25 @@
         im.src = f;
       });
     }
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(go, { timeout: 4000 });
+    function whenIdle() {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(go, { timeout: 4000 });
+      } else {
+        setTimeout(go, 3000);
+      }
+    }
+    /* the duck on screen gets the whole connection first: the others start
+       only once it has finished (or failed) */
+    if (enabled && $img && !$img.complete) {
+      var mainDone = function () {
+        $img.removeEventListener('load', mainDone);
+        $img.removeEventListener('error', mainDone);
+        whenIdle();
+      };
+      $img.addEventListener('load', mainDone);
+      $img.addEventListener('error', mainDone);
     } else {
-      setTimeout(go, 3000);
+      whenIdle();
     }
   }
 

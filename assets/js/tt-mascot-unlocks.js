@@ -44,6 +44,9 @@
   var KEY = 'tt_mascot_unlocks_v1';
   var PREMIUM_KEY = 'tt_premium_v1';
   var PIN_KEY = 'tt_mascot_pin_v1';   /* user-chosen chip tracker (any mascot) */
+  /* unlock cards waiting on the timer pages (drawn by tt-rewards.js):
+     { v:1, cards:[{id,at}], reward:{key,at} } — separate from unlock progress */
+  var CARDS_KEY = 'tt_duck_cards_v1';
   var STATE_V = 2;
 
   /* ── tiers ─────────────────────────────────────────────────────────
@@ -374,9 +377,35 @@
     defaulting = false;
   }
 
+  function loadCards() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(CARDS_KEY) || 'null'); } catch (e) {}
+    if (!o || typeof o !== 'object') o = { v: 1 };
+    if (!Array.isArray(o.cards)) o.cards = [];
+    return o;
+  }
+  function saveCards(o) {
+    try { localStorage.setItem(CARDS_KEY, JSON.stringify(o)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('tt-duck-cards-change')); } catch (e) {}
+  }
+  function addCard(id) {
+    var o = loadCards();
+    if (o.cards.some(function (c) { return c.id === id; })) return;
+    o.cards.push({ id: id, at: Date.now() });
+    saveCards(o);
+  }
+  function removeCards(ids) {
+    var o = loadCards();
+    var left = o.cards.filter(function (c) { return ids.indexOf(c.id) === -1; });
+    if (left.length === o.cards.length) return;
+    o.cards = left;
+    saveCards(o);
+  }
+
   /* GA4: one event at the moment a milestone mascot transitions to unlocked
      (both banking paths below). Params use only registered GA4 fields. */
   function trackUnlock(id) {
+    addCard(id);
     try {
       if (window.TTEvent) window.TTEvent('mascot_unlocked', { tool: id, source: 'unlock_engine' });
     } catch (e) {}
@@ -530,6 +559,8 @@
     freeze(o);                   /* bank the previous chase first */
     if (!startChase(o, id)) return false;
     save(o);
+    /* picking a new duck to unlock clears the waiting unlock cards */
+    removeCards(loadCards().cards.map(function (c) { return c.id; }));
     return true;
   }
   function clearGoal() {
@@ -558,6 +589,10 @@
 
   window.TTMascotUnlocks = {
     KEY: KEY,
+    CARDS_KEY: CARDS_KEY,
+    loadCards: loadCards,
+    saveCards: saveCards,
+    removeCards: removeCards,
     seriesOf: seriesOf,
     tierOf: tierOf,
     reqOf: reqOf,
