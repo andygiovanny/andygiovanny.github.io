@@ -80,8 +80,9 @@
 <script>window.TT_TECHNIQUE = 'workbench';</script>
 <script src="/assets/js/tt-events.js?v=1.0"></script>
 <script src="/assets/js/tt-sync.js?v=1.6"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 <script src="/assets/js/ttstats.js?v=1.1"></script> <!-- next-task chip records completions like the main page -->
+<script src="/assets/js/tt-rewards.js?v=1.6"></script> <!-- Reward Yourself native blocks + editor modal -->
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -380,6 +381,54 @@
   .sw-t.has-laps .sw-laps-list { flex: 1 1 auto; }
   .sw .sw-lap-row { display: flex; justify-content: space-between; align-items: baseline; line-height: 1.5; }
   .sw .sw-lap-n { opacity: .7; }
+
+  /* Reward Yourself (native, v4 widgets 2026-12-28): S = current goal
+     (duck left + headline + bar + claim/pill right), M = Reward & Pool —
+     same goal zone on top + treat pool board below (no fake draw button) */
+  .native-fill.reward { flex-direction: row; align-items: center; gap: 14px; padding: 12px 18px; cursor: pointer; }
+  .reward .rw-duck { flex: 0 0 auto; width: 52px; height: 52px; object-fit: contain; }
+  .reward .rw-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .reward .rw-kicker { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .reward .rw-goal { font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reward .rw-bar { display: block; width: 100%; height: 7px; border-radius: 999px; background: rgba(128,100,70,.18); overflow: hidden; }
+  .reward .rw-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+  .reward .rw-meta { font-size: 12px; color: var(--muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reward .rw-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .reward .rw-claim { display: none; padding: 7px 18px 5px; border-radius: 50px; border: none; background: var(--tomato); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(222,75,58,.3); }
+  .reward .rw-claim.on { display: inline-block; }
+  .reward .rw-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 2px; border-radius: 999px; border: 1px solid var(--hairline); background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; }
+  .reward .rw-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .reward .rw-pill.on { color: var(--tomato); border-color: var(--tomato); font-weight: 700; }
+  .reward .rw-pill.on i { background: #5FA46A; }
+  .reward.rw-empty .rw-goal { color: var(--muted); font-weight: 400; }
+  .reward.rw-paused .rw-goal, .reward.rw-paused .rw-bar, .reward.rw-paused .rw-meta { opacity: .55; }
+  /* M Reward & Pool board (6×4, 564×640): goal zone on top, pool below */
+  .native-fill.reward-m { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px 18px 12px; cursor: default; }
+  .reward .rw-goalrow { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--hairline); cursor: pointer; }
+  .reward-m .rw-duck { width: 44px; height: 44px; }
+  .reward-m .rw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .reward-m .rw-head .rw-kicker { font-size: 13px; }
+  .reward-m .rw-headright { display: flex; align-items: center; gap: 10px; }
+  .reward .rw-edit { background: transparent; border: 1px solid var(--hairline); color: var(--accent); border-radius: 999px; font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 11px 2px; cursor: pointer; }
+  .reward .rw-edit:hover { border-color: var(--accent); }
+  .reward-m .rw-count { font-size: 12px; color: var(--muted); }
+  .reward .rw-pool { width: 100%; overflow-y: auto; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
+  .reward .rw-tcard { display: flex; align-items: center; gap: 10px; border: 1px solid var(--hairline); border-left: 4px solid var(--tc, var(--tomato)); border-radius: 12px; background: var(--panel); padding: 7px 10px 5px; }
+  .reward .rw-tcard img { flex: 0 0 auto; width: 32px; height: 32px; object-fit: contain; }
+  .reward .rw-tmain { flex: 1; min-width: 0; }
+  .reward .rw-tname { font-size: 14px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reward .rw-tcount { font-size: 11.5px; color: var(--muted); }
+  .reward .rw-tdel { flex: 0 0 auto; background: none; border: none; cursor: pointer; color: var(--muted); font-family: inherit; font-size: 15px; padding: 2px 5px; line-height: 1.2; }
+  .reward .rw-tdel:hover { color: var(--tomato); }
+  .reward .rw-none { color: var(--muted); font-size: 13px; padding: 8px 2px; }
+  .reward .rw-add { display: flex; gap: 8px; }
+  .reward .rw-add input { flex: 1; min-width: 0; font-family: inherit; font-size: 13px; color: var(--text); background: var(--input); border: 1px solid var(--hairline); border-radius: 50px; padding: 7px 14px 5px; outline: none; }
+  .reward .rw-add input:focus { border-color: var(--accent); }
+  .reward .rw-add button { background: var(--tomato); color: #fff; border: none; border-radius: 50px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 16px 5px; }
+  .reward .rw-foot { display: flex; gap: 8px; }
+  .reward .rw-btn { flex: 1; padding: 8px 10px 6px; border-radius: 50px; border: 2px solid var(--accent); background: var(--accent); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reward .rw-btn:disabled { opacity: .4; cursor: default; }
+  .reward .rw-btn.rw-ghost { background: transparent; color: var(--accent); }
 
 
   /* edit badges */
@@ -1339,6 +1388,13 @@
   def('sw-q', 'Stopwatch · Square', '2×1 · 180×160', [180, 160], [2, 2], null, null, null, 'sw');
   def('sw-w', 'Stopwatch · Wide', '2×½ · 180×80', [180, 80], [2, 1], null, null, null, 'sw');
   def('sw-t', 'Stopwatch · Tall', '3×4 · 276×320', [276, 320], [3, 4], null, null, null, 'sw');
+  /* Reward Yourself (2026-12-27): native blocks reading the shared
+     tt_rewards_v1 store via assets/js/tt-rewards.js (loaded on this page).
+     S = pin-style goal bar with progress + claim; M = manager card with
+     goal progress, treat pool, lucky-draw and editor access. No b binding
+     needed — the store IS the shared state. */
+  def('reward-s', 'Reward Yourself', '5×1 · 468×160', [468, 160], [5, 2], null, null, null, 'reward');
+  def('reward-m', 'Reward & Pool', '6×4 · 564×640', [564, 640], [6, 8], null, null, null, 'reward');
 
   Object.keys(KINDS).forEach(function (k) {
     var fam = KINDS[k].fam;
@@ -1433,6 +1489,7 @@
   /* picker grouping — mirrors the site pages (like the preview rows) */
   var GROUPS = [
     { name: 'Board Extras', kinds: ['duck-s', 'duck-m', 'note-s', 'note-m', 'note-l', 'next-s', 'next-m', 'clock-c', 'clock-q', 'clock-w', 'clock-t'] },
+    { name: 'Reward Yourself', kinds: ['reward-s', 'reward-m'] },
     { name: 'Pomodoro Timer', kinds: ['pomo-s', 'pomo-m', 'pomo-l', 'tasks-s', 'tasks-m', 'tasks-l'] },
     { name: 'Task Manager', kinds: ['tasks-kb', 'tasks-kb-w', 'tasks-cal', 'tasks-cal-w'] },
     { name: '52/17 Timer', kinds: ['f52-s', 'f52-m', 'f52-l'] },
@@ -1808,6 +1865,282 @@
       }
       paint();
       if (dat().run) startTick(); /* reload catch-up: a running watch resumes */
+      card.appendChild(wrap);
+    },
+
+    /* Reward Yourself (v4 widgets, inline-only 2026-12-28): shared
+       tt_rewards_v1 via window.TTRewards. Everything happens ON THE BOARD —
+       zero /reward/ navigation (Andy's call: "the point of the widget should
+       always be to emulate the subfolder functionality on the widget not
+       tell the user to open the subfolder"). S = goal tracker (Set a goal
+       button when empty, Claim my treat when earned, On/Paused pill);
+       M = Reward & Pool — goal zone + Edit goal pill + pool cards + inline
+       add/del. Goal editor = RR.openEditor() modal on the board itself;
+       draws only happen inside an earned claim. */
+    reward: function (card, it, d, tileEl, opts) {
+      var isM = d.kind === 'reward-m';
+      var wrap = document.createElement('div');
+      wrap.className = 'native-fill reward ' + d.kind;
+      var R = function () { return window.TTRewards || null; };
+
+      function duckSrc(icon) {
+        return '/assets/images/icons/' + (icon && icon.indexOf('img:') === 0 ? icon.slice(4) : 'duck-plain') + '.png';
+      }
+      function duckImg(icon) {
+        var im = document.createElement('img');
+        im.src = duckSrc(icon);
+        im.alt = '';
+        return im;
+      }
+
+      /* goal zone (both sizes — S = whole card, M = top row) */
+      var duckEl = duckImg(null);
+      duckEl.className = 'rw-duck';
+      var mainEl = document.createElement('div');
+      mainEl.className = 'rw-main';
+      var kickEl = document.createElement('div');
+      kickEl.className = 'rw-kicker';
+      var goalEl = document.createElement('div');
+      goalEl.className = 'rw-goal';
+      var barEl = document.createElement('div');
+      barEl.className = 'rw-bar';
+      var fillEl = document.createElement('i');
+      barEl.appendChild(fillEl);
+      var metaEl = document.createElement('div');
+      metaEl.className = 'rw-meta';
+      mainEl.appendChild(kickEl);
+      mainEl.appendChild(goalEl);
+      mainEl.appendChild(barEl);
+      mainEl.appendChild(metaEl);
+      var sideEl = document.createElement('div');
+      sideEl.className = 'rw-side';
+      var claimBtn = document.createElement('button');
+      claimBtn.type = 'button';
+      claimBtn.className = 'rw-claim';
+      claimBtn.textContent = 'Claim my treat';
+      var pillBtn = document.createElement('button');
+      pillBtn.type = 'button';
+      pillBtn.className = 'rw-pill';
+      pillBtn.innerHTML = '<i></i><span>Off</span>';
+      sideEl.appendChild(claimBtn);
+      sideEl.appendChild(pillBtn);
+
+      var countEl = null, poolEl = null, addIn = null, addBtn = null, editBtn = null;
+      if (!isM) {
+        wrap.appendChild(duckEl);
+        wrap.appendChild(mainEl);
+        wrap.appendChild(sideEl);
+      } else {
+        var goalRow = document.createElement('div');
+        goalRow.className = 'rw-goalrow';
+        goalRow.appendChild(duckEl);
+        goalRow.appendChild(mainEl);
+        goalRow.appendChild(sideEl);
+        wrap.appendChild(goalRow);
+        var headEl = document.createElement('div');
+        headEl.className = 'rw-head';
+        var kick2 = document.createElement('div');
+        kick2.className = 'rw-kicker';
+        kick2.textContent = 'My treat pool';
+        var headRight = document.createElement('div');
+        headRight.className = 'rw-headright';
+        countEl = document.createElement('div');
+        countEl.className = 'rw-count';
+        editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'rw-edit';
+        editBtn.textContent = 'Edit goal';
+        headRight.appendChild(countEl);
+        headRight.appendChild(editBtn);
+        headEl.appendChild(kick2);
+        headEl.appendChild(headRight);
+        wrap.appendChild(headEl);
+        poolEl = document.createElement('div');
+        poolEl.className = 'rw-pool';
+        wrap.appendChild(poolEl);
+        var addRow = document.createElement('div');
+        addRow.className = 'rw-add';
+        addIn = document.createElement('input');
+        addIn.type = 'text';
+        addIn.maxLength = 80;
+        addIn.placeholder = 'Add a treat (e.g. Fancy coffee out)';
+        addIn.setAttribute('aria-label', 'New treat name');
+        addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.textContent = 'Add';
+        addRow.appendChild(addIn);
+        addRow.appendChild(addBtn);
+        wrap.appendChild(addRow);
+      }
+
+      function paint() {
+        var RR = R();
+        var has = RR && RR.hasGoal && RR.hasGoal();
+        var p = has ? RR.progress() : null;
+        var o = RR ? RR.load() : { pool: [], claims: 0 };
+        /* goal zone (S + M) */
+        kickEl.textContent = 'Your reward';
+        var treat = null;
+        if (has && o.goal.mode === 'pick') treat = RR.treatById(o.goal.rewardId);
+        if (has && o.goal.mode === 'draw') treat = o.pool[0] || null;
+        duckEl.src = duckSrc(treat ? treat.icon : null);
+        var enabled = !!(RR && RR.enabled && RR.enabled());
+        if (!has) {
+          goalEl.textContent = 'Set a goal, earn a treat';
+          metaEl.textContent = 'Pick your goal and treat right on this board';
+          barEl.style.display = 'none';
+          claimBtn.classList.add('on');
+          claimBtn.textContent = 'Set a goal';
+          pillBtn.style.display = 'none';
+          wrap.classList.add('rw-empty');
+          wrap.classList.remove('rw-paused');
+        } else {
+          wrap.classList.remove('rw-empty');
+          claimBtn.textContent = 'Claim my treat';
+          wrap.classList.toggle('rw-paused', !enabled);
+          goalEl.textContent = o.goal.mode === 'draw' ? 'Lucky draw'
+            : (treat ? treat.name : (o.goal.label || 'Your treat'));
+          barEl.style.display = '';
+          var pct = p ? Math.round((p.pct || 0) * 100) : 0;
+          fillEl.style.width = pct + '%';
+          if (!enabled) {
+            metaEl.textContent = 'Progress saved — flip on to keep earning';
+            claimBtn.classList.remove('on');
+          } else if (p && p.met) {
+            metaEl.textContent = 'Goal complete — claim your treat!';
+            claimBtn.classList.add('on');
+          } else {
+            claimBtn.classList.remove('on');
+            if (p && p.kind === 'task') {
+              metaEl.textContent = p.missing ? 'That task is gone — pick a new goal'
+                : 'Waiting on: ' + (p.taskTitle || 'task');
+            } else if (p) {
+              var unit = RR.METRICS[p.metric] && RR.METRICS[p.metric].unit ? ' ' + RR.METRICS[p.metric].unit : '';
+              var left = Math.max(0, Math.ceil(p.target - p.value));
+              metaEl.textContent = Math.round(p.value) + ' / ' + p.target + unit + ' · ' + left + ' to go';
+            }
+          }
+          pillBtn.style.display = '';
+          pillBtn.classList.toggle('on', enabled);
+          pillBtn.querySelector('span').textContent = enabled ? 'On' : 'Paused';
+        }
+        if (!isM) return;
+        /* M pool board below the goal zone */
+        countEl.textContent = o.pool.length + ' treat' + (o.pool.length === 1 ? '' : 's') +
+          (o.claims ? ' · ' + o.claims + ' earned' : '');
+        poolEl.innerHTML = '';
+        if (!o.pool.length) {
+          var none = document.createElement('div');
+          none.className = 'rw-none';
+          none.textContent = 'No treats yet — add your first one below.';
+          poolEl.appendChild(none);
+        }
+        var counts = {};
+        (o.history || []).forEach(function (h) { counts[h.name] = (counts[h.name] || 0) + 1; });
+        o.pool.forEach(function (r) {
+          var tc = document.createElement('div');
+          tc.className = 'rw-tcard';
+          tc.style.setProperty('--tc', r.color || '#DE4B3A');
+          tc.appendChild(duckImg(r.icon));
+          var tmain = document.createElement('div');
+          tmain.className = 'rw-tmain';
+          var tname = document.createElement('div');
+          tname.className = 'rw-tname';
+          tname.textContent = r.name;
+          tmain.appendChild(tname);
+          if (counts[r.name]) {
+            var tcount = document.createElement('div');
+            tcount.className = 'rw-tcount';
+            tcount.textContent = 'earned ×' + counts[r.name];
+            tmain.appendChild(tcount);
+          }
+          tc.appendChild(tmain);
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'rw-tdel';
+          del.textContent = '×';
+          del.title = 'Remove ' + r.name;
+          del.setAttribute('aria-label', 'Remove ' + r.name);
+          del.addEventListener('click', function () {
+            if (document.body.classList.contains('wb-editing')) return;
+            var RR2 = R();
+            if (!RR2) return;
+            var oo = RR2.load();
+            oo.pool = oo.pool.filter(function (x) { return x.id !== r.id; });
+            if (oo.goal && oo.goal.mode === 'pick' && oo.goal.rewardId === r.id) oo.goal.rewardId = null;
+            RR2.save();
+          });
+          tc.appendChild(del);
+          poolEl.appendChild(tc);
+        });
+      }
+
+      function addTreat() {
+        if (document.body.classList.contains('wb-editing')) return;
+        var RR = R();
+        if (!RR) return;
+        var v = addIn.value.trim();
+        if (!v) return;
+        var oo = RR.load();
+        oo.pool.push({
+          id: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 1e4),
+          name: v,
+          color: RR.COLORS[oo.pool.length % RR.COLORS.length],
+          icon: 'img:' + RR.MASCOTS[oo.pool.length % RR.MASCOTS.length]
+        });
+        RR.save();
+        addIn.value = '';
+      }
+
+      if (!opts.preview) {
+        wrap.addEventListener('click', function (e) {
+          if (document.body.classList.contains('wb-editing')) return;
+          if (e.target.closest('button') || e.target.closest('input') ||
+              e.target.closest('.rw-add') || e.target.closest('.rw-pool')) return;
+          if (isM && !e.target.closest('.rw-goalrow')) return;
+          var RR = R();
+          if (RR) RR.openEditor();
+        });
+        claimBtn.addEventListener('click', function () {
+          if (document.body.classList.contains('wb-editing')) return;
+          var RR = R();
+          if (!RR) return;
+          if (!RR.hasGoal()) { RR.openEditor(); return; }
+          RR.claim._source = 'workbench_widget';
+          var r = RR.claim();
+          if (r) RR.openClaim(r);
+        });
+        pillBtn.addEventListener('click', function () {
+          if (document.body.classList.contains('wb-editing')) return;
+          var RR = R();
+          if (!RR) return;
+          RR.setEnabled(!RR.enabled());
+        });
+        if (isM) {
+          addBtn.addEventListener('click', addTreat);
+          addIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addTreat(); } });
+          editBtn.addEventListener('click', function () {
+            if (document.body.classList.contains('wb-editing')) return;
+            var RR = R();
+            if (RR) RR.openEditor();
+          });
+        }
+        var onChg = function () { paint(); };
+        window.addEventListener('tt-rewards-change', onChg);
+        var onSt = function (e) {
+          if (e.key === 'tt_rewards_v1' || e.key === 'tt_stats_v1' || e.key === 'tt_stats_live_v1') paint();
+        };
+        window.addEventListener('storage', onSt);
+        if (tileEl) {
+          var prev = tileEl._cleanup;
+          tileEl._cleanup = function () {
+            window.removeEventListener('tt-rewards-change', onChg);
+            window.removeEventListener('storage', onSt);
+            if (prev) prev();
+          };
+        }
+      }
+      paint();
       card.appendChild(wrap);
     }
   };

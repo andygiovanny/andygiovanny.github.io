@@ -504,7 +504,7 @@
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="assets/js/tt-events.js?v=1.0"></script>
     <script src="assets/js/tt-sync.js?v=1.6"></script>
-    <script src="assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="assets/js/tt-custom-theme.js?v=1.7"></script>
     <script>
     /* Workbench embed mode: ?embed=1&size=s|m|l — flags <html> so the CSS
        below can strip page chrome; the page then lives as a block on the
@@ -930,7 +930,7 @@
     html.tt-embed-tasks.tt-embed-m .tm-flag, html.tt-embed-tasks.tt-embed-m .tm-urgent,
     html.tt-embed-tasks.tt-embed-m .tm-start-btn, html.tt-embed-tasks.tt-embed-m .tm-icon-btn { order: 2; flex: 0 0 auto; }
     html.tt-embed-tasks.tt-embed-m .tm-flag, html.tt-embed-tasks.tt-embed-m .tm-urgent { width: 22px; height: 22px; }
-    html.tt-embed-tasks.tt-embed-m .tm-start-btn { padding: 3px 10px; font-size: 11.5px; line-height: 1.2; }
+    html.tt-embed-tasks.tt-embed-m .tm-start-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 62px; min-height: 24px; padding: 3px 12px; font-size: 11.5px; line-height: 1; }
     html.tt-embed-tasks.tt-embed-m .tm-icon-btn { font-size: 13px; padding: 0 3px; }
     html.tt-embed-tasks.tt-embed-m .tm-card-top::after { content: ""; order: 3; flex: 0 0 100%; height: 0; }
     html.tt-embed-tasks.tt-embed-m .tm-est-chip, html.tt-embed-tasks.tt-embed-m .tm-due-chip,
@@ -3095,6 +3095,13 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Tools">
   <h2 class="tt-cards-title">Tools</h2>
   <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/reward/">
+      <img src="/assets/images/reward-card.png" alt="Chick mascot relaxing with an iced drink next to a mini fan, the Reward Yourself treat tracker" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Reward Yourself</h3>
+        <p>Set a goal from your own focus stats and claim a treat you chose — pick one or let the lucky draw decide, then pin your progress to the timer.</p>
+      </div>
+    </a>
     <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
       <img src="/assets/images/tasks-card.png" alt="Chick mascot working at a desk with a laptop and a tomato, the Task Manager tool" loading="lazy">
       <div class="tt-card-text">
@@ -3269,7 +3276,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
 
 <script src="assets/js/ttstats.js?v=1.1"></script>
-<script src="assets/js/ttstatpins.js?v=2.11"></script>
+<script src="assets/js/tt-rewards.js?v=1.6"></script>
+<script src="assets/js/ttstatpins.js?v=2.14"></script>
 <script src="assets/js/tomato.js?v=1.0"></script>
 <script src="assets/js/tt-mascot.js?v=1.16"></script>
 <script src="/assets/js/tt-mascot-unlocks.js?v=1.14"></script>

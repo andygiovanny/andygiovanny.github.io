@@ -1339,7 +1339,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 </head>
 <body>
 
@@ -1396,7 +1396,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 
 <div class="header">
   <div class="header-left">
-    <a class="logo" href="https://www.tomatotimers.com/" style="text-decoration:none; display:flex; align-items:center;">
+    <a class="logo" href="https://www.tomatotimers.com/id/" style="text-decoration:none; display:flex; align-items:center;">
       <img id="logo" src="/assets/images/logo.svg" alt="TomatoTimers" class="header-logo"
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
     </a>
@@ -1803,7 +1803,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         <span class="tm-filter-showing d-none" id="tm_filter_showing"><span id="tm_filter_showtxt">Menampilkan 3 dari 8</span><button type="button" class="tm-filter-x" id="tm_filter_clear" title="Tampilkan semua tugas">×</button></span>
         <div class="tm-fpopover d-none" id="tm_fpopover" role="dialog" aria-label="Filter dan urutkan tugas"></div>
       </div>
-      <a class="tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="Tag, papan kanban, tugas berulang & kalender — buka Tugas Lengkap">
+      <a class="tm-ft-link" id="tm_fulltasks_link" href="/id/tasks/" target="_self" title="Tag, papan kanban, tugas berulang & kalender — buka Tugas Lengkap">
         <span>Tugas Lengkap</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
       </a>
@@ -1889,7 +1889,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="other-rhythm" class="tt-cards" aria-label="Ritme dan alat lainnya">
   <h2 class="tt-cards-title">Ritme Lain</h2>
   <div class="tt-card-row">
-    <a class="tt-card" href="https://www.tomatotimers.com/">
+    <a class="tt-card" href="https://www.tomatotimers.com/id/">
       <img src="/assets/images/tomato-cartoon.svg" alt="Maskot Tomato dari timer fokus Pomodoro" loading="lazy">
       <div class="tt-card-text">
         <h3>Timer Pomodoro</h3>
@@ -1922,7 +1922,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Alat">
   <h2 class="tt-cards-title">Alat</h2>
   <div class="tt-card-row">
-    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+        <a class="tt-card" href="/id/reward/">
+      <img src="/assets/images/reward-card.png" alt="Maskot chick bersantai dengan minuman dingin di samping kipas mini, pelacak hadiah Reward Yourself" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Hadiah untuk Diri Sendiri</h3>
+        <p>Tetapkan tujuan dari statistik fokusmu dan klaim hadiah pilihanmu — pilih satu atau biarkan undian beruntung yang memutuskan, lalu sematkan progresmu ke timer.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/tasks/">
       <img src="/assets/images/tasks-card.png" alt="Maskot chick bekerja di meja dengan laptop dan tomat, alat Manajer Tugas" loading="lazy">
       <div class="tt-card-text">
         <h3>Manajer Tugas</h3>
@@ -1954,7 +1961,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </section>
   <footer class="site-footer">
   <div class="foot-links">
-    <a class="foot-brand" href="https://www.tomatotimers.com/">Tomato Timer</a>
+    <a class="foot-brand" href="https://www.tomatotimers.com/id/">Tomato Timer</a>
     <span>&bull;</span>
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Pasang Iklan di Sini 🎯</a>
   </div>
@@ -4159,7 +4166,8 @@ window.startWork = function () {
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=2.11"></script>
+<script src="/assets/js/tt-rewards.js?v=1.6"></script>
+<script src="/assets/js/ttstatpins.js?v=2.14"></script>
 <script>
 /* Stats wiring v1 — 1s poll: focus/break stints flow into the shared log.
    Kind switches flush the previous stint, so transitions that keep the

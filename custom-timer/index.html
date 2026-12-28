@@ -136,7 +136,7 @@
     <script>window.TT_TECHNIQUE = 'custom';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.6"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 <script>
 /* ── Workbench embed flag (?embed=1&size=s|m|l&profile=<id>) ──
    Adds classes before paint; &profile= pre-seeds byo_current so the engine
@@ -1662,6 +1662,13 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Tools">
   <h2 class="tt-cards-title">Tools</h2>
   <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/reward/">
+      <img src="/assets/images/reward-card.png" alt="Chick mascot relaxing with an iced drink next to a mini fan, the Reward Yourself treat tracker" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Reward Yourself</h3>
+        <p>Set a goal from your own focus stats and claim a treat you chose — pick one or let the lucky draw decide, then pin your progress to the timer.</p>
+      </div>
+    </a>
     <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
       <img src="/assets/images/tasks-card.png" alt="Chick mascot working at a desk with a laptop and a tomato, the Task Manager tool" loading="lazy">
       <div class="tt-card-text">
@@ -3843,7 +3850,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 </style>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=2.3"></script>
+<script src="/assets/js/tt-rewards.js?v=1.6"></script>
+<script src="/assets/js/ttstatpins.js?v=2.14"></script>
 <script>
 /* Stats wiring v1 — 1s poll over the page-published state snapshot
    (window.byoState set by the timer engine each paint). */

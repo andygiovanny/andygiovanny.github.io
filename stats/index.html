@@ -128,7 +128,7 @@
     <script>window.TT_TECHNIQUE = 'stats';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.6"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1432,8 +1432,11 @@ function toast(msg) {
   var KEY = 'tt_stat_pins_v1';
   var MIGRATE = { today: 'focus:today', week: 'focus:week',
                   breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
-  var VALID = /^(?:(?:focus|breaks|tasks|sessions):(?:today|week|month|custom|all)|mascot:unlock)$/;
+  var VALID = /^(?:(?:focus|breaks|tasks|sessions):(?:today|week|month|custom|all)|mascot:unlock|reward:goal)$/;
   var UNLOCK_PIN = 'mascot:unlock';
+  /* reward:goal stays VALID so a pin set from /reward/ counts toward the 5;
+     its pinboard row was removed 2026-12-27 — pin management lives on the
+     /reward/ page itself, not scattered here (Andy's call). */
   if (localStorage.getItem(KEY) == null) {
     try { localStorage.setItem(KEY, JSON.stringify({ pins: ['focus:today', 'breaks:today', 'tasks:today', 'sessions:today', UNLOCK_PIN] })); } catch (e) {}
   }

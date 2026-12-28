@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   tt-custom-theme.js — Custom Theme engine (v1.6)
+   tt-custom-theme.js — Custom Theme engine (v1.7)
    ───────────────────────────────────────────────────────────────────
    Users design themes in the Theme Studio (/themes/) — background HSL,
    accent hue, optional text hue/sat, optional button colour/style.
@@ -911,30 +911,12 @@
       document.documentElement.classList.remove('theme-classic');
     }
   } else if (!bootTheme && !IS_STUDIO) {
-    /* ONE-TIME SEASONAL DEFAULT (Andy's call 2026-12-14): every visitor —
-       first-timers AND existing users — gets the Christmas preset once,
-       so they discover the theme engine. Marker key makes it strictly
-       one-shot per browser. Users with an ACTIVE custom theme never reach
-       this branch (bootTheme would be set) — their saved creation is
-       never stomped. Mascot picks are backed up and restore on
-       switch-away, exactly like the manual path. */
-    var MIGRATE_KEY = 'tt_xmas2026_defaulted';
-    var done = false;
-    try { done = !!localStorage.getItem(MIGRATE_KEY); } catch (e) {}
-    if (!done && BUILTIN_PRESETS.length) {
-      var preset = BUILTIN_PRESETS[0];
-      var st0 = readState();
-      st0.activeId = BUILTIN_PREFIX + preset.id;
-      writeState(st0);
-      if (preset.mascots) mascotBackupSave(preset.mascots);
-      applyCustom(preset);
-      try { localStorage.setItem(THEME_KEY, isDarkTheme(preset) ? 'dark' : 'light'); } catch (e) {}
-      document.documentElement.classList.toggle('theme-dark', false);
-      document.documentElement.classList.remove('theme-classic');
-      try { localStorage.setItem(MIGRATE_KEY, '1'); } catch (e) {}
-      ga('theme_toggle', { theme: 'preset' });
-      ga('custom_theme_apply', { tool: 'custom_theme', theme: preset.name.toLowerCase(), source: 'first_visit', mode: 'builtin_preset' });
-    }
+    /* SEASONAL DEFAULT RETIRED 2026-12-28 (Andy's call): the Christmas
+       one-time auto-default (marker tt_xmas2026_defaulted) is removed, so
+       the default theme is plain LIGHT again. The Christmas preset stays
+       selectable in the theme dropdown (Seasonal optgroup); users who were
+       auto-defaulted keep their saved state untouched (rule 7). The old
+       marker key is now inert and left in browsers harmlessly. */
   }
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -1476,7 +1476,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 </head>
     
     
@@ -1900,7 +1900,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <span class="tm-filter-showing d-none" id="tm_filter_showing"><span id="tm_filter_showtxt">Mostrando 3 de 8</span><button type="button" class="tm-filter-x" id="tm_filter_clear" title="Mostrar todas las tareas">×</button></span>
   <div class="tm-fpopover d-none" id="tm_fpopover" role="dialog" aria-label="Filtrar y ordenar tareas"></div>
 </div>
-<a class="tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="Etiquetas, tablero kanban, repetición y calendario — abrir Todas las tareas">
+<a class="tm-ft-link" id="tm_fulltasks_link" href="/es/tasks/" target="_self" title="Etiquetas, tablero kanban, repetición y calendario — abrir Todas las tareas">
         <span>Todas las tareas</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
       </a>
@@ -2563,7 +2563,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Herramientas">
   <h2 class="tt-cards-title">Herramientas</h2>
   <div class="tt-card-row">
-    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+        <a class="tt-card" href="/es/reward/">
+      <img src="/assets/images/reward-card.png" alt="Mascota chick relajándose con una bebida fría junto a un mini ventilador, el rastreador de premios Reward Yourself" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Prémiate</h3>
+        <p>Pon una meta con tus propias estadísticas de enfoque y reclama un premio elegido por ti — elige uno o deja que el sorteo decida, y fija tu progreso en el temporizador.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/es/tasks/">
       <img src="/assets/images/tasks-card.png" alt="Mascota de pollito trabajando en un escritorio con una laptop y un tomate, la herramienta Gestor de tareas" loading="lazy">
       <div class="tt-card-text">
         <h3>Gestor de tareas</h3>
@@ -4855,7 +4862,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=2.11"></script>
+<script src="/assets/js/tt-rewards.js?v=1.6"></script>
+<script src="/assets/js/ttstatpins.js?v=2.14"></script>
 <script>
 /* Stats wiring v1 — wraps tomato.js start/stop so real focus/break sessions
    flow into ttStats. Partial sessions count; junk under 10s is dropped

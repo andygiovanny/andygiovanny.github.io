@@ -12,6 +12,10 @@
 <meta name="author" content="TomatoTimers">
 <link rel="canonical" href="https://www.tomatotimers.com/tasks/">
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/tasks/">
+<link rel="alternate" hreflang="id" href="https://www.tomatotimers.com/id/tasks/">
+<link rel="alternate" hreflang="es" href="https://www.tomatotimers.com/es/tasks/">
+<link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/tasks/">
+<link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/tasks/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/tasks/">
 <meta property="og:title" content="Task Manager — To-Do List, Kanban &amp; Pomodoro | TomatoTimers">
 <meta property="og:description" content="Free online task manager with to-do lists, Kanban boards, due dates, tags and repeating tasks. Set pomodoro estimates and focus from your timer.">
@@ -137,7 +141,7 @@
     <script>window.TT_TECHNIQUE = 'tasks';</script>
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.6"></script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
     <script src="/assets/js/ttstats.js"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
@@ -827,8 +831,12 @@
     </a>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><span style="position:relative; display:inline-block;">
     <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none;"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4A8.02 8.02 0 0 1 4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13z"/></svg>
-    <select id="lang-select" class="theme-select" aria-label="Choose language" style="padding-left:38px;">
+    <select id="lang-select" class="theme-select" aria-label="Choose language" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
       <option value="/tasks/" selected>English</option>
+      <option value="/id/tasks/">Bahasa Indonesia</option>
+      <option value="/es/tasks/">Español</option>
+      <option value="/pt/tasks/">Português</option>
+      <option value="/vi/tasks/">Tiếng Việt</option>
     </select>
     </span>
     <select id="theme-select" class="theme-select" aria-label="Choose site theme">
@@ -3828,7 +3836,38 @@ window.addEventListener('load', function () {
         position: absolute; right: 10px; top: 80px; z-index: 1000;
         overflow: hidden; border-radius: 12px; background-color: transparent;
     }
+    /* SUPPORTER FULL-WIDTH (2026-12-27): premium = ads gone (kill switch
+       above) → the two 160px side lanes become content. Stage widens from
+       1024 to the same 1332px content band the workbench uses at premium
+       (14 cols), header follows. Fluid cap keeps narrow windows safe. */
+    body.tt-premium .bsa-left-sidebar-wrapper,
+    body.tt-premium .bsa-right-sidebar-wrapper { display: none !important; }
+    body.tt-premium .header { max-width: min(1332px, calc(100vw - 40px)); }
+    body.tt-premium .stage { max-width: min(1332px, calc(100vw - 40px)); }
 </style>
+
+<script>
+/* Supporter full-width flip: mirrors the workbench premium model. The class
+   is set at boot (ad kill-switch above already hid the zones); a mid-session
+   tt-premium-change widens the layout live and drops any rendered zones. */
+(function () {
+  function premOn() { try { return localStorage.getItem('tt_premium_v1') === '1'; } catch (e) { return false; } }
+  function dropZones() {
+    var z = document.querySelectorAll('.bsa-left-sidebar-wrapper,.bsa-right-sidebar-wrapper');
+    for (var i = 0; i < z.length; i++) z[i].remove();
+  }
+  function apply(on) {
+    document.body.classList.toggle('tt-premium', !!on);
+    if (on) dropZones();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { apply(premOn()); });
+  } else { apply(premOn()); }
+  window.addEventListener('tt-premium-change', function (e) {
+    apply(!!(e.detail && e.detail.premium));
+  });
+})();
+</script>
 
 <!-- Tomatotimers_S2S_Leftsidebar_ROS -->
 <div class="bsa-left-sidebar-wrapper ads-lg-only">

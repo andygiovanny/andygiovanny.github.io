@@ -1393,7 +1393,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.6"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 </head>
 <body>
 
@@ -1857,7 +1857,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
         <span class="tm-filter-showing d-none" id="tm_filter_showing"><span id="tm_filter_showtxt">Hiển thị 3 / 8</span><button type="button" class="tm-filter-x" id="tm_filter_clear" title="Hiện tất cả công việc">×</button></span>
         <div class="tm-fpopover d-none" id="tm_fpopover" role="dialog" aria-label="Lọc và sắp xếp công việc"></div>
       </div>
-      <a class="tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="Thẻ, bảng kanban, lặp lại và lịch — mở Tất cả công việc">
+      <a class="tm-ft-link" id="tm_fulltasks_link" href="/vi/tasks/" target="_self" title="Thẻ, bảng kanban, lặp lại và lịch — mở Tất cả công việc">
         <span>Tất cả công việc</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
       </a>
@@ -1975,7 +1975,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 <section id="tools" class="tt-cards" aria-label="Công Cụ">
   <h2 class="tt-cards-title">Công Cụ</h2>
   <div class="tt-card-row">
-    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+        <a class="tt-card" href="/vi/reward/">
+      <img src="/assets/images/reward-card.png" alt="Linh vật chick thư giãn với ly nước đá bên cạnh quạt mini, công cụ theo dõi phần thưởng Reward Yourself" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Tự Thưởng Cho Mình</h3>
+        <p>Đặt mục tiêu từ chính thống kê tập trung của bạn và nhận phần thưởng do bạn chọn — chọn một hoặc để vòng quay may mắn quyết định, rồi ghim tiến độ vào đồng hồ.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/tasks/">
       <img src="/assets/images/tasks-card.png" alt="Linh vật gà con làm việc tại bàn với laptop và cà chua, công cụ Quản lý công việc" loading="lazy">
       <div class="tt-card-text">
         <h3>Quản lý công việc</h3>
@@ -4275,7 +4282,8 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/ttstatpins.js?v=2.11"></script>
+<script src="/assets/js/tt-rewards.js?v=1.6"></script>
+<script src="/assets/js/ttstatpins.js?v=2.14"></script>
 <script>
 /* Stats wiring v1 — 1s poll over the page-published state snapshot
    (window.ftState set by the timer engine each paint). */
