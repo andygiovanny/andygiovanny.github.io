@@ -1,5 +1,7 @@
 # Migrating TomatoTimers from Kimi Work to Claude — Handover Guide
 
+> **Dated snapshot (2026-12-28), kept for its technical map.** Work rules in here are out of date where they say Claude never commits or pushes, that everything is free forever, or to keep dated backups. The Golden rules in `AGENTS.md` win. Do not paste section 2 into Claude any more.
+
 Written 2026-12-28 for Andy's switch to Claude in January 2026. Two companion files are in the repo root:
 - `CLAUDE.md` — **automatically read by Claude Code** at the start of every session in this folder. Holds the golden rules, site invariants, mirror ritual, and test setup.
 - `AGENTS.md` — **the master brain** (2,980+ lines, unchanged in authority). Claude is instructed by `CLAUDE.md` to read it before working.
@@ -145,16 +147,11 @@ Source zips arrive from Andy (4K PNG sequences, 48–50 frames per set; often co
 
 ---
 
-## 8. Open items / backlog (decisions belong to Andy — do NOT execute without go)
+## 8. Open items / backlog
 
-1. **Publish the December release:** `development` (5 commits ahead) still needs Andy's merge into `master` on GitHub to go live. (Latest session docs — `CLAUDE.md`, `CLAUDE-HANDOVER.md` — sit uncommitted for Andy to commit alongside.)
-2. **Merry Christmas chime is still the default notification sound** on timers (`merry-christmas.mp3`, chime index 7) and one-time overwrite marker `tt_xmas_chime_2026` already forced it onto existing users in December. Light theme is back but the chime is still Christmas — Andy may want a January pass to switch the default chime back (without touching user picks — ask how he wants it handled).
-3. **Christmas mascot preset + promo banner:** Seasonal preset stays in dropdown (intentional). Top promo banner currently reads "New: Custom theme and unlock duck mascots by focusing! Click the mascot to start" — still valid.
-4. **Translated TaskManager partial English strings:** on the 20 translated timer pages' embedded task lists, some TaskManager strings were still English as of last audit (e.g. `'Working on: <strong>'` in `id/index.html` while empty-state text is Indonesian). A single localized string-map pass could clean all 20 — needs Andy's go + `id` wording approval first.
-5. **`/tasks/` has no `tt_lang` auto-redirect on EN:** intentional originally (Workbench pattern), means external links to `/tasks/` from translated users land in English unless they use the dropdown. Add the standard EN `tt_lang` redirect only if Andy wants it (and test `target="_self"` links).
-6. **`/themes/`, `/support/`, `/workbench/` remain EN-only.** Their translated users click chip CTAs → `/themes/?tab=mascot` (English studio). Translations for these are big batches — quote model + estimate first.
-7. **Workbench monetization:** board currently has NO ads (`11-col 1044px` board already clears 160px ad lanes from 1400px). Andy plans to monetize Workbench in future — remember route-b discussion (`ads from 1400` vs wider) and never cover live ads.
-8. **Task clock ownership** only on main `index.html` (`tt_task_clock_v1`): mixing main-timer embeds with 52-17/flowtime embeds on one Workbench board doesn't cross-arbitrate estimate drain across different timer types (documented pre-existing limitation).
+Moved on 2026-12-28 to the project's shared file `PROJECT-STATUS.md`, except this technical limitation:
+
+- **Task clock ownership** only on main `index.html` (`tt_task_clock_v1`): mixing main-timer embeds with 52-17/flowtime embeds on one Workbench board doesn't cross-arbitrate estimate drain across different timer types (documented pre-existing limitation).
 
 ---
 

@@ -1,14 +1,18 @@
 # TomatoTimers — Project Ground Rules
 
-> READ THIS FILE FIRST, before doing anything. It is the shared brain across
-> every chat session. Update the "Current State" section before finishing any
-> work session.
+> READ THIS FILE FIRST, before doing anything. It holds the coding rules, the
+> site conventions and the change log. It is shared by every chat session.
+>
+> Project status, direction, decisions and the to-do list are NOT here. They
+> live in the project's shared file `/mnt/project-files/PROJECT-STATUS.md`.
+> Read that too. If your session can't open it, ask Andy for it. This repo is
+> public, so keep strategy, income figures and plans out of it.
 
 ## The human
 
 - Non-coder. Works through GitHub Desktop (branch flow), the GitHub web UI,
   and phcode. NEVER suggest terminal commands, git CLI, or local dev
-  servers.
+  servers to Andy. Run what you need yourself and report in plain English.
 - Works on a Windows PC (main machine) and a MacBook Air (secondary).
 - **Google Drive is NO LONGER part of the setup.** The working folder is a
   local git clone of the repo on the Windows PC. GitHub is the bridge
@@ -19,21 +23,20 @@
 
 ## Machine setup (the human's actual workflow)
 
-- **Workspace:** a local git clone on the Windows PC:
+- **Claude works in the cloud** on its own fresh clone. It commits and pushes
+  to `development` only (Golden rule 1).
+- **Andy's clone** on the Windows PC:
   `C:\Users\andyg\Documents\GitHub\andygiovanny.github.io`
-  (origin: `github.com/andygiovanny/andygiovanny.github.io`). This is THE
-  one working folder — GitHub Desktop watches it, and all editing happens
-  here, including by Kimi Work. Kimi Work only edits files; it NEVER
-  commits, pushes, pulls, or merges.
+  (origin: `github.com/andygiovanny/andygiovanny.github.io`). GitHub Desktop
+  watches it. Andy clicks Fetch origin, then Pull origin on `development` to
+  get Claude's changes, and does that before editing anything there.
 - **Legacy clone (retire, do NOT edit):**
   `C:\Users\andyg\Documents\Working On\Coding\Github Backup\andygiovanny.github.io`
   was the old workspace — two live clones caused the 2026-10-28 "Desktop
   sees no changes" confusion. Keep it as a read-only backup or delete it;
   never edit both folders.
-- **Publish (new branch flow, 2026-10-28):** when 100% happy, the human
-  commits + pushes to the **`development` branch** first (GitHub Desktop),
-  then merges development → `master` on github.com. Live site rebuilds
-  from `master`. Nothing publishes itself.
+- **Publish:** when Andy is happy, Andy moves `development` → `master`
+  personally. The live site rebuilds from `master`. Nothing publishes itself.
 - **Never mix web-UI uploads with the branch flow.** A web-UI drag-upload
   creates a remote commit the local clone doesn't have — the next push
   from GitHub Desktop is REJECTED ("non-fast-forward"/conflict). This
@@ -43,20 +46,18 @@
 
 ## Golden rules
 
-1. GitHub holds only finished, human-approved work. Never push/upload
-   half-finished pages. Each page or language set is complete before
-   the human commits and pushes.
-2. Single-page deliveries are loose files named exactly as they go into the
-   repo — NEVER zip a single page.
-3. **Freshness check (the only ritual):** before starting work, the local
-   clone must be up to date — Fetch/Pull in GitHub Desktop first,
-   especially if anything was uploaded via the web UI or edited from the
-   MacBook since the last session.
+Andy reviewed these on 2026-12-28. The numbers stay fixed because the work log
+refers to them.
+
+1. **Work only on `development`.** Claude may commit and push its changes
+   there. NEVER push to, merge into, or otherwise change `master`, which hosts
+   the live site. Andy decides when changes go to `master` and moves them.
+2. (Dropped 2026-12-28: handing over single pages as loose files.)
+3. **Pull the latest `development` before starting any work.** Andy or
+   Dependabot may have changed it since the last session.
 4. If a file with a duplicate name or unexpected copy appears, STOP —
-   do not guess which is right. Ask the human or compare before continuing.
-5. Git history on `master` is the undo button now. Still keep dated
-   backups of big rewrites in `_backups/` — that folder is local-only,
-   never committed or uploaded.
+   do not guess which is right. Ask Andy which one is right.
+5. (Dropped 2026-12-28: dated backup folders. Git history is the undo button.)
 6. **English first, always.** Build and change features on the English
    master pages only, then let the human review. NEVER touch the
    translations (`id/`, `es/`, `pt/`, `vi/`) until the human has seen the
@@ -74,13 +75,12 @@
    different browser/profile, or cleared site data — investigate before
    assuming the push did it.
 8. **Model + time estimate BEFORE any build.** When a task is agreed in
-   principle, Kimi Work must state (a) the recommended model/tier for the job
-   and (b) an estimated wall-clock time to complete, THEN STOP and wait for
-   the human to say "go" (usually after they switch the model). Never start
-   building, editing, or researching implementation until the go-ahead.
-   Discussion, questions, and planning are fine before the go; execution is
-   not. The same applies to multi-batch work — confirm model + estimate for
-   each batch.
+   principle, state (a) the recommended model (Haiku for light, Sonnet for
+   medium, Opus for heavy work) and (b) an estimated wall-clock time, THEN
+   STOP and wait for Andy to say "go". Never start building or editing until
+   then. Discussion, questions, read-only investigation and planning are fine
+   before the go. The same applies to multi-batch work: confirm model +
+   estimate for each batch.
 9. **GA4 analytics is MANDATORY on every new page.** A page is not
    finished until: (a) the `window.TT_TECHNIQUE` + `/assets/js/tt-events.js`
    script tags sit right after the gtag config block (see Current State);
@@ -93,14 +93,9 @@
    custom dimension BEFORE launch, because data only flows from registration
    onward. Translations inherit the wiring automatically when built from a
    wired EN master — never ship a translated page without it.
-10. **Free-forever is a standing product rule (Andy's call, 2026-11-19).** All
-    features stay free for everyone — no freemium, no paywall, no locked
-    features. Loyalty/retention is the monetization strategy; revenue comes
-    from ads (current: BuySellAds Optimize MA — managed Prebid+AdX stack in
-    our own GAM account, no lock-in; do NOT re-propose migrating to
-    Mediavine/Journey/Raptive/Ezoic without a concrete performance complaint)
-    and later free ad-supported apps. Tip-jar/sponsor slots are acceptable
-    someday; feature tiers are not. Never suggest gating functionality.
+10. **Core features stay free; premium is cosmetic only.** (This replaced the
+    "everything free forever" rule on 2026-12-28.) Never suggest locking a
+    core feature.
 11. **BUILD ONLY WHAT ANDY APPROVES — no self-directed behavior changes
     (Andy's rule, 2026-12-15: "add it to rulesbook, don't make changes I
     don't tell you").** When a design is agreed, implement EXACTLY the agreed
@@ -125,23 +120,21 @@
 - **Indonesian (`id/`) is the pilot language** — wording is always reviewed
   and approved there first, before the other translations.
 
-## Model-efficiency policy (Andy's standing rule, 2026-11-06)
+## Which model for which work
 
-- **Flow for EVERY task:** (1) discuss what to build → (2) Kimi states the
-  recommended model + plan → (3) Andy gives the go → (4) Kimi builds. No
-  building without Andy's confirmation, and the model recommendation always
-  comes BEFORE the go, not at execution time. Read-only investigation is fine
-  before the go; writing files is not. When Andy asks "are you ready?", Kimi
-  answers and STOPS — the human may need time to switch models, and only an
-  explicit "go / ok / do it" starts the build.
-- Default mode: LIGHT (K2.8). Adequate for ~70% of the work — CSS tweaks,
-  translation ports, link swaps, work-log upkeep.
-- Medium: new feature builds, multi-file refactors, visible UI bug fixes.
-- Heavy ONLY for: git/branch/repo mysteries (files "vanishing", diverged
-  branches, GitHub Desktop state), bugs that survive two fix attempts, or
-  brand-new tool architecture.
-- The human switches models via the model picker in the same conversation;
-  Kimi names the right mode during the plan step of any non-trivial request.
+- **Flow for EVERY task:** (1) discuss what to build → (2) state the
+  recommended model, time estimate and plan → (3) Andy gives the go →
+  (4) build. When Andy asks "are you ready?", answer and STOP: Andy may need
+  time to switch models, and only an explicit "go / ok / do it" starts the
+  build.
+- **Light → Haiku:** CSS tweaks, translation ports, link swaps, work-log
+  upkeep.
+- **Medium → Sonnet (the usual choice):** new features, multi-file changes,
+  visible UI bug fixes.
+- **Heavy → Opus:** git/branch/repo mysteries, bugs that survive two fix
+  attempts, big rewrites, or brand-new tool architecture.
+- Work log entries before 2026-12-28 use Kimi's names (LIGHT / Medium /
+  Heavy) for the same three levels.
 
 ## Site conventions
 - Static site, no build step. Vanilla JS, one IIFE per page, no frameworks.
@@ -168,6 +161,22 @@
   icon — keep icon filename lowercase, the live host is case-sensitive).
 - New video cards go ON TOP of the video grid (first card), never appended
   at the bottom — newest content leads the stack.
+
+## Session workflow (any chat)
+
+1. Pull the latest `development`. Read this file's rules and newest work log
+   entries, then PROJECT-STATUS.md, then the source of the page you're about
+   to touch.
+2. Get Andy's go (Golden rule 8), make the changes, and test what you can.
+3. **MANDATORY CLOSE-OUT — never skip, even when told to hurry:**
+   a. Add a short dated entry at the TOP of the Work Log (what changed, which
+      files, how it was tested).
+   b. Commit and push to `development` only.
+   c. Update PROJECT-STATUS.md if a to-do item, a decision or the overall
+      picture changed.
+   d. Tell Andy in plain English what changed and what to look at.
+4. Change the ground rules in this file only when Andy changes a rule, and log
+   the edit in the Work Log.
 
 ## Workbench (IN PROGRESS — batches 1–3 built: embed S/M/L + tasks widgets + ambience tiles + tool widgets; **BOARD (batch 3) built 2026-11-25**)
 
@@ -645,17 +654,18 @@ decisions agreed with Andy, do NOT re-litigate without him:
 - **Persistence:** layout saved to localStorage (per layout), same
   user-data rules as everything else (Golden Rule 7 — never rename keys,
   demo seed only when key absent).
-- **Planned batches (re-estimate with Andy before starting):**
+- **Original batches (all built, kept for reference):**
   1. Embed mode + size classes on main pomodoro (pattern prototype) — DONE
      2026-11-16 (size=s horizontal bar, size=m vertical workspace)
   2. Roll pattern to the other 4 timers
   3. Workbench canvas: 12-col × 160px grid + block picker + drag/resize + save/load
   4. Tool blocks (days-until, streaks, stats, ambience widgets at pin size)
 
-## Current state
+## Current state (technical notes)
 
-Short summary of where the project stands. Keep it under ~10 lines; details
-belong in the work log below.
+Dated notes on how things are built. Where the project stands and what comes
+next is in PROJECT-STATUS.md. Older notes may describe the Kimi workflow; the
+Golden rules win.
 
 - **Setup (2026-10-27):** working folder is now local-only on the Windows PC
   (Google Drive removed from the workflow). GitHub is the machine bridge.
@@ -691,13 +701,8 @@ belong in the work log below.
   button on flowtime; main index has no skip so Space only. Ambience pages
   (all 5 languages): Space = master play/pause-all. User is still porting
   ambience-pill/duplicate features to other timers themselves.
-- **Pending:** workflow is now GitHub Desktop with branches — `development`
-  is the staging branch, `master` publishes the live site; Andy commits and
-  pushes himself (Kimi NEVER commits/pushes). Translated main pages
-  (id/es/pt/vi `index.html`) still have the OLD side-ad position
-  (`top: 300px`) — English moved to `top: 80px` on 2026-10-29; waiting for
-  Andy's live review before porting. Hreflang: VERIFIED COMPLETE
-  2026-10-27. Custom-timer feature set: COMPLETE (2026-10-27).
+- **Hreflang:** VERIFIED COMPLETE 2026-10-27. Custom-timer feature set:
+  COMPLETE (2026-10-27).
 - **days-until + streaks (tools, ALL 5 languages): SHIPPED 2026-11-04** —
   both tools live at `days-until/` and `streaks/` in en/id/es/pt/vi with full
   SEO sets; welcome seeds (pinned +30d countdown, pinned Pomodoro Streak)
@@ -727,12 +732,7 @@ belong in the work log below.
 
 ## Work log (newest on top)
 
-- **TO-DO LIST (2026-12-28, saved for the web development chat — Andy: "you go save it, and then you go push to the development branch").** Nothing here is built yet. Start an item only when Andy says go for it; mark it DONE here when finished. Strategy behind it: be the number one CUTE timer and win on people coming back, not on copying Pomofocus.
-  1. **Duck unlock window** (Sonnet, about 15 min, EN first). Today, when a mascot unlock completes, the timer chip only changes to "Click to unlock" with no celebration. Add a window in the style of the Reward Yourself popup (`#ttr-pop` in `assets/js/tt-rewards.js`: bottom-left, does not block the timer, stays until used or closed): the duck big, "You unlocked Raining!" (the real mascot name), one button "Meet your duck" that opens the mascot screen (`/themes/?tab=mascot&to=<id>`). Show it for every unlock, right away, on the 5 EN timers + Workbench, never inside embeds. STACKING: one window at a time — duck first with a small "1 more waiting" line, then the reward window takes its place. Unlock rules and saved progress stay unchanged.
-  2. **Faster main duck** (Haiku, about 5 min). `idlePreload()` in `assets/js/tt-mascot.js` fetches the break ducks while the main duck is still downloading. Start those fetches only after the main duck has finished loading. Local test at 10 Mbps without ads: main duck ready in 5.5s now, 3.3s with break ducks held back. Shared file, so translated pages get it too.
-  3. **Shareable duck cards + study-with-me videos** — needs a short plan for Andy first, no building yet.
-  4. **Weekly funnel review, Fridays** — needs a short plan for Andy first. Idea: first visit → finished pomodoro → first duck unlocked → back within 7 days (GA4), then pick one fix for the weakest step each week.
-  - **Decided against (Andy, on a call):** linking the Pomodoro Streak to finished pomodoros. It stays a manual check-in because it is only there to show the feature; mascots are the real hook. The installable app (PWA) is also off the list for now.
+- **RULE FILES CLEANED UP (2026-12-28 — Andy: "clean it up… on GitHub, just do the like mostly coding instruction, the rule that we set").** Docs only, no site files changed. `AGENTS.md`: Golden rules updated to Andy's 2026-12-28 review (Claude pushes to `development` only; rules 2 and 5 dropped; rule 10 is now "core features free, premium cosmetic only"; Haiku/Sonnet/Opus), machine setup and session workflow rewritten for Claude in the cloud, session workflow moved above the Workbench section. `CLAUDE.md`: same rules applied. `CLAUDE-HANDOVER.md`: marked as a dated snapshot. The to-do list, strategy and open questions moved to the project's shared file `PROJECT-STATUS.md`, which is not in this repo. Past work log entries were not changed.
 
 - **CLAUDE CLOUD PUSH TEST (2026-12-28, Light — Andy: "Why don't you push something? Just update your agent MD… let's test it out").** Work is moving from Kimi Work to Claude, which runs in the cloud and pushes to `development` itself; Andy pulls in GitHub Desktop and still moves `development` → `master` himself. This entry is the first test push. No site files changed. The two local-only AGENTS.md mirrors in `workbench/_work/` do not exist in the cloud copy, so they were not synced.
 
@@ -2794,22 +2794,8 @@ what changed (file names), what's next.
   shortcuts. Tested clean. Next: build `id/` translation of custom-timer and
   have the human review the Indonesian wording.
 
-## Session workflow (any machine, any chat)
+### Older entries, logged out of order (2026-12-11 onward)
 
-1. Read this file, then the source of the page you're about to touch.
-2. Work only inside the local folder on the Windows PC. If the human has
-   edited anything via GitHub (e.g. from the MacBook) since the last
-   session, ask them to refresh the local copy from the repo first.
-3. Make the changes; test what you can.
-4. List exactly which files changed so the human can review before uploading
-   to GitHub themselves.
-5. **MANDATORY CLOSE-OUT — never skip, even when told to hurry:**
-   a. Append a new entry to the Work Log (date, files changed, what's next).
-   b. Refresh "Current State" if the overall picture changed.
-   c. List the exact files the human needs to upload to GitHub.
-   A session is not over until the log entry is written.
-6. AGENTS.md is the highest-stakes file in the folder — only edit it when
-   the ground rules actually change, and always log the edit in the Work Log.
   - **MASCOT WEBP ENGINE + MASCOT TAB (2026-12-11, Medium, Andy's go — "start the base logic and prototype"; Short Break re-exported with alpha same day):** NEW `assets/js/tt-mascot.js?v=1.0` — transparent animated-WebP mascot engine replacing index's fake 2-frame SVG toggle in duck-art themes; classic tomato keeps its own SVG swap untouched. ENGINE DESIGN: REGISTRY of skins→pages→states (skin 'duck' = the new art; pages index/52-17/flowtime/custom-timer), skin picked from the active custom theme's `mascots:{pageKey|'*':skinId}` map (missing = house duck), pages without a file keep their previous behavior 100% (honest fallback, no fake availability). ROOT-ABSOLUTE paths everywhere (sub-pages + embeds would break relative). INDEX WIRING: script after tomato.js + DOMContentLoaded init('index'); engine polls every 500ms (mode flags `window.isPomClicked/isShortCliked/isLongClicked`, no DOM writes unless changed) + MutationObserver on body class for instant theme flips + storage listener for cross-tab custom-theme picks. THEME DETECTION GOTCHA #1 (bitten): the legacy `#theme-toggle` checkbox is INVERTED — checked=classic — and tomato.js's own naming contradicts it; engine reads `body.theme-classic` as the only source of truth (light AND dark are both duck-art). GOTCHA #2 (the real race): tomato.js `setInterval(imageDancing, 1000)` captured the ORIGINAL function object at registration — overriding window.imageDancing later cannot stop it; debug showed the SVG swap sneaking in every ~1s between the engine's 500ms corrections. Fix = one-line guard flag at the top of imageDancing (`if (window.__ttMascotOwns) return`) — engine sets/clears the flag per theme state; zero interval surgery. PRODUCTION WEBPs in `assets/mascots/` (Pillow encode, alpha bbox crop → uniform canvas, q75 method=6, 24fps): pomodoro-work 2.0 MB (694×900), pomodoro-short-break 2.8 MB (the 2-character dancing set — Andy re-exported the mp4 as a 48-frame alpha PNG seq; chroma-keying fallback NOT needed), pomodoro-long-break 675 KB, 52-17 452 KB (56 frames = 14-frame loop ×4 — period dedup at file-hash level, 3× win, same motion), flowtime 2.2 MB, custom-timer 2.4 MB; + 200px static first-frame PNG thumbs in `assets/mascots/thumbs/` (~33–54 KB) for the studio mockup/rows. PERF MEASURED (WebKit, 840px display, process CPU sampling): zero dropped frames even at 24fps/800px; CPU +11% worst (800px 24fps) vs +2.4% current mp4, tuned tier (600px/16fps) +4.5%; 52-17 dedup +1.1% — desktop-majority audience = invisible; bandwidth is the real cost (per-state lazy load + idle preload of the other states' files). MASCOT TAB in themes/index.html (page retitled "🎨 Customize", tabs Theme | Mascot selector): global default seg (Study Duck) + per-page rows (thumb + page name + select "Follow default (skin)" / available skins — skins with no files for a page are HIDDEN, not faked) + honest "coming soon" disabled row for 20-20-20 (no set delivered yet); mockup duck img previews the effective skin per row change (monocle placeholder retired — timer shows real art now). STORAGE: theme objects gain `mascots` map via collectMascots() (sparse — only explicit overrides beyond '*'), fillInputs() restores it (v1 themes without it = default duck, backward compat), edit-save assigns ex.mascots. Studio probe `mascot-tab-probe.js` 10/10 (tabs, matrix rows, sparse save round-trip, index regression). Engine probe `mascot-probe.js` 10/10 after both gotcha fixes (work/short/long swaps, classic SVG restore + swap resumed sampled over 4s because WebKit throttles the 1s interval in headless, light/dark keep webp, embed widget webp). Screenshots: `shot-mascot-work.png` (dark), `shot-mascot-short.png` (light, 2-char dancing), `shot-mascot-tab.png`. BENCH GOTCHA: rAF deltas can't see animated-image decode cost (compositing off-main-thread, display-locked 60Hz) — use process CPU sampling instead. FOLLOW-UP READY (not yet wired): sub-pages 52-17/flowtime/custom-timer have their files in the registry but the engine isn't loaded there yet (their mp4 swap logic needs the same wiring pass — one set per page, only 'work' state delivered, so break states would fall back to current mp4s); 20-20-20 has no set at all. NOT committed.
   - **MASCOT MODEL REWORK → 6 INTERCHANGEABLE ITEMS (2026-12-11, Light, Andy's locked model: "treat that 6 mascot as an item… each big mascot as an element — connecting which mascot to which timer; don't forget pomodoro is split into pomodoro, shorts, and long"):** REGISTRY rebuilt: `items` = the 6 delivered animation sets (Working/Dancing/Tea Time/Sprint/Flow/Craft Duck, each with file + 200px thumb) and `pages` = the 4 timer slots (index/52-17/flowtime/custom-timer). Each page's dropdown now lists ALL 6 items + "Default — follows the timer"; picking an item plays it on ALL of that timer's states; Default keeps the STATE-AWARE mapping (index: work→Working, short→Dancing, long→Tea Time; sub-pages play their own set) — the pomodoro state split is preserved by default and only flattened when the user deliberately overrides with one item. STORAGE stays `mascots:{pageKey:itemId}` sparse on the theme object; unknown/legacy ids ('duck', old '*':'duck') degrade gracefully to Default (probe-verified). GLOBAL DEFAULT SEG REMOVED from the tab (confusing under the item model). idlePreload now preloads the page's default-state items + the override item only. Engine probe `mascot-probe.js` 10/10 + tab probe `mascot-tab-probe.js` 11/11 (dropdown = Default + 6 items exactly, Flowtime→Sprint sparse save, Pomodoro→Flow plays on work AND short, clear → default state-aware mapping back, legacy value degrades) + `shot-mascot-tab-v2.png`. NOT committed.
   - **MASCOT SIZING FIX (2026-12-11, Light, Andy: "look at this lol — size it properly"):** the animated frames rendered HUGE/squashed at his viewport. ROOT CAUSE: `assets/css/style.css:53` pins `.tomato-cartoon { width:100% !important; max-width:650px !important }` — harmless for the old WIDE SVG (ratio recompute landed it at 355×300), but it forced the tall/wide WebP frames into a ~597×300 box. FIX: engine injects one rule `img.tt-mascot-anim{width:auto!important;max-width:none!important;height:auto!important}` (specificity 0,1,1 beats the 0,1,0 class rule) and toggles the class when it takes/releases the img — max-height stays driven by the inline 300px (index) and the !important embed caps (150/220/260 for S/M/L), all ratio-correct now. Measured at Andy's exact viewport (1697×806 CSS, DPR1, 140% zoom = his 2376×1128 screenshot): work 231×300, short 398×300, long 351×300 — matches each frame's native ratio, visual weight back to the old single-duck footprint, digits clear. Engine probe 10/10 after; screenshots `mascot-sized-{work,short,long}.png`. NOT committed.
