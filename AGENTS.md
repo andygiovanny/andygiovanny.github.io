@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **SUPPORTER DUCKS ARE LIGHT PINK ON SHARE CARDS (2026-12-29, Sonnet — Andy: "make it like a light pink").** They had no color and fell back to common green. `tt-share-card.js` v1.2 only: border `#F29CB9`, dark text in the pill.
+
 - **PIN CHIPS WRAP INSTEAD OF OVERFLOWING (2026-12-29, Sonnet — Andy: "goes out of border… Yeah, do that").** English timer pages only (5): a small style block before `</head>` lets the chip row and `#statsPins` wrap, and fit phones. Was also on master. Translated pages not changed (waiting for Andy's OK). Not fixed: on the home page at phone width the language/theme dropdown row still runs off the screen (older, separate).
 
 - **"SESSIONS" FOCUS ONLY, ALL LANGUAGES (2026-12-29, Sonnet — Andy: "You can just do the translation").** Same count change in `id/ es/ pt/ vi/` `stats/`; no text changes needed (their FAQ already said focus only). `ttstatpins.js` v2.16 drops the language check; version bumped on all timer pages. Stored data unchanged.

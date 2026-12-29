@@ -1088,7 +1088,7 @@ $('shareStats').addEventListener('click', function () {
   if (document.getElementById('tt-share-js')) return;
   var s = document.createElement('script');
   s.id = 'tt-share-js';
-  s.src = '/assets/js/tt-share-card.js?v=1.1';
+  s.src = '/assets/js/tt-share-card.js?v=1.2';
   s.onload = function () { window.TTShareCard.openStats(st); };
   s.onerror = function () { s.remove(); };
   document.head.appendChild(s);

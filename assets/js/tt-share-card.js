@@ -9,7 +9,7 @@
 
   var W = 1080, H = 1350;
   var FONT = '"Baloo Tammudu","Segoe UI",system-ui,sans-serif';
-  var TIER_COLOR = { common: '#5FA46A', rare: '#4A7FA5', epic: '#8E6BB8', legendary: '#D99A2B' };
+  var TIER_COLOR = { common: '#5FA46A', rare: '#4A7FA5', epic: '#8E6BB8', legendary: '#D99A2B', supporter: '#F29CB9' };
 
   function track(id, source, mode) {
     try { if (window.TTEvent) window.TTEvent('duck_share', { tool: id, source: source, mode: mode }); } catch (e) {}
@@ -71,7 +71,8 @@
     c.font = '700 30px ' + FONT;
     var pill = c.measureText(pillText).width + 44;
     c.fillStyle = color; roundRect(c, W - 70 - pill, 74, pill, 52, 26); c.fill();
-    c.fillStyle = '#fff'; c.fillText(pillText, W - 92, 111);
+    c.fillStyle = color === TIER_COLOR.supporter ? '#58240E' : '#fff'; /* dark text on light pink */
+    c.fillText(pillText, W - 92, 111);
     c.textAlign = 'left';
     c.fillStyle = '#58240E';
     var size = 68;
