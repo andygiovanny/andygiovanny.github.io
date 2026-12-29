@@ -1,0 +1,26 @@
+/* TomatoTimers top red bar (2026-12-29)
+   One look on every page that has the bar: Home's slim one, 41px high on desktop, with the
+   YouTube logo, the text and the two buttons on the same middle line. The bar is always
+   the .tt-top-strip element. Never sets display, so embeds can still hide it. */
+
+.tt-top-strip {
+  box-sizing: border-box; min-height: 41px;
+  padding: 6px 20px !important; line-height: 20px !important;
+  align-items: center !important;
+}
+.tt-top-strip > div:first-child { display: flex; align-items: center; gap: 12px; }
+.tt-top-strip > div:first-child > a:first-child { flex: none; line-height: 0; }
+.tt-top-strip > div:first-child img { display: block; height: 28px; }
+/* the site font sits high in its line, so nudge the words onto the middle */
+.tt-top-strip > div:first-child > a:not(:first-child),
+.tt-top-strip > div:first-child > span { position: relative; top: 3px; line-height: 20px !important; }
+.tt-top-strip .tt-sync-chip,
+.tt-top-strip .tt-support-strip { box-sizing: border-box; height: 24px; margin-top: 0 !important; margin-bottom: 0 !important; }
+.tt-top-strip .tt-sync-chip span,
+.tt-top-strip .tt-support-strip span { font-size: 12.5px !important; line-height: 16px !important; }
+.tt-top-strip span:has(> .tt-sync-chip) { display: inline-flex; align-items: center; line-height: 0; }
+
+/* phones: the short version */
+@media (max-width: 575px) {
+  .tt-top-strip { padding: 4px 12px !important; row-gap: 4px !important; }
+}
