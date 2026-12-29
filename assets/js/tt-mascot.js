@@ -36,7 +36,7 @@
       short:  { label: 'Dancing Duck',  file: '/assets/mascots/pomodoro-short-break.webp', thumb: '/assets/mascots/thumbs/pomodoro-short-break.png' },
       long:   { label: 'Tea Time Duck', file: '/assets/mascots/pomodoro-long-break.webp',  thumb: '/assets/mascots/thumbs/pomodoro-long-break.png' },
       sprint: { label: 'Sprint Duck',   file: '/assets/mascots/52-17.webp?v=4',          thumb: '/assets/mascots/thumbs/52-17.png' },
-      flow:   { label: 'Flow Duck',     file: '/assets/mascots/flowtime.webp',             thumb: '/assets/mascots/thumbs/flowtime.png' },
+      flow:   { label: 'Flow Duck',     file: '/assets/mascots/flowtime.webp?v=2',             thumb: '/assets/mascots/thumbs/flowtime.png' },
       custom: { label: 'Coffee Duck',    file: '/assets/mascots/custom-timer.webp',         thumb: '/assets/mascots/thumbs/custom-timer.png' },
       /* 20-20-20's chick is a 5-SVG wilt SET at home — as an interchangeable
          item it travels as the static full-energy frame (state 1) */
