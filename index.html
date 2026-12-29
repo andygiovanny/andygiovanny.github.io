@@ -2061,6 +2061,23 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) body { padding-bottom: 110px !important; }
 }
 </style>
+<style>
+/* Sideways tablets (2026-12-29): same timer-first order as phones and the other timers */
+@media (min-width: 900px) and (max-width: 1400px) and (min-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { order: 1; flex: 0 0 100%; max-width: 100%; text-align: center; }
+  html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { order: 2; margin-top: 8px !important; }
+  html:not(.tt-embed) .header-background .row.p-2 > #tt-widget-core { order: 3; }
+  html:not(.tt-embed) .header-background .row.p-2 > .pin-host { order: 4; }
+  html:not(.tt-embed) .header-background .row.p-2 > .button-align { order: 5; flex: 0 0 100%; max-width: 750px; margin: 0 auto; padding-top: 16px; }
+  html:not(.tt-embed) .header-background .row.p-2 > .theme-toggle-wrapper { order: 6; width: 100%; margin-left: 0; margin-top: 8px; justify-content: center; padding-right: 30px; }
+  html:not(.tt-embed) .header-background .row.p-2 > .bsa-side-ad { order: 7; }
+  html:not(.tt-embed) .header-background #logo { width: 150px; margin-left: 0 !important; }
+  html:not(.tt-embed) #tt-mascot-wrap { min-height: 0 !important; height: clamp(120px, calc(100vh - 460px), 230px); }
+  html:not(.tt-embed) #tt-mascot-wrap > img,
+  html:not(.tt-embed) #tt-mascot-wrap > video { max-height: 100% !important; width: auto !important; max-width: 100%; }
+  html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
+}
+</style>
 </head>
     
     
