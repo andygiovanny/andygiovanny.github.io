@@ -1,7 +1,7 @@
-/* tt-share-card.js — the unlock "trading card" a visitor can share (2026-12-29).
-   Loaded only when someone presses Share on a duck unlock card, so it costs
-   nothing on page load. Draws a still PNG in the browser; nothing is uploaded.
-   GA4: duck_share {tool: duck id, source: 'unlock_card',
+/* tt-share-card.js — the "trading cards" a visitor can share (2026-12-29):
+   the duck unlock card and the Stats page card. Loaded only when someone
+   presses a Share button, so it costs nothing on page load. Draws a still PNG in the browser; nothing is uploaded.
+   GA4: duck_share {tool: duck id, source: 'unlock_card' | 'stats_card',
                     mode: open | share | copy | download}
    (registered params only). */
 (function () {
@@ -11,8 +11,8 @@
   var FONT = '"Baloo Tammudu","Segoe UI",system-ui,sans-serif';
   var TIER_COLOR = { common: '#5FA46A', rare: '#4A7FA5', epic: '#8E6BB8', legendary: '#D99A2B' };
 
-  function track(id, mode) {
-    try { if (window.TTEvent) window.TTEvent('duck_share', { tool: id, source: 'unlock_card', mode: mode }); } catch (e) {}
+  function track(id, source, mode) {
+    try { if (window.TTEvent) window.TTEvent('duck_share', { tool: id, source: source, mode: mode }); } catch (e) {}
   }
 
   function loadImage(src) {
@@ -57,9 +57,9 @@
     return chars.join('') + '…';
   }
 
-  function draw(canvas, item, f, art, showTasks) {
+  /* frame + title on the left + pill on the right, shared by both cards */
+  function drawTop(canvas, color, title, pillText) {
     var c = canvas.getContext('2d');
-    var color = TIER_COLOR[f.tier] || TIER_COLOR.common;
     canvas.width = W; canvas.height = H;
 
     c.fillStyle = color; roundRect(c, 0, 0, W, H, 56); c.fill();
@@ -69,20 +69,19 @@
     c.textBaseline = 'alphabetic';
     c.textAlign = 'right';
     c.font = '700 30px ' + FONT;
-    var tier = f.tier.toUpperCase();
-    var pill = c.measureText(tier).width + 44;
+    var pill = c.measureText(pillText).width + 44;
     c.fillStyle = color; roundRect(c, W - 70 - pill, 74, pill, 52, 26); c.fill();
-    c.fillStyle = '#fff'; c.fillText(tier, W - 92, 111);
+    c.fillStyle = '#fff'; c.fillText(pillText, W - 92, 111);
     c.textAlign = 'left';
     c.fillStyle = '#58240E';
     var size = 68;
     do { c.font = '800 ' + size + 'px ' + FONT; size -= 2; }
-    while (size > 40 && c.measureText(item.label).width > W - 160 - pill);
-    c.fillText(fit(c, item.label, W - 160 - pill), 70, 124);
+    while (size > 40 && c.measureText(title).width > W - 160 - pill);
+    c.fillText(fit(c, title, W - 160 - pill), 70, 124);
+    return c;
+  }
 
-    /* the duck: shrinks when there are task names to fit underneath */
-    var names = showTasks ? f.tasks.slice(0, 3) : [];
-    var artH = names.length ? 640 : (f.focus || f.tasks.length) ? 760 : 960;
+  function drawArt(c, color, art, artH) {
     c.fillStyle = '#fff'; roundRect(c, 70, 160, W - 140, artH, 28); c.fill();
     if (art) {
       var k = Math.min((W - 180) / art.naturalWidth, (artH - 40) / art.naturalHeight);
@@ -90,18 +89,44 @@
       c.drawImage(art, (W - aw) / 2, 160 + (artH - ah) / 2, aw, ah);
     }
     c.lineWidth = 6; c.strokeStyle = color; roundRect(c, 70, 160, W - 140, artH, 28); c.stroke();
+  }
 
-    var y = 160 + artH + 74;
-    function row(label, value) {
+  /* label ......... value lines; returns the next baseline */
+  function rows(c, y, list) {
+    list.forEach(function (r) {
       c.textAlign = 'left'; c.fillStyle = '#8C5A3E'; c.font = '600 38px ' + FONT;
-      c.fillText(label, 80, y);
+      c.fillText(r[0], 80, y);
       c.textAlign = 'right'; c.fillStyle = '#58240E'; c.font = '800 46px ' + FONT;
-      c.fillText(value, W - 80, y);
+      c.fillText(r[1], W - 80, y);
       c.fillStyle = 'rgba(140,90,62,.18)'; c.fillRect(70, y + 22, W - 140, 3);
       y += 84;
+    });
+    return y;
+  }
+
+  function drawFooter(c, line) {
+    c.textAlign = 'center';
+    if (line) {
+      c.fillStyle = '#8C5A3E'; c.font = '600 32px ' + FONT;
+      c.fillText(fit(c, line, W - 140), W / 2, H - 128);
     }
-    if (f.focus) row('Time focused', f.focus);
-    if (f.tasks.length) row('Tasks finished', String(f.tasks.length));
+    c.fillStyle = '#DE4B3A'; c.font = '800 46px ' + FONT;
+    c.fillText('tomatotimers.com', W / 2, H - 66);
+  }
+
+  function drawUnlock(canvas, item, f, art, showTasks) {
+    var color = TIER_COLOR[f.tier] || TIER_COLOR.common;
+    var c = drawTop(canvas, color, item.label, f.tier.toUpperCase());
+
+    /* the duck: shrinks when there are task names to fit underneath */
+    var names = showTasks ? f.tasks.slice(0, 3) : [];
+    var artH = names.length ? 640 : (f.focus || f.tasks.length) ? 760 : 960;
+    drawArt(c, color, art, artH);
+
+    var list = [];
+    if (f.focus) list.push(['Time focused', f.focus]);
+    if (f.tasks.length) list.push(['Tasks finished', String(f.tasks.length)]);
+    var y = rows(c, 160 + artH + 74, list);
     if (names.length) {
       c.textAlign = 'left'; c.fillStyle = '#58240E'; c.font = '600 34px ' + FONT;
       names.forEach(function (n) {
@@ -115,14 +140,20 @@
       }
     }
 
-    /* footer */
-    c.textAlign = 'center';
-    if (f.goal) {
-      c.fillStyle = '#8C5A3E'; c.font = '600 32px ' + FONT;
-      c.fillText(fit(c, 'Unlocked by: ' + f.goal, W - 140), W / 2, H - 128);
-    }
-    c.fillStyle = '#DE4B3A'; c.font = '800 46px ' + FONT;
-    c.fillText('tomatotimers.com', W / 2, H - 66);
+    drawFooter(c, f.goal ? 'Unlocked by: ' + f.goal : '');
+  }
+
+  function drawStats(canvas, item, st, art) {
+    var color = TIER_COLOR[st.tier] || TIER_COLOR.common;
+    var c = drawTop(canvas, color, 'My focus stats', st.period.toUpperCase());
+    drawArt(c, color, art, 660);
+    rows(c, 894, [
+      ['Time focused', st.focus],
+      ['Sessions', String(st.sessions)],
+      ['Tasks finished', String(st.tasks)],
+      ['Day streak', String(st.streak)]
+    ]);
+    drawFooter(c, 'With ' + item.label);
   }
 
   var overlay = null, lastFocus = null;
@@ -167,27 +198,30 @@
     return e;
   }
 
-  function open(id, item, entry) {
+  /* cfg: {id, item, source, title, alt, fileName, shareText, hasTasks,
+           draw(canvas, art, showTasks)} */
+  function show(cfg) {
+    var id = cfg.id, item = cfg.item;
+    function sent(mode) { track(id, cfg.source, mode); }
     close();
     injectCss();
-    track(id, 'open');
+    sent('open');
     lastFocus = document.activeElement;
-    var f = facts(id, entry);
     var showTasks = true, art = null, blob = null, turn = 0;
 
     overlay = el('div'); overlay.id = 'tts-overlay';
     var box = el('div'); box.id = 'tts-box';
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Share your duck');
+    box.setAttribute('aria-label', cfg.title);
     var x = el('button', 'tts-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
     x.addEventListener('click', close);
     box.appendChild(x);
-    box.appendChild(el('h3', null, 'Share your duck'));
-    var preview = el('img'); preview.alt = 'Trading card for ' + item.label; preview.style.display = 'none';
+    box.appendChild(el('h3', null, cfg.title));
+    var preview = el('img'); preview.alt = cfg.alt; preview.style.display = 'none';
     box.appendChild(preview);
     var note = el('p', 'tts-note', 'Making your card…');
 
-    if (f.tasks.length) {
+    if (cfg.hasTasks) {
       var lab = el('label');
       var cb = el('input'); cb.type = 'checkbox'; cb.checked = true;
       cb.addEventListener('change', function () { showTasks = cb.checked; render(); });
@@ -203,7 +237,7 @@
       b.addEventListener('click', fn);
       acts.appendChild(b); buttons.push(b);
     }
-    var fileName = 'tomato-timer-' + id + '.png';
+    var fileName = cfg.fileName;
     function asFile() { return new File([blob], fileName, { type: 'image/png' }); }
     var canShare = false;
     try {
@@ -213,14 +247,14 @@
 
     if (canShare) {
       button('Share', false, function () {
-        navigator.share({ files: [asFile()], text: 'I unlocked ' + item.label + ' on tomatotimers.com' })
-          .then(function () { track(id, 'share'); })
+        navigator.share({ files: [asFile()], text: cfg.shareText })
+          .then(function () { sent('share'); })
           .catch(function (e) { if (!e || e.name !== 'AbortError') note.textContent = 'Sharing didn’t work. Try Download.'; });
       });
     } else if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
       button('Copy image', false, function () {
         navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
-          .then(function () { note.textContent = 'Copied. Paste it into a chat.'; track(id, 'copy'); })
+          .then(function () { note.textContent = 'Copied. Paste it into a chat.'; sent('copy'); })
           .catch(function () { note.textContent = 'Copying didn’t work. Try Download.'; });
       });
     }
@@ -229,7 +263,7 @@
       a.href = URL.createObjectURL(blob); a.download = fileName;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      track(id, 'download');
+      sent('download');
     });
     box.appendChild(acts);
     box.appendChild(note);
@@ -243,7 +277,7 @@
     function render() {
       var mine = ++turn;
       buttons.forEach(function (b) { b.disabled = true; });
-      draw(canvas, item, f, art, showTasks);
+      cfg.draw(canvas, art, showTasks);
       canvas.toBlob(function (b) {
         if (mine !== turn || !b) return;
         blob = b;
@@ -264,5 +298,32 @@
       .catch(function () { render(); });
   }
 
-  window.TTShareCard = { open: open, close: close };
+  function open(id, item, entry) {
+    var f = facts(id, entry);
+    show({ id: id, item: item, source: 'unlock_card', title: 'Share your duck',
+      alt: 'Trading card for ' + item.label, fileName: 'tomato-timer-' + id + '.png',
+      shareText: 'I unlocked ' + item.label + ' on tomatotimers.com', hasTasks: f.tasks.length > 0,
+      draw: function (canvas, art, showTasks) { drawUnlock(canvas, item, f, art, showTasks); } });
+  }
+
+  /* st: {period, focus, sessions, tasks, streak}. The duck is picked at
+     random from the ones earned, or from the free ones if none yet. */
+  function openStats(st) {
+    var U = window.TTMascotUnlocks, M = window.TTMascot;
+    if (!U || !M) return;
+    var items = M.REGISTRY.items;
+    var have = U.unlockedIds().filter(function (i) { return items[i]; });
+    var earned = have.filter(function (i) { return U.tierOf(i) !== 'base'; });
+    var pool = earned.length ? earned : have;
+    if (!pool.length) return;
+    var id = pool[Math.floor(Math.random() * pool.length)], item = items[id];
+    var data = { period: st.period, focus: st.focus, sessions: st.sessions, tasks: st.tasks,
+      streak: st.streak, tier: U.tierOf(id) };
+    show({ id: id, item: item, source: 'stats_card', title: 'Share your stats',
+      alt: 'Trading card with your focus stats', fileName: 'tomato-timer-stats.png',
+      shareText: 'My focus stats on tomatotimers.com', hasTasks: false,
+      draw: function (canvas, art) { drawStats(canvas, item, data, art); } });
+  }
+
+  window.TTShareCard = { open: open, openStats: openStats, close: close };
 })();

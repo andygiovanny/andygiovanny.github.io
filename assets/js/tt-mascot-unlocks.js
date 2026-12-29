@@ -187,7 +187,6 @@
   function tierOf(id) {
     var s = seriesOf(id);
     if (!s) return null;
-    if (id === 'test-cleaning-2') return 'common';   /* TEST DUCK */
     if (s === 'default') return 'base';
     if (SUPPORTER.indexOf(id) !== -1) return 'supporter';
     if (LEGENDARY[id]) return 'legendary';
@@ -203,7 +202,6 @@
 
   function reqOf(id) {
     var tier = tierOf(id);
-    if (id === 'test-cleaning-2' && tier) return { m: 'focusMin', t: 1 };   /* TEST DUCK */
     if (tier === 'legendary') return LEGENDARY[id];
     if (tier !== 'common' && tier !== 'rare' && tier !== 'epic') return null;
     var arr = SCHEMES[tier];
