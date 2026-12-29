@@ -909,6 +909,52 @@
     box-shadow: 0 2px 0 rgba(88, 36, 14, .25);
   }
   .set-foot .st-save:active { transform: translateY(1px); }
+  /* ---------- phones and tablets (2026-12-29) ----------
+     Phones (up to 699px): one column, see layoutTiles(). Wider screens that
+     still can't fit the board: the same board, scaled down to fit. */
+  .edit-phone { display: none; }
+  .bs-row, .edit-banner { max-width: 100%; }
+  @media (max-width: 1043px) {
+    .board-bar { padding: 0 12px; }
+    .bs-row { padding-left: 12px; padding-right: 12px; }
+    body.wb-editing .edit-banner { max-width: calc(100% - 24px); }
+  }
+  @media (max-width: 699px) {
+    .header { position: static; padding: 10px 12px; }
+    .board-bar { margin: 16px auto 8px; }
+    .board-bar h1 { font-size: 26px; }
+    /* short top section, so the first widget starts on the first screen */
+    .header-nav, .header-nav .button-row { gap: 6px; }
+    .header-nav .button-style { font-size: 12.5px; padding: 8px 9px 4px; }
+    .board-bar .sub { display: none; }
+    .board-actions { width: 100%; margin-left: 0; flex-wrap: wrap; }
+    .board-actions .button-style, .board-actions .btn-add { flex: 1 1 auto; min-height: 44px; padding: 10px 10px 6px; font-size: 14px; text-align: center; justify-content: center; }
+    .board-actions .btn-add { order: -1; }
+    .board-actions .btn-suggest { display: none; } /* also at the end of the Add Widget list */
+    .bs-row { flex-wrap: wrap; gap: 10px; }
+    .bs-act { width: 28px; height: 28px; }
+    .bs-act.bs-ren { width: 24px; height: 28px; }
+    .edit-wide { display: none; }
+    .edit-phone { display: inline; }
+    /* no dragging here, so a finger on a tile scrolls the page */
+    body.wb-editing .tile { touch-action: auto; cursor: default; }
+    body.wb-editing .tile .tile-card { cursor: default; }
+    body.wb-editing #board { background-image: none; }
+    body.wb-editing .t-size { display: none; }
+    .t-remove { top: -10px; left: -10px; width: 36px; height: 36px; border-radius: 18px; }
+    .tile.rm-armed .t-remove { padding: 0 14px; }
+    .tile .note-dot, .tile .note-s .note-dot { width: 24px; height: 24px; border-radius: 12px; }
+    .tile .native-fill.note textarea { padding-bottom: 30px; }
+    /* touch has no hover, so the text size buttons stay visible */
+    .tile .note-fs { opacity: 1; }
+    .tile .note-fs button { width: 26px; height: 26px; border-radius: 13px; }
+    /* iPhones zoom the page when a focused field is under 16px */
+    .native-fill.note:not(.note-fs-2) textarea, .sheet-search input, .ez-row input,
+    .reward .rw-add input, .set-pane .st-input, .set-pane select.st-input, .pv-meta select { font-size: 16px; }
+    .wb-toast, .prem-toast { width: calc(100% - 24px); bottom: 110px; }
+    /* room under the page so the bottom ad never hides the last content */
+    body { padding-bottom: 110px; }
+  }
 </style>
 </head>
 <body>
@@ -982,7 +1028,8 @@
 </div>
 <div class="edit-banner" id="edit-banner">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-  <span><b>Editing mode</b> — drag tiles to rearrange, tap − to remove, tap the corner size pill to resize. Widgets are asleep until you finish: press <b>Done</b> or Esc.</span>
+  <span class="edit-wide"><b>Editing mode</b> — drag tiles to rearrange, tap − to remove, tap the corner size pill to resize. Widgets are asleep until you finish: press <b>Done</b> or Esc.</span>
+  <span class="edit-phone"><b>Editing mode</b> — tap − to remove a widget, then press <b>Done</b>. To move or resize widgets, open this board on a tablet or computer.</span>
 </div>
 <div class="wb-toast" id="wb-toast" role="status"></div>
 
@@ -1321,10 +1368,12 @@
       /* drop any zone nodes that rendered before the flip */
       var zones = document.querySelectorAll('.bsa-left-sidebar-wrapper, .bsa-right-sidebar-wrapper');
       for (var i = 0; i < zones.length; i++) zones[i].remove();
+      layoutTiles();
     } else {
       var moved = false;
       boards.list.forEach(function (bd) { if (clampToGrid(bd.items)) moved = true; });
       if (moved) { save(); render(); renderSwitch(); showPremReflowToast(); }
+      else layoutTiles();
     }
   }
   window.addEventListener('tt-premium-change', function (e) {
@@ -2576,6 +2625,99 @@
   var board = document.getElementById('board');
   var emptyEl = document.getElementById('empty');
 
+  /* ---------- phones and tablets (2026-12-29) ----------
+     DISPLAY ONLY. Nothing here changes an item or calls save(): the saved
+     {c,r} placements stay the single source of truth on every screen.
+     Phone: one column, in reading order (row, then column).
+     Tablet: the normal board, scaled down to the screen width (viewK).
+     Rotating or resizing only moves the live tiles, never reloads them, so
+     a running timer keeps running. */
+  var phoneMQ = window.matchMedia('(max-width: 699px)');
+  var viewK = 1, viewSig = '';
+  function isPhone() { return phoneMQ.matches; }
+  function viewWidth() { return document.documentElement.clientWidth; }
+
+  /* [width, height] a widget is drawn at on a phone before scaling to the
+     column. Wide widgets already reflow, so they get a phone-like width
+     instead of being shrunk to an unreadable size. */
+  var PHONE_BOX = {
+    'pomo-m': [480, 640], 'pomo-l': [470, 640], 'tasks-l': [510, 640],
+    'sk-cal': [620, 640], 'st-records': [560, 320]
+  };
+  function phoneBox(d, W) {
+    if (d.native) return [W, d.tile[1]];
+    if (PHONE_BOX[d.kind]) return PHONE_BOX[d.kind];
+    if (/^yt/.test(d.kind)) return d.tile[0] < 300 ? d.tile : [W, Math.round(W * .58)];
+    if (d.kind === 'sp-l') return [W, d.tile[1]];
+    if (d.tile[0] < 300) return [W, d.tile[1]];   /* pins and small cards */
+    if (d.tile[0] < 500) return d.tile;           /* S widgets keep their look */
+    return [420, d.tile[1]];
+  }
+  function setTileBox(el, d, box, W) {
+    var card = el.querySelector('.tile-card'), f = card.querySelector('iframe');
+    if (!box) {                                   /* normal board size */
+      card.style.width = d.tile[0] + 'px';
+      card.style.height = d.tile[1] + 'px';
+      if (f) { f.width = d.tile[0]; f.height = d.tile[1]; f.style.transform = ''; f.style.transformOrigin = ''; }
+      return d.tile[1];
+    }
+    var k = W / box[0], h = Math.round(box[1] * k);
+    card.style.width = W + 'px';
+    card.style.height = h + 'px';
+    if (f) {
+      f.width = box[0]; f.height = box[1];
+      f.style.transformOrigin = '0 0';
+      f.style.transform = k === 1 ? '' : 'scale(' + k + ')';
+    }
+    return h;
+  }
+  function layoutTiles() {
+    var phone = isPhone(), vw = viewWidth(), byId = {}, i, h = 0;
+    var ts = board.querySelectorAll('.tile');
+    for (i = 0; i < ts.length; i++) byId[ts[i].dataset.id] = ts[i];
+    var list = state.items.filter(function (it) { return resolveDef(it) && byId[it.id]; });
+    if (phone) {
+      var W = Math.min(vw - 24, 480), y = 0;
+      viewK = 1;
+      list = list.slice().sort(function (a, b) { return a.r - b.r || a.c - b.c; });
+      list.forEach(function (it) {
+        var d = resolveDef(it), el = byId[it.id];
+        var th = setTileBox(el, d, phoneBox(d, W), W);
+        el.style.left = '0px'; el.style.top = y + 'px';
+        el.style.width = W + 'px'; el.style.height = th + 'px';
+        y += th + 14;
+      });
+      h = Math.max(y, 320);
+      board.style.width = W + 'px';
+      board.style.margin = '0 auto';
+      board.style.transform = '';
+    } else {
+      var bottom = 6; /* 3 full rows */
+      viewK = vw < CONTENT_W ? (vw - 24) / CONTENT_W : 1;
+      list.forEach(function (it) {
+        var d = resolveDef(it), el = byId[it.id];
+        setTileBox(el, d, null);
+        el.style.left = (it.c * PITCH) + 'px'; el.style.top = (it.r * HPITCH) + 'px';
+        el.style.width = spanW(d.span[0]) + 'px'; el.style.height = spanH(d.span[1]) + 'px';
+        bottom = Math.max(bottom, it.r + d.span[1]);
+      });
+      h = spanH(bottom) + 40;
+      board.style.width = '';
+      board.style.transformOrigin = '0 0';
+      board.style.transform = viewK < 1 ? 'scale(' + viewK + ')' : '';
+      /* a transform keeps the full-size layout box: hand the spare height back */
+      board.style.margin = viewK < 1 ? '0 0 ' + (-Math.round(h * (1 - viewK))) + 'px 12px' : '';
+    }
+    /* everything fits now, so there is nothing to scroll sideways to */
+    board.parentNode.style.overflowX = phone || viewK < 1 ? 'hidden' : '';
+    board.style.height = h + 'px';
+    board.style.minHeight = '';
+    viewSig = (phone ? 'p' : 'b') + vw;
+  }
+  window.addEventListener('resize', function () {
+    if ((isPhone() ? 'p' : 'b') + viewWidth() !== viewSig) layoutTiles();
+  });
+
   function render() {
     /* remove stale tiles */
     var tiles = board.querySelectorAll('.tile');
@@ -2583,17 +2725,12 @@
       if (tiles[i]._cleanup) tiles[i]._cleanup(); /* clock intervals etc. */
       tiles[i].remove();
     }
-    var maxBottom = 0;
     state.items.forEach(function (it) {
       var d = resolveDef(it);
       if (!d) return;
-      maxBottom = Math.max(maxBottom, it.r + d.span[1]);
       board.appendChild(makeTile(it, d));
     });
-    var minRows = 6; /* 3 full rows */
-    var rows = Math.max(minRows, maxBottom);
-    board.style.height = spanH(rows) + 40 + 'px';
-    board.style.minHeight = '';
+    layoutTiles();
     emptyEl.classList.toggle('show', state.items.length === 0);
     renderSwitch();
     syncBoardTitle();
@@ -2605,23 +2742,9 @@
      coordinates, so the live DOM just stays. Full render() is kept for
      add/resize/remove where the tile content genuinely changes. */
   function settleBoard() {
-    var maxBottom = 0;
     var ts = board.querySelectorAll('.tile');
-    for (var i = 0; i < ts.length; i++) {
-      var tel = ts[i], o = null;
-      for (var j = 0; j < state.items.length; j++) {
-        if (String(state.items[j].id) === tel.dataset.id) { o = state.items[j]; break; }
-      }
-      var od = o && resolveDef(o);
-      if (!od) continue;
-      maxBottom = Math.max(maxBottom, o.r + od.span[1]);
-      tel.style.left = (o.c * PITCH) + 'px';
-      tel.style.top = (o.r * HPITCH) + 'px';
-      tel.style.zIndex = 1; /* reset the drag-time stacking */
-    }
-    var rows = Math.max(6, maxBottom);
-    board.style.height = spanH(rows) + 40 + 'px';
-    board.style.minHeight = '';
+    for (var i = 0; i < ts.length; i++) ts[i].style.zIndex = 1; /* reset the drag-time stacking */
+    layoutTiles();
     emptyEl.classList.toggle('show', state.items.length === 0);
   }
 
@@ -2718,7 +2841,7 @@
     var liveMap = null, tileEls = null; /* drag-scoped caches */
 
     function down(x, y) {
-      if (!document.body.classList.contains('wb-editing')) return;
+      if (!document.body.classList.contains('wb-editing') || isPhone()) return;
       active = true; moved = false;
       startPX = x; startPY = y;
       lastX = x; lastY = y;
@@ -2746,7 +2869,7 @@
       if (!document.body.classList.contains('wb-editing')) { active = false; el.classList.remove('dragging'); return; }
       if (x === lastX && y === lastY) return; /* duplicate from the other path */
       lastX = x; lastY = y;
-      var dx = x - startPX, dy = y - startPY;
+      var dx = (x - startPX) / viewK, dy = (y - startPY) / viewK;
       if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
       if (!moved) { moved = true; el.classList.add('dragging'); el.style.zIndex = ++dragZ; }
       var c = Math.round((originC * PITCH + dx) / PITCH);
@@ -2834,11 +2957,11 @@
     /* spawn-at-cursor: the tile materializes where the cursor is (Figma paste
        pattern) so there is no jump-cut from the landing slot to the cursor.
        Keyboard adds (no coords) keep the first-free top-left landing. */
-    if (typeof atX === 'number' && typeof atY === 'number') {
+    if (typeof atX === 'number' && typeof atY === 'number' && !isPhone()) {
       var brd = board.getBoundingClientRect();
       var wPx = dd.span[0] * PITCH - 12, hPx = dd.span[1] * HPITCH - 8;
-      var sc = Math.round((atX - brd.left - wPx / 2) / PITCH);
-      var sr = Math.round((atY - brd.top - hPx / 2) / HPITCH);
+      var sc = Math.round(((atX - brd.left) / viewK - wPx / 2) / PITCH);
+      var sr = Math.round(((atY - brd.top) / viewK - hPx / 2) / HPITCH);
       it.c = Math.max(0, Math.min(COLS - dd.span[0], sc));
       it.r = Math.max(0, sr);
     } else {
@@ -2852,10 +2975,14 @@
        the next click drops it. Reuses the tile's own drag closure — down()
        arms it without a press, hover moves drag with live snap, and a capture-
        phase pointerdown ends the placement BEFORE that press can start a
-       normal drag on the just-placed tile. */
-    setEditing(true);
+       normal drag on the just-placed tile.
+       Phones have no dragging: the widget is in the column already, so just
+       bring it into view. */
     var newEl = board.querySelector('.tile[data-id="' + it.id + '"]');
-    if (newEl && newEl._ttDrag) {
+    if (isPhone()) {
+      if (newEl) newEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } else setEditing(true);
+    if (!isPhone() && newEl && newEl._ttDrag) {
       newEl.classList.add('wb-spawn'); /* pop-in + held look until the drop */
       var rc = newEl.getBoundingClientRect();
       newEl._ttDrag.down(rc.left + rc.width / 2, rc.top + rc.height / 2);
