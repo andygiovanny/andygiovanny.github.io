@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **CHIPS ON ONE ROW / PHONE GRID; TEST BUTTON REMOVED (2026-12-29, Sonnet — Andy: "Okay, do that… remove the testing").** 5 English timer pages: at 992px and up the chips are slightly smaller and sit on one row (replaces the wrap from earlier today; still wraps if someone pins more than fits); below that an even two-column grid with stats full width. The "TEST: all card colors" button and code are gone; no test code left on development. Translated pages not changed.
+
 - **TEMPORARY "TEST: all card colors" BUTTON (2026-12-29, Sonnet — Andy: "let's go finish this first").** On `/stats/`, preview hosts only (hidden on tomatotimers.com): opens the stats card with any duck, cycling common, rare, epic, legendary, supporter. Reads only, no storage writes, no GA. **Remove before master:** search "TEST ALL DUCKS" in `stats/index.html` and `tt-share-card.js`.
 
 - **SUPPORTER DUCKS ARE LIGHT PINK ON SHARE CARDS (2026-12-29, Sonnet — Andy: "make it like a light pink").** They had no color and fell back to common green. `tt-share-card.js` v1.2 only: border `#F29CB9`, dark text in the pill.

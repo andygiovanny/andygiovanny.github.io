@@ -1984,16 +1984,46 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 <style>
-/* Pin chips wrap to a new line instead of running off the page (2026-12-29) */
-html body .pin-row, html body .pin-host { flex-wrap: wrap; row-gap: 8px; }
-html body #statsPins { display: inline-flex; flex-wrap: wrap; row-gap: 8px; max-width: 100%; min-width: 0; }
-html body #statsPins .pc-body { min-width: 0; flex: 0 1 auto; }
-/* same spacing as before, but wrapped rows line up on the left edge */
-html body .pin-host { row-gap: 0; column-gap: 16px; }
-html body #streakChip, html body #statsPins .pin-chip { margin-left: 0; }
-html body #statsPins { row-gap: 0; column-gap: 8px; }
+/* Pin chips (2026-12-29): one row on wide screens, an even grid below 992px */
+html body .pin-row, html body .pin-host { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+html body #statsPins { display: contents; }
+html body .pin-host { padding-top: 14px; padding-bottom: 2px; }
+html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { margin: 0; min-width: 0; }
+@media (min-width: 992px) {
+  html body .pin-chip, html body #statsPins .pin-chip { gap: 8px; padding: 6px 10px 6px 8px; }
+  html body .pin-chip .pc-icon, html body .pin-chip .pc-icon img { width: 34px; height: 34px; }
+  html body .pin-chip .pc-name { font-size: 12.5px; }
+  html body .pin-chip .pc-time { font-size: 13px; min-width: 0; }
+  html body #statsPins .pc-time { column-gap: 12px; }
+  html body #statsPins .pc-block i { font-size: 11px; }
+  html body #statsPins .pc-block b { font-size: 13px; }
+  html body #statsPins .pc-unlock .pc-time { min-width: 80px; }
+}
 @media (max-width: 991px) {
-  html body .pin-row, html body .pin-host, html body #statsPins { justify-content: center; }
+  html body .pin-row, html body .pin-host { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 12px; padding-right: 12px;
+    box-sizing: border-box; }
+  html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { width: 100%; max-width: none; box-sizing: border-box; }
+  /* a chip that would sit alone on its row takes the whole row */
+  html body #statsPins .pin-chip:not(.pc-unlock),
+  html body #statsPins .pin-chip:not(.pc-unlock) + .pc-unlock:last-child,
+  html body .pin-host:has(> #streakChip[style*="none"]) > #pinChip,
+  html body .pin-host:has(> #pinChip[style*="none"]) > #streakChip,
+  html body .pin-row:has(#streakChip[style*="none"]) > #pinChip,
+  html body .pin-row:has(#pinChip[style*="none"]) > #streakChip { grid-column: 1 / -1; }
+  html body #statsPins .pin-chip:not(.pc-unlock) .pc-body { flex: 1 1 auto; }
+  html body #statsPins .pin-chip:not(.pc-unlock) .pc-time { display: grid; width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 4px 10px; }
+}
+@media (max-width: 575px) {
+  html body .pin-chip, html body #statsPins .pin-chip { gap: 6px; padding: 6px 6px 6px 6px; }
+  html body .pin-chip .pc-icon, html body .pin-chip .pc-icon img { width: 28px; height: 28px; }
+  html body .pin-chip .pc-name { font-size: 12px; white-space: normal; line-height: 1.25; }
+  html body .pin-chip .pc-time { font-size: 12px; min-width: 0; }
+  html body #statsPins .pin-chip:not(.pc-unlock) .pc-time { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 359px) {
+  html body .pin-row, html body .pin-host { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -3289,7 +3319,7 @@ html body #statsPins { row-gap: 0; column-gap: 8px; }
 
 
 <script src="assets/js/ttstats.js?v=1.1"></script>
-<script src="assets/js/tt-rewards.js?v=1.11"></script>
+<script src="assets/js/tt-rewards.js?v=1.12"></script>
 <script src="assets/js/ttstatpins.js?v=2.16"></script>
 <script src="assets/js/tomato.js?v=1.0"></script>
 <script src="assets/js/tt-mascot.js?v=1.21"></script>
