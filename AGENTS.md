@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **PIN CHIPS WRAP INSTEAD OF OVERFLOWING (2026-12-29, Sonnet — Andy: "goes out of border… Yeah, do that").** English timer pages only (5): a small style block before `</head>` lets the chip row and `#statsPins` wrap, and fit phones. Was also on master. Translated pages not changed (waiting for Andy's OK). Not fixed: on the home page at phone width the language/theme dropdown row still runs off the screen (older, separate).
+
 - **"SESSIONS" FOCUS ONLY, ALL LANGUAGES (2026-12-29, Sonnet — Andy: "You can just do the translation").** Same count change in `id/ es/ pt/ vi/` `stats/`; no text changes needed (their FAQ already said focus only). `ttstatpins.js` v2.16 drops the language check; version bumped on all timer pages. Stored data unchanged.
 
 - **"SESSIONS" NOW COUNTS FOCUS ONLY (2026-12-29, Sonnet — Andy: "session means productive session").** English only: `/stats/` (card, comparison, per-technique rows, all-time record, workbench widget, share card, explainer text; the FAQ already said focus only) and the stats pin on English timer pages (`ttstatpins.js` v2.15, checks `<html lang>`). Stored data unchanged. **When Andy approves translations:** make the same change in the four `*/stats/` pages and drop the lang check.
