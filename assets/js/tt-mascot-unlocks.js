@@ -336,10 +336,11 @@
     return true;
   }
 
-  /* default first chase (Andy 2026-12-15), INDEPENDENT of the migration:
-     a user with no chase and no banked 'raining' unlock starts chasing
-     'raining' — the easy common mascot — so the unlock chip shows progress
-     from day one. FALLBACK: if 'raining' is already unlocked (its chase was
+  /* default first chase (Andy 2026-12-15; the duck changed from Raining to
+     Brainstorming 2026-12-29, only for people who had no chase yet), INDEPENDENT of the migration:
+     a user with no chase and no banked 'Brainstorming' unlock starts chasing
+     'Brainstorming' — the easy common mascot — so the unlock chip shows progress
+     from day one. FALLBACK: if 'Brainstorming' is already unlocked (its chase was
      completed earlier), start on the NEXT-easiest unbanked mascot instead,
      so the chip still shows a chase from day one. ONCE EVER (dchase marker): when the chase
      later completes or is cleared, the empty-state CTA ("Click to unlock")
@@ -354,11 +355,12 @@
     var o = load();
     if (o.chase || o.dchase) return;
     var pick = null;
-    var dr = reqOf('raining');
-    if (dr && (o.acc['raining'] || 0) < dr.t) {
-      pick = 'raining';
+    var first = 'duck-and-tomato-brainstorming';
+    var dr = reqOf(first);
+    if (dr && (o.acc[first] || 0) < dr.t) {
+      pick = first;
     } else {
-      /* raining already unlocked (its chase was completed earlier) —
+      /* Brainstorming already unlocked (its chase was completed earlier) —
          fall through the rarity ladder to the first unbanked mascot */
       var ids = allIds();
       for (var i = 0; i < ids.length; i++) {

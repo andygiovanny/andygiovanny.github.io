@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **DEFAULT FIRST DUCK is now Brainstorming (2026-12-29, Sonnet — Andy: "change it into like brainstorming… it's more animated").** Was Raining; same tier (common) and requirement (30 min focus). `ensureDefaultChase` in `tt-mascot-unlocks.js` only: it applies to people with no chase yet, so saved chases and unlocks are untouched. Shared file, so translated pages get it too. Tested in Node: new visitor gets Brainstorming; a saved Raining chase stays.
+
 - **TEST DUCK removed (2026-12-29, Sonnet — Andy: "revert it back because it's working and the test is done").** All `TEST DUCK` code from the entry below is gone from `tt-mascot.js` and `tt-mascot-unlocks.js`; version numbers bumped on the English pages.
 
 - **TEST DUCK for the unlock card (2026-12-29, Sonnet — Andy: "make a copy of it… like a test unlock… 1 minute focus session, so I can see whether it's animated").** "TEST Cleaning House" (id `test-cleaning`, common, 1 minute of focus) reuses the Cleaning House art and exists only when the hostname is not tomatotimers.com. Real ducks and rules unchanged. **Remove before master:** delete the lines marked `TEST DUCK` in `tt-mascot.js` and `tt-mascot-unlocks.js`. Tested in headless Chromium: card after about a minute, animating; duck absent on the live hostname.
