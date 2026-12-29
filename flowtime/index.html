@@ -4576,6 +4576,7 @@ window.addEventListener('load', function () {
                only a real work→break transition counts */
             if (wasWork && (window.ftState || {}).k === 'break') {
                 window.TTEvent('timer_complete', { technique: TM, phase: 'work' });
+                window.TTEvent('focus_complete', { technique: TM });
             }
             return out;
         };

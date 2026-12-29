@@ -5754,12 +5754,21 @@ window.addEventListener('load', function () {
         return 'focus';
     }
     var running = false;
+    var started = false;   // one timer_start per session, not one per resume
+    if (typeof window.resetTimer === 'function') {
+        var _reset = window.resetTimer;
+        window.resetTimer = function () {
+            started = false;
+            return _reset.apply(this, arguments);
+        };
+    }
     if (typeof window.startTimer === 'function' && typeof window.stopTimer === 'function') {
         var _start = window.startTimer;
         window.startTimer = function () {
             if (!running) {
                 running = true;
-                window.TTEvent('timer_start', { technique: 'pomodoro', phase: phase() });
+                if (!started) window.TTEvent('timer_start', { technique: 'pomodoro', phase: phase() });
+                started = true;
             }
             return _start.apply(this, arguments);
         };
@@ -5768,7 +5777,12 @@ window.addEventListener('load', function () {
             var wasRunning = running;
             running = false;
             var done = (typeof window.remainingTime === 'number') && window.remainingTime < 1000;
-            if (wasRunning && done) window.TTEvent('timer_complete', { technique: 'pomodoro', phase: phase() });
+            if (wasRunning && done) {
+                started = false;
+                var ph = phase();
+                window.TTEvent('timer_complete', { technique: 'pomodoro', phase: ph });
+                if (ph === 'focus' || ph === 'loop') window.TTEvent('focus_complete', { technique: 'pomodoro' });
+            }
             return _stop.apply(this, arguments);
         };
     }

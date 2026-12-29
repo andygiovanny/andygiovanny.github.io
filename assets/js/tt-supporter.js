@@ -272,7 +272,7 @@
   }
 
   /* ── success / error surfaces ── */
-  function success(card, tier) {
+  function success(card, tier, orderId) {
     try { window.__ttSync && window.__ttSync.setPremium(true); } catch (e) {}
     /* Revenue attribution split: MONTHLY revenue is reported server-side via
        the GA4 Measurement Protocol (covers the first payment AND renewals) —
@@ -284,6 +284,14 @@
       gaParams.currency = 'USD';
     }
     ga('supporter_activated', gaParams);
+    /* one-time plans also count as GA4 revenue. Monthly is not sent here:
+       the server already reports it. */
+    if (tier !== 'monthly' && orderId) {
+      ga('purchase', {
+        transaction_id: orderId, value: gaParams.value, currency: 'USD',
+        items: [{ item_id: 'supporter-' + tier, item_name: 'TomatoTimers Supporter (' + tier + ')', price: gaParams.value, quantity: 1 }]
+      });
+    }
     card.innerHTML =
       '<h3 class="baloo">' + tr('Welcome, Supporter 💛') + '</h3>' +
       '<p class="tt-supporter-msg good">' + tr('Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!') + '</p>' +
@@ -380,7 +388,7 @@
         state.returning = false;
         state.premium = true;
         state.rendered = true;
-        success(card, tier);
+        success(card, tier, subId ? null : orderId);
       })
       .catch(function () {
         cleanUrl();

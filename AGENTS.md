@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **ANALYTICS FUNNEL FIX (2026-12-29, Sonnet — Andy: "let's just do the analytic fix first").** English timers only. New GA4 event `focus_complete {technique}` when a focus session finishes (not on skip) on all five timers. Home and Custom Timer send `timer_start` once per session, not on every resume. Custom Timer no longer sends typed timer or section names: `profile` is gone and `phase` is `work`/`break`. `tt-supporter.js` also sends `purchase` for yearly and lifetime (shared file, so translated support pages get it too; monthly still comes from the server); cache ref `?v=1.7` on English support. Translated timers are unchanged until Andy approves. No storage changes. Tested in headless Chromium with a faked payment check.
+
 - **PHONE + TABLET PLAN, STEP 5: WORKBENCH (2026-12-29, Opus — Andy: "finish everything for the fix on the tablet and phone").** `workbench/index.html` only (English only page). Phones (≤699px): one column in reading order (row, then column), shorter top section, bigger tap targets, 110px of room for the bottom ad. Screens from 700px up to the board width: the same board scaled to fit, and dragging still lands under the finger. Desktop is unchanged.
   - **Display only:** `layoutTiles()` positions tiles and never touches an item or calls `save()`; `{c,r}` stays the source of truth, so a board looks the same again on desktop. No storage key or value changed. Rotating moves live tiles without reloading them, so running timers keep running.
   - **On phones:** add and remove work; moving and resizing are off, because they would rearrange the saved desktop board. New widgets take the first free slot and scroll into view.

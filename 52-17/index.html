@@ -4490,6 +4490,7 @@ window.addEventListener('load', function () {
         window.openBreak = function () {
             window.TTEvent(skipWork ? 'timer_skip' : 'timer_complete',
                            { technique: TM, phase: 'work' });
+            if (!skipWork) window.TTEvent('focus_complete', { technique: TM });
             skipWork = false;
             return _ob.apply(this, arguments);
         };

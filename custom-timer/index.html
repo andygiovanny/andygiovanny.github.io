@@ -1969,7 +1969,7 @@ function render() {
   document.title = fmt(remaining) + ' \u00B7 ' + sec.name + ' \u2014 Custom Timer | TomatoTimers';
 }
 function renderPlayIcon() { $('playIcon').innerHTML = running ? ICON_PAUSE : ICON_PLAY; }
-function loadSection(i) { idx = i; total = secOf(cfg.sections[i]); remaining = total; render(); syncPillToPhase(); }
+function loadSection(i) { if (i === 0 && !running) sessionOn = false; idx = i; total = secOf(cfg.sections[i]); remaining = total; render(); syncPillToPhase(); }
 
 function tick() {
   if (!running) return;
@@ -1979,10 +1979,17 @@ function tick() {
   if (remaining <= 0) { onSectionEnd(); return; }
   render();
 }
+var sessionOn = false;
+/* GA4: never send what people type (timer or section names), only work/break.
+   Same break test as the stats recorder further down the page. */
+function gaKind(st) {
+  return st && (st.k === 'break' || /break|rest|pause|breather|cool|istirahat|descans|pausa|paus|ngh/i.test(String(st.name || ''))) ? 'break' : 'work';
+}
 function start() {
   if (running || !cfg) return;
   running = true; lastTick = Date.now();
-      window.TTEvent('timer_start', { technique: 'custom', profile: (currentTimer() || {}).name || '' });
+  if (!sessionOn) window.TTEvent('timer_start', { technique: 'custom' });   // once per run, not per resume
+  sessionOn = true;
   timerId = setInterval(tick, 250);
   render(); renderPlayIcon();
   if (window.byoAmbience) window.byoAmbience.onPlay();
@@ -1999,7 +2006,9 @@ window.byoTimer = {
   isRunning: function () { return !!running; }
 };
 function onSectionEnd() {
-      window.TTEvent('timer_complete', { technique: 'custom', phase: (cfg.sections[idx] || {}).name || '' });
+  var kind = gaKind(cfg.sections[idx]);
+  window.TTEvent('timer_complete', { technique: 'custom', phase: kind });
+  if (kind === 'work') window.TTEvent('focus_complete', { technique: 'custom' });
   playSound();
   addPhaseStat(secOf(cfg.sections[idx]) / 60);
   var next = idx + 1;
@@ -2015,6 +2024,7 @@ function onSectionEnd() {
 function finish() {
       window.TTEvent('timer_complete', { technique: 'custom', phase: 'sequence' });
   pause();
+  sessionOn = false;
   $('digits').textContent = 'Done!';
   $('digits').classList.add('done');
   $('secPos').textContent = 'Sequence complete \u2014 press play to restart';
@@ -2026,7 +2036,7 @@ $('resetBtn').addEventListener('click', function () {
 });
 $('skipBtn').addEventListener('click', function () {
   if (!cfg) return;
-      window.TTEvent('timer_skip', { technique: 'custom', phase: (cfg.sections[idx] || {}).name || '' });
+  window.TTEvent('timer_skip', { technique: 'custom', phase: gaKind(cfg.sections[idx]) });
   var next = idx + 1;
   if (next >= cfg.sections.length) { cfg.loop ? (next = 0) : (finish(), 0); }
   if (next < cfg.sections.length) { loadSection(next); if (running) lastTick = Date.now(); }
