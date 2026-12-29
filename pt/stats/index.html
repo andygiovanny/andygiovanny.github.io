@@ -872,7 +872,7 @@ function render() {
   $('nFocus').textContent    = fmtDur(r.focusSec);
   $('nBreak').textContent    = fmtDur(r.breakSec);
   $('nTasks').textContent    = String(r.tasks);
-  $('nSessions').textContent = String(r.focusN + r.breakN);
+  $('nSessions').textContent = String(r.focusN);
   renderDeltas(r, from, to);
 
   renderBars();
@@ -888,13 +888,13 @@ function renderDeltas(r, from, to) {
     ['dFocus',    r.focusSec],
     ['dBreak',    r.breakSec],
     ['dTasks',    r.tasks],
-    ['dSessions', r.focusN + r.breakN]
+    ['dSessions', r.focusN]
   ];
   var prev = null;
   if (curSeg !== 'all') {
     var len = (to == null ? Date.now() : to) - from;
     var p = window.ttStats.report(from - len, from);
-    prev = [p.focusSec, p.breakSec, p.tasks, p.focusN + p.breakN];
+    prev = [p.focusSec, p.breakSec, p.tasks, p.focusN];
   }
   cards.forEach(function (m, i) {
     var el = $(m[0]);
@@ -960,7 +960,7 @@ function renderShare(r, from) {
   var wrap = $('donutWrap');
   var rows = Object.keys(r.perTimer).map(function (id) {
     var p = r.perTimer[id];
-    return { id: id, focusSec: p.focusSec, n: p.focusN + p.breakN, tasks: p.tasks };
+    return { id: id, focusSec: p.focusSec, n: p.focusN, tasks: p.tasks };
   }).filter(function (x) {
     return x.focusSec > 0 || x.n > 0 || x.tasks > 0;
   }).sort(function (a, b) { return b.focusSec - a.focusSec; });
@@ -1151,11 +1151,12 @@ function renderHourStrip(from) {
 /* ── records & streaks ── */
 function computeRecords() {
   var d = window.ttStats.data();
-  var longest = null, byDay = {}, tasksByDay = {}, totFocus = 0;
+  var longest = null, byDay = {}, tasksByDay = {}, totFocus = 0, focusN = 0;
   for (var i = 0; i < d.s.length; i++) {
     var s = d.s[i];
     if (s.k !== 'focus') continue;
     totFocus += s.d;
+    focusN++;
     if (!longest || s.d >= longest.d) longest = s;
     var k = window.ttStats.dayKey(s.s);
     byDay[k] = (byDay[k] || 0) + s.d;
@@ -1173,7 +1174,7 @@ function computeRecords() {
   });
   return { longest: longest, bestDay: bestDay, bestDaySec: bestDay ? byDay[bestDay] : 0,
            bestTasks: bestTasks, bestTasksN: bestTasks ? tasksByDay[bestTasks] : 0,
-           totFocus: totFocus, sessN: d.s.length, taskN: d.t.length };
+           totFocus: totFocus, sessN: focusN, taskN: d.t.length };
 }
 function fmtDay(k) {
   var dt = new Date(k + 'T00:00:00');

@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **"SESSIONS" FOCUS ONLY, ALL LANGUAGES (2026-12-29, Sonnet — Andy: "You can just do the translation").** Same count change in `id/ es/ pt/ vi/` `stats/`; no text changes needed (their FAQ already said focus only). `ttstatpins.js` v2.16 drops the language check; version bumped on all timer pages. Stored data unchanged.
+
 - **"SESSIONS" NOW COUNTS FOCUS ONLY (2026-12-29, Sonnet — Andy: "session means productive session").** English only: `/stats/` (card, comparison, per-technique rows, all-time record, workbench widget, share card, explainer text; the FAQ already said focus only) and the stats pin on English timer pages (`ttstatpins.js` v2.15, checks `<html lang>`). Stored data unchanged. **When Andy approves translations:** make the same change in the four `*/stats/` pages and drop the lang check.
 
 - **STATS SHARE CARD + TEST DUCK REMOVED (2026-12-29, Sonnet — Andy: "start building the stats one, and then you can clean up the testing").** English `/stats/` only: a "Share my stats" button makes a trading card for the selected period (time focused, sessions, tasks finished, current day streak) with a random earned duck (a free one if none earned). Disabled under 1 minute of focus. `tt-share-card.js` v1.1 now draws both cards (`openStats`). GA4 `duck_share` with `source: stats_card`. The TEST Cleaning House duck is gone. No storage changes. Headless Chromium only; phone share sheet untested.
