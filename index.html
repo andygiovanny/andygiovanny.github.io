@@ -2026,6 +2026,41 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html body .pin-row, html body .pin-host { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+<style>
+/* Phones (2026-12-29): timer first. Only the order and sizes change; desktop and
+   tablet are untouched, and Workbench embeds (.tt-embed) keep their own layout. */
+@media (max-width: 575px) {
+  html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { order: 1; }
+  html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { order: 2; margin-top: 8px !important; }
+  html:not(.tt-embed) .header-background .row.p-2 > #tt-widget-core { order: 3; }
+  html:not(.tt-embed) .header-background .row.p-2 > .pin-host { order: 4; }
+  html:not(.tt-embed) .header-background .row.p-2 > .button-align { order: 5; padding-top: 16px; }
+  html:not(.tt-embed) .header-background .row.p-2 > .theme-toggle-wrapper { order: 6; }
+  html:not(.tt-embed) .header-background .row.p-2 > .bsa-side-ad { order: 7; }
+
+  html:not(.tt-embed) .header-background #logo { width: 46%; max-width: 190px; margin-left: 0 !important; }
+  html:not(.tt-embed) .header-background .logo-mobile { padding-left: 15px !important; }
+
+  html:not(.tt-embed) #tt-mascot-wrap { min-height: 0 !important; height: clamp(110px, calc(60vh - 258px), 220px);
+    height: clamp(110px, calc(60svh - 258px), 220px); }
+  html:not(.tt-embed) #tt-mascot-wrap > img,
+  html:not(.tt-embed) #tt-mascot-wrap > video { max-height: 100% !important; width: auto !important; max-width: 100%; }
+
+  /* the clock is about four times as wide as its font size */
+  html:not(.tt-embed) #tt-widget-core .timer-time.timer-container { font-size: min(600%, 21vw); margin-top: 6px; }
+  html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
+
+  html:not(.tt-embed) .ambience-master-pill { max-width: calc(100vw - 32px); box-sizing: border-box; margin-top: 10px; }
+  html:not(.tt-embed) .ambience-master-pill input[type="range"] { flex: 1 1 60px; min-width: 0; }
+  html:not(.tt-embed) .ambience-master-pill .ambience-sel { min-width: 0; }
+
+  html:not(.tt-embed) .theme-toggle-wrapper { width: 100%; margin-left: 0; margin-top: 8px;
+    padding-right: 30px; justify-content: center; flex-wrap: wrap; }
+
+  /* room under the page so the bottom ad never hides the last content */
+  html:not(.tt-embed) body { padding-bottom: 110px !important; }
+}
+</style>
 </head>
     
     
