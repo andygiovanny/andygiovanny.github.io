@@ -1,4 +1,4 @@
-/* TomatoTimers Stats Pins v2.14 — shared stats pin chip for timer pages.
+/* TomatoTimers Stats Pins v2.15 — shared stats pin chip for timer pages.
    A pin is a METRIC x TIMEFRAME combo: 4 metrics (focus/breaks/tasks/sessions)
    x 5 timeframes (today/week/month/custom/all) = 20 options, max 5 pinned,
    stored in tt_stat_pins_v1 as e.g. 'focus:today'. Renders ONE combined
@@ -132,7 +132,12 @@
         tasks:    { icon: 'img:duck-school',
                     val: function (r) { return String(r.tasks); } },
         sessions: { icon: 'img:duck-monocle',
-                    val: function (r) { return String(r.focusN + r.breakN); } }
+                    /* focus sessions only (Andy 2026-12-29). Translated pages
+                               keep the old count until Andy approves English. */
+                    val: function (r) {
+                        var en = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase() === 'en';
+                        return String(en ? r.focusN : r.focusN + r.breakN);
+                    } }
     };
     var MIGRATE = { today: 'focus:today', week: 'focus:week',
                     breaks: 'breaks:today', tasks: 'tasks:today', sessions: 'sessions:today' };
