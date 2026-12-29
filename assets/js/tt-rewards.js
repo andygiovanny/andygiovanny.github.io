@@ -1103,7 +1103,7 @@
     if (document.getElementById('tt-share-js')) return;
     var s = document.createElement('script');
     s.id = 'tt-share-js';
-    s.src = '/assets/js/tt-share-card.js?v=1.2';
+    s.src = '/assets/js/tt-share-card.js?v=1.3';
     s.onload = function () { window.TTShareCard.open(c.id, c.item, c.entry); };
     s.onerror = function () { s.remove(); };
     document.head.appendChild(s);

@@ -1079,20 +1079,35 @@ function periodLabel() {
   }
   return 'Today, ' + fmt(Date.now());
 }
-$('shareStats').addEventListener('click', function () {
+function shareStats(test) {
   var rg = segRange[curSeg]();
   var r = window.ttStats.report(rg.from, rg.to);
   var st = { period: periodLabel(), focus: fmtDur(r.focusSec), sessions: r.focusN,
     tasks: r.tasks, streak: window.ttStats.focusStreaks().current };
-  if (window.TTShareCard) { window.TTShareCard.openStats(st); return; }
+  if (window.TTShareCard) { window.TTShareCard.openStats(st, test); return; }
   if (document.getElementById('tt-share-js')) return;
   var s = document.createElement('script');
   s.id = 'tt-share-js';
-  s.src = '/assets/js/tt-share-card.js?v=1.2';
-  s.onload = function () { window.TTShareCard.openStats(st); };
+  s.src = '/assets/js/tt-share-card.js?v=1.3';
+  s.onload = function () { window.TTShareCard.openStats(st, test); };
   s.onerror = function () { s.remove(); };
   document.head.appendChild(s);
-});
+}
+$('shareStats').addEventListener('click', function () { shareStats(false); });
+
+/* TEST ALL DUCKS start (2026-12-29, Andy): a preview-only button that shows
+   the card with any duck, one rarity color per press. Never appears on
+   tomatotimers.com. REMOVE before master: search "TEST ALL DUCKS". */
+if (!/(^|\.)tomatotimers\.com$/i.test(window.location.hostname)) {
+  var testBtn = document.createElement('button');
+  testBtn.type = 'button';
+  testBtn.className = 'share-btn';
+  testBtn.id = 'testDucks';
+  testBtn.textContent = 'TEST: all card colors';
+  testBtn.addEventListener('click', function () { shareStats(true); });
+  $('shareStats').parentNode.appendChild(testBtn);
+}
+/* TEST ALL DUCKS end */
 
 /* ── hero deltas: compare each card with the previous matching window ── */
 function renderDeltas(r, from, to) {

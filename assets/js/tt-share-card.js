@@ -203,7 +203,7 @@
            draw(canvas, art, showTasks)} */
   function show(cfg) {
     var id = cfg.id, item = cfg.item;
-    function sent(mode) { track(id, cfg.source, mode); }
+    function sent(mode) { if (!cfg.test) track(id, cfg.source, mode); } /* TEST ALL DUCKS: no GA */
     close();
     injectCss();
     sent('open');
@@ -309,18 +309,27 @@
 
   /* st: {period, focus, sessions, tasks, streak}. The duck is picked at
      random from the ones earned, or from the free ones if none yet. */
-  function openStats(st) {
+  var testTurn = 0; /* TEST ALL DUCKS */
+  function openStats(st, test) {
     var U = window.TTMascotUnlocks, M = window.TTMascot;
     if (!U || !M) return;
     var items = M.REGISTRY.items;
-    var have = U.unlockedIds().filter(function (i) { return items[i]; });
+    /* TEST ALL DUCKS: the test skips this, so it writes nothing */
+    var have = test ? [] : U.unlockedIds().filter(function (i) { return items[i]; });
     var earned = have.filter(function (i) { return U.tierOf(i) !== 'base'; });
     var pool = earned.length ? earned : have;
+    /* TEST ALL DUCKS start: preview only, one rarity color per press. Reads
+       only, never writes saved progress. REMOVE before master. */
+    if (test) {
+      var tier = ['common', 'rare', 'epic', 'legendary', 'supporter'][testTurn++ % 5];
+      pool = Object.keys(items).filter(function (i) { return U.tierOf(i) === tier; });
+    }
+    /* TEST ALL DUCKS end */
     if (!pool.length) return;
     var id = pool[Math.floor(Math.random() * pool.length)], item = items[id];
     var data = { period: st.period, focus: st.focus, sessions: st.sessions, tasks: st.tasks,
       streak: st.streak, tier: U.tierOf(id) };
-    show({ id: id, item: item, source: 'stats_card', title: 'Share your stats',
+    show({ id: id, item: item, source: 'stats_card', test: !!test, title: 'Share your stats',
       alt: 'Trading card with your focus stats', fileName: 'tomato-timer-stats.png',
       shareText: 'My focus stats on tomatotimers.com', hasTasks: false,
       draw: function (canvas, art) { drawStats(canvas, item, data, art); } });
