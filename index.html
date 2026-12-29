@@ -2027,8 +2027,8 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 }
 </style>
 <style>
-/* Phones (2026-12-29): timer first. Only the order and sizes change; desktop and
-   tablet are untouched, and Workbench embeds (.tt-embed) keep their own layout. */
+/* Phones (2026-12-29): timer first. Only the order and sizes change; desktop is
+   untouched, and Workbench embeds (.tt-embed) keep their own layout. */
 @media (max-width: 575px) {
   html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { order: 1; }
   html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { order: 2; margin-top: 8px !important; }
@@ -2062,8 +2062,10 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 }
 </style>
 <style>
-/* Sideways tablets (2026-12-29): same timer-first order as phones and the other timers */
-@media (min-width: 900px) and (max-width: 1400px) and (min-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+/* Tablets, both ways up, and windows from 576px to 991px wide (2026-12-29): same timer-first order as phones and the other timers */
+@media (min-width: 576px) and (max-width: 991px),
+       (min-width: 992px) and (max-width: 1199px) and (orientation: portrait),
+       (min-width: 900px) and (max-width: 1400px) and (min-height: 500px) and (orientation: landscape) and (pointer: coarse) {
   html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { order: 1; flex: 0 0 100%; max-width: 100%; text-align: center; }
   html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { order: 2; margin-top: 8px !important; }
   html:not(.tt-embed) .header-background .row.p-2 > #tt-widget-core { order: 3; }
@@ -2076,6 +2078,8 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) #tt-mascot-wrap > img,
   html:not(.tt-embed) #tt-mascot-wrap > video { max-height: 100% !important; width: auto !important; max-width: 100%; }
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
+  /* room under the page so the bottom ad never hides the last content */
+  html:not(.tt-embed) body { padding-bottom: 110px !important; }
 }
 </style>
 </head>
