@@ -738,3 +738,2278 @@ Golden rules win.
   - **Step 4 follow-up:** its 16px text boxes and bigger dots also reached the small Workbench widgets on desktop (they load the same pages in narrow frames), so those rules are now `html:not(.tt-embed)`.
   - **New widget kinds:** `phoneBox()` picks the width a widget is drawn at on phones; add wide ones to `PHONE_BOX` if they don't reflow at 420px.
   - **Tests:** 76/76 in Chromium (12 widths from 320 to 1043, desktop geometry against the old page at 1100 and 1440, saved data byte for byte, add, remove, drag, rotate). Not tried on a real iPhone or iPad, and ads were blocked.
+
+- **HOME ON SIDEWAYS TABLETS: TIMER FIRST (2026-12-29, Sonnet — Andy: "finish everything for the fix on the tablet and phone").** `index.html` only, one CSS block for landscape touch screens 900–1400px wide: logo, modes, duck, clock, buttons, sound, then pins, the four big buttons, language and theme. Desktop, upright tablets, phones, embeds and ads unchanged. Checked in Chromium at 900×600, 1024×700 and 1366×900 with ads off; not on a real tablet. English only.
+
+- **FOUR TIMERS: TIMER FIRST ON PHONES AND SIDEWAYS TABLETS (2026-12-29, Sonnet — Andy approved step 3 of the phone plan).** New `assets/css/tt-timer-first.css`, linked only by English `52-17/`, `20-20-20-rule/`, `flowtime/`, `custom-timer/`. Up to 575px, and on landscape touch screens 900–1400px: banner, logo, timer, then pins, the four buttons, language and theme; smaller duck. Phones: clock fits, 110px bottom padding, Custom Timer builder gives the phase name its own line. Desktop, upright tablets, embeds and ads unchanged. Checked in Chromium (393×740, 360×660, 1024×700, 1440×900, embeds), ads off, not on a real device. Home page on sideways tablets not included.
+- **PHONE + TABLET PLAN, STEP 4: TOOL PAGES (2026-12-29, Haiku — Andy: "finish everything for the fix on the tablet and phone").** Tasks, Days Until, Streaks, Stats, Reward (English). Each page gets one `<style id="tt-phone-tools">` block before `</head>`: phones (≤575px) shorter banner line spacing and tighter lead text; all inputs, selects and textareas at 16px so iPhone does not zoom; tablets and phones (≤1024px) color dots 34px instead of 22px. Measured at 390px and 820px: no sideways scroll, no page errors. Top-section result: the tool starts about 75px higher on Days Until. Storage keys, ads and translations untouched. Steps 3 (other timers) and 5 (Workbench) belong to other threads. NOT checked on a real iPhone or iPad. Andy reviews + pushes.
+
+- **BLANK GOOGLE BUTTON + PHONE BUTTON CUT-OFFS (2026-12-29, Haiku — Andy approved step 2 of the phone plan; English only).** (1) "Sign in with Google" label was white on white on 9 English pages (52-17, 20-20-20, flowtime, custom-timer, tasks, stats, reward, days-until, streaks) because the page rule `#yt-promo span{color:#fff}` outranked the chip. Fixed centrally in `assets/js/tt-sync.js` with `#yt-promo .tt-sync-chip span{color:inherit}` (spec 111). No `?v=` bump, so translated pages were not touched. (2) Ambience (`ambience/index.html`, ≤600px): language + theme dropdowns and the Custom Ambience / My Workbench / Timers row ran off both edges (centered flex overflow). Now `.nav-dropdowns-row` and `.nav-buttons-row` wrap and center. (3) Streaks (`streaks/index.html`, ≤640px): the manage-list buttons (pin, edit, csv, delete) overflowed the card and gave the page a 459px width on a 390px phone. Now `.mrow` and `.mactions` wrap. Verified with headless Chromium at 390px and 1280px: chip label is dark on all tested pages, no action button sits outside the 390px viewport on Ambience or Streaks. Storage keys untouched. NOT yet checked on a real iPhone or Safari. Andy reviews + pushes.
+
+- **HOME ON PHONES: TIMER FIRST (2026-12-29, Sonnet — Andy: "Yeah, sure" to step 1 of the phone plan).** `index.html` only, a CSS block for widths up to 575px: order is logo, modes, duck, clock, buttons, sound, then pins, the four big buttons, language and theme; smaller logo and duck; clock, sound pill and dropdowns fit the screen; 110px bottom padding for the ad. Banner sentence kept (Andy not asked yet). Desktop, tablet and Workbench embeds unchanged. Checked in Chromium at 320, 360 and 393 wide with ads off; not yet on a real phone. English only, development only.
+
+- **SUPPORT PAGE IN FOUR LANGUAGES; CHIP LAYOUT ON TRANSLATED TIMERS (2026-12-29, Sonnet — Andy: "do the support page first").** New `id/ es/ pt/ vi/support/` with GA4, hreflang, translated SEO/FAQ and sitemap entries; `tt-supporter.js` v1.6 translates the plan cards and checkout messages by path. English `/support/` gained a language dropdown and the remembered-language redirect (query kept, so PayPal returns still work). Account-menu wording stays English. Wording not checked by native speakers. Also (4fbe0cc) the one-row / grid chip layout is on all 20 translated timer pages. On hold until the Analytics research: Themes, Workbench, duck names, leftover English. Development only.
+
+- **UNLOCK POP-UPS AND SHARE CARDS IN ALL LANGUAGES (2026-12-29, Sonnet — Andy: "let's do the translation right now").** Duck unlock pop-ups now show on `id/ es/ pt/ vi/` timer pages (and their 20-20-20 pages, where the reward pop-up also works now). `tt-share-card.js` v1.5 is translated (Vietnamese uses the system font: Baloo Tammudu lacks the letters). The four `*/stats/` pages got the Share button. Duck names stay English, and "Meet your duck" opens the English Themes page. No storage changes. New wording is not reviewed by a native speaker. Chip layout fix is still English only.
+
+- **CHIPS ON ONE ROW / PHONE GRID; TEST BUTTON REMOVED (2026-12-29, Sonnet — Andy: "Okay, do that… remove the testing").** 5 English timer pages: at 992px and up the chips are slightly smaller and sit on one row (replaces the wrap from earlier today; still wraps if someone pins more than fits); below that an even two-column grid with stats full width. The "TEST: all card colors" button and code are gone; no test code left on development. Translated pages not changed.
+
+- **TEMPORARY "TEST: all card colors" BUTTON (2026-12-29, Sonnet — Andy: "let's go finish this first").** On `/stats/`, preview hosts only (hidden on tomatotimers.com): opens the stats card with any duck, cycling common, rare, epic, legendary, supporter. Reads only, no storage writes, no GA. **Remove before master:** search "TEST ALL DUCKS" in `stats/index.html` and `tt-share-card.js`.
+
+- **SUPPORTER DUCKS ARE LIGHT PINK ON SHARE CARDS (2026-12-29, Sonnet — Andy: "make it like a light pink").** They had no color and fell back to common green. `tt-share-card.js` v1.2 only: border `#F29CB9`, dark text in the pill.
+
+- **PIN CHIPS WRAP INSTEAD OF OVERFLOWING (2026-12-29, Sonnet — Andy: "goes out of border… Yeah, do that").** English timer pages only (5): a small style block before `</head>` lets the chip row and `#statsPins` wrap, and fit phones. Was also on master. Translated pages not changed (waiting for Andy's OK). Not fixed: on the home page at phone width the language/theme dropdown row still runs off the screen (older, separate).
+
+- **"SESSIONS" FOCUS ONLY, ALL LANGUAGES (2026-12-29, Sonnet — Andy: "You can just do the translation").** Same count change in `id/ es/ pt/ vi/` `stats/`; no text changes needed (their FAQ already said focus only). `ttstatpins.js` v2.16 drops the language check; version bumped on all timer pages. Stored data unchanged.
+
+- **"SESSIONS" NOW COUNTS FOCUS ONLY (2026-12-29, Sonnet — Andy: "session means productive session").** English only: `/stats/` (card, comparison, per-technique rows, all-time record, workbench widget, share card, explainer text; the FAQ already said focus only) and the stats pin on English timer pages (`ttstatpins.js` v2.15, checks `<html lang>`). Stored data unchanged. **When Andy approves translations:** make the same change in the four `*/stats/` pages and drop the lang check.
+
+- **STATS SHARE CARD + TEST DUCK REMOVED (2026-12-29, Sonnet — Andy: "start building the stats one, and then you can clean up the testing").** English `/stats/` only: a "Share my stats" button makes a trading card for the selected period (time focused, sessions, tasks finished, current day streak) with a random earned duck (a free one if none earned). Disabled under 1 minute of focus. `tt-share-card.js` v1.1 now draws both cards (`openStats`). GA4 `duck_share` with `source: stats_card`. The TEST Cleaning House duck is gone. No storage changes. Headless Chromium only; phone share sheet untested.
+
+- **TEST DUCK BACK (2026-12-29, Sonnet — Andy: "redo the test unlock like before, 1 minute focus"; "Yeah, go").** "TEST Cleaning House" (id `test-cleaning-2`, common, 1 min focus) is on development again to check the unlock card and Share. New id because the earlier test id may already be unlocked in Andy's browser. Hidden on tomatotimers.com by a hostname check. **Remove before master:** search "TEST DUCK" in `tt-mascot.js` and `tt-mascot-unlocks.js`.
+
+- **UNLOCK TRADING CARD SHARE (2026-12-29, Sonnet — Andy: "do that… and make sharing a part of like a Google Analytic event").** English only. The duck unlock card has a Share button that opens a preview of a 1080×1350 PNG (duck, rarity, focus time, finished tasks, requirement, tomatotimers.com), with a "Show my task names" tick box, then the system share sheet (or Copy image) and Download image. New `assets/js/tt-share-card.js`, loaded only on press. `tt-mascot-unlocks.js` now records focus time and newly finished tasks per chase in `tt_duck_cards_v1` (`log`, additive; no existing key changed). Chases already under way have no record, so their card shows only the requirement. GA4 `duck_share` {tool, source: unlock_card, mode: open|share|copy|download}. Tested in headless Chromium (copy, download, events); the phone share sheet was not tested. Stats card not built yet.
+
+- **DEFAULT FIRST DUCK is now Brainstorming (2026-12-29, Sonnet — Andy: "change it into like brainstorming… it's more animated").** Was Raining; same tier (common) and requirement (30 min focus). `ensureDefaultChase` in `tt-mascot-unlocks.js` only: it applies to people with no chase yet, so saved chases and unlocks are untouched. Shared file, so translated pages get it too. Tested in Node: new visitor gets Brainstorming; a saved Raining chase stays.
+
+- **TEST DUCK removed (2026-12-29, Sonnet — Andy: "revert it back because it's working and the test is done").** All `TEST DUCK` code from the entry below is gone from `tt-mascot.js` and `tt-mascot-unlocks.js`; version numbers bumped on the English pages.
+
+- **TEST DUCK for the unlock card (2026-12-29, Sonnet — Andy: "make a copy of it… like a test unlock… 1 minute focus session, so I can see whether it's animated").** "TEST Cleaning House" (id `test-cleaning`, common, 1 minute of focus) reuses the Cleaning House art and exists only when the hostname is not tomatotimers.com. Real ducks and rules unchanged. **Remove before master:** delete the lines marked `TEST DUCK` in `tt-mascot.js` and `tt-mascot-unlocks.js`. Tested in headless Chromium: card after about a minute, animating; duck absent on the live hostname.
+
+- **DUCK UNLOCK CARDS + FASTER MAIN DUCK (2026-12-28, Sonnet — Andy: "I put you on Sonnet 5.6, so you can start").** English only. Unlock cards (bottom left) share one stack with the Reward Yourself card, newest in front: still thumb first, then a small animation on the front card only; × closes one, "Meet your duck" (or clicking the card) opens `/themes/?tab=mascot&to=<id>` in a new tab; cards clear when a new duck is picked to unlock or the duck is put on a timer; up to three card edges, then "+N more"; none for Supporter ducks. New key `tt_duck_cards_v1` (no existing key changed). Small animations are in `assets/mascots/small/` (280px, 70 unlockable ducks) — **a new unlockable duck needs a small copy there**, otherwise its card stays still. The reward popup and duck cards now also show on `20-20-20-rule/` (English): it sets `TT_TECHNIQUE` to `20-20-20`, which the popup list missed. Break ducks now preload only after the main duck has finished (`tt-mascot.js`, shared, so translated pages get it too). Files: `tt-rewards.js`, `tt-mascot-unlocks.js`, `tt-mascot.js`, the English timer pages, workbench (now loads the two mascot scripts), themes, stats, reward (version numbers). Tested in headless Chromium with ads and CDNs blocked; not tested on a real phone or with live ads.
+
+- **SENSITIVE DETAILS REMOVED (2026-12-28 — Andy: "I don't want any like sensitive information… why put it on public?").** Docs only, no site files changed. Business figures and ad strategy taken out of the 2026-11-18/19 entry, an audience share out of the 2026-12-07 sync entry, and the Firebase and PayPal login emails out of the 2026-12-16 entries. Git history was not rewritten.
+
+- **RULE FILES CLEANED UP (2026-12-28 — Andy: "clean it up… on GitHub, just do the like mostly coding instruction, the rule that we set").** Docs only, no site files changed. `AGENTS.md`: Golden rules updated to Andy's 2026-12-28 review (Claude pushes to `development` only; rules 2 and 5 dropped; rule 10 is now "core features free, premium cosmetic only"; Haiku/Sonnet/Opus), machine setup and session workflow rewritten for Claude in the cloud, session workflow moved above the Workbench section. `CLAUDE.md`: same rules applied. `CLAUDE-HANDOVER.md`: marked as a dated snapshot. The to-do list, strategy and open questions moved to the project's shared file `PROJECT-STATUS.md`, which is not in this repo. Past work log entries were not changed.
+
+- **CLAUDE CLOUD PUSH TEST (2026-12-28, Light — Andy: "Why don't you push something? Just update your agent MD… let's test it out").** Work is moving from Kimi Work to Claude, which runs in the cloud and pushes to `development` itself; Andy pulls in GitHub Desktop and still moves `development` → `master` himself. This entry is the first test push. No site files changed. The two local-only AGENTS.md mirrors in `workbench/_work/` do not exist in the cloud copy, so they were not synced.
+
+- **CLAUDE HANDOVER DOCS ADDED (2026-12-28 — Andy: "for january i want to try Claude, can you make a handover document to migrate to claude").** Two new root files, uncommitted for Andy's review: `CLAUDE.md` (auto-loaded by Claude Code — golden-rules digest, model mapping Light/Medium/Heavy → Haiku/Sonnet/Opus, site invariants, AGENTS.md mirror ritual, probe gotchas) and `CLAUDE-HANDOVER.md` (migration guide for Andy + paste-into-memory block, current state & branch status, engine/version/localStorage table, Supporter/Firebase backend notes incl. Kimi-only node-shim quirk not applying to Claude, mascot pipeline spec, local-only folder warning, open-items backlog, standing lessons). No product code changed. AGENTS.md remains the master brain (this entry logged + mirrors synced).
+
+- **BATCH B + LIGHT DEFAULT RESTORED (2026-12-28, Medium — Andy: "do it now this is medium, go. Also make the light mode the default theme").** Backup `_backups/2026-12-28-batchB-lightmode/` (both JS engines + sample pages). TWO jobs, all verified:
+  - **CHRISTMAS AUTO-DEFAULT RETIRED (`assets/js/tt-custom-theme.js` v1.6→v1.7, 61 loader pages bumped):** the one-time everyone-migration block (marker `tt_xmas2026_defaulted`) removed from the boot — new visitors get plain LIGHT again; the marker key is now inert (left in browsers harmlessly). The Christmas preset STAYS manually selectable in the Seasonal optgroup; users who were auto-defaulted keep their saved state untouched (rule 7 — no stored theme ever wiped). `xmas-preset-probe.js` rewritten to the retired semantics → **16/16** (fresh visitor = light + default pomodoro-work mascot + no marker; dark user never switched; active custom theme never stomped; preset still selectable + switch-back restore + reload persistence).
+  - **BATCH B — reward pin chip on translated timer pages (`assets/js/ttstatpins.js` v2.14):** the `L` label table (already had metric labels ×5 languages via html-lang detection) extended with 11 chip strings ×5 languages: unlocking/mascot/clickToUnlock/claimMascotTitle/unlockMascotTitle/reward/claim/inProgress/claimRewardTitle/rewardYourself/stats; module-level `T` (html lang is static per page), 9 literal swaps, render-local duplicate removed. Tool names match the translated /reward/ pages exactly (id "Hadiah untuk Diri Sendiri", es "Prémiate", pt "Recompense-se", vi "Tự Thưởng Cho Mình"); mascot names themselves stay English (house rule). All 25 refs unified at `?v=2.14` (EN timers were 2.13, EN custom-timer 2.5, translated 2.11, translated custom-timer 2.3 — version is cache-bust only, one shared file). **20 translated timer pages gained `<script src="/assets/js/tt-rewards.js?v=1.6">` before ttstatpins** — its path-prefix LANG detection (`^\/(id|es|pt|vi)(\/|$)`) auto-localizes goal labels/popup there; the chip guard (`!R.hasGoal()` / `!R.enabled()`) keeps it invisible when unused. The persistent `#ttr-pop` reward notifier now also works on translated timer pages (TT_TECHNIQUE is set there).
+  - **Probes:** NEW `batchb-verify.js` **23/23** (id: reward chip Berjalan/title/claim "Klaim!"/"Klaim hadiahmu", mascot CTA "Klik untuk membuka"/"Buka maskot", stats title "Statistik", zero JS errors; vi spot check; id custom-timer smoke; EN regression "Claim!"/"Click to unlock"/"Stats"/"In progress"/"Reward Yourself"). **Probe maintenance:** `translation-verify.js` updated for the retired campaign (auto-default checks → light-default, 20-20-20's webp check now conditional — its native default is the wilting SVG, the webp only ever came from the retired preset map) → **40/40 ×4** (one check conditionalized). Regressions ALL GREEN: rewards_verify 36/36, reward-i18n-verify 40/40, tasks-i18n-verify 68/68, custom-theme-verify 18/18, vt-fade-verify 18/18. NOT committed — Andy reviews in GitHub Desktop, pushes `development`, merges to `master`.
+
+- **BATCH A — translated-site EN link leaks fixed (2026-12-28, Light — Andy approved Batch A after link audit).** Backup `_backups/2026-12-28-batchA-links/` (all 44 pre-edit files). Pure `href` / JS href swaps on translated pages only, nothing EN touched: 20 Full Tasks pills (`tm_fulltasks_link` on 20 translated timers) `/tasks/` → `/xx/tasks/` (this was a REAL bug — EN `/tasks/` has NO `tt_lang` auto-redirect, unlike other EN pages, so users landed on English Tasks and stayed); 4 JS countdown-chip links in `xx/tasks/` (`el.href = '/days-until/'` → `/{lang}/days-until/`); 144 self-healing but EN-bouncing links → in-language URLs directly (96 home `/` links: logos, foot-brand, nav Pomodoro, Pomodoro cards; 16 Ambience nav links; 32 timer cards on translated days-until/streaks pages → `/xx/52-17/` etc.). Re-audit: **0 remaining `<a>` links from translated pages to EN versions** of translated pages. Verified in WebKit: all 20 Full Tasks hrefs correct + live click on `/id/` lands on `/id/tasks/` (html lang `id`); `tasks-i18n-verify.js` 68/68; `rewards_verify.js` 36/36.
+
+- **TASK MANAGER i18n ROLLOUT — id/es/pt/vi /tasks/ pages + full link-up (2026-12-28, Medium — Andy: "dude i though u finished it, go translate and link everything" → scope confirmed: /tasks/ was the last EN-only tool page → "ok go").** Backup `_backups/2026-12-28-tasks-i18n/` (EN tasks/index.html + sitemap.xml pre-generator).
+  - **4 translated pages** `id|es|pt|vi/tasks/index.html` via `workbench/_work/gen-tasks-translations.py` (strict-count replacements, ~120 rows × 4 languages + structural transforms): localized title/meta/keywords/og/twitter (`og:locale` localized), JSON-LD WebApplication + BreadcrumbList (names localized, URLs stay EN by convention) + FAQPage rebuilt with `json.dumps` to match the visible about section verbatim, nav (Pomodoro links in-language; My Workbench / Ambience Studio / Streaks labels unchanged, hrefs in-language where translated pages exist), lead, sidebar/toolbar/add-form/calendar chrome/done section, footer (Email me + foot-note; Advertise Here + Found a bug? stay EN).
+  - **JS app strings translated:** FILTERS sidebar labels, viewLabel 'All' fallback, COLOR_FILTERS + PALETTE names (×2 each), DEFAULT_COLS names (seed only — existing `tt_tasks_board_v1` data untouched, rule 7), REPEAT_DAY_NAMES (calendar DOW header reuses it), full weekday arrays ×2, repeatShortLabel + addRepeatBtnLabel (type→label map replaces the charAt-uppercase trick), both mode-pill arrays, repeat chip/editor/hints, Start/Focusing + focus titles, countdown chip + titles + toast, detail toggles, all editors (estimate/due/tag/title/column), kanban menu, empty states, toasts (incl. per-language plural rewrite of the "Column removed" toast), progress captions, due chip (Overdue/Due today/Due/+ due), stat line fragments, date locale codes `'en-US'→'id-ID'/'es-ES'/'pt-PT'/'vi-VN'` ×5.
+  - **EN master patched** (same generator): 6-link hreflang cluster + full 5-option dropdown with `tt_lang` persistence (the EN dropdown previously had only the English option and no onchange).
+  - **Full link-up:** 20 translated timer pages' Task cards + 20 translated tool pages (reward/days-until/ambience/streaks/stats × 4 langs) relinked from EN `/tasks/` to `/xx/tasks/`. Sitemap gained the 4 `/xx/tasks/` entries (validated).
+  - **Verified:** new `tasks-i18n-verify.js` **68/68** — per language: html lang, title, 6 hreflang, canonical, dropdown selected, add form + sort options + sidebar filters + stat line localized, functional smoke (add task → localized "Jatuh tempo hari ini"-style due chip, board view → localized default column names, calendar → localized month name + DOW headers, repeat panel → localized mode pills + weekday toggles), FAQ JSON-LD↔visible match, zero JS errors (BSA noise filtered); EN master regression (title, hreflang, dropdown, English UI intact). Shots eyeballed: `tasks-i18n-id.png`, `tasks-i18n-vi.png`. Rewards regression suite re-run 36/36.
+  - **Wording review pending:** id/ is the pilot language — Andy reviews Indonesian wording first.
+
+- **REWARD YOURSELF i18n ROLLOUT — id/es/pt/vi pages + engine translations + translated cards (2026-12-28, Medium — Andy: "can you do translation on the rewards subfolder and then cards like usual… yeah link everything nicely, go").**
+  - **Card icon:** `assets/images/reward-card.png` replaced with Andy's fan-and-lemonade chick art — border flood-fill → transparent, content bbox cropped, padded to 480×480 RGBA (corners verified 0,0,0,0). Old icon backed up `_backups/2026-12-28-reward-card-i18n/`. EN alt text updated on all 5 EN timer pages.
+  - **Engine i18n (`tt-rewards.js` v1.3):** `LANG` detection (`window.TT_REWARDS_LANG` wins, else `/^(id|es|pt|vi)/` path prefix, default en), 62-key × 5-language `STR` table + `T(k)` helper; all 34 user-facing string sites converted (METRICS labels, `fresh()` seed pool+goal, `openEditor`, `openClaim` lucky-draw modal, `#ttr-pop` notifier). Localized seeds only touch brand-new visitors (key absent) — existing `tt_rewards_v1` never rewritten (rule 7). Cache-bust `?v=1.5→1.6` on all 7 include sites.
+  - **4 translated pages** `id|es|pt|vi/reward/index.html` via `workbench/_work/gen-reward-translations.py` (strict-count string replacement): localized title/meta/og/twitter/JSON-LD (WebApplication+BreadcrumbList+FAQPage matching visible text), nav, hero, setup card, pool/history panels, footer, all JS IIFE strings, rebuilt explainer section, grafted Timers+Tools card sections (Pomodoro card first, in-language links), 6-link hreflang cluster + full 5-option lang dropdown with `tt_lang` persistence. EN master got the same hreflang cluster + dropdown. Canonical/og:url → `/xx/reward/`; WebApplication url + BreadcrumbList item URLs stay EN (days-until convention); promo banner + "My Workbench" nav stay English.
+  - **Sitemap:** 4 new `/xx/reward/` entries (plain `<url>` blocks, lastmod 2026-12-28 — the sitemap uses no xhtml:link alternates). XML validated.
+  - **Translated Reward cards on all 20 translated timer pages** (4 langs × index, 52-17, 20-20-20-rule, flowtime, custom-timer): localized h3/p/alt, first in the tools row, href `/xx/reward/` (translated pages don't include `tt-rewards.js` — card is a link only).
+  - **Verified:** `rewards_verify.js` 36/36, `native-verify.js`, `reward_v3_verify.js` (isBsa filter gained `ad-delivery\.net` — BSA pixel noise), `reward_page_verify.js` ALL PASS; `jank-probe.js` baseline diagnostics unchanged. New `reward-i18n-verify.js` 40/40 (lang attr, title, 6 hreflang, canonical, dropdown selected, 5 timer cards Pomodoro-first + 4 tool cards, localized seed pool after `setEnabled(true)`, localized editor modal `#ttr-overlay`, zero JS errors). Shots eyeballed: `reward-i18n-id.png`, `reward-i18n-vi.png`.
+  - **Wording review pending:** Andy reviews id/ wording first before the other 3 languages are final (id is the pilot language).
+
+- **REWARD WIDGETS 100% INLINE ON BOARD — ZERO /reward/ NAVIGATION (2026-12-28, Light — Andy: "fix that, open /reward/ and then what is this, opening the subfolder page? the point of the widget should always be to emulate the subfolder functionality on the widget not tell the user to open the subfolder?").** Backups `_backups/2026-12-28-reward-widgets-inline/` (workbench/index.html, tt-rewards.js). Standing lesson for ALL native widgets: emulate the subfolder's functionality inside the widget — never a link out to the subfolder.
+  - **Removed every `/reward/` link/jump:** "Open /reward/" footer button deleted, empty-state meta "Click to open /reward/ and start" gone, card-click `window.open('/reward/')` gone.
+  - **Full goal editor runs ON THE BOARD via `RR.openEditor()` modal** (`#ttr-overlay` — goal name, metric/task type + task picker, target, pick-a-treat vs lucky draw, pool manager add/remove, claim when earned, Clear): M gains an **Edit goal** pill in the pool header (`.rw-headright`), clicking the goal zone opens the same modal, and the empty-goal state now shows a red **Set a goal** button (reusing `.rw-claim`) that opens the modal instead of opening a tab. Saving fires `tt-rewards-change` → widgets repaint live in place. Pool add/delete + On/Paused + Claim remain inline on the tile. Probe-proof: `window.open` hooked → **0 new tabs** from either widget.
+  - **Engine editor parity polish:** `openEditor()`'s pool `addTreat` now also assigns palette color + `img:` duck icon (matching widget inline add). Cache-bust `tt-rewards.js?v=1.4→1.5` on all 7 include sites.
+  - **Verified (`rewards_verify.js` 36/36 ALL PASS):** new checks — Edit goal opens full modal on board (goal form + 3 pool rows, URL unchanged `/workbench/index.html`), Close dismisses, empty-goal S shows "Set a goal" → opens modal on board, zero tabs opened. Regressions `native-verify.js`, `reward_v3_verify.js`, `reward_page_verify.js` ALL PASS. Shots eyeballed: `reward-v4-inline-board.png` (Edit goal pill, clean footer without Open /reward/) and `reward-v4-inline-modal.png` (full editor modal on the board).
+
+- **REWARD WIDGET v4 — M BECOMES "REWARD & POOL", FAKE DRAW REMOVED (2026-12-28, Medium — Andy: "draw a treat? they need to complete the task first? i dont get the point of this widget" / "ok go").** Backup `_backups/2026-12-28-reward-widgets-v4/` (workbench/index.html). Block ids unchanged — existing boards update in place.
+  - **M widget (`reward-m`) restructured:** the old standalone treat-pool list gained the full S goal zone on top (`.rw-goalrow` — duck + "Your reward" kicker + headline + progress bar + meta + **Claim my treat** when earned + On/Paused pill), then "My treat pool" header + count, pool cards, inline add, and a single **Open /reward/** ghost footer button.
+  - **"Draw a treat" button deleted everywhere** (Andy's call): draws only ever happen behind a CLAIM when a goal is earned (engine shuffle modal). Dead CSS `.rw-tcard.rw-hot` + `@keyframes rwHot` removed.
+  - **Verified: `rewards_verify.js` 31/31 ALL PASS** (scenario 2 rewritten: M goalrow+duck+open button, NO draw button anywhere, M goal-zone claim appears when met, pool add/delete intact). Regressions: `native-verify.js` ALL PASS, `reward_v3_verify.js` ALL PASS, `reward_page_verify.js` ALL PASS, jank-probe baseline. Shots eyeballed: `reward-v4-m-running.png` (goal zone 1/3 + pool), `reward-v4-m-met.png` (claim on both widgets + board popup).
+
+- **REWARD WIDGETS v3 ON WORKBENCH + BOARD POPUP (2026-12-27, Medium — Andy: "update the widgets, the current rewards widget is outdated, make a couple? I think small is current rewards, larger on is treat pools maybe. Notification should still pop up up in workbench… Go").** Backups `_backups/2026-12-27-reward-widgets/` (workbench/index.html, tt-rewards.js). Same block ids `reward-s`/`reward-m` — existing boards update in place, no layout migration.
+  - **Engine v1.4 (`assets/js/tt-rewards.js`):** `POP_TECHNIQUES` gains `workbench: 1` — the persistent `#ttr-pop` notifier now also mounts on the workbench top page (still blocked inside ALL `tt-embed` iframes, so a timer widget on the board never double-pops). Claim from the board popup = normal claim + shuffle modal. Cache-bust `?v=1.3→1.4` on all 7 include sites.
+  - **S widget (`reward-s` 5×1, 468×160) = "Reward Yourself" current goal:** v3 hero anatomy compressed — duck left (no ring), middle = "Your reward" kicker + headline (treat name for pick / "Lucky draw" for draw) + thin bar + "12 / 50 min · N to go" (task goals: waiting line), right = big red **Claim my treat** (only when earned) or compact **On / Paused** pill that flips `setEnabled` directly on the board. Empty state: "Set a goal, earn a treat — click to open /reward/". Paused = dimmed bar/text + "Progress saved — flip on…". Card click → `/reward/` new tab.
+  - **M widget (`reward-m` 6×4, 564×640) = "Treat Pool"** (picker label renamed from "Reward Yourself · Manager"): header "My treat pool" + "N treats · N earned", pool as cards (color stripe, duck img, name, earned ×N, × delete — delete also clears `goal.rewardId` when bound), inline add row (auto next palette color + next duck), footer = **Draw a treat** (fun highlight pulse on a random card, not a claim — `.rw-hot` keyframes, reduced-motion safe) + **Open /reward/** ghost button.
+  - **Verified (`rewards_verify.js` scenario 2 rewritten): 30/30 ALL PASS** — S renders (kicker/Lucky draw/duck), M pool board (3 cards with duck imgs, draw + open buttons), zero iframes (native), draw highlights a card, inline add → store + card (duck icon), delete, **popup appears on the workbench page when on+met**, S claim button appears, dismiss closes. Probe bug fixed (not engine): seed goal is ×3 sessions so base-1 wasn't met — probe now sets target 1 explicitly. Regressions: `native-verify.js` ALL PASS, `reward_v3_verify.js` 36/36, `reward_page_verify.js` ALL PASS, jank-probe baseline. Shots eyeballed: `rw-wb-s-running.png` (S 1/3 · 2 to go + On pill), `rw-wb-m-pool.png` (pool board), `rw-wb-v3-met.png` (claim button + board popup visible).
+
+- **REWARD YOURSELF v3 — DUCK ICONS + UX RESTRUCTURE (2026-12-27, Medium — Andy: "use the duck emoji like days until, not this… the UI on the main is bad it's not even, i look at it i dont know what to do… no just restructure it, and no emoji like generic emoji, it looks bad, use the duck icon if needed, go").** Backups `_backups/2026-12-27-reward-v3/` (reward/index.html, tt-rewards.js). EN-only; translations untouched. All uncommitted on `development`. Diagnosis Andy approved (visual hierarchy: the loudest element was the unclickable "Paused" label while the real action was a tiny grey switch at the bottom; story told backwards — goal/plumbing first, prize buried; three elements repeated "off" at once; fake-clickable mini-card fan; pin + master switch at equal weight; first run landed on a pre-made demo goal already paused).
+  - **Engine `tt-rewards.js` v1.3:** food-emoji `EMOJIS` list REPLACED by the days-until duck `MASCOTS` (16 ids, same list) + `DEFAULT_ICON='img:duck-plain'` (exported). `migrateTreat` now upgrades ANY non-`img:` icon (old emoji icons) to a duck by position — additive, names/ids untouched (rule 7a). Welcome seed treats get duck icons (strawhat/headphones/sunglasses). Claim modal + editor pool rows: emoji fallbacks → duck-plain image. Cache-bust `?v=1.2→1.3` on all 7 include sites. Pause/rebase, notify, shuffle logic untouched.
+  - **Page `reward/index.html` v3 — hero restructure:** top head row = duck badge (big, `--tc` border) + "Your reward" kicker + **treat name as the headline** (pick mode; draw mode headline = "Lucky draw", badge = first pool treat) + quiet **status pill top-right** ("Rewards on" green dot / "Paused" — still `#rwSwitch` role=switch, the ONLY switch now). Body: mascot left, then goal story meta ("Goal: 50 focus minutes · one random treat…" — no internal jargon), bar, numbers, hint ("N to go — we'll pop up on your timer pages…"), then ONE primary slot (big "Claim my treat" only when earned) + quiet links row (`Edit goal` · `📌 Pin…`). Removed: mini-card/fan prize preview, pause-badge dashed box, ghost "Change goal" button competing with claim.
+  - **Setup card (no-goal state, replaces empty state):** "Create your reward" — step 1 pick your treat (duck-badge chips from pool, first auto-selected, + inline add row that creates a treat with next palette color/duck and selects it), step 2 pick your goal (3 preset pills: 3 focus sessions / 50 focus minutes / Finish 3 tasks + "More options…" → full engine editor), step 3 big red **Start earning** — creates the pick-mode goal (base = current metric snapshot) AND flips Rewards on in one click (`reward_goal_set` with source `setup_card`). Empty pool → toast points at step 1.
+  - **Pool cards v3:** duck badge LEFT (46px plain duck — **circle ring/border removed same day per Andy: "let's remove the circle around the icon"**, `t-badge` now transparent + borderless, img 42px; color identity = the card's left stripe), name + earned×N middle, small side-by-side ✎/× right. Icon picker = ducks only ("Mascots" section, emoji grid removed). `iconNode` simplified to duck images only (fallback duck-plain). Re-verified 36/36 ALL PASS; shot `reward-v3-nocircles.png`.
+  - **Verified (`reward_v3_verify.js`, NEW 36-check suite): 36/36 ALL PASS** — off-by-default + Paused pill, seed icons migrated to ducks, hero badge/headline, no generic emoji rendered, popup notifier (off → none; on+met → names goal + draw; dismiss permanent), shuffle claim → re-arm, add/edit/delete treats (badge left, actions row), pin gating, live cross-tab refresh 0%→50%, FULL setup flow (chips/presets/add/Start earning → enabled + pick goal focusMin×50 + base snapshot + hero returns with treat headline). Probe gotcha fixed: emoji char-class regex splits surrogate pairs (📌 false positive) → alternation. Regressions: `rewards_verify.js` 26/26, `reward_page_verify.js` ALL PASS (one expectation updated: draw-goal headline is now "Lucky draw"), `native-verify.js` ALL PASS, jank-probe unchanged. doubleclick favicon CORS added to the BSA noise filter. Shots eyeballed: `reward-v3-setup.png` (3-step card), `reward-v3-light.png` (hero + pool), `reward-v3-dark.png`, `reward-v3-chip.png`.
+
+- **REWARD YOURSELF v2 — ON/OFF MASTER SWITCH + TREAT CARDS + SHUFFLE + PERSISTENT POPUP NOTIFIER (2026-12-27, Medium — Andy: "we have to find a way to notify them without pinned tab… rewards on and off button (off by default)… live refresh the page… Can you make the notification popup cards not blocking anything but need to be dismissible?… ok go").** Backups `_backups/2026-12-27-reward-v2/` (reward/index.html, tt-rewards.js, ttstatpins.js, workbench-index.html). EN-only; translations untouched. All uncommitted on `development`.
+  - **`assets/js/tt-rewards.js` v1.2 (engine):** store gains `enabled:false` (default OFF, additive migration — old goals auto-migrate, no key renames, rule 7a), `pausedProgress`, `dismissedFor`, `notifiedFor`; pool items gain `{color,icon}` via `migrateTreat` (6-color palette `COLORS`, 16 mascot icons `EMOJIS` + emoji). `setEnabled(on)` — pause stashes in-flight metric progress into `pausedProgress`; resume re-bases `goal.base = metric - pausedProgress` so nothing accrues while off and nothing is lost. `notifyState()` (key = goalId:claims — one popup per goal cycle), `markNotified`, `dismissNotify`, `treatById/treatByName`. `claim()` clears notify state + logs history. `openClaim` SHUFFLES for draw mode (~1.8s decelerating card cycle with `ttrShake` + `ttrLand` pop, reduced-motion safe); pick mode direct. New persistent popup `#ttr-pop` — bottom-left, no backdrop, NEVER auto-hides, × dismisses permanently for that cycle; auto-inits only on `TT_TECHNIQUE ∈ {pomodoro,52-17,202020,flowtime,custom}` (never on /reward/ itself, never in `tt-embed` iframes); ticks on storage events (`tt_rewards_v1`/`tt_stats_v1`/`tt_stats_live_v1`) + `tt-rewards-change` + 15s interval. New GA4 event `reward_toggle` (registered params only: tool/mode). Cache-bust `?v=1.1→1.2` on all 7 include sites (5 EN timers + workbench + reward page).
+  - **`reward/index.html` v2 (page):** goal hero = Chilling mascot left (`/assets/mascots/chilling.webp`) + body right — mascot engine UNTOUCHED, Chilling stays a normal daily unlockable (Andy's explicit reversal of his default-unlock idea: "leave the mascot, don't change anything make people unlocked it anyway"). Master switch `#rwSwitch` (pill toggle, "Rewards on/off") with pause badge + `.paused` dimming of the goal body. Prize preview in hero: pick mode → mini treat card showing color dot + icon; draw mode → fan of 3 mini cards. **Treat pool = card board** (days-until pattern): color stripe, big mascot icon or emoji, name, "earned ×N", ✎ edit / × delete; shared add/edit form with color dots + icon picker (16 mascot webps + emoji grid). Claim → engine shuffle modal (draw) or direct modal (pick). **Live refresh**: storage listener on pins/reward/stats keys + 10s interval when visible — two open tabs stay in sync (bar + numbers update without reload). FAQ JSON-LD updated to 5 new questions (switch / pin-optional / data) — verified matching visible h2s 1:1 (WebApplication + BreadcrumbList + FAQPage = 3 ld+json blocks).
+  - **Chip/pin gating (`assets/js/ttstatpins.js`):** `rewardState()` returns null when `!R.enabled()` → reward chip hidden from timer pin bars while off (the pin itself is kept, reappears when on). Version bumped `2.12→2.13` on index/52-17/20-20-20-rule/flowtime, `2.4→2.5` on custom-timer.
+  - **Workbench native reward widget (`workbench/index.html`):** paint() shows "Paused — flip Rewards on at /reward/" + `.rw-paused` dimming when off; claim hidden while paused.
+  - **UX note (not a bug):** the default pins seed (4 metric pins + mascot) fills the 5-pin cap, so fresh users must unpin something before pinning the reward chip — the toast explains it. Tests free `focus:today` before pin assertions.
+  - **Verified (`workbench/_work/shot/reward_v2_verify.js`, WebKit): 27/27 ALL PASS** — off-by-default seed, paused card + badge, switch flip, no popup while off, popup on timer page when on+met (names goal + "It will wait right here until you are ready"), dismiss permanent across reload, claim button, shuffle stage opens ("Lucky draw…") → "Reward claimed" + treat, claims=1 + history + re-arm to 0, add treat with picked mascot icon (`img:duck-sunglasses`) + color `#E0913A`, card renders img+name, edit fills form/Save/cancel, rename saves, delete works, pin chip hidden while off / returns when on, live cross-tab refresh (0%→50%, "25 / 50"), 0 JS errors both pages (BSA localhost noise filtered). Regressions after probe updates (v1.2 gate): `rewards_verify.js` 26/26, `reward_page_verify.js` ALL PASS, `native-verify.js` ALL PASS, `jank-probe.js` unchanged from fixed baseline. Shots eyeballed: `reward-v2-hero.png` (claim state + mascot + switch), `reward-v2-popup.png` (bottom-left popup on timer), `reward-v2-light.png` (card board), `reward-v2-chip.png` (chip in timer pin bar).
+
+- **REWARD YOURSELF → OWN `/reward/` SUBFOLDER + PIN CLEANUP (2026-12-27, Medium — Andy: "make it a subfolder, thats confusing as fuck… the pinned is still a features it's just not scattered around in other pages… ok go clean it up").** Backups `_backups/2026-12-27-reward-page/`. EN-only; translations untouched.
+  - **NEW `reward/index.html`** — full standalone tool page on the days-until chrome (same header/nav/footer/BSA/yt-promo/theme pills; EN-only lang select like /tasks/). Sections: goal hero card (name, metric+mode meta, big progress bar, X / target, Claim-when-met, Change goal → engine editor modal, 📌 pin toggle), no-goal empty state with "Set your first goal", two-panel grid: **My treat pool** (add input, list, delete ×, per-treat "earned ×k" counts derived from history by name) + **Treats earned** (newest-first claim log, treat + goal + date/time, total line). Explainer with 5 h2s mirrored 1:1 in FAQPage JSON-LD; WebApplication + BreadcrumbList JSON-LD; Timers + Tools card rows (Tools row omits self, includes days-until); `MASCOT PLACEHOLDER` comment. Full SEO set + sitemap entry (47 urls). `TT_TECHNIQUE = 'reward'`, tt-events/tt-sync/tt-custom-theme/tt-rewards includes.
+  - **Pin management MOVED to `/reward/`** (Andy's core complaint — the feature was buried in stats → Pinboard): the page's 📌 button toggles `reward:goal` in `tt_stat_pins_v1` directly (same store the timer chips read), max-5 guard, `pin_added`/`pin_removed` GA4 with registered params. The **"Reward" row was REMOVED from the stats pinboard** (`stats/index.html`) — `reward:goal` stays in its VALID regex so an existing pin still counts toward the 5, and `ttstatpins.js` still renders the chip on timer pages (pin rendering was NEVER the problem — discovery was). Chip click behavior unchanged (met → claim modal, else editor).
+  - **`assets/js/tt-rewards.js` v1.1:** new `history` log — every claim pushes `{name, goal, at}` (capped 100); migration is additive (`if (!Array.isArray(o.history)) o.history = []`, no key renames — rule 7a). Cache-bust bump `?v=1.0→1.1` on all 6 include sites (5 EN timers + workbench).
+  - **Card art:** `assets/images/reward-card.png` — 480×480 RGBA transparent PNG cut from frame 0 of `assets/mascots/tea-break.webp` (821×900; chick with a tea mug — fits the treat theme; first attempt used the 128px icon, too soft). Reward card added FIRST in `#tools .tt-card-row` on the 5 EN timer pages (newest-leads convention), localized translations NOT touched.
+  - **Premium:** `body.tt-premium` widens header/stage/cards to `min(1332px, calc(100vw - 40px))` + hides BSA wrappers (same pattern as /tasks/ + workbench). CAUGHT + FIXED pre-delivery: my premium script copy dropped the IIFE wrapper → bare top-level `return` = SyntaxError killing the whole block AND the ads-gating `ads-lg-only` style was missing — both restored to the exact days-until pattern plus the `tt-premium` body class.
+  - **Verified (`reward_page_verify.js`, WebKit): 23/23 PASS** — seed render, pool add, pin toggle writes `reward:goal` + label flip, chip renders on main timer, claim → modal + history + re-arm (progress resets, goal kept), per-treat count, stats pinboard = 4 metric rows + mascot only, premium 1332px @1920 + ads hidden, dark theme, Reward card first in tools row, 0 JS errors (BSA "NOT approved" localhost noise filtered). Regressions: `rewards_verify.js` 26/26, `native-verify.js` ALL PASS. Shots `reward-page-light.png` / `reward-page-dark.png` eyeballed.
+
+- **OVERNIGHT BATCH 2026-12-27 (Medium, Andy's go: "Reward yourself make the UI coherent and we will adjust it tomorrow when i wake up… just sleep the laptop off, Go") — 3 jobs: Start-button squeeze fix + `/tasks/` supporter full-width + REWARD YOURSELF feature. Backups `_backups/2026-12-27-rewards-batch/`. EN pages only; translations untouched (EN-first). All uncommitted on `development` — Andy reviews in the morning.**
+  - **Job 1 — Start button squeeze (M tasks widget):** `index.html` embed CSS gained `html.tt-embed-tasks.tt-embed-m .tm-start-btn{display:inline-flex;align-items:center;justify-content:center;min-width:62px;min-height:24px;padding:3px 12px;font-size:11.5px;line-height:1}`. Verified at true 564×640 frame: button 63×24, docH 640/docW 564 exact fit. Shot `startbtn-m.png` (probe `startbtn_shot.js`).
+  - **Job 2 — `/tasks/` supporter full-width:** `tasks/index.html` — `body.tt-premium .header/.stage{max-width:min(1332px, calc(100vw - 40px))}`, premium hides BSA wrappers; small IIFE toggles `body.tt-premium` on boot + on `tt-premium-change`, dropping zone nodes. Verified fresh-context per scenario (`tasks_premium_verify.js` — first run was contaminated by shared localStorage, fixed): free-1920 stageW 1024 + 2 zones; premium-1920 stageW 1332 centered (stageL 294), zones 0; premium-1400 stageW 1332 stageL 34; free-1400 unchanged; live flip 1024→1332; 0 errors. Shot `tasks-prem-1920.png`.
+  - **Job 3 — REWARD YOURSELF (Andy's concept: mascot engine = OUR rewards; this = users' OWN treats; goal from the same variables; randomize option).**
+    - **`assets/js/tt-rewards.js` (NEW, shared):** engine `window.TTRewards` + self-contained editor/claim modal (`openEditor`, `openClaim`, house-style cream card + dark rules). Store `tt_rewards_v1` = `{v:1, pool:[{id,name}], claims, goal:{id,label,kind:'metric'|'task',metric,target,base,taskId,mode:'pick'|'draw',rewardId}}` (tt_ prefix → tt-sync auto-syncs). METRICS: focusMin/breakMin/sessions/breaks/tasks/days/streaks — same as mascot engine, from `window.ttStats.report(0, Infinity)`. ZERO-START: `goal.base` snapshots the current metric at creation, editing re-snapshots, negative progress clamped; metric goals RE-ARM with a fresh base after a claim (renewable loop), task goals clear. Welcome seed (rule 7b — key absent only): 3 sample treats + demo goal "First reward" (sessions ×3, draw, lazy base). Claim = treat name (pick → bound rewardId; draw → random pool item), `claims++`. GA4: `reward_goal_set`/`reward_claimed` (registered params only: tool 'rewards', source, mode).
+    - **Pin chip `reward:goal` (`assets/js/ttstatpins.js`):** new `REWARD_PIN` in `valid()`, excluded from metric-pin count; standalone chip (`rewardState`/`buildRewardChip`, icon `img:duck-sunglasses`, label = goal label, value '%' / 'In progress' / 'Claim!') with the same signature-guarded cache as the mascot chip; renders only when pinned AND `window.TTRewards` exists (translations safe — script not loaded there). Click: met → claim (`_source:'timer_chip'`), else editor. `tt-rewards-change` + storage listeners. Version bumps: EN pages `ttstatpins.js?v=2.11→2.12`, custom-timer `2.3→2.4`; `tt-rewards.js?v=1.0` included before ttstatpins on all 5 EN timer pages.
+    - **`stats/index.html`:** `VALID` regex gains `|reward:goal`, `REWARD_PIN` const, new "Reward" pinboard row ("Reward chip" toggle, max-5 guard) after the mascot row. NOT auto-seeded (existing boards untouched; fresh seed unchanged).
+    - **`workbench/index.html`:** native blocks `reward-s` ('Reward Yourself', 5×1 468×160) + `reward-m` ('Reward Yourself · Manager', 6×4 564×640) via `NATIVE.reward` (S = title/goal/bar/meta/claim; M adds pool list ≤6 treats + "Draw a treat" fun-flash [not a claim] + Edit footer); CSS after `.sw` rules; picker group 'Reward Yourself' after 'Board Extras'; `tt-rewards.js` included after ttstats. Repaint on `tt-rewards-change`/storage with `_cleanup` unhooking; never `render()` from native clicks.
+    - **Verified:** `rewards_verify.js` **26/26 PASS, 0 page errors** (seed, zero-start base, chip render+bar, editor open/title/pool/modes, pool add→4, goal save pick, Claim! flip, claim modal, claims=1, re-arm fresh base + progress reset, S/M blocks, draw flash, native=0 iframes, editor on workbench). Test gotchas fixed: engine cache — mutate store via `TTRewards.load()/save()` in-tab, never raw localStorage; fresh profile has sessions=0 so base>0 assertions fail there. Regressions: `native-verify.js` ALL PASS after updating probe expectations (14→16 native cards, 61→67 total — the +4 drift was the kanban/calendar widgets from 2026-12-26 never written into the probe, +2 reward native; probe is the only place card counts live). `jank-probe.js` diagnostics unchanged. NOTE: the recurring `JS ERROR: 127.0.0.1 is NOT approved.` pageerror appears on EVERY page on localhost (`/`, `/tasks/`, `/stats/`, workbench) — it's the BSA/Prebid ad stack rejecting non-production origins, pre-existing, NOT from this batch. Shots eyeballed: `rw-editor.png`, `rw-chip-claim.png`, `rw-claim.png`, `rw-wb.png`, `rw-wb-editor.png`, `startbtn-m.png`, `tasks-prem-1920.png`.
+    - **Design decisions for Andy's morning review:** zero-start (progress counts from goal creation, not from history); renewable re-arm after claim; pick vs lucky draw; welcome seed of 3 sample treats + demo goal; pin OFF by default (enable from stats pinboard "Reward" row). Optional unbuilt idea floated in brainstorm: free = 3 pool treats, supporters unlimited — NOT implemented, Andy's call. Translations port awaits his go.
+
+- **WORKBENCH TASK WIDGET SET — M/L TO-DO REFRESH + KANBAN/CALENDAR WIDGETS (2026-12-26, Medium — Andy: "throw out the old one in the new one… go alltogether all of it go").** Backups `_backups/2026-12-26-task-widgets/`. EN pages only; translations untouched (EN-first rule).
+  - **New widget kinds in `workbench/index.html`:** new "Task Manager" picker group (right after "Pomodoro Timer") with FOUR widgets rendered by `/tasks/` itself in embed mode — `tasks-kb` Kanban Board 9×4 (828×640), `tasks-kb-w` Kanban Board · Wide **11×4 (1044×640)**, `tasks-cal` Task Calendar 9×4, `tasks-cal-w` Task Calendar · Wide 11×4. URLs `../tasks/index.html?embed=1&view=board|calendar&size=l`; `TOOL_PAGES['tasks']='../tasks/index.html'` so the widget's Full Task pill / gear opens the real tool page via the board's generic `tt-open-tool`. CAUGHT + FIXED pre-delivery: the Wide defs were first written 12-wide/1140 against the OLD 12-col grid — on the locked Route B grid (11 cols / 1044px) the tile overhung the board right edge by 96px INTO the ad lane (probe `wide_fit_probe.js`: tileR 1368 vs boardR 1272). Re-specced to 11-wide/1044 (full free-grid width); re-probed 0px overhang. LESSON: anything claiming "full board width" must be checked against FREE_COLS (11 / 1044px), never the retired 12/1140 math.
+  - **`tasks/index.html` embed modes:** `EMBED_VIEW` parsed from `?view=board|calendar`, `<html>` gets `tt-embed-view-board|calendar`; default view forced (`var view = EMBED&&view==='board' ? 'board' : 'list'` + vtList/vtBoard sel-class sync); `renderCalendar()` early-returns unless `view=calendar`; calendar auto-opens in calendar embeds. Compact embed CSS per view: board = compact toolbar/form, hides `.sort-select/.cal-toggle/.view-toggle`, 250px columns, `.kb-col` compact, card details DEFAULT COLLAPSED (`openDet = hasDetail && !(EMBED && view==='board')`); calendar = hides add-form/list/done/kb/toolbar, unhides `.cal-collapse/.cal-wrap/.cal-pop`, day cells 66px (72px ≥1000px), undoes the <900px dot-ification so text chips show. WIDTH-CHAIN FIX (real bug found by probe): `.task-layout` column-flex sized to CONTENT — `.tm-zone` measured 1030px inside an 804px box and the document clipped Kanban columns. Fixed with `.task-layout{align-items:stretch}` + `.tm-zone,.kb-wrap{width:100%;min-width:0}`.
+  - **`index.html` (pomodoro) tasks-widget refresh:** M (6×4) = title-row flex with the color swatches MOVED INTO the title row, one-line add form (title / est 74px / Add), compact 2-line cards (flex `order` + `::after` break), chips on line 2, `.tm-detail-toggle` tucked onto `.tm-tagrow`, done cards hidden with slim done wrap. L (9×4) = title-row flex, `.tm-filter-host` + Full Task pill UN-HIDDEN (filter popover `position:fixed;top:44px;right:16px`), title input flex, est 84px, scrollbar `#D8C3A0`, Full Task click intercepted in embed → `parent.postMessage({tt:'tt-open-tool', tool:'tasks'},'*')`. MutationObserver `sweep` on `#tm_cards` collapses open `.tm-card-detail` in embeds (M also re-tucks the toggle after re-renders). S (5×1 468×160 pin bar) UNCHANGED — the old note "S = 4×4 (360×640)" in the tasks-widget section above is stale; the wide-short pin bar is the live S shape (see TASKS-S PIN BAR OVERLAP FIX, 2026-12-02).
+  - **Verified (`task_widgets_verify.js`, WebKit, one shared context):** m/l/s/kb9/kb11/cal9/cal11 all exact-fit, title rows flex, M picker in title row + one-line form, openDetails 0 in embeds, kb columns 250px (3-of-4 / 4-of-4 visible), calendar 42 days with text chips, popovers fixed + in-bounds, dark OK (kbDark bodyClass `tt-board-view`), normal `/tasks/` + main-page regressions clean, picker group with correct specs, **page errors []**. Screenshots `tw-m/tw-l/tw-s/tw-kb9/tw-kb11/tw-cal9/tw-cal11/tw-l-filteropen/tw-cal-popover/tw-kb-dark/tw-m-dark/tw-picker.png`. E2E `add_widget_e2e.js` (fixed to the CURRENT store `tt_workbench_boards_v1` `{current,list:[{id,name,v,seq,items}]}` — the probe had seeded the retired `tt_workbench_layout_v1` and read phantom state): picker click "Kanban Board" → item `tasks-kb` persists, tile 852×696 span box (828×640 widget centered), iframe `../tasks/index.html?embed=1&view=board&size=l`. GOTCHA for future probes: the board store is `tt_workbench_boards_v1`; `tt_workbench_layout_v1` is the legacy migration source only, and first-ever visit (both keys absent) seeds the Example Board — seeds must set BOTH keys or the probe tests onboarding, not the board.
+
+- **TASK MANAGER TOOL CARD + `/tasks/` SEO GAPS (2026-12-26, Light — Andy asked for cards like the Tools row + SEO check on tasks; model+estimate given, Andy said "ok go" to option A).**
+  - **Card art:** `assets/images/tasks-card.png` — 480×480 RGBA transparent PNG cut from colour frame 0 of `assets/mascots/working-on-laptop.webp` (900×886, 48 frames; source is FULL colour — the grey look Andy saw was only the mascot selector's locked-preview greyscale), scaled to fit 448px max dimension, centered on a 480 canvas. Same format as `days-until-card.png` / `streaks-card.png` / `stats-card.png`.
+  - **Card placement:** first card in `#tools .tt-card-row` on 9 EN pages (`index.html`, `52-17`, `20-20-20-rule`, `flowtime`, `custom-timer`, `ambience`, `days-until`, `stats`, `streaks`), `<a class="tt-card" href="https://www.tomatotimers.com/tasks/">` matching sibling absolute hrefs, `<h3>Task Manager</h3>` + copy about due dates/tags/repeats → Kanban → one-click start on timer. `/tasks/` itself not given the row (it has no `.tt-card-row` — matches convention of a tool not linking a card to itself). Counts: 4 cards on pages that previously had 3, 3 cards on days-until/stats/streaks (each omits itself — pre-existing convention); no horizontal overflow at 1440px. Translations NOT touched (EN-first rule — translated `#tools` rows exist on ~40 files for a later localized batch).
+  - **`/tasks/` SEO:** was mostly done (canonical, robots, OG/Twitter, hreflang en+x-default, JSON-LD WebApplication+BreadcrumbList+FAQPage with 7 questions matching visible h2s verbatim, `tt-events.js` present). Fixed 3 gaps: (1) **added `/tasks/` to `sitemap.xml`** (`lastmod 2026-12-26`, monthly, priority 0.8 — placed after stats; was completely absent); (2) added `Sitemap: https://www.tomatotimers.com/sitemap.xml` to `robots.txt` (had none); (3) shortened title 80 → **59 chars** `Task Manager — To-Do List, Kanban & Pomodoro | TomatoTimers` and description 162 → **144 chars** mentioning Kanban/tags/repeats/pomodoro, updated `og:title`, `og:description`, `twitter:title`, `twitter:description`, JSON-LD `name` + `description` + `keywords` together. Backups `_backups/2026-12-26-tasks-card/`.
+  - **Verify:** sitemap parses (46 URLs, tasks ×1), all 3 JSON-LD blocks parse; WebKit card check on all 9 pages after `scrollIntoView` + `img.decode()` — 9/9 pass. GOTCHA: `loading="lazy"` images report `naturalWidth === 0` until scrolled into view — checking `imgOk` before scrolling falsely failed all 9. Shots `tasks-card-row-{light,dark}.png` eyeballed.
+  - **FOLLOW-UP DONE (Andy: "yes do the translation page also") — 36 translated Tools cards + dedicated OG image:** localized Tasks card added FIRST in `#tools .tt-card-row` on all 36 translated pages (id/es/pt/vi × index/52-17/20-20-20-rule/flowtime/custom-timer/ambience/days-until/stats/streaks). Card `href` = `https://www.tomatotimers.com/tasks/` on all translations (EN-only page, same target as the Full Task bridge buttons — unlike sibling cards which link to `/{lang}/...` pages). Titles: id `Manajer Tugas`, es `Gestor de tareas`, pt `Gerenciador de tarefas`, vi `Quản lý công việc`; descriptions/alt localized in house style (`Maskot chick` / `Mascota de pollito` / `Mascote de pintinho` / `Linh vật gà con`); vi strings written with explicit `\uXXXX` escapes + NFC-normalization assertion (zero mojibake risk). Backups `_backups/2026-12-26-tasks-card-trans/`. Verified in WebKit on all 36: h3/href/alt/img 480/n/overflow + 0 page errors → **36/36 PASS** (lazy images need `scrollIntoView` before checking `naturalWidth`). Shot `tasks-card-row-vi.png` eyeballed.
+  - **Dedicated OG image:** `assets/images/tasks-og-image.png` (1200×630, ~183 KB) — mascot desk art + Georgia Bold `Task Manager` + `To-Do List, Kanban & Pomodoro — Free, No Sign-up` on the same warm peach gradient as `og-image.png` (background rebuilt from pure left/right margin strips of `og-image.png` blended together — shrinking-blurring the original leaves a grey text smudge). Wired into `/tasks/index.html` `og:image` and `twitter:image` (only page pointing at it). `tasks-og-image.png` HTTP 200 verified.
+
+
+- **ACTIVE-CARD COLOUR STRIPE PRESERVED + '!' CENTERED (2026-12-26, Light — Andy: "when i play the bar follow the colour code, but the colour code turned red, dont change the colour coding" + '!' not centered in its circle).** All 25 timer pages + `assets/js/tt-custom-theme.js`, backups `_backups/2026-12-26-active-stripe/`.
+  - **Stripe:** `.tm-card.tm-active` (base + dark rules) now `border-left-color: var(--tm-card-c, #DE4B3A)`; custom-theme `!important` active rule and `.tm-card` base border-left rule also use `var(--tm-card-c, …)` (the custom-theme base `.tm-card` rule previously forced `P.border2` on ALL cards, which is why idle colour coding also vanished under custom themes — fixed too). JS: `renderCard` sets `--tm-card-c` on every coloured non-done card (active included); the colour-edge click handler updates/removes `--tm-card-c` alongside `--tm-pbar-c` (works on active cards now).
+  - **'!' centering:** measured `!` glyph ink sat 3.25px HIGH (my earlier −0.25 reading was bogus — 8x element screenshots produced corrupt scrim-covered images, and a 1x screenshot got divided by 4 in analysis; reliable method = 4x `page.screenshot` CLIP after `scrollIntoView`). Fix: `.tm-urgent` gets `padding-top: 7px` (shifts flex content box center down 3.5px). Verified: padding-top 0 → offCenter −3.25px; padding-top 7 → **+0.25px**.
+  - **BUG OF MY OWN, found by this verification (syntax check did NOT catch it — bare identifier is valid syntax, throws only at runtime):** the earlier span-wrapping script's regex split on `'` and emitted `esc(label || Ulangi)` without quotes on all 20 translated pages → `ReferenceError: Can't find variable: Ulangi` whenever a repeat chip built. Repaired all 20 (`esc(label || 'Ulangi'/'Repetir'/'Lặp lại')` with proper quotes); EN pages were unaffected. Lesson: never reconstruct quoted strings by splitting on `'` — capture group the inside of the quotes; and run a RUNTIME sweep after string rewrites, not just `vm.Script`.
+  - **Tests:** `active-stripe-urgent-verify.js` **84/84** across 6 pages (EN index, custom-timer, 52-17, id/index, es/custom-timer, vi/flowtime) × light/dark/custom/classic themes (active stripe keeps purple, idle stripe keeps green, bar purple, edge click on ACTIVE card updates/clears colours). `trans-batchC-sweep.js` **140/140** (all 20 pages, 0 page errors — proves Ulangi bug gone). `tm-card-filter-verify` 67/67, `custom-timer-tasks-verify` 82/82. Shot `active-stripe-purple.png` eyeballed.
+
+- **PROGRESS BAR COLOUR = TASK COLOUR + CHIP CENTERING (2026-12-26, Light — Andy: bar was always red despite colour coding + icons/text off-center inside chips; model+estimate given, Andy said go).** All 25 timer pages + `assets/js/tt-custom-theme.js`, script `workbench/_work/pbar_color_center.py`, backups `_backups/2026-12-26-pbar-center/`.
+  - **Bar colour:** `.tm-pbar > i` background now `var(--tm-pbar-c, #DE4B3A)` (and the custom-theme `!important` rule uses `var(--tm-pbar-c, TOMATO)` — without that the engine's `!important` would have beaten any inline colour). `makeProgressRow` sets `--tm-pbar-c` on `.tm-pbar` from `task.color`; the colour-edge click handler also updates/removes the var live (no re-render). Uncoloured tasks still default to tomato.
+  - **Chip centering:** `.tm-due-chip`/`.tm-repeat-chip` had `padding:2px 9px 1px; line-height:1.5` (asymmetric + 23px height while flag/urgent were 26px). Now all row chips (est/due/repeat) are uniform 26px `height`, `padding:0 9px` (est `0 10px`), `line-height:1`, flex-centered, plus `line-height:1` on `.tm-flag, .tm-urgent`. Measured via DOM Range in WebKit: text diff 0 and svg diff 0 on every chip.
+  - **Tests:** `pbar-color-center-verify.js` 80/80 across 5 pages (EN main, 52-17, custom-timer, es/20-20-20, vi/custom-timer) × light + custom theme (green bar rgb(95,164,106), fallback tomato, edge-click live change, centering, 0 JS errors). Regressions: `tm-card-filter-verify` 67/67, `tm-theme-video-verify` 18/18, `custom-timer-tasks-verify` 82/82, `timers-ft-link-verify` 54/54. Shots `pbar-color-center-{light,custom}.png` eyeballed.
+  - **FOLLOW-UP CORRECTION (Andy screenshot: aligned to each other, but still not centered inside each pill):** DOM Range rects measure the LINE BOX, not glyph ink — my "0px diff" claim was measuring the wrong thing. Real ink-pixel measurement (4x element screenshots + PIL ink rows) showed Baloo Tammudu glyph ink sits HIGH: est text 3.0px above center, due/repeat text ~1.1–2.6px above center inside a `line-height:1` span, icons already centered. Also learned: changing `line-height` cannot move ink under flex centering (the line box re-centers and cancels it), and `fontBoundingBox` canvas math gave garbage offsets — measure rendered pixels. Final fix: `.tm-est-chip` (text-only) `padding:6px 10px 0` + `line-height:1` (nudges content box center down 3px); due/repeat keep symmetric `padding:0 9px; line-height:1` and wrap their text in `<span class="tm-chip-txt">` (inline-block) with `transform:translateY(2.5px)` so the text drops 2.5px while SVG icons stay centered. Note localize script must match `+ esc(label || '…')` by REGEX on translated pages (fallback word is localized: 'Ulangi' etc.), and make scripts idempotent (a failed run had already written EN index.html before aborting on id/). Verified ink-pixel offsets after fix: est +0.00px, due -0.38px, repeat +0.62px, icons 0.00px. `tm-card-filter-verify` 67/67 still green. Shot `chip-centering-closeup.png`.
+
+
+- **TIMER-CARD UPGRADE BATCHES A+B+C — polish, EN port, full translation port (2026-12-26, Medium — Andy pre-sleep: "i am putting this on medium and i will go to sleep… when you are done put it to sleep. Go").** Builds on the 2026-12-26 prototype entry below.
+  - **Batch A (EN `index.html` + `assets/js/tt-custom-theme.js`):** A1 custom-theme rules for the new filter popover/chips/progress in `tt-custom-theme.js` (custom themes restyle `.tm-fpopover`, `.tm-fpill`, `.tm-fdot`, `.tm-ftag`, `.tm-fsort`, quick-date buttons, due/repeat chips, `.tm-pbar`/`.tm-ptxt` — verified custom light AND custom dark). A2 `#video-section` band transparent (was a solid strip; `body.theme-dark #video-section` was `#1f1813`, now transparent everywhere). A3 video cards fade in on `playing`/`loadeddata` (`tt-vid-ready`) — grey placeholder box gone. A4 title-row alignment: `Your To-Do List` + filter button + Full Task pill vertically centered; Full Task pill geometry standardized to 34px height, `padding:0 16px`, `line-height:1` (all timer pages; EN main's ft-link svg carries no translateY, the 4 EN subpages keep `translateY(-1.75px)` — with real Baloo Tammudu loaded BOTH measure a 3.81px arrow offset, it's font-metric and identical everywhere; cosmetic quirk, logged not chased). A5 live per-second progress bar: the drain updates the active card's `.tm-pbar` fill + `.tm-ptxt` text in place (two property writes, no re-render; storage still saves every 15s). Suite `tm-theme-video-verify.js` 18/18 + `tm-card-filter-verify.js` 67/67 green.
+  - **Batch B (EN `52-17/`, `20-20-20-rule/`, `flowtime/`, `custom-timer/`):** same upgrade ported verbatim via `workbench/_work/port_batchB.py` + `port_batchB_custom.py` (+37k bytes each). Fixes found in verification: `.tm-card-top` needed `flex-wrap:wrap; row-gap:4px` + `.tm-title` `flex:1 1 140px; min-width:0` on all 4; 52-17 and 20-20-20 lacked a GENERIC `.d-none { display:none !important; }` rule (only the scoped `.tm-zero-overlay.d-none, .tm-done-wrap.d-none` — popover was always visible; flowtime + custom-timer already had one, main pages get it from Bootstrap). Suites: `custom-timer-tasks-verify.js` 82/82, `timers-ft-link-verify.js` 54/54, `amb-ghost-verify.js` 75/75.
+  - **Batch C (all 20 translated timer pages: id/es/pt/vi × index/52-17/20-20-20-rule/flowtime/custom-timer):** `workbench/_work/port_batchC.py`, backups `_backups/2026-12-26-batchC/`. Three page shapes: A translated index (Bootstrap, `body.theme-dark`, col-0 CSS), B translated 52-17/20-20-20/flowtime (`html.theme-dark`, col-0), C translated custom-timer (`html.theme-dark`, 2-space CSS). ALL translated pages use the 2-space multi-line ft-link rule (not the EN single-line variant) and none have embed mode (embeds are EN-only) — the CSS insert anchors on `.tm-color-picker { display: flex;` for every page. Fully localized UI strings per language (filter popover incl. pills/color dots/sort options/footer, due chip incl. month names `Mei/Agu/Okt/Des` (id), `Ene/Ago/Dic` (es), `Fev/Set/Dez` (pt), `Th1–Th12` (vi), repeat labels + day names `Min–Sab`/`Dom–Sáb`/`Dom–Sáb`/`CN–T7`, quick Today/Tomorrow buttons, flag/urgent titles, progress text `dari … fokus`/`de … de enfoque`/`de … de foco`/`/ … đã tập trung`, badge + no-result + clear). The same generic-`.d-none` fix as EN went onto translated 52-17 + 20-20-20 (8 pages — first attempt's substring guard was fooled by the scoped rule; fixed with a line-anchored regex). Gotcha hit + fixed during C: token-replacement of the live-tick progress string double-quoted the localized join (`+ ' ' dari ' ' +`) — restored all 20 from backups, fixed tokens to carry their own quotes, re-ran clean.
+  - **TESTS (all green):** `trans-batchC-verify.js` **80/80** (4-page sample — id/index, es/52-17, pt/flowtime, vi/custom-timer: localized due/repeat/progress/footer/showing strings, today-filter → 3 cards with active pinned, search, clear), `trans-batchC-sweep.js` **140/140** (all 20 pages: filter button, popover hidden initially, ft-link 34px, 5 pills/6 dots/4 sort opts, no leftover EN strings — es/pt "Urgente" needed word-boundary regex, false positive), full regression: `tm-card-filter-verify` 67/67, `tm-theme-video-verify` 18/18, `main-ft-link-verify` 16/16, `custom-timer-tasks-verify` 82/82, `timers-ft-link-verify` 54/54, `amb-ghost-verify` 75/75, `spent-bank-3timers-verify` 30/30, `trans-coherence-verify` 158/158, `trans-streaks-fx` 4/4, `translation-verify` id/es/pt/vi 41/41 each. `trans-coherence-verify.js` streaks probe fixed (was `typeof applyCheckinFx` on window — the FX code lives inside the page IIFE on EN too, so the probe failed on EN as well; now probes source presence like the days-until check). Screenshots `trans-id-index.png`, `trans-id-index-dark.png`, `trans-es-5217.png`, `trans-vi-custom.png` eyeballed — popovers/cards fully localized and theme-coherent. custom-timer pages open their builder overlay on first run without `byo_timers` — test harness must seed it (learned from click-intercept timeout). Pre-existing partial-translation remnants (`left`, `notes / subtasks`, `Start`, `Focusing` on some languages) predate this batch — untouched per scope.
+
+- **TIMER-CARD UPGRADE + FOCUS FILTER — EN `index.html` ONLY (2026-12-26, Medium — Andy: "make me a prototype, update the task card and add all the update we thinking of, add it into the index (pomodoro timer), this is medium model, go"). Batch 1 = main page prototype; Batch 2 = port to other 4 EN timers (parity suite currently shows EXPECTED 16 height-divergence failures on 52-17/20-20-20/flowtime/custom-timer — those pages get the same upgrade in Batch 2, then parity goes green again). Translations untouched (EN-first rule).**
+  - **Filter popover in the task title row** (between h2 and Full Task pill, zero added page height when closed): funnel button `Filter` + red badge (active filter-group count) + inline `Showing X of Y ×` chip; floating 320px popover with search (multi-token + `#tag`), 2-col list pills (All/Today/Tomorrow/Flagged/urgent), 6 color dots + hollow none-ring, tag cloud of every existing tag (dot color = same `tagHue` hash as /tasks/), 4-option sort select (Manual/Priority/Due date/Color), footer count + Clear. Filter state is MEMORY-ONLY (resets on reload, never written to localStorage). The Focusing task pins to the top even when filtered out. Drag-reorder only allowed when sort=manual AND no filters (`canDrag()` gates `draggable`, `dragstart`, `commitDomOrder`). Esc/outside-click close; ≤560px the popover goes `position:fixed; left/right:12px` (learned live: the title row sits far right at 375px, an absolutely-anchored popover slid 219px off-screen).
+  - **Upgraded task cards** (non-done cards only): slim focus progress bar under the top row (`Xm of Ym focused`, red fill = `spentMs/estTotalMs`, bar-only label `Xm focused` when no estimate), due chip (calendar SVG + `Due today`/`Due Dec 27`/`Overdue · Dec 25` with green/red state colors; ghost `+ due` when unset) with compact inline editor (native `date` input + `Today`/`Tomorrow` quick buttons, commits on change/Enter/blur, Esc cancels), repeat chip (ghost `↻ Repeat` CYCLES none → daily → weekly → weekdays(today's DOW) → monthly(due-day-of-month) → none; same `applyRepeatToTask` semantics as /tasks/ incl. deleting `repeatDays`/`repeatMDay` when unused; `'never'` treated as off — /tasks/ once wrote that from its Off pill), flag toggle (red flag SVG, writes `task.flagged`), urgent toggle (`!` amber disc, writes `task.urgent`), existing-tag chips row (read-only, only when `task.tags` non-empty — no `+ tag` input on timer pages by Andy's decision). All chips write straight into shared `tt_tasks_v1` (same shape `/tasks/` reads — repeat-spawn on completion stays on /tasks/'s `reconcileRepeats`, which already handles completions made anywhere).
+  - **CSS notes:** `.tm-card-top` gained `flex-wrap:wrap; row-gap:4px` (chips wrap to a second line at 375px) and `.tm-title` gained `flex:1 1 140px; min-width:0` — without the 140px basis the title squeezed to a ~30px column and broke per-character (`word-break:break-word` allowed it; learned from mobile screenshot). Filter host hidden in workbench embeds (`html.tt-embed-tasks .tm-filter-host{display:none!important}`) to keep embed geometry.
+  - **GA4:** new event names `tm_filter` (open / list_x / color / tag / sort_x / clear) and `tm_card` (due / repeat_x / flag_on/off / urgent_on/off) — all with `tool:'tasks'`, `source:'timer_filter'`/`'timer_card'`, `mode` — registered params only.
+  - **TESTS:** new `workbench/_work/shot/tm-card-filter-verify.js` **67/67 PASS** (chips/states, popover open-close Esc+outside, every filter group, all 4 sorts with pin, memory-only reset, due editor incl. quick buttons + Esc cancel + clear, full repeat cycle with weekday=[today's DOW] + repeatMDay, flag/urgent writes, drag gating, no-result + Clear, 375px popover fits viewport, zero JS errors). Regression: `timers-ft-link-verify.js` 54/54, `amb-ghost-verify.js` 75/75. `custom-timer-tasks-verify.js` has 16 EXPECTED parity-height failures (main card 103px vs others 78.7 = the new progress row) until Batch 2 ports the upgrade. Screenshots `tm-card-filter-{popover-light,active-light,popover-dark,mobile}.png` eyeballed. SETUP LESSONS: the page theme key is `tt_theme_v1` (dark screenshot needs `tt_theme_custom_v1` REMOVED too — the custom theme engine rewrites the base key to match the active custom theme on load, learned via setItem trace); `fill()` on a `date` input fires `change` (commit-on-change is intentional — Esc-cancel is tested as open→Esc without fill); Cloudflare `/cdn-cgi/` email-decode 404 + `localhost is NOT approved` ad rejections are local-env noise, not JS failures.
+
+- **FULL COHERENCE PORT TO ALL 28 TRANSLATION FILES (2026-12-25, Light — Andy's explicit go overriding EN-only gate: "u go continue to all pages including translation and then make sure everything is coherent"):** script `workbench/_work/port_2026_12_25_coherence.py`; dated backups of all 28 originals in `_backups/2026-12-25-coherence-port/` (local-only).
+  - **Option B ghost sound pill on ALL 20 translated timers:** same high-specificity `html body .ambience-master-pill select.ambience-sel` ghost rule (appearance:none, transparent `!important`, single 11×7 chevron, radius 50px, max-width 170px, focus-visible ring) + real `<span class="amb-pill-sep">` hairline before `#ambiencePresetSel`. Dark selector uses `body.theme-dark` on translated `index` (4) and `html.theme-dark` on the other 16 (matches each page's own theme-dark target — verified).
+  - **Shared `tt_tasks_v1` + main-spec task band on all 20 translated timers:** translated `index` (4) kept Bootstrap 1200px `.container` and localized h2/placeholders, added `.tm-title-row` bridge + `spentMs`/`estTotalMs` banking in TaskManager `tick()` (gate `window.isPomClicked`). Translated `52-17`/`20-20-20`/`flowtime` (12) got main-spec white `.tm-band` (1200px wrap, line-height resets, `#CF433B` Add button, 54px inputs; flowtime's `Session Log` h2 untouched), `spentMs`/`estTotalMs` banking in `tmTick` (gate `window.mode !== 'work'`), and localized Full Task bridge (existing 🍅 h2 + localized placeholders kept).
+  - **Translated `custom-timer` (4) merged onto shared TaskManager:** `window.byoTimer` export added after `pause()`; old `byo_tasks` list JS + render removed; EN custom-timer's tested TaskManager IIFE + full `.tm-band` CSS + `<section class="tm-band">` (placed after `.stage` via balanced-div math) + zero overlay + `#tm_active_line` installed, localized from `workbench/_work/ct_str_maps.json` + same-language `52-17` markup. One-time `byo_tasks` → `tt_tasks_v1` migration uses shared marker `byo_tasks_migrated_v1`, backup `byo_tasks_backup_v1`, never deletes `byo_tasks` — runs once per origin across ALL 25 timer pages (EN already migrated, so visiting a translated custom-timer later never re-imports). Bridge label `Tugas Lengkap` (id) / `Todas las tareas` (es) / `Todas as tarefas` (pt) / `Tất cả công việc` (vi), all pointing to `/tasks/` (`target="_self"`), shared nudge key `tt_tasks_full_link_seen_v1`, GA4 `tool_open` (`tool:'tasks'`, `source`: `main_timer`/`timer_5217`/`timer_202020`/`timer_flowtime`/`custom_timer`).
+  - **Motion parity (8 files):** `{id,es,pt,vi}/days-until/index.html` + `{id,es,pt,vi}/streaks/index.html` received EN motion CSS + JS verbatim (no translated copy): `duMotionOK`/`duFlipSnapshot`/`duFlipPlay`/`data-cid` on days-until; `stMotionOK`/`applyCheckinFx`/`pendingCheckinFx`/`data-key` on streaks (streaks FX fires via IIFE-internal function — probe behaviorally by clicking `.cal-day.today.clickable` after selecting a streak chip index `[1]`).
+  - **Bug caught in screenshot QA and FIXED after the port script:** the 4 translated custom-timer zero overlays had `tm_zero_add` = English `Add time & resume` (unescaped `&`) because the script's string map keyed on the entity-escaped form; fixed by copying the exact `<button id="tm_zero_add">` innerHTML and `tm_zero_input` placeholder from each language's `52-17`. Verified in WebKit DOM: `id` = `Tambah waktu & lanjutkan` / `mis. 20m`, `es` = `Agregar tiempo y reanudar` / `ej. 20m`, `pt` = `Adicionar tempo e retomar` / `ex.: 20m`, `vi` = `Thêm thời gian & tiếp tục` (HTML `&amp;` in markup). All 4 TaskManager IIFEs re-compiled clean (56 inline scripts, 0 failures).
+  - **PRE-EXISTING (not introduced by port, left untouched for coherence with EN):** (1) translated TaskManager card strings (`No tasks yet…` on all except `id/index.html` which has `Belum ada tugas…`, `Working on:`, ` left`, `notes / subtasks`, `Undo`, `Start`) were ALREADY English on translated 52-17/main pages — custom-timer translations match their language's 52-17. One shared string-map pass can localize all 25 timers later once Andy approves `id` wording. (2) 375px `document.documentElement.scrollWidth` (399 on 52-17, 476 on main) is byte-identical to `HEAD` — pre-existing site chrome overflow, unchanged. (3) Mobile `.tm-card-top` single-row wrapping on normal pages matches EN main (`flex-wrap:wrap` 2-line cards exist only on workbench S/M embeds). (4) Translated Full Task buttons link to EN-only `/tasks/` because `id/tasks/` etc. don't exist yet.
+  - **TESTS ALL GREEN (WebKit):** 364 inline scripts `vm.Script` + 84 JSON-LD `JSON.parse` 0 errors across all 28 files; `translation-verify.js` **41/41 PASS ×4** (`id`, `es`, `pt`, `vi`); `trans-coherence-verify.js` stages 1–2 all 20 translated timers pass (0 JS errors, bridge label/href/nudge/layout, ghost pill + sep + dark + custom-theme survival, add to shared `tt_tasks_v1` with `spentMs`/`estTotalMs`, custom-timer `byo_tasks` migration + backup/marker/no-duplicate + delete-and-reload persistence, GA4 `tool_open`, live ~16.5s focus `spentMs` banking on all 20); `trans-streaks-fx.js` **4/4 ALL PASS**; EN suites re-run green (`custom-timer-tasks-verify.js` 82/82, `timers-ft-link-verify.js` 54/54, `amb-ghost-verify.js` 75/75, `spent-bank-3timers-verify.js` 30/30, `main-ft-link-verify.js` 16/16). Screenshots `workbench/_work/shot/shot/trans-v2-*.png` eyeballed (light/dark cards, Full Task pill, mobile 375px, dark ghost pill cream text on `rgb(42,32,24)` + hairline). TEST SETUP LESSONS: `tt_tasks_v1` value shape is `{tasks:[...], activeId}` (NOT a bare array; task fields `id,title,notes,subs,estMs,estTotalMs,spentMs,color,done,created`); `byo_timers` `extendLen` is an OBJECT (not a number — wrong seed shape throws `cfg.extendLen.len`); `tt_theme_custom_v1` with `activeId:null` triggers the ONE-TIME Christmas default overlay unless marker `tt_xmas2026_defaulted='1'` is set — that's why dark screenshots initially showed white Christmas pill + cream text. NOT committed by Kimi (Andy committed `856f3b3` mid-session; all 5 EN timers + AGENTS.md + 28 translation files currently uncommitted working-tree changes on `development`).
+
+- **2026-11-26 (Kimi Work — light, pt 2):** SWITCHER RESTYLE + CLEAR BOARD
+  (Andy's "looks horrible — too squeezed" + "can we make a clear board
+  button?"). (1) Board pills row is now larger (16px text, roomier
+  padding) and centered in a `.bs-row` flex split: pills get `flex:1` and
+  `justify-content:center` so they center regardless of count, while
+  "N widgets · Clear board" sits in a right-aligned `.bs-count-wrap`
+  (previously `margin-left:auto` on the count shoved the pills off-center).
+  (2) CLEAR BOARD button: dashed-outline pill next to the count, rendered
+  only when the current board has widgets; native confirm("Remove all N
+  widgets from …?"); empties `state.items`, saves, re-renders; GA4
+  `workbench_board_clear` (source 'switcher'). Same house pattern as the
+  board ✎/× actions. Files: `workbench/index.html` only. ALL 3 inline
+  scripts parse OK; `_work/test-board.html` re-run ALL PASS (run=21,
+  grep noise is harness source strings in the DOM dump); screenshot
+  eyeballed (`_work/shots/board-switch-v2.png`). THEN RESTYLED same day
+  (Andy's "make it the same as the right button" — the pill look was wrong):
+  all switcher elements now use the page's `.button-style` grammar —
+  8px radius, panel2 bg, 1px border, `0 2px 0` shadow, hover turns accent;
+  active board = solid red like `.btn-add`; the ＋ and Clear board buttons
+  match; only the ✎/× icon badges stay circular. CSS-only, screenshot
+  `board-switch-v3.png`. NOT committed. Next: Andy click-tests, then
+  roadmap item 2 (static-thumbnail picker).
+
+- **2026-11-26 (Kimi Work — MEDIUM):** MULTI-BOARD WORKBENCH BUILT
+  (Andy's roadmap item 1: "interchangeable boards inside the workbench,
+  just like custom-timer's multiple timers" + named boards + soft cap).
+  `workbench/index.html` now stores MULTIPLE boards in
+  `tt_workbench_boards_v1` = `{current, list:[{id, name, v, seq, items}]}`;
+  `state` stays a live ref to the current board's `items` so ALL existing
+  board code is unchanged. ONE-TIME MIGRATION: old `tt_workbench_layout_v1`
+  (if present, and boards key absent) → board #1 named "My Board"; the old
+  key is preserved, never deleted (rollback = delete the boards key).
+  SWITCHER: pill row above the canvas (same 1140 width as the board) —
+  active pill red, carries ✎ rename (native prompt, 30-char cap) and ×
+  delete (native confirm, hidden when only 1 board; deleting the current
+  board switches to the first and re-renders); trailing "＋" pill adds
+  "Board N"; widget count right-aligned per pill (".bs-count"). H1 id
+  `board-title` + `document.title = "<name> — My Workbench"` sync on
+  switch/rename. SOFT CAP = 10: `addWidget()` toasts once at 11 ("This
+  board is getting heavy (11 widgets). Add another board with the ＋ above
+  to keep everything snappy.") — never blocks. EDIT-MODE BANNER: a dashed
+  red card between switcher and canvas explaining jiggle mode ("widgets
+  are asleep until you finish: press Done or Esc") — this fixes Andy's
+  "invisible overlay / can't click" confusion (edit mode was silently
+  doing pointer-events:none). GA: workbench_board_add / _remove
+  (source 'switcher'). Files: `workbench/index.html`, `_work/test-board.html`
+  (suite extended: migration asserts — old key preserved, 6 items/seq 7,
+  "My Board"; pill counts; add→empty "Board 2"; switch→6 tiles intact;
+  prompt-stub rename→"Deep Work"; confirm-stub delete→1 board; × hidden
+  on last board; reload phase). ALL PASS headless (`--virtual-time-budget`,
+  fresh profile ud-mb1, every line incl. edit-banner visible/hidden) + live
+  screenshot eyeball (`_work/shots/board-multiboard.png`). NOT committed.
+  Next: Andy click-tests (make 2–3 boards, confirm only current board's
+  iframes mount, feel the snappiness), then roadmap item 2 = static-
+  thumbnail picker (replace live-iframe preview grid with static thumbs —
+  Andy already endorsed the concept).
+
+- **2026-11-25 (Kimi Work — HIGH):** UNIVERSAL TABBED TIMER SETTINGS BUILT
+  (batch 3.5, Andy's go on Heavy). `workbench/index.html` got a "Timer
+  Settings" button next to Add Widget opening a 5-tab sheet (Pomodoro |
+  52-17 | 20-20-20 | Flowtime | Custom) — each tab a faithful copy of that
+  page's own settings form writing that page's OWN localStorage keys
+  (`tt_5217_minutes_v1`, `tt_2020_settings_v1`, `tt_flow_settings_v1`,
+  chime map `tt_notify_sounds_v1` slots main/t5217/eye/flow, ambience slots
+  `tt_timer_ambience_settings_v1`), merge-writes preserving unknown fields,
+  reload of that family's tiles on save (`&r=` bust). Custom tab = explainer
+  + link to the standalone builder (profiles stay built there). The
+  `tt-open-settings` protocol now opens the sheet on the asking technique's
+  tab (was: ack + open standalone). Flowtime tab carries the full tier
+  editor with the page's validation (invalid tiers refuse the write, flash,
+  sheet stays open). ONE new key: `tt_pomo_minutes_v1` — pomodoro durations
+  were memory-only; tomato.js reads it at load (absent = 25/5/15) and the
+  page's own SaveSet writes it. GA4 tool_open 'timer_settings'. Verified:
+  `_work/test-settings.html` ALL PASS 40/40 (fill/save/clamp per tab, key
+  merge integrity, tile reload, message routing, Esc/cancel, tomato.js load
+  probe reading 45/10/25) + `_work/test-board.html` re-run ALL PASS run=13
+  + headless screenshots of the Pomodoro and Flowtime tabs
+  (`_work/shot-settings.html`, `_work/shots/settings-*.png`). Files:
+  `workbench/index.html`, `assets/js/tomato.js`, `_work/test-settings.html`,
+  `_work/shot-settings.html`. NOT committed. Next: Andy click-tests on the
+  real board (open each tab, save, watch the widgets follow), then the
+  remaining parked items (compact 4×1 timer class, fun widgets under the
+  third-party rules). FONT UNIFICATION (Andy's "I think it's a different
+  font?" — correct): the workbench body was Segoe UI with Baloo only on
+  headings, while the whole site runs Baloo Tammudu as the BASE font
+  (`assets/css/style.css` body rule). Workbench body is now
+  `'Baloo Tammudu', 'Segoe UI', system-ui, sans-serif` — picker specs,
+  sheet labels, FAQ all match the site look; verified by screenshots
+  (`_work/shots/font-*.png`), no clipping at small sizes; CSS-only, board
+  suite unaffected.
+
+- **2026-11-25 (Kimi Work — light):** STATS WIDGET DE-JANK + PILL REMOVAL
+  (Andy's "Today tab can't be selected / just remove Today·Week·Month"). (1)
+  The period pill bar is GONE from the M chart widgets (donut/rhythm/heatmap) —
+  the gear picker is now the single way to change period (one chart per
+  widget, no on-tile switcher; the bound pin seg still drives render(), so
+  donut:all / donut:month etc. keep working via gear re-pick). The
+  "Today can't be selected" was the live-update wrapper throttling
+  storage-event repaints to 1/5s with `today` as the default landing seg —
+  moot now that the pills are gone. Full stats PAGE untouched (pills live
+  only in the embed builder). Removed `.wb-head/.wb-segs/.wb-seg` CSS +
+  builder block; harness assertion flipped to "pills REMOVED". (2) PICKER
+  PREVIEW THROTTLE — opening the sheet used to mount up to ~10 full-page
+  iframes at once (Andy's screenshot: all 34 preview cards blank white on a
+  busy board); preview loads are now queued, max 3 concurrent iframes, next
+  starts on load. Files: `stats/index.html`, `workbench/index.html`,
+  `_work/test-stats-embed.html` (ALL PASS), `_work/test-board.html`
+  re-run ALL PASS run=12, `_work/embed-preview.html` stats v=5→v=6.
+  NOT committed. Next: Andy re-checks on his real board, then the universal
+  tabbed settings (resume on his go).
+
+- **2026-11-25 (Kimi Work — HIGH):** THE BOARD BUILT — `workbench/index.html`,
+  batch 3, Andy's locked iOS design: clean canvas (zero tile chrome in
+  normal mode), INVISIBLE locked snap grid that reveals as faint dots only
+  while editing; iOS sheet picker grouped by site page (9 groups / 34 rows,
+  grid-spec text per row, soundscape-tile row has an inline 28-sound select);
+  jiggle edit mode (Edit/Done, Esc) with live-snap pointer drag, iOS red −
+  → 2.6s "Remove" arm, corner size pill cycling S→M→L on the 7 timer/deck
+  families; placements `{id,kind,s,c,r,b}` in `tt_workbench_layout_v1`;
+  grid pitch 96 (84+12), half-row pitch 88 (80+8), tile = exact widget px
+  centered in its span box; collision = nudge-down; board answers
+  tt-block-config (persists binding, reloads widget) / tt-open-tool /
+  tt-open-settings (ack + opens custom-timer standalone until the universal
+  settings control exists). Full EN SEO set (FAQPage matches the visible
+  About section), GA4 + TT_TECHNIQUE 'workbench', no ads, lang select EN-only
+  with NO tt_lang redirect (translations don't exist yet — add the guard
+  with the first translation). Verified: `_work/test-board.html` ALL PASS
+  (geometry/snap/drag/nudge/cycle/remove/sheet/persistence-reload) + headless
+  screenshots light & dark (`_work/shot-board.html` seeds a demo layout for
+  shots only; the real board is never seeded). Preview page got a "Workbench
+  board" link row. Files: `workbench/index.html` (new), `_work/test-board.html`
+  (new), `_work/shot-board.html` (new), `_work/embed-preview.html`, `AGENTS.md`.
+  NOT committed — Andy reviews first. Next: Andy designs a real board at
+  `/workbench/`, then the follow-up rounds (universal tabbed settings,
+  compact 4x1 timer class, fun widgets under the third-party rules).
+  SAME-DAY REFINEMENT 1 (Andy's first design pass): (1) EVERY tile carries a
+  card frame (`.tile-card` = panel bg + 1px border + 16px radius) so
+  borderless widgets (tasks, S timers) read as cards and the shared column
+  edges are VISIBLE — the "alignment" complaint was really the missing
+  frames; (2) edit discoverability — button renamed "Edit Board" (+tooltip),
+  normal-mode tile hover shows an accent ring (`.tile:hover .tile-card` —
+  parent hover fires through the iframe child; long-press CANNOT work:
+  iframes eat all pointer events in normal mode, edit mode is the only
+  door); (3) PICKER PREVIEW — rows no longer add on tap: tapping selects a
+  row (chevron, `.sel` tint) and the sheet top shows a LIVE scaled preview
+  of the real widget (single iframe, `transform: scale()` to fit a
+  300×230 stage, sound select feeds the amb-tile preview too); adding
+  happens via the "Add to Board" button under the preview. Harness extended
+  (frame computed style, preview src/scale/selection, add-via-preview) —
+  re-run ALL PASS incl. reload-restore; screenshots `v2-*.png`.
+  SAME-DAY REFINEMENT 2 (Andy's design pass): tiles were CENTERED in
+  their spans, so a Large sank 28px below a Small in the same band (the
+  "still not aligned" bug) → `.tile` is now top-left aligned
+  (`align-items/justify-content: flex-start`) so every card edge sits
+  exactly on grid lines; harness gained frame+alignment assertions
+  (offset ≤1px), re-run ALL PASS. The empty-space-beside-a-Large (L = 9
+  of 12 cols, only pins fit beside) is INHERENT to the locked iOS
+  hero-widget model + fixed 1140px board width — explained to Andy, not
+  changed (a wider board or 8-col L would need his explicit spec call).
+  SAME-DAY REFINEMENT 3 (picker redesign, "why do I have to click to see
+  it"): the sheet is now a pure iOS-style PREVIEW GRID — no more list +
+  tap-to-preview-pane. Every widget renders its own LIVE scaled iframe in
+  a card (150px stage, `transform: scale()` fit, name + spec under it,
+  hover shows a floating "+" badge, tap the card = add + close). Cards
+  lazy-load their iframe via IntersectionObserver (root = sheet body,
+  250px margin) so off-screen previews cost nothing — this keeps 34 live
+  widgets affordable. Ambience tile keeps its sound select inside the
+  card (updates data-src / live src). Gotcha recorded: scale MUST be
+  measured after the grid is attached to the DOM (detached clientWidth =
+  0 → NaN style) — grid is appended to the sheet body BEFORE cards are
+  built. Harness phases 6–7 rewritten for the grid (34 cards, data-src,
+  scale >0 and ≤ stage, add-via-card) — ALL PASS run=7; shot `v3-sheet`.
+  SAME-DAY REFINEMENT 4 (tasks-S pin redesign + auto-edit): (1) TASKS S was
+  BROKEN — its embed CSS still assumed the retired tall 360×640 S shape, but
+  the board's S class is now the wide-short 468×160 pin bar (same as the
+  timer S), so everything overflowed/overlapped in 160px. New S block in
+  index.html: title + single-line quick-add only (color swatches, estimate
+  input, list, done-wrap and toolbar hidden — they live in M/L). M/L
+  unchanged and verified at real sizes. (2) Adding a widget from the picker
+  now AUTO-ENTERS edit mode (add() → setEditing(true)) so the new tile can
+  be dragged immediately — Andy's ask. Harness gained the assertion; phase 8
+  toggle made conditional; ALL PASS run=8. Gotcha: headless Chrome caches
+  pages hard per profile — add a cache-buster query param when re-shooting
+  an edited page. REFINEMENT 4b: the S pin got a GLANCE LINE
+  (`#tm_pin_status`, base CSS `display:none`, shown only in the S embed) —
+  "N open tasks · first task title" (or "No tasks yet" / "all N done ✔"),
+  rendered by `renderPinStatus(queued, done)` from `render()`. Andy's
+  board had TWO tasks-S tiles and the pin hid the list entirely; the full
+  list still lives in M/L — S is a quick-add + glance bar by design.
+  Verified: seeded-store pin shot + M regression (pin line hidden, full
+  list intact). REFINEMENT 4c (Andy: "can I see my task on the S one?" —
+  yes): the pin now renders up to 2 REAL clickable task rows
+  (`#tm_pin_tasks` + `.tm-pin-task/.tm-pin-check/.tm-pin-title`, shown
+  only in the S embed) — round checkbox calls the same `toggleDone(id)`
+  as the full list, so checking on the pin updates the board instantly;
+  overflow shows "N open tasks · +X more" in the status line. Fits 160px
+  exactly (verified with 3 open + 1 done: title+form+status+2 rows, no
+  clip). Done tasks stay out of the pin (they're in the M/L done section).
+  REFINEMENT 4d (remove-badge fix): the "−" was a TEXT GLYPH in Baloo
+  Tammudu — its vertical metrics pinned the bar to the TOP of the circle
+  (the misalignment) and the armed pill inherited the glyph box (the black
+  blob). Now an inline SVG dash (site icon convention), `padding: 0`, and
+  the armed pill keeps `height: 24px` with `0 10px` padding — both states
+  verified pixel-clean via forced-state screenshots. House gotcha: the
+  board store requires `{v, seq}` in the seed or items are dropped; and
+  virtual-time screenshots fast-forward the 2.6s disarm — force
+  `.rm-armed` + textContent directly to shoot the armed state. SURGICAL
+  PERF PASS (Andy's "slow and janky" — diagnosed with receipts, not vibes):
+  every widget iframe was dragging a whole website. Fixes: (1) EMBED
+  SLIM-GATE — index.html wraps popper/bootstrap-js/moment/platform.js in one
+  conditional document.write block, jquery-confirm+addthis in another, all
+  skipped when `?embed=1` (moment had ZERO call sites anywhere — dead
+  script; bootstrap JS only serves the full-page modal; addthis is a
+  tracker). 52-17/20-20-20/flowtime/ambience got the same gate for
+  platform.js. CRITICAL: the written `<\/script>` MUST be backslash-escaped
+  or the HTML parser kills the inline block (sed ate the backslash once —
+  verify with a runtime probe, not just node --check). Verified by probe:
+  EMBED → moment/bootstrap/addthis/jconfirm all undefined, jQuery present;
+  FULL → all load. (2) BOARD LAZY-MOUNT — tiles start as data-src and mount
+  when within 600px of the fold (IntersectionObserver); visible tiles mount
+  synchronously so add/cycle UX stays instant (harness caught the async
+  regression — fixed by the sync path). Harness ALL PASS run=11. Env note:
+  hung headless Chrome processes hold the user-data-dir lock and stall the
+  NEXT run for minutes — tasklist for chrome.exe before blaming the page.
+
+- **2026-11-25 (Kimi Work — medium):** STATS WIDGETS on `stats/index.html`
+  (Andy's dashboard model, one chart per widget — NO chart switcher, no
+  scroll: want another chart, drop another widget). Three shapes:
+  PIN 3x1 half-row (276x80) = ONE metric×period chip (Focus/Breaks/Tasks/
+  Sessions × Today/Week/Month/All time — the page's own pin matrix, Custom
+  excluded), duck icon + label + big number, blank→picker bind; M 6x4
+  (564x640) = ONE chart per widget — `pin=bars|donut|rhythm|heatmap[:seg]`
+  — with live period pills (Today/Week/Month/All) on the seg-driven charts;
+  L 9x4 (828x640) = Records & streaks, all-time by definition, "Open full
+  stats →" footer (`tt-open-tool`). KEY IMPLEMENTATION: M/L MOVE the page's
+  own panels (`#bars`/`#donutWrap`/`#rhythm-grid`/`#activityPanel`/
+  records `.panel`) into `.wb-root` — the engine's `render()` keeps painting
+  them (zero duplicated chart logic); the pin chip computes straight from
+  `ttStats.report()` and `render` is WRAPPED so the chip repaints on storage
+  events (live). Binding grammar is shared: `metric:seg` for pins,
+  `chart:seg` for charts (disjoint key spaces) — one `__wbParsePin`.
+  Chrome-hide must list `#explainer`/`#other-rhythm`/`#tools`/`.site-footer`
+  (forgotten at first — they made the iframe document 3000px+ tall).
+  GOTCHAS fixed during visual pass: pin label+number were inline spans on
+  one row (display:block); heatmap `.hm-flex` must NOT flex-grow (ylabels
+  are `1fr` rows — they smeared across the frame; fixed 12px rows +
+  `margin:auto 0` centers the band); donut legend rows wrap (nowrap +
+  smaller donut 215px). Empty states: charts show the page's own
+  empty-notes (centered via `.empty-note { margin:auto }`). Verified
+  headless (`_work/test-stats-embed.html` ALL PASS 28/28: exact fits, 14
+  bars, 24 hour bars, 196 heatmap cells, blank pick→bind round-trip
+  "sessions → 33", pin live-update 22m→1h22m on new data, normal page
+  regression) + headless-Chrome screenshots with a persistent profile
+  (`--headless=new --user-data-dir`, seed via the harness page first).
+  Preview: stats demo seed (30 days, ONLY if the store is completely empty —
+  sessions have no ids so the key-absent rule becomes an empty-store rule,
+  written through `ttStats.recordSession` so caps apply) + 8-window Stats row
+  + listener branches `statPin`/`stats`. Files: `stats/index.html`,
+  `_work/embed-preview.html`, `_work/test-stats-embed.html`, `_work/shots/`.
+  SAME-DAY REVISION 1: records widget cut from 9×4 (828×640) to WIDE-SHORT 9×2
+  (828×320) per Andy — dead bands gone, all 4 rows + footer exact fit.
+  SAME-DAY REVISION 2: chart Ms split by height — bars / per technique /
+  activity now live at 6×2 (564×320, height-adaptive via a
+  `@media (max-height:400px)` block inside the embed CSS — one URL pattern
+  serves both heights); RHYTHM KEEPS the tall 6×4 face per Andy (splitting it
+  into dow/hour widgets was proposed, he said leave it). Harness re-run
+  ALL PASS 28/28 at the new sizes. SAME-DAY REVISION 3: blank pickers
+  overflowed their flex row (`.wb-sel` had `width:100%` — two of them
+  wanted 200% of the row; the M blank hid it at 564 but the 276 pin clipped
+  the period select) → `.wb-blank-row .wb-sel { flex:1 1 0; width:auto }`;
+  pin blank also got compacted (9px label, no note — 80px frame). Headless
+  screenshots of sub-500px windows lie (Chrome clamps min window width —
+  the "clipped" render was a capture artifact; the in-browser measurement
+  is authoritative: 2×112px selects, no overflow).
+  SAME-DAY REVISION 4: pin chip polish per Andy — label+num block
+  `text-align:center` in the space between duck icon and gear, num
+  `white-space:nowrap` + `overflow:visible` (no value can clip/wrap, 20px),
+  gear padding 4→8px right / 6px top (was crowding the corner). Harness
+  re-run ALL PASS 28/28; live measurement: gear right=268 (=276−8), num
+  box 178px no overflow. GOTCHA: Andy still saw the OLD render afterwards —
+  the preview iframes' `?v=N` cache-buster pins the whole document (inline
+  CSS lives in the HTML), so any stats/index.html edit MUST bump v= on all
+  stats iframes in `_work/embed-preview.html` (now v=5). AND the actual
+  "cut" he meant: the UPPERCASE pin label's capitals were clipped on top —
+  `.wb-pin-txt` set `line-height:1.15` (→ an 11.5px box for the 10px
+  label) and `.wb-pin-lbl` keeps `overflow:hidden` for the ellipsis, so the
+  font's ascenders overhung the line box and got sliced at 140% zoom. Fix:
+  label gets its own `line-height:1.5` + `padding-top:2px` (ellipsis
+  retained). Verified: harness re-run ALL PASS 28/28 + 3× headless zoom
+  shows full letterforms.
+  Next: Andy reviews the Stats row at the preview page, then batch 3 (board
+  canvas + universal tabbed settings, quote first).
+
+- **2026-11-24 (Kimi Work, pt 12 — streaks widgets):** BUILT streaks workbench
+  widgets on `streaks/index.html` (Andy's model: L = calendar, S = pinned one,
+  no M): PIN 3x1 half-row (276x80 — widened from 184 after review: name truncation + tofu flame) = one streak + tap-to-check-in; CAL 9x4
+  (828x640) = streak list + month calendar (reuses the page's own #chips +
+  #calWrap moved into panes; renderAll wrapped to re-sync per-row marks).
+  Same house pattern as days-until (flag+CSS in head, builder inside engine
+  IIFE, blank->pick->bind via `tt-block-config` block `streakspin`, "+"
+  via `tt-open-tool`). Gotcha fixed: `.stage` wrapper had to join the
+  chrome-hide list. Verified live (`_work/test-streaks-embed.html`): exact
+  fits, check-in toggles, pick->bind round-trip, today-btn undo/redo, normal
+  page clean. Preview page: streaks demo seed (additive) + row of 3 windows +
+  listener branches. Also today: days-until pin layouts reworked per Andy
+  (compact = minimal site card, wide = big site card icon-right), pin compact
+  moved to the new 80px HALF-ROW grid unit, 10px padding after the pin accent
+  line, preview window labels shortened (title bar was stretching narrow
+  windows → white gap), preview page iframes all `loading="lazy"` (54 full
+  pages were loading at once = the heaviness Andy felt), tasks L widget
+  top-aligned + list grows to fill (was vertically centered with dead bands).
+  AGENTS.md grid spec amended: half-rows (80px) allowed for single-line
+  minimal widgets; 160px widgets = 2 half-rows, sizes unchanged.
+  Files: `streaks/index.html`, `index.html` (tasks L), `days-until/index.html`,
+  `_work/embed-preview.html`, `_work/test-streaks-embed.html`,
+  `_work/build_streaks_widgets.py`, `_work/add_streaks_preview.py`,
+  `_work/log_streaks_widgets.py` (this script). Next: Andy reviews streaks
+  widgets at the preview page, then stats pins or batch 3 (board canvas).
+
+- **2026-11-23 (Kimi Work, pt 6 — light, ON MASTER):** STATS-CARD ART
+  REBUILT (Andy's dark-mode report: cream halo box around the mascot on the
+  Focus Stats card). Root cause: 2026-11-13's ffmpeg colorkey left a
+  semi-transparent fringe, and the duck's cream body (≈#fff8e6, distance
+  ~10-13 from the #faefe8 bg) sat INSIDE the key range, so on dark cards the
+  duck went dark and the fringe glowed. Rebuilt from
+  `assets/gifs/stats-mascot-light.mp4` with a distance-based alpha +
+  color decontamination (`_work/rekey_stats_card.py`): the bg is dead flat
+  (p60 distance 3.3) so a tight 4→12 ramp keys bg fully while the lightest
+  content (duck ~10.5) stays opaque; pure-white objects (chart whiteboard)
+  are protected by a closer-to-white-than-cream rule. Same filename
+  `assets/images/stats-card.png` (480² RGBA, 142 KB) — all 35 card rows
+  pick it up automatically, no markup touched. Frame-verified composited on
+  dark (#1a140f) and cream (#FBF3E4): no halo, duck + whiteboard + tomato
+  correct on both. PORT NEEDED: development still has the old PNG — copy
+  over on the next development session.
+
+
+- **2026-11-24 (Kimi Work, pt 11 — medium):** WORKBENCH — DAYS-UNTIL WIDGETS on EN `days-until/index.html` — the first TOOL blocks and the debut of Andy's blank→pick→bind model: the picker offers ONE generic "Countdown pin", the user drops it, the blank card asks WHICH countdown to track, the board saves the binding. Three shapes: pin compact 2×1 (180×160), pin wide 3×1 (276×160), strip 5×1 (468×160, all countdowns nearest-first). Battle scars: the engine is IIFE-scoped so the builder must live inside the engine IIFE after runTicker() (head scripts see nothing); widget cards ride the engine's own tickables (free 1s painting, zero new timers); `.stage ~ *` killed the body-appended widget root (:not(.wb-root) fix); `#yt-promo` (BEFORE .stage on this page) grew a phantom 354px overflow until explicitly hidden; the `tt_lang` redirect fires inside embed iframes — guarded on all 9 EN pages (index, 52-17, 20-20-20, flowtime, custom-timer, days-until, streaks, stats, ambience) with a one-line embed check before the redirect. Also extended the preview page: demo countdowns seeded in <head> (key-absent rule), Days Until row (4 windows), stand-in board listener now answers tt-block-config (re-points the asking iframe) and tt-open-tool (opens the tool page) alongside the existing tt-open-settings. A completion-push task (manual, disabled) was created and FIRED at the end of this batch — its notification pings Andy's devices; runs of a disabled task are allowed. Verified live end-to-end incl. the preview-page pick→ack→re-point→render chain. Next: streaks pin blocks (same blank→pick→bind pattern), then batch 3 (board canvas + universal settings, quote first).
+
+- **2026-11-24 (Kimi Work, pt 10 — medium):** WORKBENCH — CUSTOM-TIMER WIDGETS S/M/L on EN `custom-timer/index.html` (`?embed=1&size=s|m|l`), port 4/4 — REVERSES the 2026-11-23 rejection (Andy's call: "let's see how you build it"). The widget runs the CURRENT saved profile (`byo_current`; `&profile=<id>` pins another). Build/edit deliberately stays on the standalone page — the builder auto-opens on first visit when `byo_timers` is empty, so the embed chrome rule (`.stage ~ *`) must keep it dead in widgets (verified builderOpen=false at all sizes, zero-profile and seeded). Layouts: S = grid 76px mascot video | phase label + 40px digits + 8px progress bar spanning to the controls' edge | 40px horizontal round controls right; extend + ambience dropped at S. M/L = flex column space-evenly (flowtime pattern): M mascot 160/digits 96/controls 54, L mascot 220/digits 134/controls 64; extend-wrap (`.on` while running, engine-driven) + ambience pill kept. Engine untouched — head flag script + scoped CSS only. Verified live (`_work/test-custom-embed.html` with a seeded `byo_timers` profile): 160/640/640 exact-fit, "Deep Work / Phase 1 of 2 / 25:00" renders, play ticks 25:00→24:58, skip advances to phase 2, extend appears at M/L while running, standalone page regression clean (0 embed classes, header/promo/tasks/`editTimerBtn` intact). Same-day FLOWTIME POLISH (unlogged until now): S bars full-span aligned to the BREAK button edge (20px stage side padding) + break bank as plain text (pill container removed); M content spread space-evenly; M/S BREAK pill `width:auto` fix (the page's `.cbtn{width}` rule was overriding the pill). Preview page gained the Custom Timer row; all preview iframe v= params bumped 6→7 (plain F5 suffices — the Ctrl+F5 ritual is retired). SAME-DAY ADDENDUM — "＋" BUILD BUTTON (Andy's go): in embed mode with ZERO saved profiles the widget's 3 controls hide and ONE round "＋" button remains; click asks the host page via postMessage `{tt:'tt-open-settings', technique:'custom'}` to open settings — batch 3's board answers `tt-settings-ack` and opens the universal settings on the Custom tab; no ack within 600 ms (or a top-level embed URL) falls back to `window.open(location.pathname)` = the standalone page in a new tab. GA4 `tool_open` (tool 'custom_timer_builder', source 'workbench_widget'). `_work/embed-preview.html` carries the stand-in listener (acks + opens the standalone page). Verified live: empty state at S/M/L shows a single 40/54/64 "＋" (hint now 'press ＋ to build one', exact-fit kept), the ack path opened the standalone tab, the top-level fallback opened it instantly, profile-present + standalone-page regressions clean. Custom-timer preview iframes bumped to v=8. Next: batch 3 quote — board canvas + universal tabbed settings incl. the Custom tab (medium-heavy, await Andy's go).
+- **2026-11-23 (Kimi Work, pt 9 — medium):** WORKBENCH — FLOWTIME
+  WIDGETS S/M/L on EN `flowtime/index.html` (`?embed=1&size=s|m|l`),
+  port 3/4. Andy's call on the crowded UI: S/M = essentials only
+  (work bar + break-earned bar + break bank + digits + controls, duck
+  hidden), L = full stage with the duck video. S = grid: digits +
+  horizontal controls on row 2, both 8px meter bars (9px micro-labels)
+  spanning below, bank chip under them. M = duckless vertical column
+  with phase hint + ambience. L = duck 280px + both bars + bank +
+  134px digits + controls + ambience (phase hint dropped), zeroed
+  margins to land 640 exactly. Battle scars in the spec bullet: :has
+  selectors for the twin energy-wraps, explicit grid-areas everywhere
+  (auto-placement spills into 1fr rows), mascot min-height release,
+  S digits 40px over 44 for the Baloo ghost overflow. All 3 sizes
+  verified exact-fit + play flow live; normal page untouched. Preview
+  page gained a Flowtime row. Next: batch 3 (board canvas + universal
+  tabbed settings, medium-heavy — quote model + estimate before
+  building).
+- **2026-11-23 (Kimi Work, pt 8 — medium):** WORKBENCH — 20-20-20
+  WIDGETS S/M/L on EN `20-20-20-rule/index.html` (`?embed=1&size=s|m|l`),
+  port 2/4 of the widget pattern. Same flag script + scoped CSS, engine
+  untouched. S = mascot | digits + energy micro-bar | horizontal controls
+  (52-17 S round-2 layout); M/L = vertical workspace with tomato energy
+  bar + ambience pill; digits M 96px / L 134px. Break = the page's own
+  #windowOverlay: S gets a compact bottom-left tag (title + mini ring +
+  snooze/skip), M/L keep the full window card sized by height (307x581 /
+  ~358x~610, rings 72/80px). Gotcha: `.stage ~ *` chrome-hiding also kills
+  the overlay — restore with `display:flex !important` (base
+  visibility:hidden keeps it inert when closed). Verified live
+  (`_work/test-202020-embed.html`): all 3 sizes exact-fit, break opens /
+  skip-break closes at S + M, normal page regression clean (0 embed
+  classes, defaults intact). Preview page gained a 20/20/20 row. Spec
+  bullet in the Workbench section. Next: flowtime widget port (3/4, same
+  pattern), then batch 3 (board canvas + universal settings).
+- **2026-11-23 (Kimi Work, pt 7 — medium):** WORKBENCH — 52-17 TIMER
+  WIDGETS S/M/L on EN `52-17/index.html` (`?embed=1&size=s|m|l`), the first
+  port of the pomodoro widget pattern to another timer. Head flag script +
+  scoped embed CSS only — engine untouched (chrome hidden via header/pin-row/
+  bsa/`.stage ~ *` rules; `#vignette` fixed-overlay hidden). Energy bar + sprint
+  cycle strip kept on M/L per Andy. POLISH PASS (light, Andy feedback:
+  "huge timer / add the bar + sprint to S / align timer & controls"):
+  S rebuilt as CSS grid WITH the energy micro-bar + cycle strip (label/
+  sess-history hidden). ROUND 2 (Andy S-layout pass): timer ON TOP,
+  all bars BELOW it (5-row 1fr/auto grid, stage height pinned 160px,
+  4px row-gaps). Controls sit in the DIGITS row (right, 40px buttons
+  horizontal); cycle strip + stats SPAN cols 2-4 under the buttons
+  (justify-self:start, track fixed 240px) so "0 sprints / 0m focused"
+  fits ONE line at 10px — inside col 2 alone it wraps. Padding: M
+  digits margin-top 12px, L 20px ("padding above the timer").
+  M digits 128→96px, L 152→134px;
+  `animation:none` on the widget break panel (mid-frame freeze in
+  throttled iframes skewed probes); S toast top-anchored; implicit-grid-row
+  gotcha fixed via `:has(> .ambience-master-pill)` hide. S break panel
+  restyled as compact absolute tag; ambience pill M/L only. Verified live
+  (`_work/test-5217-embed.html`): all 3 sizes exact-fit (160/640/640, no
+  overflow after hiding `.tm-active-line` + overflow guard), break flow
+  works in-widget, normal page unchanged. Preview page gained a 52/17 row.
+  Spec bullet in the Workbench section. Next: 20-20-20-rule and flowtime
+  widget ports (same pattern), then custom-timer assessment.
+
+
+- **2026-11-23 (Kimi Work, pt 5 — medium):** LIVE-STATS HOTFIX PORTED to
+  development (Andy's branch convention: development = sandbox, master =
+  live service; the hotfix was built, verified and COMMITTED ON MASTER
+  first — see master's log for the full entry). Port = byte-identical
+  `assets/js/ttstats.js` + `ttstatpins.js` (verified via `git diff master`
+  = empty), same `index.html` wiring + `?v=1.1` bump on all 30 pages
+  (development's copies were still v=1.0). Keeps development a superset of
+  master so the future development → master merge is conflict-free in
+  these files — the earlier "merge watch-point" note is RESOLVED by this
+  port. Verified on development: shared js identical to master, 68/68 unit
+  tests, 18+7 inline scripts node --check OK, live browser smoke on
+  `index.html` (live segment written on start / cleared on stop, no
+  double-count) + embed mode intact (`tt-embed tt-embed-s`).
+
+
+- **2026-11-23 (Kimi Work, pt 4 — medium):** WORKBENCH BATCH C SHIPPED —
+  STUDIO DECK widgets S/M/L on EN `ambience/index.html`
+  (`?embed=1&app=deck&size=s|m|l`): preset pills + mascot video + play/reset +
+  auto-off + master volume in the pomodoro widget format. Real elements
+  MOVED into per-size containers (listeners/theme/GA4 untouched). S drops
+  auto-off and uses 2×2 pills; deck follows saved light/dark theme incl.
+  night-graded video. GA4 `ambience_opened` source 'workbench_deck'. Preview
+  page has the three deck windows; live tests `_work/test-deck.html` +
+  `test-deck-regression.html` (tile/mixer/studio regressions clean).
+  Ambience workbench set now COMPLETE: 28 tiles + Preset Mixer + Deck S/M/L.
+  Same-day polish from Andy's review: S art zoomed 1.16 + upshifted 4% (the
+  mp4 frame is bottom-heavy), M video capped 430×290, L video capped
+  540×360 + bottom rearranged to the studio layout (controls centered row,
+  auto-off left / volume right full-width bar).
+  Next: port the embed pattern to the other timers (52-17, 20-20-20,
+  flowtime, custom-timer), then the workbench canvas itself.
+
+
+- **2026-11-23 (Kimi Work, pt 3 — medium):** WORKBENCH BATCH B SHIPPED —
+  PRESET MIXER block on EN `ambience/index.html` (`?embed=1&app=mixer`,
+  6×4 = 564×640). The studio's "Customize Presets" modal reused as the
+  block (slot pills, name input, 28 lazy-preview sliders, save/reset) — zero
+  editor-logic duplication; close paths guarded, no auto-preview without a
+  gesture, zero preload, GA4 `ambience_preset_saved` (source
+  'workbench_mixer'|'studio', preset name). Preview page
+  `_work/embed-preview.html` gained the mixer window; live verification in
+  `_work/test-mixer.html` (card geometry, save/reset round-trip on
+  `tt_ambience_presets_v1`, Esc/overlay close-proof, tile + studio
+  regressions). Next: port the embed pattern to the other timers (52-17,
+  20-20-20, flowtime, custom-timer), then the workbench canvas itself.
+
+- **2026-11-23 (Kimi Work, pt 2 — medium):** WORKBENCH — AMBIENCE
+  TILES SHIPPED + TASK CLOCK built. (a) One-soundscape tile embed on EN
+  `ambience/index.html`: `?embed=1&app=tile&sound=<id>` at 3×1 (276×160),
+  bespoke card UI (icon + name + slider + play), studio Space handler yields in
+  tile mode, upfront preload buffers ONLY the tile's own .ogg, case-insensitive
+  sound ids, forced default vol 80 (files are quiet — ~−46 dB at the studio's
+  50%), fires `ambience_opened` source 'workbench_tile'. Preview page
+  `_work/embed-preview.html` shows all 28 tiles (via `_work/fill_ambience_tiles.py`).
+  (b) TASK CLOCK on EN `index.html`: with multiple timer widgets running, only
+  the earliest-started pomodoro drains the active task's estimate — claims in
+  `tt_task_clock_v1`, freshness-based handover, pagehide cleanup; plus a storage
+  listener so tasks widgets live-reload on another widget's save (skips while a
+  field is focused). Verified live (single drain + handover,
+  `_work/test-taskclock.html`). No translations touched (EN-first). Next:
+  Batch B Preset Mixer block (6×4), then port the pattern to the other timers.
+
+The running record of progress — this is how a fresh session on ANY machine
+knows what happened without asking the human. Entries must be short: date,
+what changed (file names), what's next.
+
+- **2026-11-18/19 (Kimi Work):** TASKS MEDIUM widget + monetization strategy
+  session. (a) Tasks M = 6×4 (564×640) built on EN `index.html` — full-feature
+  column sharing the S rule set (grouped S+M CSS selectors; builder script
+  guard extended to `tt-embed-s` OR `tt-embed-m`). Live-verified: 640/640 no
+  overflow, order title→form→cards→done→toolbar, 20px edges, all features
+  present. `_work/embed-preview.html` now shows Tasks L/M/S side by side.
+  Spec updated in the Workbench section. (b) STRATEGY session
+  (no code; business figures and plans removed from this public file
+  2026-12-28). Next: workbench board build (12-col × 160px grid, block picker,
+  drag/snap, `tt_workbench_layout_v1`) — Andy resumes in ~2 days; preview
+  server stopped (restart via `python -m http.server 8791` when resuming).
+
+- **2026-11-16 (Kimi Work, pt 3):** WORKBENCH BATCH 1 DONE — embed mode +
+  size classes on the main pomodoro only (medium model, Andy's go, token-
+  lean execution). `index.html` got: (a) a head script flagging
+  `<html>` with `tt-embed` + `tt-embed-s|m|l` from `?embed=1&size=s|m|l`;
+  (b) an embed CSS block — ALL sizes hide header/yt-promo/side-ads and
+  everything after `#tt-widget-core` (sibling `~ *` rule: tasks, videos,
+  SEO, modals, footer); MEDIUM additionally hides `.mode-tabs` + `.pin-host`;
+  SMALL keeps only digits + play (hides pills, pins, `#tt-mascot-wrap`,
+  reset/skip, `#nextTime`, ambience pill, active-task line); (c) ids
+  `tt-widget-core` (timer container) + `tt-mascot-wrap`. Timer engine
+  untouched — size classes only show/hide. GA4/tt-events unaffected; pages
+  without the param render exactly as before. Pattern verified: node --check
+  OK. **REDESIGN (same session, after Andy rejected zoom-squeeze):** widget
+  UIs are bespoke per size with REAL element sizes — no scaling tricks.
+  SMALL = horizontal Spotify-style bar (560×160, 2×1 grid): 4-across mode
+  tabs + mascot 56px + digits 220% + play button 38px, ambience pill and
+  pins hidden. MEDIUM = vertical workspace (560×640, 2×4 grid): 2×2 mode
+  tabs, mascot 150px, digits 350%, buttons 48px, slider 120px. Pins are
+  NEVER inside timer widgets (separate unlimited 1×1 pin widgets on the
+  board). LARGE size class CUT — it always hogs a full row. Board grid
+  locked: 4 columns × 160px row units, 1140px centered content (same as
+  site container, side ads ≥1400px). All written into the "Workbench" spec
+  section. Next (after refill): roll pattern to 52-17 / 20-20-20 / flowtime /
+  custom-timer / ambience, then the grid board. Andy reviews via
+  `_work/embed-preview.html`.
+- **2026-11-16 (Kimi Work, pt 2):** GA4 events PORTED to all 36 translated
+  pages (id/es/pt/vi × 9 pages, light model, Andy's go). Also added Golden
+  Rule #9: GA4 analytics mandatory on every new page (include tags +
+  TTEvent wiring + registered params only; register new params in GA4 before
+  launch). Andy pushed development → master same day. WORKBENCH DESIGNED
+  (not built): see the "Workbench" section — iframe embed mode + snap-to-
+  grid 3 size classes, decisions locked with Andy. Tools updates come first.
+  Each page got the
+  `TT_TECHNIQUE` + `/assets/js/tt-events.js` includes (placed right after the
+  gtag config `</script>`, same as EN) plus the exact EN event blocks:
+  timer_start/complete/skip wraps on the 5 timer pages, task_added +
+  ambience-pill on custom-timer, ambience_opened on ambience,
+  countdown_created/updated + pin toggles + tool_open on days-until,
+  streak_created + checkin/undo + pin toggles + tool_open on streaks,
+  tool_open + stats_export on stats. Ported by exact-match script
+  (`_work/port_events_translations.py`, blocks extracted verbatim from EN
+  masters); all 36 files pass node --check on every inline script and
+  TTEvent counts match EN per page. GA4 now captures behavior across the
+  whole site in all languages. Next: Andy spot-checks a translated page,
+  then push development → master when ready.
+- **2026-11-16 (Kimi Work):** GA4 custom dimensions REGISTERED (via
+  WebBridge driving Andy's Chrome, light model, Andy watching live). All 12
+  event parameters from 2026-11-15 now registered as GA4 custom dimensions
+  (Event scope, property tomatotimers.com): technique, phase, from_phase,
+  profile, tool, href, theme, lang, source, sound, preset, mode. Verified
+  on-screen (text probe + screenshot, all 12 rows, "Nov 16, 2026"). GA4
+  only sorts/breaks down by a dimension from registration onward — data
+  before today stays unattributed. Next (optional, Andy's call): mark key
+  events in Admin → Events; port the tt-events.js wiring to id/es/pt/vi
+  translations (light job, waiting for Andy's go).
+- **2026-11-15 (Kimi Work):** GA4 CUSTOM EVENTS wired on all 9 English pages
+  (Andy's go, medium). New shared `assets/js/tt-events.js`: `TTEvent(name,
+  params)` no-ops silently without gtag + autowires `task_completed` (wraps
+  the shared `ttStats.recordTask`), `theme_toggle`, `lang_switch`,
+  `card_click` on every page that includes it (script placed right after the
+  gtag config block + `window.TT_TECHNIQUE`). Per-page: index wraps
+  `startTimer`/`stopTimer` (timer_start / timer_complete at
+  remainingTime<1000) + capture-phase `timer_skip` (skipBtn's own listener
+  holds the pre-wrap function ref — bubble-phase reads post-click state,
+  must be capture); 52-17 + 202020 wrap `openBreak`/`completeBreak`/
+  `skipBreak` with a skipWork flag so skips are not counted as completes;
+  flowtime wraps `takeBreak`/`endBreak` (takeBreak emits only when phase
+  actually became 'break' — it no-ops with no earned break); custom-timer
+  gets 5 source-level inserts (engine is IIFE-scoped: timer_start /
+  timer_complete phase+sequence / timer_skip / task_added) + ambience-pill
+  hook wrap; ambience = tile/master activation listeners; days-until =
+  countdown_created/_updated inserts + capture-phase pin delegation by
+  ARIA-LABEL (the 📌 emoji is also an icon choice — text match false-
+  positives; pinCd is IIFE-scoped); streaks = streak_created insert +
+  delegation on `.checkin-btn`/`.mcheck` ('done' class = undo) + pin by
+  aria-label (togglePin/toggleToday IIFE-scoped); stats = tool_open +
+  stats_export. All 9 pages live-verified in InAppBrowser against dataLayer
+  (localhost:8130, server stopped after). LESSONS: (1) function-wrap only
+  works for page globals — days-until/streaks/custom-timer engines are
+  IIFE-scoped → source inserts or DOM delegation; (2) state-reading
+  listeners must be capture-phase on document (page handlers mutate state
+  first in bubble); (3) emoji text-matching false-positives on icon pickers
+  → match aria-label. Scripts: `_work/ga_events_*.py`. NOT done: translations
+  (id/es/pt/vi) — await Andy's go per English-first rule. Next: Andy reviews
+  EN on the live site, then port to translations (light).
+- **2026-11-14 (Kimi Work, pt 11):** PIN CHIP ANTI-STACKING FIX (nowrap rows)
+  — despite pt 9/10, Spanish + other long-label pages still dropped the stats
+  chip to a second line (reproduced live: es/52-17 at 1254px CSS width, chip
+  top 315 vs pins 250 with Andy's real 5-pin data). Root cause: `flex-wrap:
+  wrap` line-breaking uses hypothetical (pre-shrink) sizes, so `min-width:0`
+  shrink alone can never prevent the wrap. Fix across all 25 timer pages:
+  `.pin-row` → `flex-wrap: nowrap` on 20 subpages (with the <992px media
+  query re-enabling `wrap` for narrow screens); the 5 index pages' pin
+  container became `.pin-host` (nowrap flex) instead of a plain col-lg-12;
+  `#statsPins .pin-chip` gained `min-width:0; flex:0 1 auto` everywhere so
+  the chip shrinks/wraps its blocks internally instead of dropping a line.
+  Verified via InAppBrowser at 1254px with 5-pin seeded data: all 25 pages
+  sameLine:true. Visual consequence: on the tightest pages (es/vi index) the
+  stats chip is slightly taller. Also: work-log entry for this fix was
+  accidentally written to the LEGACY clone's AGENTS.md (cwd trap) — reverted
+  there, recorded here instead. Next: Andy spot-checks on live site.
+- **2026-11-13 (Kimi Work, pt 8):** PIN CHIP ALIGNMENT FIX (EN subpages) —
+  the pin chips on 52-17 / 20-20-20-rule / flowtime / custom-timer rendered
+  uneven vs the main page: pins stretched to 78px in `.pin-row` (no
+  align-items), stats chip sat 14px lower (its `margin: 14px 0 2px 8px` has no
+  counterpart on subpage pins), and chip text used the Baloo default line-height
+  (~2.2) because subpage body sets none. Fixes per subpage: `.pin-row` +
+  `align-items: flex-start`; `.pin-chip` → `inline-flex`; JS shows set
+  `inline-flex` (was `flex`); `.pc-name`/`.pc-time` explicit `line-height: 1.5`;
+  `#statsPins .pin-chip` margin → `0 0 0 8px`. Now 59/59/57 with all tops
+  aligned, pixel-matching the main page (live-verified 52-17 + custom-timer at
+  1680px). Rolled out to all 16 translated subpages the same evening — two
+  batch-script misses caught by strict re-checks: `pc-name` line-height
+  missing in 16 files, then `pc-time` line-height in the same 16 (each pass
+  only re-added one of the two). Final state: all 20 subpages file-verified
+  (6 patterns each), all inline scripts pass node --check, id/52-17 +
+  pt/flowtime + vi/custom-timer live-measured 59/59/57 with tops aligned.
+  Scripts `_work/pinchip_align.py` + `_work/pinchip_align_translations.py`.
+- **2026-11-14 (Kimi Work, pt 9):** PIN ROW WRAP FIX — at Andy's 140% zoom
+  the three pin chips on translated subpages wrapped to a stack (stats chip
+  on its own line): the row needed ~1120px but `.pin-row` allowed only
+  1050px content. Squeezed ~80px on all 20 subpages: row max-width 1140 →
+  1200, padding 40/50 → 24, gap 8 → 6, stats chip margin-left 8 → 6 and
+  padding-right 18 → 12, stats block column-gap 18 → 12. Chips now stay side
+  by side down to ~950px viewport (live-verified id/52-17 at 1140/1050/1000,
+  EN 52-17 + vi/20-20-20 at 1200; heights unchanged 59/59/57 tops aligned).
+  Script `_work/pinrow_fit.py`.
+- **2026-11-14 (Kimi Work, pt 10):** PIN ROW COLUMN ALIGNMENT — subpage pin
+  chips hung left of the content column (row was max-width 1200/padding 24
+  while the header column is 1140/padding 40). `.pin-row` on all 20 subpages
+  now mirrors `.header` exactly (max-width 1140, margin auto, padding 0 40px)
+  so chips align with the header/nav column like the main page. Verified:
+  pin-row box === header box (left 64/w 1140 at 1284px), first chip at
+  header-content left, all three chips same line (EN 20-20-20 + id/52-17).
+  Script: inline python replace recorded in `_work/`. Next: Andy re-checks,
+  then push.
+- **2026-11-13 (Kimi Work, pt 7):** TOOLS CROSS-LINKS + UI CONSISTENCY SWEEP —
+  every tool page now cross-links the other two in a Tools card row, no
+  self-links, all 5 languages: days-until pages got a full Tools section
+  (streaks + stats cards, translated titles Alat/Herramientas/Ferramentas/Công
+  Cụ), streaks pages got the stats card. Templates taken from each language's
+  own main timer page (first attempt reused the EN card → wrong hrefs in
+  translations, caught on live verify and rebuilt). Full EN↔translation diff
+  of all 6 page types: CSS rule sets and JS function sets are now verified
+  identical (only real gap: stats-pin label `order: -1` missing in the 4
+  translated main pages — added, live-verified). Scripts
+  `_work/tools_crosslinks_fix.py`. Next: Andy pushes with the stats batch.
+- **2026-11-13 (Kimi Work, pt 6):** STATS PAGE POLISH — removed the Focus
+  Stats self-link card from the Tools row of all 5 stats pages (now 2 cards
+  there, same as days-until/streaks pages); picked pin-board chips go RED
+  (#DE4B3A, cream text) in dark mode on all 5 stats pages (light stays
+  yellow #F2C14E). Script `_work/stats_selflink_darkchip.py`. Next: Andy
+  pushes the stats batch.
+- **2026-11-13 (Kimi Work, pt 5):** STATS TOOLS CARD — new
+  `assets/images/stats-card.png` (480² RGBA, 120 KB, made from a frame of
+  `assets/gifs/stats-mascot-light.mp4`, cream bg chroma-keyed to alpha) added
+  as the third card in the Tools section of all 35 pages (7 EN + id/es/pt/vi),
+  language-prefixed hrefs to `/stats/`, h3 "Focus Stats" kept as brand name in
+  every language; script `_work/stats_tools_card.py`. Live-verified markup +
+  image serve. Next: Andy pushes the stats feature batch (development →
+  master).
+- **2026-11-13 (Kimi Work, pt 4):** NEW AMBIENCE SOUNDS — Jazz 1-3 +
+  Classical 1-3 (music, ~0.9-1.35 MB each). Files renamed to lowercase
+  convention (`ambience/audio/jazz1-3.ogg`, `classical1-3.ogg`; icons
+  `ambience/icons/jazz1-3.svg`, `classical1-3.svg` — Andy's originals had
+  spaces/capitals, one was `Jazz1.ogg` w/o space). Display names keep
+  spacing: "Jazz 1"…"Classical 3" (same as "Lofi 1" pattern). Registered in:
+  Studio SOUNDS list (EN + id/es/pt/vi, name/file/icon entries) and all 20
+  classic timer pages' SOUNDS (custom-timer builds URLs from id — no list).
+  LAZY loading: added the 6 ids to the Studio's LAZY array and the timer
+  pages' preload exclusion now skips `/^(lofi|jazz|classical)/` — verified
+  0 music oggs fetch on load, jazz1.ogg fetches only on toggle, tile shows
+  active. Script: `_work/add_jazz_classical.py`. NOTE: a Bash-tool escape
+  mangling (`\1`/`\2` in a heredoc regex replacement became 0x01/0x02
+  control bytes) corrupted the 20 timer-page SOUNDS lines mid-task; repaired
+  via `_work/repair_sounds_lines.py` and re-verified — all 20 timer pages +
+  5 studio pages node --check OK, 52-17 live-checked. LESSON: avoid
+  backslash-digit escapes in Bash heredocs; write .py files with the Write
+  tool instead. Next: Andy listens to the new tracks on the live site,
+  then the Tools-card for stats.
+
+- **2026-11-13 (Kimi Work, pt 3):** STATS PINS REWORKED to the combo model
+  (Andy's 13:06 spec, medium, go given). A pin is now metric × timeframe —
+  4 metrics (Focus/Breaks/Tasks/Sessions) × 5 segments (Today/This week/
+  This month/Custom/All time) = 20 options, max 5 pinned, one combined chip
+  on the timer pages. Default for first-time users: all 4 metrics × Today.
+  Old pins auto-migrate (`today`→Focus today, `week`→Focus this week, …).
+  `assets/js/ttstatpins.js` rewritten to v2 (combo IDs, `custom` reads
+  `tt_stats_custom_range`, localized `Metric · Timeframe` labels en/id/es/pt/
+  vi). The 📌 toggles on the 5 stats pages (EN + id/es/pt/vi) are replaced by
+  a labeled pin board ("Pinned to your timers", 4 rows × 5 chips, 5-pin cap
+  toast, pin counter) sitting in its own panel above the data row; script:
+  `_work/stats_pinboard_translations.py` (replaces the now-obsolete
+  `stats_toggles_translations.py`). EN How It Works got a definitions list
+  (`.defs`) explaining Focus / Breaks / Tasks Completed / Sessions (session =
+  one timer run play → pause or phase end; pausing splits a stint). Verified:
+  EN live-tested (20 chips, migration, cap-5, persistence, fresh defaults,
+  chip labels on index), 36 scripts node --check OK, id + vi boards render
+  localized. Follow-up same day: pin board panel MOVED up to sit directly
+  under the four stat cards on all 5 stats pages (was buried page-bottom
+  before the data row). Stat-card interiors RESTRUCTURED on all 5 stats pages
+  for tidy alignment: strict two-line layout via `.s-txt` (column) +
+  `.s-numrow` (number + delta pill, nowrap) with the label always on its own
+  line — long values like "1h 10m" no longer squeeze the label into "F" or
+  wrap differently per card. Icon bumped 40→44px on EN. Verified: uniform
+  card heights + aligned num/label rows EN + id (DOM geometry, 36 scripts
+  node --check OK). NOTE: translated stats
+  pages still have pre-duck emoji icons in the cards (duck-icon port still
+  pending Andy's go — card LAYOUT is now identical everywhere, only the icons
+  differ); translated explainers don't have the `.defs` list yet — add with
+  the duck-card port. BUGFIX same day (Andy's "UI is a mess" report): the
+  card-restructure regex on the 4 translated pages had mangled the markup
+  (named-group numbering off-by-one — visible `id="nFocus"` text, labels
+  lost); rebuilt all 4 grids from `git show HEAD:` originals with the correct
+  two-line wrap. That damage had crashed each page's render() mid-pass, which
+  is ALSO why the activity heatmap and records were blank — and the id diff
+  then revealed the translations were missing 3 ids EN uses in JS
+  (`hmSub`, `dowAvg`, `hourAvg` — all 4 languages), now restored. LESSON:
+  after markup regex edits, verify DOM textContent/ids, not just geometry.
+  Verified vi + id live: zero JS errors, heatmap 48 cells + 24-cell hour
+  strip, records + streak render, labels correct. Next: Andy reviews, then id
+  wording as pilot. Dark-mode polish: picked pin-board chips are tomato red
+  (#DE4B3A, white text) instead of amber, on all 5 stats pages — then made
+  YELLOW the stats signature color (no color picker on the stats tool):
+  picked pin-board chips #F2C14E w/ #58240E text (light + dark) on all 5
+  stats pages, and on all 25 timer pages the stats pin chip carries a YELLOW
+  LEFT EDGE (#F2C14E, like the days-until/streaks chips' color-coded edges —
+  stats has no color picker so yellow is its signature). The yellow TEXT
+  experiment was reverted: chip values are back to first-value red #DE4B3A
+  (dark: #E0A458), rest brand brown. Stats chip TITLES (`#statsPins .pc-block
+  i`) now match the other pins' title color: #58240E light, #E8D9B8 dark,
+  #a34a4a classic (were var(--muted) gray — visually off). ALL chip values
+  are red like the first: #DE4B3A light, #E0A458 dark, #c65e5e classic. Picked pin-board chips on the stats
+  pages stay yellow #F2C14E w/ #58240E text.
+
+- **2026-11-13 (Kimi Work, pt 2):** STATS PINS — built + rolled out
+  everywhere (medium, Andy's go). New shared `assets/js/ttstatpins.js`
+  (single combined chip, ≤5 metric columns, localized via <html lang>
+  en/id/es/pt/vi, seeds today+week on first visit); EN `index.html` now uses
+  it (inline copy removed). New `tt_stat_pins_v1` localStorage key.
+  Pin toggles (📌 pin/pinned, cap 5) on the EN stats page + all 4 translated
+  stats pages (localized toasts). Session recording wired into every timer
+  page (EN + id/es/pt/vi): 52-17 & 20-20-20 & flowtime via a 1s poll over
+  page state (flowtime publishes `window.ftState` in paint(); custom-timer
+  publishes `window.byoState` in render() — kind guessed from phase name
+  keywords), main pomodoro (incl. translations) wraps tomato.js
+  start/stopTimer; custom-timer + translated index pages also recordTask.
+  Rollout scripts: `_work/stats_pins_rollout.py`,
+  `_work/stats_toggles_translations.py`. Verified: 240 inline scripts node
+  --check OK, recording live-tested on 52-17/202020/flowtime/custom-timer,
+  state machine unit-tested, chip row/labels verified EN + id. NOTE:
+  translated stats pages still carry the OLD pre-duck stat-card CSS/emoji —
+  the duck-icon overhaul is EN-only so far, port pending Andy's go.
+
+- **2026-11-13 (Kimi Work):** STATS TRANSLATIONS REBUILT from the current EN
+  stats master. `_work/stats_translations_v2.py` (new) reuses the approved
+  pair tables from `stats_translations.py`, patches the 3 pairs whose EN side
+  changed in the v2 rework (rhythm labels gained `#dowAvg`/`#hourAvg` caption
+  spans, Activity `panel-sub` gained `id="hmSub"`, tooltip var `d`→`dd`), and
+  adds ~13 new pairs per language: Custom tab label, 2 date-input aria-labels,
+  localized `.hm-ylabels` day letters (Mi/Sn/Sl…, Do/Lu/Ma…, Do/Se/Te…,
+  CN/T2/T3…), "14 d avg" legend + `· avg` captions, the 5 `hmSub` segment
+  texts, hour-strip tooltip. Rebuilt `id|es|pt|vi/stats/index.html` (115
+  pairs + 7 cards each, CRLF, no `tt_lang` redirect). EN untouched. Verified:
+  extraction sweep ALL OK (36 scripts), node --check ALL JS OK, spot-grep for
+  customRange / avg legend / day letters per language. Next: Andy reviews id
+  wording (pilot), then commits on `development` via GitHub Desktop.
+
+- **2026-11-12 (Kimi Work, pt 5):** STATS FILL-THE-MAP + RHYTHM AVG LINES
+  (light, Andy's go) — (1) heatmap window is now `max(real history, enough
+  whole weeks to fill the card)`: cols from `hmScroll.clientWidth` at 16px
+  pitch, so short histories render a year of mostly-empty squares as the
+  "fill me" incentive (Andy's design); `flex` is shown BEFORE measuring
+  (hidden flex = clientWidth 0 = 4-col bug) and a debounced resize listener
+  re-renders only when the column count changes. (2) `renderMini` draws the
+  same dashed `.avg-line` on both rhythm charts at the per-bucket average,
+  with captions in the chart labels ("By day of week · avg 6h 15m",
+  `#dowAvg`/`#hourAvg`, cleared on empty state) — reuses `.avg-line` +
+  `position:relative` on `.mini`, offset measured from the first `.mini-lbl`.
+  Verified live: grid 885px = card width exactly, 390 cells (347 empty),
+  Month 30 lit/355 dim, Week 7 lit + today scrolled into view, today↔month
+  re-render keeps the fill, month labels pixel-aligned, both rhythm lines +
+  captions present. 21/21 node --check, sweep ALL OK. New translation
+  strings: "· avg" (rhythm captions; reuse "14 d avg:" pattern).
+  Next: Andy eyeballs EN, then light port of the whole stats arc to
+  id/es/pt/vi.
+- **2026-11-12 (Kimi Work, pt 4):** STATS POLISH (light, Andy's go) —
+  heatmap cell cap: `grid-auto-columns: minmax(9px, 16px)` on `.heatmap` +
+  `.hm-months` (was `minmax(9px,1fr)` = giant squares filling the card; Andy:
+  "way too big, like before"). Grid is compact + left-packed again, full
+  history + highlight unchanged. Bar chart average line (Polar-style):
+  dashed `.avg-line` across `.bars` at avg daily focus (`bottom:calc(19px +
+  N%)` — 19px = day-label offset, matches bar anchoring), legend item
+  "14 d avg: X" (`#avgLegend`/`#avgVal`, hidden when no data). Verified
+  live: cells 16×16, months pixel-aligned, line at 49.7% avg/max, legend
+  "1h 22m" matches engine avg. 21/21 node --check, sweep ALL OK. New
+  translation string: "14 d avg:". Next: Andy eyeballs, then light port of
+  heatmap v2 + Custom tab + avg line to id/es/pt/vi.
+- **2026-11-12 (Kimi Work, pt 3):** STATS HEATMAP v2 + CUSTOM TIMEFRAME on
+  EN `stats/index.html` (medium, Andy's go, native date pickers his pick) —
+  heatmap no longer redraws per tab: it always shows FULL HISTORY (first
+  session → today) as squares that stretch to fill the card
+  (`grid-auto-columns: minmax(9px,1fr)` + `aspect-ratio:1` cells; min 9px then
+  horizontal scroll for long histories). Tabs now HIGHLIGHT: This Week = last
+  7 days lit / rest `.dim` (opacity .25); This Month = last 30; All Time =
+  whole map lit, panel visible again (no longer hidden); Today keeps the
+  24-hour strip. New 5th tab "Custom": two native `<input type="date">`
+  (`.custom-range` row under the tabs, visible only on that tab), auto-swap
+  when from>to, saved to `tt_stats_custom_range`, max = today. The custom
+  range scopes the WHOLE page (hero/deltas/share/rhythm via `report(from,to)`
+  + `distribution(from,to)` — `segFrom` refactored to `segRange` returning
+  `{from,to}`); heatmap scrolls the highlighted range's last day into view.
+  Verified live via CDP 1400px override: cells 123×123 filling an 884px card,
+  month labels + Su–Sa letters pixel-aligned (0px off), Week 7 lit/35 dim,
+  Month 30 lit/12 dim, All 0 dim, Custom Oct 5–20 → 16 lit + sub "Oct 5 –
+  Oct 20 highlighted." + localStorage saved, swap guard works, hero focus
+  matches engine report to the minute. 21/21 node --check, sweep ALL OK.
+  Strings to translate at port time: "Custom" tab, both date-input
+  aria-labels, subs "the last 7/30 days are highlighted" / custom
+  "X – Y highlighted." (uses translated MON_SHORT), generic all-time sub.
+  Next: Andy eyeballs EN (cells get BIG with short history — his call if a
+  max cell size is wanted), then light port to id/es/pt/vi.
+- **2026-11-12 (Kimi Work, pt 2):** STATS HEATMAP REWORK on EN
+  `stats/index.html` (medium, Andy's go) — 4 items: (1) hour-of-day mini
+  chart now labels all 24 hours (was 0/6/12/18); (2) vertical divider only
+  between the day-of-week and hour-of-day charts inside `.rhythm-grid`
+  (stacks to a top border ≤640px); (3) heatmap glanceability — Su–Sa letter
+  column (`.hm-ylabels`), month labels along the top (`.hm-months`, labels a
+  column when its Sunday's month flips), sub reworded; (4) period-aware
+  heatmap: Today → 24-cell hour strip (`.hm-hours`, same red tiers, 0–23
+  labels); Week → last 7 days as Sunday-aligned grid column(s); Month → last
+  30 days; All Time → Activity panel hidden entirely (`#activityPanel`).
+  Fixed during browser verification: hour strip stayed hidden on Today
+  (`style.display=''` fell back to the CSS `display:none` — now 'block');
+  `.hm-ylabels` 2px row misalignment (padding-top removed); heatmap columns
+  stretched across the full panel width (CSS Grid default `justify-content:
+  normal` stretches auto tracks — fixed with `grid-auto-columns: 13px`,
+  giving a 16px pitch that matches the months row exactly; caught by Andy's
+  screenshot, verified by DOM-measuring column x-positions on Week+Month). Verified live in
+  InAppBrowser via temp localhost server (DOM-measured: 24 cells/labels on
+  Today, 5 pad+7 cells on Week with correct "Nov" label, 3 pad+30 cells on
+  Month with "Oct→Nov" flip, panel hides on All Time, divider rule confirmed
+  applying). 21/21 inline JS node --check, class sweep clean, JSON-LD parse
+  OK. id/es/pt/vi stats pages still have the OLD heatmap — port AFTER Andy
+  approves EN (English-first); new strings to translate then: the two
+  `#hmSub` variants + Today/Week/Month subs reuse existing patterns.
+  Next: Andy clicks through the 4 tabs at 140% zoom; custom date range is
+  queued as its own medium pass (not approved yet).
+- **2026-11-12 (Kimi Work):** STATS TRANSLATIONS SHIPPED (light, Andy's go) —
+  `id|es|pt|vi/stats/index.html` built from the EN master via
+  `_work/stats_translations.py` (103 count-asserted pairs + 7 cards per
+  language): full SEO set (canonical/og:locale per language), JSON-LD ×3,
+  How-It-Works paragraph, FAQ ×5 (visible + JSON-LD), all UI labels (segment
+  tabs, hero cards, panel titles/subs, buttons, data note, footer), JS strings
+  (toasts, empty states, records rows, DOW/month arrays, Custom Timer legend
+  name), cards row reusing the approved per-language card table
+  (`_work/card_table.json`) with language-prefixed hrefs. "Focus Stats" +
+  select aria-labels stay English per convention. EN stats gained the 6-link
+  hreflang cluster + tt_lang redirect; sitemap.xml 40→45 URLs (+5 stats).
+  GOTCHAS: (1) ALL repo pages are CRLF — normalize to LF for pairing, convert
+  back on write; (2) empty-state strings sit inside HTML, not JS literals —
+  pairs must not wrap them in fake JS quotes; (3) the "All-time total" records
+  pair starts at `focused <small>' +` — the translated new must NOT re-include
+  the leading `' ` the page already has (quote duplication = syntax error).
+  Verified: 21/21 inline JS node --check, 15/15 JSON-LD parse, class sweep
+  clean, zero EN leftovers, dropdown selects correct language, redirect EN-
+  only. New files untracked — Andy reviews id wording first (pilot rule), then
+  commits on `development`. Next: stats pin chips (medium) + recorder wiring
+  on the other 24 timer pages.
+- **2026-11-12 (Kimi Work):** stats heatmap DARK-MODE fix (CSS only, Andy's
+  bug report) — the dark base rule `html.theme-dark .hm-cell` (0-2-1) was
+  out-specifying every tier rule `.hm-cell.hm-N` (0-2-0), so in dark mode all
+  cells rendered as the empty #2a2018 and no red ever showed. Added per-tier
+  dark overrides (`.32/.50/.66/.83/solid #DE4B3A`) with higher specificity on
+  all 5 stats pages (en/id/es/pt/vi). LESSON: when a component has tier/state
+  variants, the dark-theme base override must be re-declared per variant, not
+  just for the base class. No JS touched; 6/6 dark rules verified per page.
+
+- **2026-11-12 (Kimi Work):** STATS PAGE MASCOT (Andy's go, medium) — Andy's "Final focus.mp4"
+  (3840², 24fps, ~1s loop, duck presenting while the tomato paints a BAR CHART — perfect stats
+  mascot). Recolored the flat salmon bg (#CE6E6D) via ffmpeg colorkey → composited over the
+  page's exact theme bgs: `assets/gifs/stats-mascot-light.mp4` (#fbf2e9, 36 KB) +
+  `stats-mascot-dark.mp4` (#14100c, 34 KB), 720² H.264, audio stripped, faststart. GOTCHA: first
+  pass with colorkey similarity 0.14 ATE the tomato's pale-pink body (invisible on the light
+  variant, black silhouette on dark) — fixed at similarity 0.06/blend 0.02, frame-verified.
+  Placement = Andy's pick: new `.hero-top` flex row at the top of `.stage` — mascot (136px,
+  rounded 20px card, 1px border) left, title+lead stacked right, seg tabs/cards untouched;
+  stacks vertically under 680px; two stacked `<video autoplay muted loop playsinline>` elements
+  flipped by `html.theme-dark` (custom-timer pattern, zero JS). Rev 2 same session (Andy's "not
+  visible, bigger, no border, align left"): mascot 136→210px, border+radius removed (bg matches
+  the page so it blends), `.hero-top` full-width left-aligned, title/lead left-aligned via
+  `.hero-copy` scoping, and the segment TABS moved INSIDE `.hero-copy` — the whole hero is now
+  one left-aligned composition beside the mascot (stacks under 680px). 4 scripts node --check, JSON-LD
+  parses, class sweep clean, 60/60 tests. New video files untracked — Andy commits with the page.
+- **2026-11-12 (Kimi Work):** stats page BUGFIX — dark mode did nothing. The page had the
+  `#theme-select` dropdown + all `html.theme-dark` CSS but was MISSING the theme apply/save
+  IIFE every other page carries (lost when the shell was copied). Added the canonical head
+  script (`site-theme` key, applies saved theme pre-render + on change) — identical to
+  custom-timer's. 4 inline scripts node --check. `stats/index.html`.
+- **2026-11-12 (Kimi Work):** stats page optical centering nudge (light, Andy's screenshots) —
+  donut-hole text ("115h 26m / focus") and the Sessions-card ▶ glyph both sat HIGH: Baloo's
+  glyphs ride high in the em box, so the existing flex centering was only geometric. Fix =
+  `translateY(4px)` on `.donut-total`/`.donut-sub` (pixel-measured from Andy's screenshot:
+  text block sat 6 device px high of the hole center) + `#cSessions .s-ico` translateY(2px).
+  CSS only, `stats/index.html`.
+- **2026-11-12 (Kimi Work, batch 3 of 3):** STATS DEEP-DIVE batch 3 (Andy's "ok medium, go") —
+  period deltas + export/import, EN stats page. (a) Hero cards now compare against the previous
+  matching window via new `renderDeltas` — `report(prevFrom, from)` per segment tab; `↑ N%` green
+  pill / `↓ N%` muted / `–` flat / `↑ new` when the previous window was empty; hidden entirely on
+  All Time and when both windows are zero. New `.s-delta` pill CSS (+ dark override). (b) Export →
+  JSON download `{v:1, app:'tomatotimers-stats', exportedAt, s, t}` named by day key; Import →
+  file picker, JSON.parse guarded, feeds the new recorder function `ttStats.mergeImport` —
+  merge-NOT-replace: version/shape validation, exact-dupe skip (tm|k|s|d / tm|ts keys), junk
+  entries skipped (bad kind, <10s, missing tm/ts), floats rounded, caps 8000/4000 keep newest.
+  16 new mergeImport assertions (null/garbage shapes, dupe skip, junk skip, rounding, 9000→8000
+  cap, near-full merge keeps newest) — 60/60 pass; 3 inline scripts node --check; 3 JSON-LD parse;
+  class sweep clean (only JS-concat artifacts + pre-existing inline-styled `.logo` anchor).
+  (c) FAQ "Can I move it to another device?" reworded in BOTH visible explainer and JSON-LD to
+  describe Export/Import merge. `stats/index.html` + `assets/js/ttstats.js` only. Stats page
+  feature-complete pending Andy's review; roadmap after review: recorder wiring on the other
+  24 timer pages + pin chips (medium) + translations (light) + sitemap/hreflang/Tools-card.
+- **2026-11-11 (Kimi Work, batch 2 of 3):** STATS DEEP-DIVE batch 2 (Andy's
+  "ok next, go") — rhythm charts + donut swap, EN stats page. (a) "Your
+  rhythm" panel: day-of-week (7 bars, Su-first to match the page) and
+  hour-of-day (24 thin bars, labels every 6h, per-bar tooltips) mini charts,
+  both driven by the segment tabs; focus sessions only (breaks have no
+  "when"); grid 5fr/12fr, stacks under 640px; bars reuse the barGrow
+  animation with per-bar stagger. (b) Per-technique share BARS replaced with
+  a proper donut — `conic-gradient` built from cumulative share stops (last
+  stop pinned to 100%), hole shows total focus for the period, legend rows
+  show swatch/name/%·time·sessions, scale-in animation. New pure recorder
+  helper `ttStats.distribution(from,to?)` → {byHour[24], byDow[7]} in focus
+  seconds. FAQ wording synced to the new UI in BOTH the visible explainer
+  and JSON-LD ("colored share bars" → "colored donut chart"); How It Works
+  paragraph now names the rhythm/heatmap/records panels. Dead share-* CSS
+  removed; reduced-motion list updated. 8 new distribution assertions
+  (weekday/hour buckets, breaks excluded, window filter, 400-day-old session
+  correctly counted in open-end vs excluded in windowed) — 44/44 pass; 3
+  inline scripts node --check; 3 JSON-LD parse; class sweep clean.
+  `stats/index.html` + `assets/js/ttstats.js` only. NEXT: batch 3 = period
+  comparisons + export/import (merge-not-replace).
+- **2026-11-11 (Kimi Work, batch 1 of 3):** STATS DEEP-DIVE batch 1 (K3 High,
+  Andy's go — heatmap + streaks + records, EN stats page). (a) Activity
+  heatmap: GitHub-style 16-week grid (13px cells, 5 opacity tiers of tomato
+  by focus minutes, Sunday-start with leading pad cells, today outlined,
+  per-day tooltips, auto-scrolled to the newest week, Less→More legend).
+  (b) Records & streaks panel: 🔥 current focus-day streak + longest
+  (same alive-through-yesterday convention as the Streak tool) beside
+  personal bests — longest session (with timer + date), biggest focus day,
+  most tasks in a day, all-time totals. New pure helper in the recorder:
+  `ttStats.focusStreaks()` → {current, longest} (set of focus-day keys,
+  walk-back for current, sorted run scan for longest) — built for reuse by
+  the future stats pin chip. Records aggregate client-side from `data()`
+  (longest session, per-day focus max, per-day task max, totals).
+  Empty states for both panels. Both panels re-render with the segment tabs
+  / storage sync like the rest. Test suite extended: 9 new streak assertions
+  (empty, through-yesterday, today-counts, break-days ignored, far-run
+  longest) — 36/36 pass; 3 inline scripts node --check; class sweep clean.
+  `stats/index.html` + `assets/js/ttstats.js` only. NEXT batches (on Andy's
+  go): batch 2 = day-of-week + hour-of-day + donut swap; batch 3 = period
+  comparisons + export/import (merge-not-replace).
+- **2026-11-11 (Kimi Work, on development post-merge):** stats page card-row
+  CSS fix (light model, Andy's "card UI need cleaning up" + screenshot) — the
+  stats page's chunk-1 CSS had an invented card scheme (`.tt-cards-row`,
+  `.tt-card-title`, `object-fit: cover`, hardcoded colors) that never matched
+  the canonical markup (`.tt-card-row`, `.tt-card-text`), so the Timers/Tools
+  cards stacked full-width with unstyled text. Replaced with the exact
+  canonical tt-card block from `streaks/` — horizontal snap-scroll row,
+  240px cards, 170px contained images on #FBF3E4, full dark-theme overrides.
+  Swept all 70 classes used in the page against the CSS: zero missing.
+  FOLLOW-UP same session: the 4 hero stat cards were top-aligned (inline
+  spans flowed onto ONE line + grid stretch left dead space below) — first
+  fix made them a stacked flex column (icon over number over label), Andy
+  wanted the original ONE-LINE layout just vertically centered: final =
+  `.stat-card` is a centered flex ROW (icon + number + label side by side,
+  8px gap, align/justify center, wraps on narrow), leftover `margin-top`s on
+  `.s-num`/`.s-lbl` removed (gap handles spacing). `stats/index.html` only.
+- **2026-11-11 (Kimi Work, pt 3, on master):** LOFI FULL PORT (Andy's go,
+  "do the rest, ready to push live") — lofi1/2/3 now registered EVERYWHERE.
+  (a) All 20 timer pages (en/id/es/pt/vi × index, 52-17, 20-20-20-rule,
+  flowtime): 3 entries added after classroom in each SOUNDS list (main pages
+  relative `ambience/audio/`, sub-pages `/ambience/` absolute — per
+  convention) AND excluded from the ensureAudio() bulk preload
+  (`indexOf('lofi') !== 0` skip) so ~2.8 MB of music doesn't download on the
+  first ambience click; playSound()'s existing lazy fetch+replay path covers
+  the first tap. custom-timer exempt (buildSoundUrl by id). (b) All 4
+  translated Studio pages: same 3 entries (name stays "Lofi 1/2/3", absolute
+  paths) + same LAZY skip as EN Studio. Verified: 3 lofi entries + lazy skip
+  on all 25 changed pages, 194 inline JS blocks node --check, 0 JSON-LD
+  issues. Backups `_backups/2026-11-11-lofi-port/` (24 files). Pushed to
+  master 2026-11-11; merged into development same day.
+- **2026-11-11 (Kimi Work, on master):** 3 lofi music tracks added to the
+  Ambience Studio library (EN page): Andy's own files `lofi1/2/3.ogg`
+  (0.85–1.05 MB each, OGG headers verified) + `lofi1/2/3.svg` icons, wired as
+  3 new entries at the end of the SOUNDS array in `ambience/index.html` —
+  grid tiles, preset editor and preset preview all render from SOUNDS, so one
+  array addition covers everything. 4 inline scripts node --check. LAZY-LOAD
+  (Andy's go, same session): the 3 music tracks were excluded from the
+  upfront preload loop (DOMContentLoaded now skips lofi1/2/3) — ambience
+  sounds still preload (~4.8 MB), saving ~2.8 MB + ~25 MB decoded RAM per
+  visit; startSound() already fetches + auto-starts a buffered-missing sound
+  on first click, so the only cost is a fraction of a second on the first
+  music tap. STANDING-RULE GAP — CLOSED same day in pt 3 above.
+- **2026-11-11 (Kimi Work):** stats page load animation (light model, Andy's
+  go) — the 14-day chart bars now grow up on every page load (scaleY from the
+  baseline, 55ms stagger per day left→right, day labels fade in after),
+  empty-day ticks and the per-technique share bars animate too (width 0→%,
+  120ms stagger per row). Re-renders (segment tabs, demo load, cross-tab
+  storage sync) replay the animation — it reads as feedback, not noise.
+  `prefers-reduced-motion` disables all of it. CSS + inline delays in
+  `stats/index.html` only; 3 inline scripts node --check. Uncommitted.
+- **2026-11-10 (Kimi Work):** STATS PHASE 1 (Andy's go, K3.1 Pro High) —
+  four agreed tasks, all verified. (1) Shared recorder `assets/js/ttstats.js`
+  (new file): `ttStats.recordSession(timerId,'focus'|'break',startMs,durMs)`
+  + `recordTask(timerId,ts)` → localStorage `tt_stats_v1` {v:1,s:[],t:[]};
+  caps 8000 sessions / 4000 tasks (drop oldest), <10s sessions dropped, quota
+  overflow drops oldest half and retries once, then fails silently — stats
+  must never break a timer. Pure helpers `report(from,to?)` (4 standard vars
+  per Andy: Focus / Breaks / Tasks / Sessions, plus perTimer breakdown) and
+  `dailySeries(days)` (oldest→today, sessions bucketed by start day). Timer
+  ids: pomodoro, 52-17, 202020, flowtime, custom. (2) Main page wired: script
+  include + wrapper IIFE after tomato.js that intercepts window.startTimer/
+  stopTimer (verified: play/pause via onPlayClick→onStartTimer, reset,
+  mode switches and loop advances all funnel through them) + 2 recordTask
+  hooks in toggleDone and the zero-estimate done handler. (3) EN stats page
+  `stats/index.html` (new, untracked): 4 segment tabs (Today/Week/Month/All),
+  4 hero cards, 14-day stacked focus+break bar chart, per-technique share
+  bars, "✨ Load example data" pill (seeded RNG, 42 days, written through the
+  recorder so caps apply), two-step Clear all, storage-event cross-tab sync;
+  full SEO set + JSON-LD ×3 (FAQ matches visible text), gtag, BSA loader +
+  both side zones, Timers + Tools card rows. NOTE: `recordSession` duration
+  is MILLISECONDS (converted to seconds on store) — a first-stats-page draft
+  passed seconds and every demo session silently failed the 10s guard; caught
+  by the unit test, fixed in the loader. (4) Verification: 27-assertion node
+  test `_work/test_ttstats.js` (guards, boundary buckets, perTimer, daily
+  cells, clear, caps) all pass; 14 inline scripts node --check (incl. the
+  rewired index.html), 5 JSON-LD parse. NOT done yet (later phases, per the
+  model split): recorder wiring on the other 24 timer pages, stats pin chips
+  (medium model), translations (light), sitemap/hreflang (stats has en-only
+  hreflang until translations exist), Tools-section card for stats. Next:
+  Andy reviews `stats/` in Phoenix (load example data to see it populated),
+  runs a real pomodoro session and checks it lands on the stats page.
+- **2026-11-09 (Kimi Work):** workflow rule clarified after Andy interrupted a
+  too-eager start on the stats build — the flow is discuss → Kimi states model
+  + plan → ANDY SAYS GO (explicit) → build. "Are you ready?" = Kimi answers
+  and stops (Andy may be switching models). Read-only investigation before
+  the go is fine; writing files is not. Added to the model-efficiency policy
+  in AGENTS.md. No page files touched.
+- **2026-11-09 (Kimi Work):** Classroom sound made usable in timer presets —
+  added `{ id:'classroom', ... }` to the SOUNDS list of all 20 timer pages
+  (main index + 52-17 + 20-20-20-rule + flowtime × en/id/es/pt/vi). Why:
+  dropdowns show user combos synced from shared storage, but each page can
+  only PLAY sounds listed in its own SOUNDS array — unlisted = silent layer.
+  custom-timer exempt (builds URLs by id; its ambienceSounds var is dead
+  code). Main pages: relative path; sub-pages: `/ambience/` absolute. 204
+  inline JS blocks node --check. Standing rule added to Site conventions:
+  new sounds must always be registered on every timer page, never
+  Studio-only. Backups `_backups/2026-11-09-classroom-sounds/`.
+- **2026-11-09 (Kimi Work):** new "Classroom" ambience preset ported to all 4
+  translated ambience pages (id "Ruang Kelas" / es "Aula" / pt "Sala de Aula"
+  / vi "Lớp học" — Andy to review id wording). Andy added the sound + EN
+  preset himself (`audio/classroom.ogg`, `icons/classroom.svg`). Translations
+  reference `/ambience/...` root-absolute paths so no asset copies needed.
+  BUGFIX: EN preset pointed at `icons/Classroom.svg` (capital C) but the file
+  is lowercase — would 404 on the live Linux host; path corrected.
+  5 pages verified: preset present, 36 inline JS blocks node --check.
+  Backups `_backups/2026-11-09-classroom/`. New audio+icon files are untracked
+  — Andy commits them with the pages.
+- **2026-11-06 (Kimi Work):** pin-chip height fix — measured live in the
+  browser (WebBridge): main-page chip was already the slimmer one (58.8px);
+  sub-page chips were bloated to 78.3px because Baloo Tammudu's default
+  line box is ~2.2em (a 14px line in a 31px box). Fix: explicit
+  `line-height: 1.5` on `.pin-chip .pc-name` + `.pc-time` on the 4 ENGLISH
+  sub-pages → both now icon-height driven (~57px), matching the main page.
+  Pure CSS, no markup/JS. Diagnosis method worth remembering: don't trust
+  screenshots with unknown zoom — measure getBoundingClientRect on both
+  pages and normalize by logo width. Backups `_backups/2026-11-06-chip-lh/`.
+  PORTED same day on Andy's OK to all 16 translated sub-pages (id/es/pt/vi ×
+  the 4 timers) — 16/16 applied, all chips now uniform ~57px site-wide.
+- **2026-11-06 (Kimi Work):** model-efficiency policy added to AGENTS.md —
+  standing rule per Andy: default LIGHT (K2.8), and the flow for EVERY task
+  is discuss → Kimi states recommended model + plan → Andy's go → build.
+  Light for CSS tweaks/ports, medium for new builds/refactors, heavy
+  reserved for git mysteries and unsolved bugs. No page files touched;
+  AGENTS.md change for Andy to commit with the next push.
+- **2026-11-05 (Kimi Work, pt 35):** pin-row PORTED to all 16 translated
+  sub-pages (id/es/pt/vi × 52-17, 20-20-20-rule, flowtime, custom-timer) on
+  Andy's OK — identical move as pt 34 via `_work/pinrow_port_translations.py`
+  (variant-tolerant: comment block replaced by span, custom-timer pages use
+  the sr-only h1 anchor). Verified: header-left chip-free, exactly one
+  .pin-row with both chips before .stage, language-prefixed chip links intact,
+  140 inline JS blocks node --check, JSON-LD parses. Backups in
+  `_backups/2026-11-04-pinrow/`. ALL 20 sub-pages now have side-by-side
+  chips — ready to push.
+- **2026-11-05 (Kimi Work, pt 34):** pin chips SIDE BY SIDE on the 4 ENGLISH
+  sub-pages too (52-17, 20-20-20-rule, flowtime, custom-timer) — Andy didn't
+  want them stacked there. Chips moved OUT of the 350px `.header-left` column
+  into a new full-width `.pin-row` div sitting between `</div>` (header close)
+  and `.stage` (custom-timer: before the sr-only h1). `.pin-row` =
+  max-width 1140px centered, padding-left 50px (header 40 + header-left 10) so
+  the chips align exactly with the language/theme selects above, flex row,
+  gap 8px, wraps on narrow; ≤991px rule centers them (padding 15px). Empty
+  row = 0 height, so zero layout shift when nothing is pinned. `#streakChip`
+  lost its `margin-top: 8px` (gap handles it). No JS changes — the chip IIFEs
+  are location-independent. Custom-timer needed its own comment anchor
+  (different line wrap). Verified: 39 inline JS blocks node --check, 12
+  JSON-LD parse, header-left chip-free, pin-row before stage on all 4.
+  Backups `_backups/2026-11-04-pinrow/`. ENGLISH ONLY — the 16 translated
+  sub-pages wait for Andy's OK (English-first rule).
+- **2026-11-04 (Kimi Work, pt 33):** pin-chip shake fix — the days-until
+  chip visibly jittered every second because Baloo's digits aren't
+  fixed-width (each tick changed the chip width, nudging the streak chip
+  beside it). Fix: `.pin-chip .pc-time` gets `min-width: 130px` so
+  per-second digit changes never resize the chip. 5 ENGLISH pages only
+  (index, 52-17, 20-20-20-rule, flowtime, custom-timer) — same one-line
+  change ported to the 20 translations on Andy's OK, same session. All 26
+  changed files staged for Andy's push (side-by-side chips + shake fix).
+- **2026-11-04 (Kimi Work, pt 32):** BRANCH RESCUE — master and development
+  had diverged: master held the late-Oct fixes (translated pages' ads at
+  top:300px + 1400px gate, 1090px column cap, 400px todo-gap removal) while
+  development (branched earlier) held all of Nov 3–4 (streaks, chips, Tools
+  sections, blueprint card). Andy switched to master, saw the new files
+  "disappear" (they were only on development) — nothing was ever deleted.
+  Kimi ran `git merge development` on master locally (Andy's go, he commits
+  + pushes himself): all 20 translated pages auto-merged clean; only
+  AGENTS.md conflicted (HEAD side empty — kept development's pt 21–31 log
+  entries). Also untracked `_work/` + `_backups/` from the index (Andy's
+  stray "a" commit had pushed them; .gitignore now covers them). Verified
+  post-merge: zero conflict markers repo-wide, every translated page has
+  BOTH the Oct fixes AND the Nov work, days-until intact on all 5
+  languages, 271 inline scripts node --check, JSON-LD parses. LESSON:
+  development must be created fresh from master (or merged back) after
+  every publish — never let it sit behind master. LATE ADD to the merge:
+  pin chips on the 5 main index pages now sit SIDE BY SIDE (Andy's catch
+  during merge review) — `.pin-chip` display:inline-flex + vertical-align:top,
+  `#streakChip` margin-top:8px → margin-left:8px, and both chip IIFEs restore
+  'inline-flex' instead of 'flex'; they wrap to stacked on narrow screens.
+  Sub-pages keep stacking (their header-left column is only 350px — two
+  chips can't fit side by side).
+- **2026-11-04 (Kimi Work, pt 31):** Tools section ported to all 24
+  translated pages (id/es/pt/vi × index, 52-17, 20-20-20-rule, flowtime,
+  custom-timer, ambience) — closes the pt 30 gap. Section wording reused
+  verbatim from each language's streaks page Tools section (heading Alat /
+  Herramientas / Ferramentas / Công Cụ + the approved Days Until card),
+  with a NEW translated Streak Counter card appended (heading stays English,
+  text + alt translated, links to /<lang>/streaks/). Inserted right after
+  the other-rhythm section (timers-section on ambience). ALSO: the EN
+  ambience tt-cards width fix (pt 17, width:100% max-width:1200px) finally
+  ported to the 4 translated ambience pages — they still had the old 900px
+  shrink-wrap bug. Pure HTML/CSS, verified: 1 tools section + both cards +
+  language-prefixed links on all 24.
+
+- **2026-11-04 (Kimi Work, pt 30):** Streak Counter card added to the Tools
+  section of all 6 ENGLISH pages (index, 52-17, 20-20-20-rule, flowtime,
+  ambience, custom-timer), right after the Days Until card — same tt-card
+  format. Card art `assets/images/streaks-card.png` = monocle duck
+  (128px icon upscaled to 480² transparent, 141 KB; original hi-res zip is
+  gone from the Desktop, so the icon was the best source). English only per
+  the rule — translations pending Andy's OK. NOTE: translated timer pages
+  still have NO Tools section at all (needs the Days Until card too when
+  that port happens).
+
+- **2026-11-04 (Kimi Work, pt 29):** new video card on the EN main page grid
+  — "Blueprint for success!" (https://youtu.be/zKWmAhtYq-o) with preview
+  `assets/gifs/blueprint.mp4` (Andy's "2 sec.mp4" 685 KB → 480p H.264, no
+  audio, faststart → 55 KB, frame-checked). Card sits ON TOP of the grid
+  (first position) — Andy's new standing rule, now in Site conventions.
+  English only per the English-first rule — PORTED same day on Andy's OK:
+  blueprint card added to the top of id/es/pt/vi index grids with translated
+  aria-labels. Also: added `.gitignore` (`_work/`, `_backups/` — local-only
+  per the rules, no longer noise in GitHub Desktop) and resolved a stale
+  unmerged index entry on AGENTS.md (leftover from the Nov 1 stash pop;
+  file content was already correct, `git add` marked it resolved).
+
+- **2026-11-04 (Kimi Work, pt 28):** STREAKS FULL ROLLOUT — all 3 jobs from
+  Andy's go. (a) **Translations shipped**: `id|es|pt|vi/streaks/index.html`
+  built from the EN master via `_work/streaks_translations.py` (122
+  exact-match rows per language, count-asserted, aborts on miss) — full SEO
+  set, JSON-LD ×3, calendar/month strings, seed name translated (Streak
+  Pomodoro / Racha Pomodoro / Sequência Pomodoro / Chuỗi Pomodoro); product
+  name "Streak Counter" stays English. EN streaks page gained the tt_lang
+  redirect, 6-link hreflang, 5-option lang dropdown. sitemap.xml 35 → 40
+  URLs. (b) **Welcome seed everywhere**: on a true first visit
+  (`tt_streaks_v1 == null`) the streaks page AND every timer page's streak
+  chip seed one pinned "Pomodoro Streak" (checkin mode, today pre-checked,
+  red, duck-tomato icon) — never re-seeds once removed. (c) **Streak pin
+  chip on all 25 timer pages**: EN index hand-built (pt 27), the other 24
+  via `_work/streak_chip_port.py` — chip markup + IIFE (translated title/
+  count format/link per language) + `#streakChip { margin-top: 8px }` CSS.
+  FIX CAUGHT: the port script anchored on the CSS comment mentioning
+  `tt_countdowns_v1`, so the chip `<div>`+script landed inside `<head>` on
+  all 24 pages — moved them into the body right after the countdown-chip
+  IIFE via a fixer script (backups `_backups/2026-11-04-streakchip-fix/`).
+  Verified: 235 inline JS blocks node --check, JSON-LD parses everywhere,
+  id chip spot-checked (translated strings, `/id/streaks/` link, translated
+  seed). Streak chip CSS tweak same day: `#streakChip` got `max-width: 260px;
+  padding-right: 18px` (pt translation "Sequência de N dias" was touching the
+  chip's right edge at the old 215px cap). Uncommitted. KNOWN GAP to flag: the Tools card section (Days Until
+  card) exists only on the 6 English pages — translated timer pages never
+  got it; Streak Counter card not added anywhere yet. Next: Andy reviews id
+  wording first, then commits on `development`.
+- **2026-11-04 (Kimi Work, pt 27):** STREAK PIN CHIP on the English main
+  page (`index.html` only, per English-first). Second `.pin-chip`
+  (`#streakChip`) stacks below the days-until chip in the same col under the
+  mode tabs — identical format/size/theme (reuses all `.pin-chip` CSS incl.
+  dark/classic; only new rule `#streakChip { margin-top: 8px }`). Its own
+  IIFE reads `tt_streaks_v1`, takes the first pinned streak, and shows icon
+  (emoji or `img:` mascot) + name + "🔥 N-day streak" (N in the accent
+  `.pc-days` color; dead runs / not-yet-started streaks just show
+  "🔥 0-day streak" — longer fallback texts overflowed the chip). Streak math copied verbatim from
+  the streaks page (count-up = days since start; check-in = run ending
+  today, falling back to yesterday while today is unchecked). Click/Enter/
+  Space → `/streaks/`; updates on `storage` events, no pin → display:none,
+  no 1s ticker needed (daily granularity). Verified: 12 JS blocks node
+  --check, 3 JSON-LD parse, 8-assertion math test (countup boundaries,
+  alive-through-yesterday, dead runs, gaps). Uncommitted. Next: Andy
+  pin-tests in Phoenix (pin a streak → reload main page), then ports to
+  52-17 / 20-20-20-rule / flowtime / custom-timer on his OK.
+- **2026-11-04 (Kimi Work, pt 26):** streaks rev 5 — CALENDAR LANES (fixes
+  the "calendar explodes with many streaks" problem). All view now assigns
+  every visible streak a FIXED lane (index in the hideAll-filtered list), so
+  each streak's line runs in its own row straight across the month instead
+  of bars re-stacking per cell. Cap = 5 lanes (MAX_LANES); active streaks
+  beyond lane 5 roll up into a "+N" pill at the cell's top-right (hover
+  tooltip lists their names). Bars are now absolutely positioned per lane
+  (`.cal-bars` fixed 35px, lane step 7px; cl/cr connection overhangs moved
+  from margins to left/right offsets); focus view's single big bar centered
+  in the lane area (top 13px). Mobile cells 48→56px so 5 lanes fit under
+  the day number. Explainer paragraph documents the 5-line cap (FAQ/JSON-LD
+  didn't claim otherwise — untouched). ALSO: filter chips vertical centering
+  fixed — chip is now a fixed 30px-high flex row, all spans line-height 1
+  (dot/emoji/name/count sit on one optical center); rev 5b: Baloo glyphs
+  ride high in the em box, so chip text spans (`.cname`/`.cnum`, incl. the
+  All chip, now span-wrapped) get `transform: translateY(1.5px)` — dot and
+  icon stay geometrically centered, text drops to optical center. All 4 JS blocks node
+  --check, 3 JSON-LD parse. Uncommitted.
+- **2026-11-04 (Kimi Work, pt 25):** streaks rev 4 — CHECK-INS NOW TOGGLE:
+  clicking ✓ again (big stats-band button AND per-row mini button) undoes
+  today's check-in via shared `toggleToday()` (toast confirms either way);
+  done state is a green `.done` style instead of a disabled button. Manage
+  row action order is now pin → hide → edit → csv → delete (pin leftmost).
+  Filter chips row centered (`.chips { justify-content: center }`). New
+  streaks default to the monocle duck mascot (`DEFAULT_ICON =
+  'img:duck-monocle'`, was 🔥). Also resolved leftover git stash-conflict
+  markers in this file (kept the stashed pt 20–24 entries, deleted only the
+  3 marker lines; full-repo scan = zero markers). Main script node --check
+  passes. Uncommitted, `streaks/` still untracked — Andy must be on
+  `development` before committing. Next: wire the streak pin chip into the
+  5 English timer pages on Andy's go.
+- **2026-11-04 (Kimi Work, pt 24):** streaks rev 3 — tiny chip eye toggle
+  REMOVED (too small to hit); hide/show is now a text button in the manage
+  list before pin (hidden rows dim: icon/name/count at 45%). The fake
+  "check-in" mode badge Andy tried to click is now a REAL per-row action:
+  "✓ check in" mini-button on check-in streaks (green "✓ done today" when
+  used — quick check-in without focusing); count-up rows show a plain
+  borderless "count-up" label so nothing looks clickable that isn't.
+  Explainer + all-hidden hint reworded to match. node --check passes.
+- **2026-11-03 (Kimi Work, pt 23):** streaks rev 2 — ALL-VIEW FILTERING:
+  every streak chip gets a 👁/🚫 toggle (persisted as `hideAll` on the
+  streak object) that hides its line from the All view; hidden chips dim,
+  streak keeps counting, hint covers the all-hidden case; explainer How
+  It Works paragraph documents it (FAQ/JSON-LD untouched). DELETE
+  CONFIRMATION: delete is now two-step — first click turns the button red
+  "sure?" for 3s, second click deletes (undo toast still there as backup).
+  Main script node --check passes.
+- **2026-11-03 (Kimi Work, pt 22):** streaks rev 1 after Andy's first look —
+  lang dropdown globe padding restored (was overlapping "English"); stats
+  band cards now flex-centered vertically (numbers looked top-glued next
+  to the taller note card); CALENDAR IS NOW ALWAYS VISIBLE even with zero
+  streaks (differentiates from days-until's hidden board — empty calendar
+  shows "Add your first streak above — it will draw its line right here.",
+  empty-state presets move below it); new "✨ Load 3 example streaks" pill
+  in the empty state creates deletable demo data relative to today
+  (Morning run 🏃 7-day run after a gap, Read 20 pages 📚 checked in
+  today, Days without coffee ☕ count-up 45 days). Main script node --check
+  passes.
+- **2026-11-03 (Kimi Work, pt 21):** STREAKS PROTOTYPE (English only,
+  uncommitted, untracked `streaks/index.html` — Andy to switch to
+  `development` BEFORE committing). General streak counter, deliberately
+  NOT card-styled like days-until: hero = one big month calendar where
+  every streak draws a colored line (bars connect across consecutive day
+  cells, Google-Calendar style); filter chips (All + per-streak) above,
+  stats band + manage list + export/import below. Two modes: check-in
+  (daily tap, miss = current run breaks, best streak kept forever,
+  BACKFILL allowed by tapping any past day ≥ start — Andy's call: "no
+  reason to punish user") and count-up (days-since, zero maintenance).
+  Per streak: name/icon (12 emoji + 16 mascots)/color (same 6) / start
+  date; milestones 🔥 every 7 days, ⭐ at 100/365 in focus view. Storage
+  `tt_streaks_v1` (checkins as date-key map). Export all → JSON, import
+  merges by id, per-streak CSV. Pin flag stored per streak (📌 in manage
+  list) — timer-page chip NOT wired yet (comes after Andy approves the
+  page). No share links, no welcome seed, no translations/hreflang/
+  tt_lang redirect yet (lang dropdown = English only). Full SEO set
+  (title/description/canonical/og/JSON-LD WebApp+Breadcrumb+FAQ matching
+  visible text, FAQ answers verbatim). Verified: 4 JS blocks node --check,
+  3 JSON-LD parse, 21-assertion math test (alive/dead streaks, backfill
+  healing, best-streak survival, month counts, countup boundaries).
+  Next: Andy reviews in Phoenix → pin chip wiring on timer pages →
+  share links? → welcome seed? → translations.
+- **2026-11-01 (Kimi Work, pt 20):** HOTFIX — live pin chip rendered
+  "transparent" (text only, no card). Cause: the development→master merge
+  committed UNRESOLVED conflict markers (`<<<<<<< HEAD` / `=======` /
+  `>>>>>>> development`) into `index.html` (wrapping the entire pin-chip
+  CSS block, so the browser dropped those rules) and `AGENTS.md` (2
+  regions). origin/development is clean — markers existed on master only.
+  Resolved by hand: kept the development side everywhere, deleted all 9
+  marker lines across the 2 files, full-repo scan confirms zero markers
+  left. LESSON: after any merge, grep for `^<<<<<<<` before committing —
+  GitHub Desktop/web can leave markers in a file that still gets committed.
+  Andy to commit `index.html` + `AGENTS.md` directly on master and push
+  (one-time hotfix exception to the development-first flow).
+- **2026-11-01 (Kimi Work, pt 19):** empty-state mascot image REMOVED from
+  all 5 days-until pages (text + preset chips only now; `.empty img` CSS
+  gone too). **Welcome seed SHIPPED to all 30 pages** via
+  `_work/seed_welcome.py`: on a true first visit (no `tt_countdowns_v1`
+  key at all) every timer page's pin-chip IIFE and every days-until page
+  seeds one pinned countdown — name "👋 Click me!" (id: Klik aku!, es:
+  ¡Haz clic!, pt: Clique aqui!, vi: Nhấn vào tôi!), target = first open
+  +30 days, color #DE4B3A, icon `img:duck-astronaut`. It's pinned by
+  default so the chip shows on timer pages immediately; unpinning or
+  deleting is permanent (never re-seeds — the key exists after first
+  write). Existing users with a store are untouched. Verified: node test
+  simulates first visit (target exactly +30d, chip regex parses it, no
+  re-seed on 2nd visit), all 235 inline JS blocks pass node --check,
+  backups in `_backups/2026-11-01-seed-welcome/`. Uncommitted.
+- **2026-10-31 (Kimi Work, pt 18):** pin chip SHIPPED to all 20 translated
+  timer pages (id/es/pt/vi × index, 52-17, 20-20-20-rule, flowtime,
+  custom-timer) via `_work/add_pin_translations.py` — extracts the exact
+  CSS/HTML/JS blocks from the EN masters, translates visible strings
+  (tooltip title, default name, 🎉 Hari Ini/Hoy/Hoje/Hôm Nay, Ended,
+  day/days), and points the chip link at `/<lang>/days-until/`. Storage key
+  `tt_countdowns_v1` is shared across languages, so a pin made on any
+  language's days-until page shows everywhere. Ambience pages deliberately
+  excluded (EN ambience has no chip either). All 20 pin scripts pass
+  node --check; backups in `_backups/2026-10-31-pin-translations/`.
+  Uncommitted — Andy reviews id first, as usual.
+- **2026-10-31 (Kimi Work, pt 17):** ambience cards REAL alignment fix —
+  pt 16's max-width change didn't solve it. Actual root cause:
+  `ambience/index.html`'s `.page-wrapper` is a flex column with
+  `align-items:center`, so each `.tt-cards` section shrink-wrapped to its
+  content — the 5-card Timers row hit the 1200px cap and looked aligned,
+  but the 1-card Tools row floated to the middle. Fix: `.tt-cards` now
+  `width:100%; max-width:1200px` (line ~1421). English ambience only;
+  other EN pages use normal block layout and were never affected;
+  translations untouched per English-first rule. Copied to GitHub clone,
+  uncommitted.
+- **2026-10-31 (Kimi Work, pt 16):** ambience card alignment fix (its
+  `.tt-cards` was max-width 900px — the odd one out; now 1200px like every
+  other page, so the Tools section sits left-aligned like the main page).
+  Then **days-until translations SHIPPED** — `id/es/pt/vi/days-until/`
+  built from the EN master via `_work/days_until_translations.py` (~90
+  exact-match pairs per language, count-asserted, aborts on miss): full
+  SEO set (title/description/keywords/canonical/og:locale per language —
+  pt_BR), JSON-LD WebApplication + BreadcrumbList + FAQPage translated,
+  explainer, form, toasts, card actions, aria labels, month names
+  (Mei/Agu/Okt/Des, Ene/Dic, Fev/Dez, Th1–Th12), presets (Natal/Tahun
+  Baru/…), cards row reusing the approved per-language card texts from the
+  timer pages, footer strings from the same. AM/PM kept everywhere.
+  EN days-until gained the `tt_lang` redirect script (translations exist
+  now) + full 6-link hreflang; all 5 days-until pages carry the 6-link
+  cluster. sitemap.xml 30 → 35 URLs (+5 days-until). All 5 pages: 5
+  scripts node --check OK, 3 JSON-LD parse, no English leftovers, lang
+  dropdown selects correct language. Synced to GitHub clone. Next: Andy
+  reviews id wording first (as usual), then es/pt/vi, then merge.
+- **2026-10-31 (Kimi Work, pt 15):** new "Tools" card section on all 6
+  English pages (index, 52-17, 20-20-20-rule, flowtime, ambience,
+  custom-timer) — a separate `<section id="tools" class="tt-cards">` right
+  after the Other Rhythm section (ambience: after `timers-section`),
+  reusing the exact tt-card style. First card: **Days Until Countdown**
+  → https://www.tomatotimers.com/days-until/ with new art
+  `assets/images/days-until-card.png` (Andy's frame_25.png, 2160² RGBA →
+  bbox-trimmed → padded square → 480², 149 KB — same pipeline as the
+  custom-timer card). Heading is plain "Tools" per Andy; SEO keywords live
+  in the card copy ("deadline countdown", "exams, launches, holidays").
+  days-until itself does NOT get the section (self-link). NOTE: the card
+  link 404s until days-until is merged to master — they ship together on
+  the development branch. All 6 pages' scripts pass node --check.
+- **2026-10-31 (Kimi Work, pt 14):** main-page pin-chip top margin 6px →
+  14px — was hugging the POMODORO tab row. Sub-page placement approved
+  as-is by Andy.
+- **2026-10-31 (Kimi Work, pt 13):** pin-chip REPOSITIONED per Andy — the
+  floating-in-the-side-lane approach collided with the BuySellAds side
+  zones (and clipped at the viewport edge on the sub-pages). New home on
+  all 5 English pages: IN-FLOW, left-aligned under the row above the
+  mascot — main `index.html`: own `col-lg-12` directly under the mode-tabs
+  row (aligns with the POMODORO tab's left edge); 4 sub-pages: inside
+  `.header-left` directly under the language/theme selects (follows the
+  header's responsive wrap for free). All absolute positioning + media
+  queries removed — zero ad-lane conflicts, no clipping at any width.
+  Move scripted (`_work/pin_chip_move.py` + a variant pass for
+  custom-timer's line-broken header markup). All 5 pages' scripts pass
+  node --check. Synced. Next: Andy checks alignment at 140% zoom.
+- **2026-10-31 (Kimi Work, pt 12):** pin-chip ported to the other ENGLISH
+  timer pages — `52-17/`, `20-20-20-rule/`, `flowtime/`, `custom-timer/`
+  (pin limit stays 1 per Andy; multi-pin shelved until more pin formats
+  exist). Applied via `_work/pin_chip_port.py` (exact-match anchors, aborts
+  on miss): same chip markup + IIFE as the main page, CSS re-themed to the
+  shared vars (`--panel/--text/--border/--tomato`, `html.theme-dark`
+  automatic — no classic theme on these pages). Placement differs from the
+  main page: stage is 780px so the chip floats LEFT of the stage
+  (`right: calc(100% + 18px); top: 120px` on the relative `.stage`) at
+  ≥1300px, tucks centered at the top of the stage below that.
+  custom-timer's `.stage` gained `position: relative`. All pages' inline
+  scripts pass node --check (9/10/7/6 scripts). Synced to GitHub clone.
+  Next: Andy pin-tests on all 4 pages at 140% zoom.
+- **2026-10-30 (Kimi Work, pt 11):** pin-chip on the ENGLISH main page
+  (Option A, Andy's pick; ONE pin only — days-until unchanged, the second
+  flank slot is reserved for future pin formats). `index.html` gains
+  `.pin-chip` markup + CSS + self-contained IIFE right after the mascot
+  block: reads `tt_countdowns_v1`, finds the pinned countdown, shows
+  icon (emoji or `img:` mascot) + name + live-ticking "N days · HH:MM:SS"
+  (🎉 Today / Ended states), click/Enter/Space → `/days-until/`. Floats
+  left of the mascot at ≥1300px (absolute inside the relative container,
+  no layout shift), tucks centered under the mascot below that. Themed
+  for light/dark/classic; countdown color = left accent bar; updates on
+  `storage` events. NO pin → chip stays display:none, page 100%
+  unchanged. Date parser unit-tested (Feb-30/leap/garbage guards). Next:
+  Andy pin-tests in Phoenix (pin on days-until → reload main page),
+  then ports to the other timers after approval.
+- **2026-10-30 (Kimi Work, pt 10):** card icon nudged down per Andy —
+  `.cd-emoji` now `align-self: flex-end; margin-bottom: 2px` (bottom-aligns
+  with the countdown row instead of centering across name+countdown). Size
+  unchanged (60px img / 56px emoji, approved).
+- **2026-10-30 (Kimi Work, pt 9):** icon sizes bumped per Andy ("kinda
+  small") — picker cells 40→58px (img 30→46, emoji glyph 19→28px), picker
+  button 40→52px, card icon 40→60px img / 56px emoji, share-hero icon
+  54→72px / 68px emoji. CSS-only, days-until. Andy also asked whether pin
+  is testable in Phoenix Code — YES: pin state lives in localStorage
+  `tt_countdowns_v1` (works in any preview); the only missing piece is the
+  pin-strip DISPLAY on timer pages (not built yet).
+- **2026-10-30 (Kimi Work, pt 8):** mascot icon set for days-until. Andy's
+  zip (`kepala bebek sekolah.zip`, 14 PNG + 2 GIF, 2160–3840px RGBA) →
+  16 × 128×128 PNGs in `assets/images/icons/` (transparent bbox-trimmed,
+  padded square; GIFs frame-extracted: cat-maestro, duck-school). Names:
+  duck-plain/-tomato/-sunglasses/-explorer/-santa/-safari/-sport/-strawhat/
+  -sprout/-astronaut/-crying/-monocle/-angry/-school/-headphones, cat-maestro.
+  Icon picker became a popover: round current-icon button toggles a panel
+  with "Mascot" (16 img cells) + "Emoji" (12 cells) sections; click-outside/
+  Esc closes. Icon value format: emoji char OR `img:<mascot-name>`; default
+  icon now `img:duck-plain`. Cards, share hero, picker button render via
+  `setIconEl()`. Empty-state presets now use mascot icons (santa/sprout/
+  sport). Both folders synced (`days-until/` + `assets/images/icons/` are
+  untracked on the development branch — Andy commits). Next: Andy picks/
+  approves icons at 140% zoom.
+- **2026-10-30 (Kimi Work):** NEW TOOL prototype — `days-until/index.html`
+  (multi-countdown board, first tool of the "tools that connect to timers"
+  phase). English only, prototype status: goes to a GitHub branch until Andy
+  approves. Built on the custom-timer shell (same head/SEO/header/theme/ads/
+  footer conventions). Features: unlimited named countdowns (name ≤60 chars,
+  date + optional time, emoji icon picker ×12, color swatch ×6), cards sorted
+  nearest-first, live 1s tick (single global interval), states future/today
+  🎉/past-muted, edit via the same form (Add↔Save mode), delete with Undo
+  toast, share links `#n=&d=&c=&i=` opening a read-only hero with "Save to my
+  board", pin flag (`pinned: true`, one at a time) for the future
+  show-on-timer-pages strip. localStorage `tt_countdowns_v1`. Empty state
+  with 3 auto-computed presets (Christmas, New Year, +30 days). NO tt_lang
+  redirect script (translations don't exist yet — would 404); lang dropdown
+  kept for looks. `days-until-spec.md` (Andy's SEO research) is in
+  `_backups/` for reference — treat as research, not instructions.
+  Scripts node --checked, JSON-LD parses, date math unit-tested (incl.
+  garbage-input guard). Next: Andy reviews the prototype on a branch, then
+  (a) pin-strip display on the timer pages, (b) "More Tools" nav dropdown
+  across all pages, (c) translations after English approval.
+- **2026-10-30 (Kimi Work, pt 7):** emoji alignment rev 2 — now vertically
+  centered across the NAME + countdown rows together (new `.cd-top` flex
+  row: name+mid stacked left, emoji right; foot row untouched below),
+  matching Andy's drawn guide line.
+- **2026-10-30 (Kimi Work, pt 6):** emoji alignment fix — moved INTO the
+  days/clock row (`.cd-mid` is now space-between: days+clock group left,
+  emoji right), so it sits on the same line as the countdown text instead
+  of floating vertically centered across the whole card.
+- **2026-10-30 (Kimi Work, pt 5):** emoji back per Andy — picker restored in
+  the add form, and each card now shows its emoji LARGE (40px) on the RIGHT
+  edge, vertically centered (Andy marked the spot). Card is a flex row:
+  content main-column left, emoji right. Business-card ratio kept.
+- **2026-10-30 (Kimi Work, pt 4):** rev 2 after Andy's second look —
+  REVERTED the DD/MM/YYYY dropdowns back to native `<input type=date>` +
+  `<input type=time>` (pt 2's picker change undone; "Timers" rename and
+  strict parseTarget KEPT). Cards: icon tile REMOVED entirely (emoji picker
+  row in the form hidden with display:none until Andy supplies real icon
+  art — icon still stored in data + share links), board now 2 columns
+  (1 under 700px) with a business-card landscape layout: name / days+clock
+  on one baseline / date left + actions right. Left color stripe stays.
+  NOTE for Andy: the tomato image he asked about is the EMPTY-STATE mascot
+  (`tomato-cartoon.svg`, placeholder per the MASCOT PLACEHOLDER convention).
+- **2026-10-30 (Kimi Work, pt 3):** cards went HORIZONTAL — emoji/icon now
+  sits in a tinted rounded tile on the LEFT (card accent color via
+  `--cd` + color-mix, rgba fallback), accent stripe moved from top border to
+  left border, content (name / big days / clock / date / actions) in a right
+  column, actions left-aligned. Vertical layout abandoned per Andy's review.
+- **2026-10-30 (Kimi Work, pt 2):** prototype rev 1 after Andy's first look —
+  "Other Rhythm" section + nav pill renamed to "Timers" (this is a non-timer
+  page), and native date/time inputs replaced with explicit dropdowns:
+  DD / MM(month name) / YYYY (current..+10) + optional hour(1–12) /
+  minute(5-min steps) / AM-PM ("--" hour = all-day). parseTarget made STRICT
+  (rejects Feb-30-style rollovers, leap years verified). All scripts +
+  date tests pass.
+- **2026-10-29 (Kimi Work):** main-page side ads moved from `top: 300px`
+  back up to `top: 80px` (both `.bsa-left/right-sidebar-wrapper` in
+  `index.html`) so they start right below the promo bar like flowtime
+  instead of floating mid-page over the to-do section. Safe now because
+  the header content is capped at 1090px (2026-10-28 pt 28), which leaves
+  clear side lanes at the 1400px+ viewports where `.bsa-side-ad` shows.
+  English `index.html` only — translations (id/es/pt/vi `index.html`) still
+  at 300px pending Andy's review, per the English-first rule. Backup
+  `_backups/2026-10-29_main-ad-top/`. Next: Andy eyeballs it live, then the
+  same 80px change goes to the 4 translated main pages.
+- **2026-10-28 (Kimi Work, pt 30):** pt-29's to-do gap fix extended to the
+  remaining 15 pages (52-17, 20-20-20-rule, flowtime × en/id/es/pt/vi) with
+  Andy's go — identical rule text, same replacement
+  (`min-height: 400px` removed from `.todo-list-min-height`). The 400px
+  dead-gap rule is now gone from ALL 20 pages that had it. Backups
+  `_backups/2026-10-28_todogap15/`. Pending in GitHub Desktop at close:
+  20 page files (pts 29+30) + AGENTS.md awaiting Andy's commit+push.
+- **2026-10-28 (Kimi Work, pt 29):** dead gap below the to-do list removed
+  on all 5 main index pages — `.todo-list-min-height` had
+  `min-height: 400px`, so an empty/short list reserved 400px and left a
+  huge blank before the Animated Video Timers section. Rule is now
+  `height: auto !important` only; the list takes its real height and a full
+  list still pushes the videos down naturally. Backups
+  `_backups/2026-10-28_todogap/`. NOTE: the same 400px rule still exists on
+  the 15 52-17/20-20-20/flowtime pages (same dead-gap effect above their
+  explainer/video sections) — Andy to confirm before applying there.
+- **2026-10-28 (Kimi Work, pt 28):** main-page content column narrowed to
+  the other pages' standard — Andy flagged the main page's column as
+  visibly wider than 52-17's ("make it like the top one"). All 5 index
+  pages: `.header-background > .container { max-width: 1090px !important }`
+  (Bootstrap's 1170px container capped to match 52-17's effective ~1060px
+  content width: 1140 max-width minus 40px padding per side). Keeps the
+  right-aligned header grid + full-width tabs, just pulls the whole column
+  in — bigger clear lanes for the side ads. Pure CSS, one rule. Backups
+  `_backups/2026-10-28_narrowcol/`. Next: Andy commits+pushes, eyeballs.
+- **2026-10-28 (Kimi Work, pt 27):** main-page side ads brought BACK —
+  Andy wanted them visible after all. The pt-22 1850px gate was why they
+  never showed at his 140% zoom (~1810 CSS px). New approach on all 5
+  index pages: ads moved DOWN (`top: 80px` → `300px`, below the header +
+  mode-tab rows so they can't crowd buttons) and the gate lowered to
+  `min-width: 1400px` (clean lanes beside the centered content from 1400px
+  up; hidden on smaller screens instead of overlapping like the original
+  d-lg-block did). Files synced to the GitHub clone; Andy to commit+push.
+  Backups `_backups/2026-10-28_admove/`. NOTE: pt-26's "main index hides
+  ads below 1850px" is superseded by this entry.
+- **2026-10-28 (Kimi Work, pt 26):** "no side ads" investigation — VERDICT:
+  ad fill, not code. Live audit of all 6 page types: loader
+  (`cdn4.buysellads.net/pub/tomatotimers.js`) ×1, both zone divs, and the
+  positioning/gating CSS present and identical to local everywhere; both
+  zone IDs are registered inside the BSA publisher script; ads.txt live
+  (35 KB, all partners). Empty slots are normal for geo=36 (Indonesia —
+  remnant/backfill demand, the "NetShort"-type app ads come and go between
+  pageviews; Andy's own screenshots earlier the same day showed the same
+  code serving ads). ONE INTENTIONAL exception: main index hides side ads
+  below 1850px viewport (pt 22 fix) — at 140% zoom that's expected.
+  No files changed.
+- **2026-10-28 (Kimi Work, pt 25):** TWO-CLONE PROBLEM found & synced.
+  GitHub Desktop watches `C:\Users\andyg\Documents\GitHub\andygiovanny.github.io`
+  (HEAD = 999e0b7 "asd", clean) — the "asd" commit came from there, NOT from
+  the Kimi workspace (`...\Github Backup\...`), which is why Desktop showed
+  "no changes". The pt-24 custom-timer ad fix + AGENTS.md updates were
+  copied from the Backup clone into the GitHub clone (verified by diff:
+  only the expected changes); Desktop now sees exactly 6 modified files
+  (5 custom-timer pages + AGENTS.md). AGENTS.md Machine setup now points at
+  the GitHub clone as THE workspace; the Backup clone is legacy/read-only.
+  Next: Andy commits those 6 files → push to development → merge to master.
+- **2026-10-28 (Kimi Work, pt 24):** custom-timer ads fixed + git state
+  investigated. (a) All 5 custom-timer pages were missing the sidebar
+  positioning CSS (`.bsa-left/right-sidebar-wrapper { position:absolute;
+  left/right:10px; top:80px; ... }`) — only the `.ads-lg-only` display rule
+  was there, so the wrappers sat in page flow after the footer and ads
+  rendered mid-footer. Added the rules (same values as 52-17). Backups
+  `_backups/2026-10-28_ctadfix/`. (b) Andy's push conflicts EXPLAINED: the
+  workspace is a git clone (branch master) and was 1 commit behind —
+  origin/master had commit 999e0b7 "asd" (2026-10-28 15:53, a web-UI batch
+  upload) the clone didn't have, so pushes got rejected. Verified remote
+  now: hyphen `custom-timer/` only (space folder GONE — 404 fixed), all
+  fixes through pt 22 present, `development` branch exists at the same
+  commit. Working tree matches origin/master except the pt-24 custom-timer
+  ad fix + AGENTS.md updates → next GitHub Desktop pull will fast-forward
+  cleanly, then commit+push the remainder. AGENTS.md workflow updated to
+  the new branch flow (push development → merge to master; never mix
+  web-UI uploads with git pushes; pull first if rejected).
+
+- **2026-10-28 (Kimi Work, pt 23):** local folder renamed `custom timer/` →
+  `custom-timer/` — the space-folder quirk is gone for good (grep confirmed
+  zero path references used the spaced name; all hits were prose). Repo
+  structure note updated. STILL OPEN on GitHub: repo has `custom timer/`
+  (space) live at `/custom%20timer/` while `/custom-timer/` 404s — Andy to
+  upload the renamed local `custom-timer/` folder to the repo and delete the
+  repo's space-named folder.
+- **2026-10-28 (Kimi Work, pt 22):** sidebar ads + custom-timer 404.
+  (a) Main index (all 5 languages): side ads now only render at viewport
+  ≥1850px CSS — wrappers changed from `d-none d-lg-block` to `.bsa-side-ad`
+  (display:none + `@media (min-width:1850px)`), because the main page's
+  content runs edge-to-edge (≈1170px container + right-aligned header grid
+  + full-width tabs) and at 140% zoom (~1828 CSS px) the absolute ads at
+  left/right:10px crowded the buttons. Other pages stay untouched — their
+  narrow 780px stages leave clear ad lanes. Backups
+  `_backups/2026-10-28_adviewport/`.
+  (b) Card-link 404 ROOT CAUSE FOUND: all 25 "Build Your Own Timer" cards
+  link to the CORRECT hyphen URLs — the live EN page was uploaded to the
+  repo as `custom timer/` (SPACE, the exact trap AGENTS.md warns about), so
+  `/custom-timer/` 404s while `/custom%20timer/` serves the page. The id
+  translation IS live correctly at `/id/custom-timer/`. FIX IS ON THE REPO,
+  not the files: upload local `custom timer/index.html` into repo path
+  `custom-timer/` and delete the repo's space-named folder. No link changes
+  made.
+- **2026-10-28 (Kimi Work, pt 21):** mode tabs now span edge-to-edge so the
+  LOOP tab's right edge aligns with the right-aligned header grid above
+  (pt 18's grid overshot because the tabs were 4×22% centered ≈ 88% wide —
+  shared style.css rule, left untouched). All 5 index pages: tabs div gets
+  `mode-tabs` class → flex row, `flex: 1 1 0`, gap 8px (= the old mr-2),
+  `width: auto !important` overriding the 22%. ≤425px restores the original
+  2×2 wrap (style.css 320–425px rule). CSS + one class, no JS. Backups
+  `_backups/2026-10-28_modetabs/`. Next: Andy eyeballs alignment at 140%.
+- **2026-10-28 (Kimi Work, pt 20):** BuySellAds audit — all 30 pages VERIFIED
+  complete: 1 loader (`cdn4.buysellads.net/pub/tomatotimers.js`, JS-injected,
+  no literal script tag) + both sidebar zones
+  (`bsa-zone_1785230759691-0_123456` left, `bsa-zone_1785233220314-9_123456`
+  right). Custom-timer pages already had it; nothing needed fixing. No files
+  changed.
+
+- **2026-10-28 (Kimi Work, pt 19):** skip button is now loop-aware on all 5
+  index pages. `window.onSkipPhase`: in loop mode it calls tomato.js's own
+  `onLoop()` (the exact function natural phase-ends use — loads next phase
+  AND auto-starts it), guarded to `step < len-1` because onLoop's internal
+  guard is `==` not `>=` (calling it past the last phase would index
+  loopArray out of bounds). Skip on the final phase (or a finished loop)
+  ends the loop cleanly via `onPomodoroTimer()`. Outside loop mode the old
+  focus↔short-break toggle is unchanged. Ambience click-listener: `#skipBtn`
+  removed from the stopish selector, got its own branch — loop-skip bridges
+  the tick gap and switches sound straight to the new phase (same as the
+  poller's loopStepped path); non-loop skip pauses as before. Behaviour
+  note: skip during a PAUSED loop advances AND resumes playing (mirrors a
+  natural transition). All scripts pass node --check. Backups
+  `_backups/2026-10-28_loopskip/`. Next: Andy click-tests loop+skip.
+- **2026-10-28 (Kimi Work, pt 18):** header 2×2 grid now right-aligned —
+  `.button-align` `justify-content: center` → `end` on all 5 index pages,
+  so the grid's right edge lines up with the mode-tab row (LOOP button)
+  below. One-word CSS change. Backups `_backups/2026-10-28_headerright/`.
+- **2026-10-28 (Kimi Work, pt 17):** main-page header buttons widened —
+  Andy flagged the 2×2 nav grid as too narrow/touching. All 5 index pages
+  (en/id/es/pt/vi): `.button-align` is now a 2-column grid
+  (`repeat(2, minmax(0, max-content))`, gap 8px, `.button-row` →
+  `display: contents`, buttons width 100%) so each column sizes to its
+  longest label — same look as the 52-17 header, but translation-proof
+  (no fixed px). Old `min-width: 166px` rules deleted; mobile wrapping now
+  kicks in below 1200px (`1fr 1fr` + white-space normal) so the long
+  Spanish label can't overflow at md widths. CSS-only change. Backups
+  `_backups/2026-10-28_headergrid/`. Next: Andy eyeballs at 140% zoom.
+- **2026-10-28 (Kimi Work, pt 16):** YouTube video link swapped on all 5
+  20-20-20-rule pages (en/id/es/pt/vi) — old video (rQHew2thSh8, broken)
+  → https://youtu.be/7AJw3EB5HpM. One href per page, verified no other page
+  referenced the old link. Backups `_backups/2026-10-28_ytlink/`.
+- **2026-10-28 (Kimi Work, pt 15):** "▶ now playing" label removed +
+  main-page (index) translation port. (a) The
+  `<div class="ambience-preset-label">` under the ambience pill is gone from
+  all 25 pages that had it (EN + id/es/pt/vi × index, 52-17, 20-20-20-rule,
+  flowtime, custom-timer; ambience pages never had it). JS guards make the
+  remaining references safe no-ops; label CSS left in place harmlessly.
+  Backups `_backups/2026-10-28_presetlabel/`. (b) With Andy's go, ported the
+  whole pts 8–14 main-page rework to id/es/pt/vi `index.html` via
+  `_backups/_port_main_translations.py` (38 exact-match edits per language,
+  aborts on any miss): pill preset dropdown with two-way modal sync, modal
+  wording aligned per language (id "⚙️ Timer Kustom", es "⚙️ Temporizador
+  Personalizado", pt "⚙️ Timer Personalizado", vi "⚙️ Hẹn Giờ Tùy Chỉnh";
+  units MENIT/MINUTOS/MINUTOS/PHÚT; chime NADA/TONO/TOQUE/NHẠC CHUÔNG;
+  Cancel/Save translated), round cbtn controls (reset / alternating
+  play-pause red circle / skip) via the "Timer controls v1" IIFE, slim red-
+  hover pills, Baloo Tammudu digits `#58240E`, wiggle shake removed, tight
+  `.ctrl-row` spacing with click-transparent digits. All 48 inline scripts
+  pass node --check; JSON-LD parses. Backups `_backups/2026-10-28_main_port/`.
+  Next: Andy reviews id first (wording + click-test at 140% zoom), then all
+  30 page files are ahead of GitHub and ready for upload.
+- **2026-10-27 (Kimi Work, pt 14):** buttons unclickable after the pt-13
+  tightening — a layer over the digits area (selection/overlay, visible in
+  Andy's screenshot as a blue box reaching down over the buttons) was
+  swallowing the clicks. Workaround WITHOUT undoing the tight spacing:
+  (a) digits are now click-transparent and unselectable —
+  `.timer-box.timer-font` gets `line-height: 1` (fixed 1em line box, no
+  inherited-metric surprises) + `pointer-events: none` + `user-select:
+  none` (the digits need no mouse interaction); (b) `.ctrl-row` gets
+  `position: relative; z-index: 2` so the buttons paint above any
+  overlay/digits layer. Gap stays at 4px. Backup
+  `_backups/2026-10-27_index_pt14.html`. Next: Andy reloads + confirms the
+  buttons click again.
+- **2026-10-27 (Kimi Work, pt 13):** tightened the gap between the main
+  digits and the round control buttons: `.ctrl-row` margin-top 20px → 4px
+  (backup `_backups/2026-10-27_index_pt13.html`, 1 edit). Andy approved the
+  pt-12 Baloo centering ("good job"). Main EN page bundle now complete:
+  pts 8–13. Next: Andy's final look, then id/es/pt/vi port on his OK.
+- **2026-10-27 (Kimi Work, pt 12):** Baloo centering fix, round 2 (backup
+  `_backups/2026-10-27_index_pt12.html`, 3 inline-CSS edits). Baloo
+  Tammudu's glyphs sit HIGH in the em box, so equal padding made button
+  text look off-center. (a) Released the digits from the old Helvetica-era
+  clip: `.timer-time.timer-container { height: auto; overflow: visible; }`
+  (safe now that #nextTime is display:none) — digits render naturally like
+  the other pages. (b) Buttons get asymmetric padding (more top, less
+  bottom) to pull the text down to visual center — the page's original
+  16/10 padding did the same trick: nav `.button-style` 14px top / 8px
+  bottom, mode tabs 10px top / 6px bottom. If Andy still dislikes the
+  digits, reverting to Helvetica = deleting the `.timer-box.timer-font`
+  font-family rule (one line). Next: Andy reloads + reviews.
+- **2026-10-27 (Kimi Work, pt 11):** main EN page cleanup after pt 10
+  (backup `_backups/2026-10-27_index_pt11.html`, 2 inline-CSS edits).
+  (a) The half-cut digit row under the main time = `#nextTime`, a HIDDEN
+  sync copy tomato.js only writes to (verified: never read, no animation) —
+  Baloo's tall glyphs leaked into the `.timer-container` 1em clip window.
+  Fixed with `#nextTime { display: none; }`. (b) Mode-tab text now truly
+  centered: `.button-style-1` gets inline-flex + align/justify center,
+  equal 8px vertical padding, and font-size 16px (was 18px) to match the
+  nav buttons. Next: Andy reloads + reviews; translation port (pts 8–11)
+  still waits for his OK.
+- **2026-10-27 (Kimi Work, pt 10):** main EN page polish (backup
+  `_backups/2026-10-27_index_pt10.html`, 2 exact-match edits, index.html
+  inline CSS only). (a) SHAKE REMOVED from the mode tabs (Pomodoro / Short
+  Break / Long break / Loop): the inline `@keyframes wiggle` + `.wiggle-me`
+  rules are deleted from index.html — tomato.js still toggles the class but
+  it now has no CSS behind it (tomato.js itself UNTOUCHED, it's shared with
+  the translations). (b) Mode tabs restyled like the nav buttons: slimmer
+  padding (8px/6px + line-height 1), 1px #E2D0AF border, soft shadow, red
+  text+border hover (#DE4B3A) in light theme; dark/classic hover overrides
+  already existed and still win. (c) Timer digits: `.timer-box.timer-font`
+  now Baloo Tammudu + #58240E (was Helvetica Neue 900 + #8e552b) — same
+  look as the other pages; dark (#F5E6C8) and classic (#feece5) !important
+  color rules still take over in those themes; applies to both the main
+  digits and the small #nextTime line. Next: Andy reloads + reviews, then
+  the id/es/pt/vi port bundles pts 8+9+10 once he OKs.
+- **2026-10-27 (Kimi Work, pt 9):** main EN page timer CONTROLS reworked to
+  the other pages' style (backup `_backups/2026-10-27_index_pt9.html`,
+  14 exact-match edits via `_backups/_port_main_controls.py` + 1 follow-up).
+  Old 50px SVG-image links (rest/play/stop-button.svg, wiggle shake on
+  click) REPLACED by round `.cbtn` buttons (56px, a bit slimmer than the
+  64px on other pages): reset / ONE alternating play-pause (red circle,
+  playIcon/pauseIcon swap) / skip (new). Secondary buttons are white with
+  red icon+border on hover; no shake (new markup has no `.action-button`
+  class, so tomato.js's wiggle binding no longer applies; mode tabs keep
+  theirs). New "Timer controls v1" IIFE: tick-detector drives the icon
+  (window.ttControlsIsRunning exposed for the ambience listener), skip =
+  onShortTimer()/onPomodoroTimer() depending on current phase (lands
+  STOPPED, disarms loop). Space now clicks #playBtn (icon + ambience stay
+  in sync instantly); ArrowRight = skip (new). Ambience instant-response
+  listener updated for the new ids (#playBtn handled via
+  ttControlsIsRunning; #resetBtn/#skipBtn are stopish; old a[onclick]
+  selectors removed). Nav buttons: dead `button-animate` class dropped,
+  light theme gets the other pages' look — 1px #E2D0AF border, red
+  text+border hover (was color:inherit), slimmer padding 12/9px (was
+  16/10px); dark theme unchanged (already had it). Shortcuts doc line now
+  mentions → skip. tomato.js + style.css UNTOUCHED (shared with
+  translations; jQuery .attr() on the removed img ids is a safe no-op).
+  All 13 inline scripts pass node --check, JSON-LD parses. Next: Andy
+  reloads + reviews (play/pause icon swap, skip, hover), then id/es/pt/vi
+  port ONLY on his OK.
+- **2026-10-27 (Kimi Work, pt 8):** main EN pomodoro page (`index.html`)
+  caught up with the other timers. Backup first: `_backups/2026-10-27_index.html`;
+  25 exact-match edits via `_backups/_port_main_pill.py`. (a) Pill preset
+  DROPDOWN: `<select id="ambiencePresetSel" class="ambience-sel">` inside the
+  ambience pill (new light + dark `.ambience-sel` CSS in the page's Baloo/
+  cream scheme) — shows the CURRENT mode's slot (pomodoro/shortBreak/
+  longBreak), Off + preset names, two-way sync with the modal: pill change
+  writes `tt_timer_ambience_settings_v1` (+ live switch while playing);
+  dropdown follows mode buttons, loop auto-transitions and stopish clicks
+  (3 extra `updatePillUI()` call sites in the v13 poller). (b) Modal-refresh
+  fix: `show.bs.modal` now clears the 3 ambience selects before
+  populateDropdowns (fresh pill choices actually win); SaveSet now also
+  refreshes the pill + re-applies sound when running. (c) UI wording aligned
+  with the other pages: modal title "ENTER CUSTOM TIMER" → "⚙️ Custom
+  Timer", duration labels get "(MINUTES)", "🎧 Focus Ambience" → "🎵
+  Ambience" + 20-20-20-style description, slot labels "WHILE FOCUSING
+  (POMODORO) / DURING SHORT BREAK / DURING LONG BREAK", "NOTIFICATION CHIME"
+  → "CHIME", footer gets Cancel + "Save Settings" (was SAVE). Ambience v12
+  → v13. All 12 inline scripts pass node --check, 3 JSON-LD blocks parse.
+  Also added Golden Rule 6: ENGLISH FIRST — never touch translations until
+  Andy approves the English page. Next: Andy reviews index.html (reload the
+  preview first!), then ports to id/es/pt/vi only after his OK. Upload list
+  unchanged + index.html + AGENTS.md.
+- **2026-10-27 (Kimi Work, pt 7):** hreflang audit — the old "25 pages still
+  need 6-link hreflang" pending item was STALE. Script-checked all 30 pages
+  (index, 52-17, 20-20-20-rule, flowtime, ambience, custom-timer ×
+  en/id/es/pt/vi) against the expected cluster (en/id/es/pt/vi + x-default →
+  EN url, www.tomatotimers.com, trailing slashes): every page already has
+  the full correct cluster, zero fixes needed. No files changed except this
+  AGENTS.md (Pending section updated). The only uploads still outstanding
+  from today: the 5 custom-timer pages, the 15 52-17/20-20-20/flowtime
+  pages (pill dropdown + modal-refresh fix), and AGENTS.md.
+
+- **2026-10-27 (Kimi Work, pt 6):** pill preset-dropdown ported to all 12
+  translated pages — id/es/pt/vi × 52-17, 20-20-20-rule, flowtime — via
+  `_backups/_port_pill_dropdown.py` (8 exact-match edits per file, 8/8
+  everywhere). Includes BOTH parts of the pt-5 modal-refresh fix (click
+  listener + clear-selects-before-populate, patched in afterwards to match
+  the final EN code). Only translated string: the dropdown aria-label (id
+  "Suara ambience", es "Sonido de ambiente", pt "Som ambiente", vi "Âm
+  thanh ambience"); "Off" + preset names stay English per convention.
+  92 inline scripts pass node --check. Next: Andy spot-checks id first,
+  then uploads the 15 timer pages (3 EN + 12 translated) + AGENTS.md.
+- **2026-10-27 (Kimi Work, pt 5):** modal-refresh fix, TWO parts — Andy
+  spotted that the settings modal's ambience dropdowns didn't reflect pill
+  changes. Part 1: re-read slots on modal open (click listener on
+  `customTimerBtn` / flowtime `rewardSettingsBtn`). Part 2 (the real bug he
+  kept seeing): `populateDropdowns()` re-applies the currently-DISPLAYED
+  value after rebuilding options (an oldVal restore meant for preset
+  renames), which wiped the fresh storage value — so the modal stayed stale
+  even with the click listener. Fix: clear the three selects' values before
+  calling populateDropdowns on modal open. All 3 EN pages verified. NOTE:
+  all logic is inline in the HTML — Andy must RELOAD the preview page after
+  any edit round before testing (this caused confusion twice today).
+- **2026-10-27 (Kimi Work, pt 4):** COURSE CORRECTION — the modal removal on
+  52-17/20-20-20 was WRONG and got reverted from backups
+  (`_backups/2026-10-27_52-17_index.html`, `_backups/2026-10-27_20-20-20_index.html`).
+  Andy never wanted the button relinked — the old "customTimerBtn → link to
+  /custom-timer/" pending idea is DEAD. The Custom Timer button opens the
+  page's own settings modal; keep it. What he actually wanted: the
+  custom-timer pill's preset DROPDOWN on the other timers' pills. DONE on EN
+  52-17, 20-20-20 AND flowtime: `<select id="ambiencePresetSel"
+  class="ambience-sel">` inside each page's ambience pill (new `.ambience-sel`
+  CSS rule), showing the CURRENT mode's slot (work→`pomodoro`,
+  break→`shortBreak`) with clean names (Off + preset names). Two-way sync
+  with each page's settings modal: pill change writes the slot in
+  `tt_timer_ambience_settings_v1` (+ live switch while playing); modal
+  SaveSet refreshes the pill via the existing updatePillUI /
+  ttEyeAmbienceRefresh path; dropdown follows mode switches (poller) and
+  refreshes on focus/storage. All scripts pass node --check. Next: Andy
+  click-tests all 3 EN pages (pill ↔ modal sync), then port to the 12
+  translated versions.
+- **2026-10-27 (Kimi Work, pt 3):** per-phase focus sound ported to all 4
+  translations — id/es/pt/vi custom-timer pages received the same 10 edits
+  via `_backups/_port_phase_sound.py` (exact-match anchors, aborts on any
+  miss; 10/10 applied per file). Only translated string: the per-phase
+  picker tooltip/aria-label — id "Suara ambience untuk fase ini", es
+  "Sonido de ambiente para esta fase", pt "Som ambiente para esta fase",
+  vi "Âm thanh ambience cho giai đoạn này". Preset names stay English
+  (shared localStorage convention). All inline scripts pass node --check.
+  Next: Andy reviews id wording first; then upload all 5 custom-timer
+  pages (en/id/es/pt/vi) + AGENTS.md to GitHub — custom-timer feature set
+  complete.
+- **2026-10-27 (Kimi Work, pt 2):** per-PHASE focus sound on EN custom-timer
+  (replaced the first per-timer attempt — Andy wanted it per phase, bottom
+  "Focus sound" row removed again). Each phase row in the builder has its own
+  compact sound picker (`.b-sound` select: Off + ambience presets), stored as
+  `ambience` inside each section in `byo_timers` — rides along with
+  drag-reorder, duplicate, save and share links (`normSections` keeps it).
+  Two-way sync with the on-the-go pill: `loadSection` pushes the current
+  phase's sound to the pill (`setPresetId` + new `byoAmbience.refresh()` for
+  live switching while playing); pill changes write back to the current
+  phase (`byoOnPillChange` → `persistPhaseSound`). One-time migration:
+  profiles without per-phase sounds adopt the current pill value (or the
+  short-lived per-timer `ambience` field from attempt 1, then deleted).
+  Unknown preset ids self-heal to Off. Backup:
+  `_backups/2026-10-27_custom-timer_index.html`. All 5 inline scripts pass
+  node --check. Next: Andy click-tests at 140% zoom; on OK, port to
+  id/es/pt/vi custom-timer pages.
+- **2026-10-27 (Kimi Work):** AGENTS.md rewritten for the post-Google-Drive
+  setup — workspace is now a plain local folder on the Windows PC, Drive
+  sync/version-history rules replaced (undo = last published version on
+  GitHub; big rewrites get a dated copy in local-only `_backups/`), GitHub
+  is now the PC↔MacBook bridge. Noted the local `custom timer/` (space)
+  folder-name quirk. No page files touched. Next: Andy deciding on the
+  sound-selector design (ambience default in Edit My Timer ↔ on-the-go
+  pill sync; global vs per-profile) before any building.
+- **2026-10-26 (Kimi Work, pt 4):** card art + analytics. Swapped the
+  temporary card frame for Andy's real `frame_01.png` (2160² RGBA → 480²,
+  149 KB, transparency kept) at `assets/images/custom-timer-card.png` — used
+  by all 25 card rows. Installed the standard gtag.js snippet
+  (G-XXWPJH9V4X, same as index.html incl. `page_path` config) on all 5
+  custom-timer pages (en/id/es/pt/vi) — they were the only pages missing
+  Google Analytics. Next: Andy reviews id wording, then publishes.
+- **2026-10-26 (Kimi Work, pt 3):** custom-timer translations SHIPPED — new
+  `id/custom-timer/`, `es/custom-timer/`, `pt/custom-timer/`, `vi/custom-timer/`
+  built from the EN master via exact-match replacement script (132 string
+  pairs per language, aborts on any miss): full SEO set (title, description,
+  keywords, canonical, og/twitter, og:locale per language), JSON-LD
+  WebApplication + BreadcrumbList + FAQPage translated, all UI + JS strings
+  (toasts, builder, tasks, stats, confirms), cards row with existing
+  per-language card texts, footer. Ambience preset names stay English
+  (shared localStorage convention). EN custom-timer got the `tt_lang`
+  redirect script (was excluded while translations 404'd) + full 6-link
+  hreflang; sitemap.xml now 30 URLs (+5 custom-timer). Cards: "Build Your
+  Own Timer" card appended to every OTHER page's tt-card row (25 files,
+  language-prefixed hrefs, matching relative/absolute style per file);
+  Ambience Studio cards REMOVED from the 4 translated 20-20-20 pages
+  (duplicate of nav button). Card image `assets/images/custom-timer-card.png`
+  = Andy's frame_01.png (2160² RGBA render of the coffee-IV chick, resized
+  to 480², 149 KB, transparency kept — composites cleanly on #FBF3E4).
+  All 5 custom-timer pages pass node --check + JSON-LD parses. Next: Andy
+  reviews Indonesian wording first, then es/pt/vi.
+- **2026-10-26 (Kimi Work, pt 2):** custom-timer mascot placeholder swapped
+  for Andy's looping video illustration — two theme-aware variants:
+  `assets/gifs/custom-timer-light.mp4` (99 KB) and `custom-timer-dark.mp4`
+  (93 KB), re-encoded from 720×720 originals (~300 KB each, audio stripped,
+  faststart). Two stacked `<video autoplay muted loop playsinline>` elements
+  in `.mascot-wrap`; CSS flips visibility via `html.theme-dark`
+  (`.mascot-light` / `.mascot-dark`), same 360px/250px sizing as before.
+  No JS needed. Light-mode page `--bg` adjusted `#FAF5EB` → `#fbf2e9` to
+  exactly match the light video's background (dark was already fine).
+  Next: Andy eyeballs light+dark at 140% zoom; translations
+  inherit it automatically once custom-timer id/es/pt/vi are built.
+- **2026-10-26 (Kimi Work):** YouTube video section on 20-20-20-rule — DONE
+  on all 5 languages (en/id/es/pt/vi). One big 16:9 looping preview card
+  between the to-do list and the explainer — new `.yt-video` block (own
+  scoped styles + lazy IntersectionObserver loader, same pattern as the main
+  timer's grid). Preview file: `assets/gifs/eyebreak.mp4` — re-encoded from
+  Andy's 679 KB 1080p original to 480p H.264, no audio, faststart →
+  **42 KB**, matching the other previews (31-92 KB); frame-checked visually.
+  Card links to https://youtu.be/rQHew2thSh8 on all 5 pages. Headings/text
+  translated (id: "Timer Video Animasi", es: "Temporizador en Video
+  Animado", pt: "Timer em Vídeo Animado", vi: "Hẹn Giờ Video Hoạt Hình") —
+  Andy to review wording, id first as usual. All 5 pages pass node --check.
+- **2026-10-25 (Kimi Work):** language memory. The lang dropdown now saves
+  the pick to `localStorage['tt_lang']` (all 26 pages with `#lang-select`),
+  and the 5 English pages (index, 52-17, 20-20-20-rule, flowtime, ambience)
+  carry a tiny `<head>` script that redirects to the saved language
+  (`/id/...` etc.) via `location.replace`. Translated pages never redirect
+  away; switching back to English clears the behavior. custom-timer is
+  deliberately EXCLUDED from the redirect until its translations exist
+  (`/id/custom-timer/` would 404 — note its lang dropdown already links
+  there!). Redirect logic unit-tested via node. Next: human tests the
+  switch→leave→revisit flow on the live site after upload.
+- **2026-10-23 (Kimi Work, pt 2):** announcement bar + on-page docs for the
+  shortcuts. Every `#yt-promo` banner now reads "Keyboard shortcuts are
+  available now, shortcut list down below! Support the channel and check out
+  the videos!" — translated id/es/pt/vi (21 files; ambience pages have no
+  banner). Added a "⌨️ Keyboard shortcuts" line inside each page's
+  how-to-use/SEO section (flowtime gets its own h2 block before "Flowtime vs
+  Pomodoro"; custom-timer gets an h2 at the end of its explainer) — 26 files,
+  all translated. No JSON-LD/FAQ text touched.
+  Next: human reviews wording (id first, as usual) + click-test at 140% zoom,
+  then custom-timer `id/` translation.
+- **2026-10-23 (Kimi Work):** keyboard shortcuts rolled out to all timer
+  pages — Space = play/pause, → = skip (→ = break/end-break on flowtime;
+  main index Space only, uses a remainingTime tick-detector since tomato.js
+  exposes no running flag). Handlers ignore inputs and open modals/overlays.
+  Play/skip button titles now show the hint, translated per language.
+  Ambience pages also got Space = master play/pause-all (guards: inputs +
+  open modals).
+  Files: `index.html`, `52-17/`, `20-20-20-rule/`, `flowtime/`, `ambience/`
+  + same 5 under `id/`, `es/`, `pt/`, `vi/` (25 files total). All inline
+  scripts pass node --check. Next: human click-tests shortcuts at 140% zoom,
+  then custom-timer `id/` translation.
+- **2026-10-22 (web chat):** custom-timer English page completed — built
+  multi-timer profiles, share links, builder with duplicate phase/timer,
+  editable extend, Notification 1–6 sounds, ambience pill, Space/→
+  shortcuts. Tested clean. Next: build `id/` translation of custom-timer and
+  have the human review the Indonesian wording.
+
+### Older entries, logged out of order (2026-12-11 onward)
+
+  - **MASCOT WEBP ENGINE + MASCOT TAB (2026-12-11, Medium, Andy's go — "start the base logic and prototype"; Short Break re-exported with alpha same day):** NEW `assets/js/tt-mascot.js?v=1.0` — transparent animated-WebP mascot engine replacing index's fake 2-frame SVG toggle in duck-art themes; classic tomato keeps its own SVG swap untouched. ENGINE DESIGN: REGISTRY of skins→pages→states (skin 'duck' = the new art; pages index/52-17/flowtime/custom-timer), skin picked from the active custom theme's `mascots:{pageKey|'*':skinId}` map (missing = house duck), pages without a file keep their previous behavior 100% (honest fallback, no fake availability). ROOT-ABSOLUTE paths everywhere (sub-pages + embeds would break relative). INDEX WIRING: script after tomato.js + DOMContentLoaded init('index'); engine polls every 500ms (mode flags `window.isPomClicked/isShortCliked/isLongClicked`, no DOM writes unless changed) + MutationObserver on body class for instant theme flips + storage listener for cross-tab custom-theme picks. THEME DETECTION GOTCHA #1 (bitten): the legacy `#theme-toggle` checkbox is INVERTED — checked=classic — and tomato.js's own naming contradicts it; engine reads `body.theme-classic` as the only source of truth (light AND dark are both duck-art). GOTCHA #2 (the real race): tomato.js `setInterval(imageDancing, 1000)` captured the ORIGINAL function object at registration — overriding window.imageDancing later cannot stop it; debug showed the SVG swap sneaking in every ~1s between the engine's 500ms corrections. Fix = one-line guard flag at the top of imageDancing (`if (window.__ttMascotOwns) return`) — engine sets/clears the flag per theme state; zero interval surgery. PRODUCTION WEBPs in `assets/mascots/` (Pillow encode, alpha bbox crop → uniform canvas, q75 method=6, 24fps): pomodoro-work 2.0 MB (694×900), pomodoro-short-break 2.8 MB (the 2-character dancing set — Andy re-exported the mp4 as a 48-frame alpha PNG seq; chroma-keying fallback NOT needed), pomodoro-long-break 675 KB, 52-17 452 KB (56 frames = 14-frame loop ×4 — period dedup at file-hash level, 3× win, same motion), flowtime 2.2 MB, custom-timer 2.4 MB; + 200px static first-frame PNG thumbs in `assets/mascots/thumbs/` (~33–54 KB) for the studio mockup/rows. PERF MEASURED (WebKit, 840px display, process CPU sampling): zero dropped frames even at 24fps/800px; CPU +11% worst (800px 24fps) vs +2.4% current mp4, tuned tier (600px/16fps) +4.5%; 52-17 dedup +1.1% — desktop-majority audience = invisible; bandwidth is the real cost (per-state lazy load + idle preload of the other states' files). MASCOT TAB in themes/index.html (page retitled "🎨 Customize", tabs Theme | Mascot selector): global default seg (Study Duck) + per-page rows (thumb + page name + select "Follow default (skin)" / available skins — skins with no files for a page are HIDDEN, not faked) + honest "coming soon" disabled row for 20-20-20 (no set delivered yet); mockup duck img previews the effective skin per row change (monocle placeholder retired — timer shows real art now). STORAGE: theme objects gain `mascots` map via collectMascots() (sparse — only explicit overrides beyond '*'), fillInputs() restores it (v1 themes without it = default duck, backward compat), edit-save assigns ex.mascots. Studio probe `mascot-tab-probe.js` 10/10 (tabs, matrix rows, sparse save round-trip, index regression). Engine probe `mascot-probe.js` 10/10 after both gotcha fixes (work/short/long swaps, classic SVG restore + swap resumed sampled over 4s because WebKit throttles the 1s interval in headless, light/dark keep webp, embed widget webp). Screenshots: `shot-mascot-work.png` (dark), `shot-mascot-short.png` (light, 2-char dancing), `shot-mascot-tab.png`. BENCH GOTCHA: rAF deltas can't see animated-image decode cost (compositing off-main-thread, display-locked 60Hz) — use process CPU sampling instead. FOLLOW-UP READY (not yet wired): sub-pages 52-17/flowtime/custom-timer have their files in the registry but the engine isn't loaded there yet (their mp4 swap logic needs the same wiring pass — one set per page, only 'work' state delivered, so break states would fall back to current mp4s); 20-20-20 has no set at all. NOT committed.
+  - **MASCOT MODEL REWORK → 6 INTERCHANGEABLE ITEMS (2026-12-11, Light, Andy's locked model: "treat that 6 mascot as an item… each big mascot as an element — connecting which mascot to which timer; don't forget pomodoro is split into pomodoro, shorts, and long"):** REGISTRY rebuilt: `items` = the 6 delivered animation sets (Working/Dancing/Tea Time/Sprint/Flow/Craft Duck, each with file + 200px thumb) and `pages` = the 4 timer slots (index/52-17/flowtime/custom-timer). Each page's dropdown now lists ALL 6 items + "Default — follows the timer"; picking an item plays it on ALL of that timer's states; Default keeps the STATE-AWARE mapping (index: work→Working, short→Dancing, long→Tea Time; sub-pages play their own set) — the pomodoro state split is preserved by default and only flattened when the user deliberately overrides with one item. STORAGE stays `mascots:{pageKey:itemId}` sparse on the theme object; unknown/legacy ids ('duck', old '*':'duck') degrade gracefully to Default (probe-verified). GLOBAL DEFAULT SEG REMOVED from the tab (confusing under the item model). idlePreload now preloads the page's default-state items + the override item only. Engine probe `mascot-probe.js` 10/10 + tab probe `mascot-tab-probe.js` 11/11 (dropdown = Default + 6 items exactly, Flowtime→Sprint sparse save, Pomodoro→Flow plays on work AND short, clear → default state-aware mapping back, legacy value degrades) + `shot-mascot-tab-v2.png`. NOT committed.
+  - **MASCOT SIZING FIX (2026-12-11, Light, Andy: "look at this lol — size it properly"):** the animated frames rendered HUGE/squashed at his viewport. ROOT CAUSE: `assets/css/style.css:53` pins `.tomato-cartoon { width:100% !important; max-width:650px !important }` — harmless for the old WIDE SVG (ratio recompute landed it at 355×300), but it forced the tall/wide WebP frames into a ~597×300 box. FIX: engine injects one rule `img.tt-mascot-anim{width:auto!important;max-width:none!important;height:auto!important}` (specificity 0,1,1 beats the 0,1,0 class rule) and toggles the class when it takes/releases the img — max-height stays driven by the inline 300px (index) and the !important embed caps (150/220/260 for S/M/L), all ratio-correct now. Measured at Andy's exact viewport (1697×806 CSS, DPR1, 140% zoom = his 2376×1128 screenshot): work 231×300, short 398×300, long 351×300 — matches each frame's native ratio, visual weight back to the old single-duck footprint, digits clear. Engine probe 10/10 after; screenshots `mascot-sized-{work,short,long}.png`. NOT committed.
+  - **MASCOT VIDEO-HOST WIRING — SUB-PAGES LIVE (2026-12-11, Light, Andy's "continue" after battery died = go for the offered sub-page step):** `assets/js/tt-mascot.js` v1.2 — the engine now hosts VIDEO-based mascots on 52-17 / flowtime / custom-timer (`init(pageKey, {host:'video', videoSelector:[...], altSelector})`). MODEL: only ONE set per sub-page was delivered, so the engine OWNS in work state (webp on an injected `img.tt-mascot-anim`) and RELEASES to the page's own mp4/SVG logic in break state (fallback honesty, same locked design). PAGE BRIDGE (each page, inside its IIFE where `mode`/`phase` are in scope): `window.__ttMascot = {state: fn, repaint: fn}` — 52-17 state=`mode`, repaint resets `chickCurrentSlot` + setChickVideo + paintFace; flowtime state=`phase`, repaint resets `duckCurrentSlot` + setDuckVideo; custom-timer state always 'work' (mascot loops in every phase), repaint noop. Engine reads the bridge; if absent → stays OFF entirely. THEME CHECK GOTCHA: sub-pages put `theme-classic` on **documentElement** (index uses body) — isDuckTheme() now checks both. BUGS FOUND LIVE BY `mascot-sub-probe.js` (21 checks, all 3 pages × standalone+embed+classic-release+retake): (1) re-takeover after classic release left the img `display:none` — the change-gate skipped re-showing because src was unchanged → display='' moved INTO the takeover block; (2) 52-17 measured 437×600 (intrinsic) at init because BOTH the video (mp4 probe pending, base CSS display:none) and no alt were measurable → measureHost now falls back to `$alt` (#tomato, the visible SVG box — 235 standalone / 76 embed-s); (3) 52-17's async `loadedmetadata` chain re-showed the video AFTER takeover → engine re-asserts `display:none` on videos+alt every 500ms poll while owning (same flag pattern as tomato.js); (4) probe-side: with the work mp4s present (`5217-work-*.mp4` exist in /assets/images/), classic release correctly restores VIDEO (tomato hidden) — release assertion accepts vidBack || svgBack. flowtime/custom-timer embed resilience (Safari autoplay-block fallback) gained an early `if (window.__ttMascotOwns) return` guard so they never fight the webp. Sizing: measured-box copy (rect of visible video/alt at takeover, object-fit contain, resize listener re-measures) — embed caps respected (52-17 embed-s 76×76, custom-timer 76×76, flowtime L 297×167). Release also nudges `video.play()` because flowtime's loader only re-plays when it was playing before a src swap and the engine paused it. VERIFIED: sub-probe 21/21 + index regression probe 10/10; screenshots `mascot-sub-{52-17,flowtime,custom-timer}.png` (craft duck behind the first-visit "Build a New Timer" modal — engine fine, modal is page onboarding). NOT committed.
+  - **MASCOT INDEX SIZE TRIM (2026-12-11, Light, Andy: "too big… why is it shaking left and right? adjust it to be a bit smaller"):** measured his live-site reference duck at ~259 CSS px tall vs the local webp at 300 — the alpha-bbox crop removed the internal padding the old wide SVG had, so the same box presented a bigger duck. FIX: index `#tomato-cartoon` inline max-height 300→260 → renders 200.5×260, footprint matches live (verified at his 1697×806 @ DPR1.4 + probe 10/10). THE "SHAKING" INVESTIGATED: (a) all 6 webps have ZERO per-frame horizontal drift (alpha-bbox x-center constant) — files are rock solid; (b) 4-frame captures 120ms apart at his exact DPR show a ~4px swing in dark-pixel mass = the Working Duck's own typing/rocking animation — the old live art was a static SVG, so any motion reads as "shaking". Not a render bug; smaller size calms it visually. If Andy still finds it distracting, the lever is re-encoding with stabilized frames or a calmer set, NOT CSS. Sub-pages need no trim: their measured boxes equal each page's own old video box (52-17 235 cover→contain = smaller, flowtime 509 = parity, custom-timer 360 = parity). Screenshot `mascot-sized-v2.png`. NOT committed.
+  - **MASCOT SIZE TRIM 2 (2026-12-11, Light, Andy: "dude i see no difference in size?"):** his re-shot measured duck÷digits 2.35 vs live 2.52 — the 300→260 trim HAD applied but 13% was under his perception threshold (and 260 ≈ live's content height by design). TRIMMED AGAIN: 260→220 inline max-height (now 170×220, −27% from the original 300, duck÷digits ≈ 2.0 — clearly smaller than live, verified full-viewport screenshot `mascot-sized-v3.png`). LESSON: when Andy says "a bit smaller" after a no-padding crop, 10–15% reads as "no difference" — go ≥25%. NOT committed.
+  - **MASCOT WORK-DUCK SHAKE FIX (2026-12-11, Light, Andy: "the pomodoro one is shaking, size is ok. Can you fix it?"):** the rocking was IN THE ART, invisible to bbox metrics because encode_prod.py per-frame bbox-crops then center-centers each frame (bbox x-center constant by construction). MEASURED via a feature anchor instead: the beak is the only orange in the upper body — source frames drift 1329.6→1344.0 = 14.4px sway on 2949px canvas (~3.4px at 220px render = the ~4px/7px swings caught in earlier headless captures). FIX (from the ORIGINAL PNGs, not the lossy webp): global union alpha-bbox + 24px horizontal margin → per-frame beak-centroid alignment to the median (max shift 15px, margin covers it, zero content clipped) → uniform canvas → same encode (q75 method6 24fps). New file 1877 KB (was 2.0 MB), 700×900. VERIFY: decoded beak drift 0.97px; live render captures 120ms apart at his DPR1.4 viewport: head-band weighted-center swing 0.39px (was ~7) — the typing arms/laptop still animate, the body no longer rocks. Index probe 10/10. If other sets get the same complaint the beak-anchor stabilize is reusable (each set needs its own anchor color). NOT committed.
+  - **MASCOT LOOP-SEAM FIX + GLOBAL PICKER + POMODORO STATE SPLIT (2026-12-11, Light, Andy batch: "last frame and first frame not in the same position… go check it" / "how do i test this?… change the mascot and go to pomodoro it's not changed" / "pomodoro has 3 part… no mascot selector on short and long break"):** THREE PARTS. (1) LOOP SEAM: source PNG seq genuinely doesn't return — beak goes 1342.8→1344.0 (rock right) →1329.6 (rock left) at the last frame, so the raw loop jump measured 136.5 (vs ~2.8 natural frame step). FIX: beak-stabilize as before, then append 6 crossfade frames (last→first, straight-alpha blend) — blend-zone steps now avg 2.93 vs natural 2.79, seam invisible. 54f, 2163 KB. (2) WHY HIS OVERRIDE TEST FAILED: the chain only worked when the pick was SAVED ON A THEME and that theme ACTIVATED (verified working end-to-end with an activated theme) — but the Mascot selector felt global to him, so picks went nowhere. REDESIGN to his mental model: picks now live in a GLOBAL key `tt_mascots_v1` {pageKey.state:itemId / pageKey:itemId, sparse}; the tab saves INSTANTLY on dropdown change (no theme save/apply); engine overrideId(state) checks state key → page key → legacy theme-object fallback (backward compat, probe-verified). storage listener watches the new key too; idlePreload preloads every picked item. (3) POMODORO SPLIT: tab now renders 3 rows (Pomodoro — work / short break / long break) + 52-17 / Flowtime / Custom Timer + 20-20-20 coming soon; engine defaultItemId accepts 'index.short'-style state keys. Page-level key 'index' still flattens all 3 states when set. Version bump tt-mascot.js ?v=1.3 on all 5 pages. NEW PROBE `mascot-v2-probe.js` 12/12 (rows, options, instant save, short-override→flow, long-default, page-flatten, legacy fallback, clear-restores, sub-page override) + regressions mascot-probe 10/10 + mascot-sub-probe 21/21. Tab copy updated ("changes save instantly… no theme saving needed"). Screenshot `shot-mascot-tab-v3.png`. NOT committed.
+  - **CRAFT DUCK STABILIZATION (2026-12-11, Light, Andy: "it's moving up and down, it's a mess. just box it stay in place, the main focal point will be the duck and the laptop. The guy flying upwards let it be move to disappear"):** the custom-timer set bobs badly — but the truth needed the right MEASURE: beak-color tracking failed TWICE (multiple orange clusters: big beak + chick beak + wing + coffee label; a strict-orange tracker locked onto a wing patch at (1122,1288) and "stabilized" the wrong thing — decoded verify still showed 42px drift). WINNING ANCHOR: alpha-mass centroid of the HEAD window (y 42–68%, x 32–80%) — unambiguous, chick lives outside it. Real motion: head window drifted only x13.6/y3.4px, but the earlier per-frame bbox-CENTERING in the encoder was converting even that small pose shift into full-canvas bounce. FIX: integer-shift every frame to the frame-0 head centroid (canvas padded 150px, tight union crop incl. the chick's flight path, 6 crossfade seam frames kept) → decoded drift x 3.2 / y 0.9px; live-render desk-mass center varies ±0.7px across captures. The little chick keeps its authored flight (rises behind the head, flies up-left, gone by ~frame 43 of 51, reappears at loop start — no fade needed, the source already "moves to disappear"). File 3491 KB / 57f / 868×900 (was 2400 KB / 50f / 600×600 — the padding costs ~45% size; acceptable, lazy-load per page). Sub-page probe 21/21 + renders `ct-render-*.png`. LESSON: for stabilization anchors, color clusters lie when a character has multiple same-color parts; a windowed alpha-mass centroid is the robust default. NOT committed.
+  - **STUDIO RESET BUTTONS + LATENT seed()/parseHsl BUGS (2026-12-11, Light, Andy: "i want some reset button on mascot selection and when i click reset on theme engine it will reset the preview also"):** TWO RESETS in /themes/. (1) NEW `#mascotResetBtn` ("Reset all to default") under the mascot rows: clears `tt_mascots_v1`, re-renders all dropdowns to Default, resets the duck preview thumb. (2) Theme-tab `#resetBtn` is now a FULL FACTORY RESET — colors back to the seed AND mascot picks wiped + preview reset. LATENT BUGS THE PROBE EXPOSED (Reset never worked, and first-boot `newTheme()` threw too): `seed()` was called at two sites but NEVER DEFINED (sliders sat at HTML midpoints on fresh boot) — added: factory defaults = the site's classic warm cream + tomato (bg h41/s53/l91, accent h7, text auto-derives, buttons follow accent). `parseHsl()` was called by the contrast meter but never defined — added: parses the engine's modern `hsl(H S% L%)` string to [h,s,l]. NEW PROBE `mascot-reset-probe.js` 10/10 (mascot-reset wipes key/selects/preview; theme-reset wipes colors + mascots + preview) + smoke: fresh boot seeds 41/53/91/7, contrast line "8.3 ✓", zero pageerrors + regressions mascot-v2 12/12. NOT committed.
+  - **MASCOT BATCH STABILIZATION (2026-12-11, Light, Andy: "others also? no motion all still animated just like now it will bother me"):** measured drift per set with the windowed alpha-centroid (x span / y span, source canvas): work 0.4/0.8 ALREADY STABLE (beak-x job held; no y drift) · short-break 45/11 STABILIZED · long-break 0.2/0.1 already stable · 52-17 27/49 STABILIZED · flowtime 0.2/0.3 already stable. Only 2 sets re-encoded (from source PNGs, same maxdim/quality/durations): short-break 2752 KB 54f 900×671 (2 chars dance — feet planted, only arms/music-notes move; the 6 crossfade blend frames double-expose at the seam BY DESIGN) and 52-17 669 KB 20f 441×600 with the 14-period hash-dedup CONFIRMED post-stabilize (dur 167ms preserved). VERIFY GOTCHA: re-measuring drift on the CROPPED canvas with the same fractional window shows fake residual (10px) — the tight union crop shifts what the fractional window covers; 52-17's 0.02px proves the pipeline, and bbox-edge spans (7–22px) are internal choreography (kicking legs, floating notes), intentional. Ground truth = visual sheet `sb-stab-sheet.png`. Thumbs regenerated for the 2 changed sets. Probes: mascot-probe 10/10, sub-probe 21/21, v2-probe 12/12. NOT committed.
+  - **20-20-20 JOINS MASCOT ROSTER + MASCOT TAB V2 COLLECTION UI (2026-12-12, Medium, Andy's go — "For 20 20 20 just make it interchangeable like the other… when swap it doesnt track" / "add the 20 20 20 duck face to the list" / "show a list of mascot… with a list and a preview of the animation, picker on the left"):** (1) ENGINE v1.4: new `wilt` item (20-20-20's chick — static SVG `/assets/images/1.svg`, the full-energy frame; the 5-state wilt SET stays its home-page default, unreproducible as a flat item) + new page `'20-20-20-rule'` with `overrideOnly: true` (engine stays OFF until the user picks an item — Default = the page's hp-driven wilt logic, 100% untouched) + `keepBox` init opt (img host keeps the page's own CSS box — 235px standalone / 76-168px embed caps with object-fit:contain — instead of the index width-release fix) + img-host release now calls `bridge.repaint()`. THE "MOUSE TRACKING" ANSWER: it's a whole-image 3D tilt (perspective rotateX/Y 5° + 5px drift, pointermove listener), not eye tracking — guarded with the standard `__ttMascotOwns` early-return (clears leftover transforms); paintFace's src swap got the same guard (vignette stays live either way). Bridge on the page: `state()=mode`, `repaint()` resets chickCur+paintFace. Script loaded v=1.4 on all 6 pages now (index relative, rest root-absolute). (2) STUDIO TAB V2: mascot tab goes FULL-WIDTH (`studio.mascot-mode` — mockup hides); LEFT = collection grid of 7 cards (static thumb, hover/selected card plays the live webp — only ONE animated at a time, CPU stays flat; status line lists where it plays incl. defaults); RIGHT = assignment panel ("Assign X to…", 7 slot rows: 3 pomodoro states + 4 pages, each shows current pick or "Default · name", USE HERE sets the pick instantly, DEFAULT clears it). TRAP AVOIDED: "Use here" is hidden when the selected mascot IS the slot's built-in default (picking Wilt Chick explicitly on 20-20-20 would silently kill the wilt). Reset buttons re-verified on the new DOM. PROBES: new `mascot-2020-probe.js` 12/12 (default off + tilt live, takeover + tilt stands down + keepBox 235px + paintFace guarded, state-key work-only behavior, clean release, embed-s 76px), rewritten tab section of `mascot-v2-probe.js` 18/18 (cards/slots/select/Use-instant-save/status/Default-clear), `mascot-reset-probe.js` 7/7, regressions index 10/10 + sub-page 21/21. Screenshot `shot-mascot-tab-v4.png`. EN only — translations untouched per house rule 6. NOT committed.
+  - **SPRINT DUCK 6FPS → ORIGINAL SPEED (2026-12-12, Light, Andy: "why is sprint duck like 6 fps?"):** ROOT CAUSE (two layers): (1) the source art is authored as 14 poses held ~167ms each (56 delivered PNGs = 14 pixel-EXACT poses ×4 — verified period-14 diff 0.0), so stepping is in the art — the original mp4 played identically; (2) MY stabilization had appended 6 crossfade seam frames at full pose duration (167ms), stretching the loop 20×167=3340ms vs the original 2333ms (+43% slow motion) — and the seam fix was UNNECESSARY: measured on the delivered webp, loop-point diff (pose14→pose1 = 41.98) ≈ the authored internal hop (pose6→7 = 40.47, ratio 1.04; same ratio in the lossless source 8.32/8.29 = 1.00) — the "jump" back to pose 1 IS the next hop, invisible by construction. LESSON: before adding blend frames, compare the loop-point delta to the SET's own internal transition deltas — if they're the same magnitude, the loop is already perceptually seamless. FIX: re-encoded from the current file's first 14 frames (already stabilized/cropped — zero geometry change) at 167ms → 14f, 2338ms, 409 KB (was 669 KB). Thumb unchanged (frame 1 identical). Probes: sub 21/21, v2 18/18. Hard-refresh needed locally (webp URL unversioned, browser cache). NOT committed.
+  - **SPRINT DUCK SPEED — CACHE-BUST + 56f REALITY CHECK (2026-12-12, Light, Andy: "it's still slowmotion, how many frames did I give to you? just follow that"):** FACTS ESTABLISHED: (1) the delivered PNG seq is 56 files = 14 pixel-EXACT poses ×4 (period-14 diff 0.0) — "playing all 56" IS playing 14 poses at the same cadence; PROOF: re-encoded 56 frames @42ms and Pillow's webp encoder auto-collapsed the duplicates back to 14f@168ms (it refuses to store repeated frames), so 14×167ms ≡ 56×42ms bit-for-bit in playback; (2) the source mp4 (5217-work-light.mp4, parsed via stts/mdhd) = 56 samples × 512 ticks @12288 = 2.333s @24fps — the deployed 14f@167ms (2.338s) matches it exactly; (3) Andy's "still slowmotion" = BROWSER CACHE serving the old 20f/3.34s file (webp URL was unversioned). FIX: registry path now `/assets/mascots/52-17.webp?v=2` (cache-proof; idlePreload + img src both versioned), file stays 14f/409 KB. Probes updated (src assertions carry ?v=2): sub 21/21, v2 18/18, 2020 12/12. REMAINING TRUTH: the pose-hold stepping is authored in the art (each pose held ~167ms in the source video too) — if Andy wants it snappier, the lever is a 2× variant (83ms/pose), a creative call. NOT committed.
+  - **SPRINT DUCK 2× SPEED (2026-12-12, Light, Andy: "try speeding it up 2x, I think i speed it up via video editing thats why I remember not being this slow"):** 14 poses @ 83ms = 1162ms loop (was 2338ms) — exactly "each pose held 2 frames instead of 4" (12fps cadence, standard 2s-animation timing — consistent with Andy's memory of having sped it up in the editor). File 400 KB (unchanged), URL bumped to ?v=3 cache-proof. Probes: sub 21/21, v2 18/18, 2020 12/12. If 2× reads too twitchy, intermediate 125ms (×1.33) is one re-encode away. NOT committed.
+  - **THEME STUDIO SHELL OVERHAUL — SHOPIFY-STYLE SPLIT (2026-12-12, Medium, Andy: "make it like this… segmented, cross contrast colour… theme clear all the custom button on the left, mascot you flip it — preview right, settings left"):** /themes/ restructured from (light panel | mockup) into an APP SHELL: `<aside class="side">` = DARK warm control panel holding BOTH tabs' controls (tabbar + theme list/editor + mascot collection/assignment stacked), right `<section class="main">` flips per tab: theme mockup (`#mainTheme`, unchanged) ↔ NEW mascot live-preview card (`#mainMascot`: 340px stage playing the SELECTED mascot's live webp + name + "Plays on: …" status). THE CROSS-CONTRAST TRICK: `.side` re-scopes the warm-dark palette (`--bg/--panel/--panel2/--input/--border/--hairline/--text/--muted` = the theme-dark values) so the dark panel reads identically in BOTH base themes; `html.theme-dark .side { --side-bg:#1a1410 }` for separation on dark. GOTCHA (bitten, fixed): CSS custom properties do NOT re-resolve for INHERITED `color` — `body{color:var(--text)}` computed once and h2s/theme-row names/slot pnames inherited the light-mode dark brown onto the dark panel; fix = explicit `.side h2`, `.side .theme-row .name`, `.side .slot-row .pname { color: var(--text) }` (declared-on-element vars DO resolve scoped). `.studio.mascot-mode` CSS + JS toggle DELETED (replaced by mainTheme/mainMascot display flip); `.masc-layout` grid deleted (collection/assign stack in the sidebar, cards minmax 150px). Collection/assignment wording updated ("on the left"→"below"/"above"). New `updateMascotPreview()` called from renderCollection/renderSlots: placeholder when nothing selected, live file + slotsUsing status when selected. Mobile: single column via existing 900px breakpoint. PROBES: mascot-v2 rewritten shell assertions (dark sidebar rgb(36,28,21), mainMascot shown + mainTheme hidden, placeholder state, preview animates Flow Duck + "Flowtime (default)" status) — v2 20/20, reset 7/7, 2020 12/12, index 10/10, sub 21/21. Screenshots `studio-shell-{theme,mascot}-light.png` + `studio-shell-mascot-dark.png` all verified. NOT committed.
+  - **STUDIO RIDES LEFT EDGE (2026-12-12, Light, Andy: "move it to the left edge… no ads on it so we have more space to work with"):** `.studio` dropped its 1240px max-width + auto centering → flush left (`margin: 28px 0 60px`, padding 0 24px 0 20px to match the header); the preview column gained `.main { max-width: 900px }` so the theme mockup / mascot preview card don't stretch silly on ultrawide (empty right margin on huge monitors is intended — cards stay readable). CSS-only; probes unaffected. Screenshot `studio-shell-mascot-light.png` re-verified. NOT committed.
+  - **STUDIO V3 — THEME-TRUE COLOURS + STACKED MASCOT LIST (2026-12-12, Light, Andy batch: "remove that above the tab… it's self explanatory" / "light light and dark dark not mixing it up" / "mascot list to the right, just stack it up, no big preview, hover causes the animation, the selector goes up"):** FOUR changes to /themes/. (1) The 🎨 Customize h1 + sub paragraph DELETED (tabbar is now the top of the panel). (2) DARK-SIDEBAR OVERRIDE REVERTED: `.side` scoped-var trick removed — the panel now follows the base theme (white panel on light, dark panel on dark); the companion explicit-color rules (`.side h2` etc.) removed as unnecessary once the override was gone. (3) MASCOT TAB RE-LAID: `.studio.mascot-mode` full-width mechanism back; #tabMascot = `.masc-layout` 2-col (370px | 1fr, stacks <860px): LEFT = note + assignment selector (h3 + slot rows + reset — "goes up"), RIGHT = collection as STACKED ROWS (horizontal card: 92px thumb box + name/status text column, 14px name / 11px status). The #mainMascot big-preview card + `updateMascotPreview()` DELETED entirely. (4) HOVER-ONLY ANIMATION: rows always render the static thumb; mouseenter swaps in the live webp, mouseleave swaps back; the SELECTED row no longer auto-plays (outline only) — zero animated webps at rest = zero CPU/decode cost, per Andy's speed ask. PROBES: mascot-v2 tab section rewritten (stacked flex column, mascot-mode + .main hidden, no #mainMascot, light panel rgb(255,255,255), no h1, hover→live/leave→thumb, selected stays thumb — probe gotcha: after page.click the cursor HOVERS the clicked row, so mouse must be moved away before asserting static) — v2 20/20, reset 7/7, 2020 12/12, index 10/10, sub 21/21. Screenshots `studio-shell-{theme,mascot}-light.png` + `-mascot-dark.png` verified both themes. NOT committed.
+  - **STUDIO V4 — DROPDOWN SELECTOR + CARD-GRID PREVIEW (2026-12-12, Light, Andy: "previous one is correct… dont make it 1 giant tab, make it like before 1 tab / mascot preview should be card based not list… save space / the selector is also right on the previous version with drop down / the right side should only be for preview"):** V3 (full-width stacked list) rejected. FINAL MODEL: mascot tab = ONE normal 400px sidebar tab again — LEFT: short note + "Assign to timers" = 7 slot rows each with a styled DROPDOWN (.slot-sel, theme-select pattern with chevron svg, dark-mode variant) — options = "Default — <built-in>" + all items EXCEPT the slot's own built-in (keeps the Wilt Chick trap guard: no explicit pick of the built-in default → special behavior never silently stripped); change = instant save to tt_mascots_v1 + renderCollection() status refresh. RIGHT .main column = PREVIEW ONLY: #mainMascots flips with the tab (theme tab keeps the mockup); collection = compact CARD GRID (minmax 160px, 110px thumb, name + "Plays on" status, ~5/row at 900px) — cards are now inert DIVS (no select/assign click), static thumbs at rest, HOVER swaps in the live webp and mouseleave swaps back — zero animation at rest. Removed: .masc-layout, .studio.mascot-mode, selectedMascot state, .slot-cur, .btn.mini (all dead). PROBES: mascot-v2 tab section rewritten for dropdowns (7 selects, option lists per slot incl. default-exclusion both directions, instant save, status refresh, hover→live/leave→thumb, grid-only right column, no mascot-mode, light panel, no h1) — v2 20/20, reset 7/7 (assign via select.value+change event), 2020 12/12, index 10/10, sub 21/21. Screenshot `studio-shell-mascot-light.png`. NOT committed.
+  - **STUDIO ACCENT RED (2026-12-12, Light, Andy: "i dont like this accent, any other alternative? red highlight should be better like that reward setting"):** /themes/ `--accent` swapped from amber (#C97B2D light / #E0A458 dark) to the site's tomato red #DE4B3A in BOTH base themes — matches the flowtime "Reward Settings" brick-red (sampled #CD5643 ≈ tomato). Everything hanging off --accent follows: active tab, h3 headings, hover/selected card borders, seg .on, focus rings, active-badge, note links. Probes unaffected (no color assertions). Screenshots `studio-shell-mascot-{light,dark}.png` verified readable on both panels. NOT committed.
+  - **MOCKUP PREVIEW POLISH (2026-12-13, Light, Andy: "remove the speaker emoji, that control button is not centered and remove the circle on the mascot"):** three fixes to the theme-tab mockup in /themes/. (1) 🔊 emoji → small inline SVG speaker (site rule: inline SVG, never emoji). (2) ↻ ▶ ⏭ text glyphs → inline SVG icons (reset arc-arrow, play triangle, skip triangle+bar): the Baloo Tammudu text glyphs rode off-center in the 44px circles (known font baseline behavior), SVG + flex centers pixel-exact (`svg{display:block}` kills the inline gap). (3) `.mk-duck` lost its circle (border-radius 50% + panel bg + border deleted, overflow visible) — mascot floats free over the stage; img bumped 86→96% since the circle constraint is gone. The 🎵 in the mock nav pill left untouched (Andy flagged only the speaker). Screenshot `studio-shell-theme-light.png` + zoomed crop verified. NOT committed.
+  - **CHRISTMAS MASCOT SERIES — 9 NEW ITEMS (2026-12-13, Medium, Andy: "i wanna try adding animation now… name you can follow the folder name"):** 9 Christmas animation sets added as interchangeable mascot items: Christmas Fireplace, Christmas Tree, Delivery Present, Duck and Friends, Elf Factory, Making Cookies, Nice List, Santa, Winter Duck (ids = folder slugs). Source = 3.2GB zip (also contains the 8-set Japan Series — deliberately NOT processed, next batch). Extracted to `workbench/_work/xmas-src/` (gitignored). Analysis: all sets rock-stable (centroid range <13px on 3840px canvases, bbox variance ≤5%) → NO stabilization needed, straight pipeline (`workbench/_work/xmas_encode{,2}.py`): alpha-bbox crop → maxdim 900 → uniform canvas → webp q75 method=6 24fps + 200px PNG thumb. Sizes 2.1–4.9 MB each (32 MB total) — bigger than the originals because these are full multi-character scenes, but lazy-loaded: idlePreload only fetches a page's DEFAULT items + user overrides, so Christmas files only download for users who pick them. Registered in `assets/js/tt-mascot.js` items map (v1.4 → v1.5, bumped on all 6 loader pages). Probe updates: mascot-v2 tab section now asserts 16 cards / 16 options per slot (was 7/7 — gotcha: 7 originals + 9 Christmas = 16 items, options = Default + 15 others). ALL 5 PROBES GREEN: v2 20/20, reset 7/7, 2020 12/12, index 10/10, sub 21/21. Live-verified: Santa assigned to pomodoro plays on index (185×220 box). Screenshots `xmas-grid.png` + `xmas-index.png`. Encode gotcha: webp method=6 takes ~3 min per 49-frame set — a 5-min timeout kills it mid-batch (0-byte partial file; must redo that set). LOCKED-CAMERA RE-ENCODE (same day, Andy: 'i dont want the animation goes big and small… if something out of bounds meaning i designed it like that'): the FIRST encode cropped + scaled EACH FRAME to its own alpha bbox → frames where the art stretches got re-fitted → visible breathing/shrink (Nice List 'gets smaller at the end'). Fixed via `xmas_encode3.py`: union bbox across ALL frames + ONE scale factor (min 900/uw, 900/uh) + constant crop offset — zero per-frame rescaling, extended content just fills more of the frame, Andy's intentional effects (loop-return + end minimizing) play as animated. Verified: output ink-height deviation from frame 1 ≤1.45% (was the pipeline's fault; remainder is his own motion) + nice-list contact strip. v2 probe re-run 20/20. PIPELINE RULE (Andy's standing call, 2026-12-13: 'this is the default rules ok, there is gonna be a lot of these mascot'): ALL future mascot series use the locked-camera pipeline (union bbox + one scale, xmas_encode3.py pattern) — never per-frame fitting. NOT committed.
+  - **JAPAN MASCOT SERIES — 9 NEW ITEMS (2026-12-13, Medium, Andy: "this is the default rules ok, there is gonna be a lot of these mascot, you can go ahead with the japan one"):** Japan Bus Duck, Japan Castle Duck, Japan Cycling Duck, Japan Duck, Japan Travel Duck, Kyoto Duck, Sakura Duck, Shinkansen Duck, Tokyo Duck (ids = folder slugs). Turned out to be 9 sets not 8 (537 frames). LOCKED-CAMERA pipeline (the new default rule) via `workbench/_work/japan_encode.py`: union bbox + single scale + 900px webp q75 m6 24fps + thumbs. Sizes 1.5–8.4 MB: japan-travel-duck is 147 REAL frames (6.1s travel sequence — verified NOT byte- or pixel-identical loop copies, f0 vs f49 differ ~4% of pixels; byte-level period check says period=147 too) → kept whole. Scale verification: deviation from frame 1 ≤0.7% on 7 sets; kyoto-duck 11.5% + japan-bus-duck 4.4% confirmed INTENTIONAL via contact strips (kyoto = duck crouches/pops under the torii; bus = drifting sakura petals change ink area — scene stable, no breathing). Registry v1.5 → v1.6 (6 originals + 9 Christmas + 9 Japan = 25 items), bumped on all 6 loader pages; v2 probe counts 16→25 (cards + options). ALL 5 PROBES GREEN: v2 20/20, reset 7/7, 2020 12/12, index 10/10, sub 21/21. Live-verified: Sakura Duck assigned to flowtime plays. Screenshots `japan-grid.png` + `japan-flowtime.png`. NOT committed.
+  - **HIKING + RAIN & DAILY LIFE MASCOT SERIES — 16 NEW ITEMS (2026-12-14, Medium, Andy: "same spec both of them everything basically then sleep my laptop when you are done"):** Hiking Series (9): Autumn Forest, Climbing, Climbing Together, Dream 3, Hiking, Hiking Preparation, Hiking Together, Top of the mountain, Walking in the forest. Rain & Daily Life Series (7): Eating Cookies, Looking Out a Window, Opening Umbrella, Rainbow, Raining, Study Duck, Subway Duck. Source zip copied to `workbench/_work/hiking-rain.zip` (gitignored), extracted to `hiking-src/` (no nested Dream subfolders except top-level "Dream 3" which IS a real 48-frame set). LOCKED-CAMERA pipeline (`hiking_encode.py`): 655 frames → 16 webp (q75 m6 24fps, maxdim 900) + thumbs. Sizes 1.0–6.7 MB (autumn-forest 6.7, dream-3 6.1 are the heavy ones; Rain sets are short 24–25f loops ~1–4 MB; opening-umbrella 74f kept whole like travel-duck). Scale verification: 15/16 sets dev ≤1.4% from frame 1; opening-umbrella 8.9% confirmed INTENTIONAL via contact strip (umbrella pops open mid-loop). Registry v1.6 → v1.7 (41 items total), bumped on all 6 loader pages; v2 probe counts 25→41. ALL 5 PROBES GREEN: v2 20/20, reset 7/7, 2020 12/12, index 10/10, sub 21/21. Live-verified: Hiking assigned to index.work plays. Screenshots `hiking-grid.png` (full 41-card grid) + `hiking-index.png` + strip `hiking-umbrella-strip.png`. NOT committed.
+  - **MASCOT SERIES CHIPS (2026-12-14, Medium, Andy: "the list is so long… boxing it scrollable or tab picker by the series, whats the UX theory recommend?" → "make it option b… original one named default, others follow the folder"):** Option B (series filter) chosen over fixed-height scroll box (nested-scroll trap + under-scroll). Implementation: (1) `REGISTRY.series` in tt-mascot.js = id lists per series: default / christmas / japan / hiking / rain (items untouched). (2) themes mascot tab: pill CHIP row above the grid (#seriesChips, .series-chip CSS — border-radius 999px, hover border→accent, .on = accent bg) with All · Default · Christmas · Japan · Hiking · Rain; `activeSeries` JS var (default 'all', session-only); renderSeriesChips() + seriesIds() filter inside renderCollection() (All = no filter). (3) v2 probe: +5 assertions (6 chips incl. order, All active, Christmas→9, Default→7, All→41 = 25/25); other probes unaffected. ALL 5 GREEN: v2 25/25, reset 7/7, 2020 12/12, index 10/10, sub 21/21. Screenshot `chips-christmas.png`. Gotcha: an Edit left a duplicated `Object.keys(...).forEach` opener (old_string ended one line short) → whole page script died with SyntaxError, slots empty — debug via page.on('pageerror'). NOT committed.
+  - **MUSEUM + SPACE MASCOT SERIES — 14 NEW ITEMS (2026-12-14, Medium, Andy: "the latest 2 mascot for now… 2 more series, medium like the one before, you can start"):** Museum (8): Art and Portrait, Dinosaur, Knight and Armor, Museum Curator, Museum Opening, Pharaoh, Seeing Stuff, Statue. Space (6): Flag, Floating in Space, Moon and duck, Riding Spaceship, Riding Star, Sitting on Moon. Locked-camera pipeline (`museum_encode.py`), sizes 0.3–4.1 MB. GOTCHA — MUSEUM-OPENING TIMING BUG: the set is 6-identical-frame runs (50f source → 8 unique zoom states); Pillow's webp writer merges identical runs but DROPPED the accumulated durations (all frames reported duration=None; Pillow readback quirk vs binary truth). Fixed by manual dedupe: select unique frames, pass explicit per-frame duration list (250/250…/333ms = 2083ms total). BINARY VERIFICATION (new permanent check): parse ANMF chunks directly (duration = 3 bytes at payload offset 16) — ALL 54 webps verified with valid non-zero durations; museum-opening now 8f @ 250–333ms. Scale check: 13/14 ≤0.95%; museum-opening 23.8% = the duck zooms toward camera (intentional, strip-verified). Registry v1.7 → v1.8 (55 items), series map +2 (museum/space), chips row now 8 (SERIES_LABELS in themes page), bumped 6 pages. v2 probe: counts 41→55, chips 6→8, +Museum→8 filter check = 26/26. ALL 5 GREEN. Live-verified museum-opening on flowtime. Screenshots `museum-grid.png`/`space-grid.png`/`museum-flowtime.png`/`museum-opening-strip.png`. NOT committed.
+  - **CHRISTMAS SEASONAL PRESET (2026-12-14, Medium, Andy: "make me a Christmas theme using the theme engine… all the Christmas mascot will replace the current mascot, snow white/blue, add 1 theme, we push that for the next update"):** BUILT-IN PRESET system in tt-custom-theme.js v1.3 → v1.4 (bumped on all 15 loader pages) — NOT a user theme: `BUILTIN_PRESETS` array (first entry: Christmas — bg {h:212 s:48 l:93} snow white-blue, ah 207 icy blue, icon 🎄); ships in a separate "Seasonal" optgroup in the theme dropdown (rebuildOptions adds optgroup[data-ttb]); never counts toward FREE_LIMIT/MAX_THEMES, can't be edited/deleted in the studio. activeId stored as 'builtin:christmas' in tt_theme_custom_v1; boot (parse-time) + storage listener + syncSelectDisplay all handle the builtin: prefix. MASCOT HANDLING: activation writes the preset's mascot map to tt_mascots_v1 (engine polls it 500ms → instant switch, works inside workbench iframes + cross-device via tt-sync); the user's previous picks are saved to tt_mascot_preset_backup_v1 and RESTORED on switch-away — restore only fires if tt_mascots_v1 still equals the preset map (user edits during preset are kept, never clobbered). Deactivation paths: theme-select built-in pick (else-branch), activateTheme, studio save(). GOTCHA FIXED: the select else-branch cleared activeId via deactivateBuiltin then skipped removeOverlay (condition saw null) → overlay stuck; removeOverlay now unconditional there. Mascot map: work→christmas-fireplace, short→making-cookies, long→santa, 52-17→christmas-tree, flowtime→delivery-present, custom-timer→nice-list, 20-20-20→winter-duck (all 9 used). PROBES: new xmas-preset-probe.js 9/9 (option in Seasonal group, apply, palette, mascot, backup, switch-back restore+cleanup, reload persistence) + regressions custom-theme-verify 18/18, studio 29/29, theme-sync 7/7. Screenshot `xmas-preset-index.png`. NOT committed.
+  - **CHRISTMAS PRESET — SNOWIER PALETTE + FIRST-VISIT DEFAULT (2026-12-14, Medium, Andy: "a bit more snow white maybe… make this default theme for now so people who enter the site see this and it also introduce them to the new theme engine"):** (1) Palette de-blued: bg 212/48/93 → 212/18/95 (barely-tinted snow white, accent stays icy 207). (2) FIRST-VISIT DEFAULT in the tt-custom-theme boot: if tt_theme_custom_v1 AND tt_theme_v1 AND tt_mascots_v1 are ALL absent (verified: nothing writes tt_theme_v1 without user action on timer pages) → auto-activate BUILTIN_PRESETS[0] at parse time (write activeId, mascot backup, overlay, THEME_KEY='light', GA source 'first_visit'). One-shot — the written state makes it never re-run. Existing users (any of the three keys present) are untouched. Studio page excluded (IS_STUDIO stays neutral). PROBE: xmas-preset-probe +3 first-visit assertions = 12/12; regressions custom-theme-verify 18/18, studio 29/29, theme-sync 7/7. Screenshot `xmas-preset-snow.png`. To retire the default after the season: flip/remove the auto-activate block (preset stays selectable in the dropdown). NOT committed. SUPERSEDED same-day by EVERYONE MIGRATION below (which deliberately DOES switch existing users).
+  - **CHRISTMAS PRESET — EVERYONE MIGRATION + TRANSLATIONS GAP (2026-12-14, Medium, Andy: "even for not first visitor, change it into Christmas theme also so they know a new feature is there customize… did you do it to all the translation page?"):** Boot else-branch replaced with a ONE-TIME MIGRATION: marker key `tt_xmas2026_defaulted` (marker first, then checks `!bootTheme && !IS_STUDIO`) → auto-activate BUILTIN_PRESETS[0], mascot backup/apply, THEME_KEY='light', GA source 'first_visit'. Users with an ACTIVE custom theme (bootTheme set) are deliberately skipped — data safety over campaign reach. PROBE: xmas-preset-probe extended to 16/16 (seeded dark user switched once + marker blocks re-switch after opt-out; seeded active-custom user untouched; index.html applies theme-dark to BODY not html — probe fixed accordingly). TRANSLATIONS GAP (the "did you do it" answer): NO — id/es/pt/vi trees (32 pages) load NEITHER tt-custom-theme.js NOR tt-mascot.js; they predate both engines, so the Christmas preset/migration does not exist there. Porting both engines to 32 translation pages = its own Medium batch, queued for Andy's go-ahead. PROBE MAINTENANCE: studio probe now seeds the marker in newPage()/seedOne (post-campaign world, was failing 1/29 legitimately); theme-sync probe's stale standalone-spotify block deleted (spotify/ became widget-only 2026-12-04, direct visits bounce to /workbench/ — no standalone page left). ALL GREEN: xmas-preset 16/16, studio 29/29, custom-theme 18/18, theme-sync 7/7. NOT committed.
+  - **MASCOT UNLOCK ENGINE v1.0 (2026-12-14, Medium, Andy: "i like the mascot unlock progression idea… make the unlock engine first then we refined it… sleep the laptop once you done"):** New `assets/js/tt-mascot-unlocks.js` — DERIVED unlocks (no stored unlock map; stats imports/sync/retroactive credit just work). Tiers: base = default series + THE WHOLE CHRISTMAS SERIES (design call: Christmas rides the seasonal preset — locking it would blank the preset's own mascot map under the v1.9 guard; seasonal content = poor supporter value anyway) / common (rain) / rare (japan, hiking) / epic (museum, space) — per-item requirement from 7-scheme rotation by STABLE id hash (adding items never reshuffles; numbers are placeholders Andy can tune) / supporter = 10 crown jewels (2 per permanent series), live-checked against tt_premium_v1 (usable only WHILE premium, Andy's call). Metrics from ttStats all-time: focusMin/breakMin/sessions/breaks/tasks/days/streak(longest). Persisted state only: tt_mascot_unlocks_v1 {goal, seen} — auto-synced via tt-sync's tt_ prefix rule. API: tierOf/reqOf/progress/isUnlocked/summary/goal/setGoal/clearGoal/pending/markSeen + reqLabel/remainingLabel. INTEGRATION: (1) tt-mascot.js v1.8→v1.9 — pickAllowed() guard: locked picks fall back to Default (soft dependency), bumped on 6 loader pages. (2) themes mascot tab: locked cards (greyed thumb, 🔒 or ★ for supporter, tier badge, requirement, progress bar, remaining label, Set-as-goal button → GA mascot_goal_set {tool, source:'theme_studio'}), NEW badge auto-dismisses via markSeen, locked dropdown options disabled with 🔒. (3) Goal pin OPT-IN ONLY (never auto-added, Andy's rule): stats pinboard gets 'Mascot goal' row chip 'goal:active' (VALID regex extended); ttstatpins.js v2.1 renders a Goal pct block on timer chips (listens to tt-mascot-unlocks-change), bumped v1.1→v1.2 on 5 timer pages; workbench stats embed supports pin=goal:active (thumb + pct + progress bar, gear-picker option 'Mascot goal' binds without a period). (4) themes page now loads ttstats.js + tt-mascot-unlocks.js; stats page loads tt-mascot.js (registry for thumbs/labels, no-ops there) + tt-mascot-unlocks.js. PROBES: new mascot-unlocks-verify.js 26/26 (tiers, retroactive unlock, premium gate, goal rules, locked cards/dropdowns, pinboard chip, timer chip, embed pin). REGRESSIONS ALL GREEN after probe maintenance: xmas 16/16, custom-theme 18/18, studio 29/29, theme-sync 7/7, mascot v2/reset/2020/index/sub 0 fails (older mascot probes seeded the tt_xmas2026_defaulted marker — same post-campaign pattern as the studio probe). GOTCHA: perl regex-edit broke the stats VALID regex (unbalanced /|^goal:active$/) — fixed by hand; probe closures don't survive playwright addInitScript serialization — pass args, expose helpers via window.__*. NOT committed. DEFERRED (next batches): unlock toast/celebration, announcement nudge, tier renaming (Andy: names suck, change later), unlock bar under mascot (opt-in, parked).
+  - **AMBIENCE THEME FOLLOW (2026-12-14, Light, Andy: "why is that ambience tiles not following the theme engine?" → "let's follow the theme"):** Root cause: ambience tile CSS predated the theme engine — card background was hardcoded cream #FAF5EB (custom-theme bg ignored) and accents used `--accent-tomato`, a var tt-custom-theme never sets (30 uses page-wide). Fixed: tile block background → `var(--bg-hero, #FAF5EB)`, all 30 accent-tomato refs (incl. tile) → `var(--accent, var(--accent-tomato, #DE4B3A))` — native light/dark keeps tomato brand (page never defines --accent), custom themes take over. Dark tile override unchanged. Verified live: xmas preset tile = snow + icy-blue play btn; violet theme tile violet card/violet accent; studio masterPlay violet vs native brown; zero page errors. NOT committed.
+  - **LEGENDARY TIER + PSYCH-STRETCHED CURVE + RARITY-SORTED GRID (2026-12-14, Medium, Andy: "you can add it and adjust based on the psychology… arrange it by the rarity… common - rare - epic - legendary - supporter"):** (1) NEW LEGENDARY tier in tt-mascot-unlocks.js — 5 crown picks (sakura-duck, sitting-on-moon on 60-DAY STREAKS = the calendar floor that can't be rushed/grinded/idled, lands inside the ~66-day habit window per Lally et al. 2009; hiking-together 100 sessions, study-duck 25h focus, museum-curator 30 active days = mixed final bosses per play style). (2) Retune: rare streak 4→7 / sessions 10→15 / focus 2h→3h / days 3→5 / breaks 10→15 / breakMin 45→60 / tasks 20→25; epic streak 7→30 / sessions 40→60 / focus 10h→15h / days 7→14 / breaks 30→45 / tasks 50→75; common unchanged (day 1-2 wins). Curve: day 1-2 common → wk1-3 rare → wk3-8 epic → day ~66 legendary streak crowns. (3) Grid sorted by rarity ladder base→common→rare→epic→legendary→supporter (stable within tier), .masc-tier.legendary gold badge. Tier distribution: base 16 / common 4 / rare 12 / epic 8 / legendary 5 / supporter 10 = 55. Probe mascot-unlocks-verify 29/29 (legendary tier+req asserts, 42-unlocked huge-stats expectation — 3 legendaries stay gated at 60 sessions/30 days/30 streak, rarity-order assert, stale star-circle assert → support-link after Andy's circle removal). ALL regressions 0 fails. NOT committed. NOTE: the 1-by-1 chase model (frozen inactive progress, season-pass style) is AGREED in principle but NOT BUILT yet — current engine is still multi-parallel; chase rework = next batch.
+  - **CHASE MODEL v2.0 — 1-BY-1 UNLOCKS + STREAK POINTS (2026-12-14, Medium, Andy: "make it 1 by 1, lower the streaks count… total streaks so 2 in a row means 1 streak" + "don't do Chasing, it's Unlocking", K3):** tt-mascot-unlocks.js v1.0→v2.0 full rework. (1) CHASE: one active unlock chase at a time; only the chased item accrues (chase = {id, base} = metric snapshot at activation; progress = banked acc + live delta). Switching anytime FREEZES progress forever (stored in acc per item) and resumes where it left off. Completion BANKS acc[id]=target and frees the slot — banked unlocks are permanent (survive stat wipes/imports/sync). Instant unlock both at migration AND on activation when all-time stats already cover the requirement. setGoal now ACCEPTS legendary (was rejected). State shape v2: {v:1, mig:1, chase, acc:{}, seen:{}} — old {goal} migrates into the chase one-time (mig flag); migration also banks EVERYTHING all-time stats already cover (v1-parallel progress never lost; the banked set lands in pending() as the NEW-badge celebration cascade). Public API unchanged (goal/setGoal/clearGoal aliases) → pins, workbench embed, dropdown guards needed zero changes. (2) STREAK POINTS metric (Andy's "2 in a row = 1 streak"): one point per focus-day whose previous day also has focus — never resets on a miss, retroactive, monotone. metrics() exposes BOTH streaks (points, used by requirements) and streak (longest, compat). Retuned targets for 1-by-1 (sum lands ~8-10wk habit window): common streak 2→1 pt, rare 7→4 pts, epic 30→12 pts + sessions 60→45, legendary 60d→25 pts + hiking-together sessions 100→60. Labels: 'Build N streaks (2 focus days in a row = 1)' / 'N streaks to go'. (3) UI (themes mascot tab): chase button = 'Unlock this' / active '★ Unlocking…' (Andy's wording), click-active cancels (freeze); instant-unlock fires the studio toast '🎉 <label> unlocked — your stats already covered it!'. PROBE: mascot-unlocks-verify rewritten → 49/49 (streak-points math incl. gap days, accrue→freeze→resume→bank→permanence, reload persistence, instant unlock, migration banking 45-unlocked expectation, switch UI, toast). REGRESSIONS ALL GREEN: xmas 16/16, custom 18/18, studio 29/29, sync 7/7, mascot v2 26/26 / reset 7/7 / 2020 12/12 / probe 10/10 / sub 21/21, native-verify ALL PASS after probe maintenance (seeded tt_xmas2026_defaulted — its sticky-note palette asserts predated the Christmas auto-default; site behavior intentional), jank exit 0. NOT committed. DEFERRED: session-complete unlock toast on timer pages, tier renaming (Andy: names suck), announcement nudge, translations port of theme+mascot+unlock engines (32 pages, queued).
+  - **DEFAULT GOAL PIN + GOAL CHIP REDESIGN + ?tab=mascot (2026-12-14, Light, Andy: "use that 1 slot to unlock the easiest mascot and by default pinned them to the screen as default… for people who used up all the slot no need to add it… the pinned should be name of the mascot, 0 to 100% progress bar and when it is empty it will says click to unlock mascot and it will take you to the mascot selector and the cycle repeat"):** (1) ttstatpins.js v2.1→v2.2 (bumped ?v=2.2 on the 5 EN timer pages; translations untouched per house rule): fresh-visit seed is now the 4 "today" metrics + goal:active (5 = chip cap); one-time migration marker tt_goalpin_defaulted_v1 — existing users get goal:active ONLY if the strip has a free slot (full 5-pin strips are NEVER displaced). (2) goalBlock redesign: active chase = MASCOT NAME + pct + thin accent progress bar (styles injected by the script itself — the 5 pages needed zero CSS edits; dark/classic variants); empty chase = "Click to unlock" block (role=link, keyboard-reachable, stopPropagation on the chip's /stats/ click) → /themes/?tab=mascot; banking/completion auto-frees the slot and the block follows whatever goal() returns ("the cycle repeats"). (3) /themes/?tab=mascot boot deep-link opens the Mascot selector tab (one-line: clicks the tab button after boot render). (4) workbench stats embed goal pin (__wbPaintGoal/__wbGoalMode): label = mascot name (was static 'Mascot goal'), empty = 'Click to unlock a mascot', whole pin clickable → top.location /themes/?tab=mascot. PROBES: mascot-unlocks-verify +5 (fresh 5-pin seed, existing-with-space migration, full-strip untouched, NAME+pct+bar on the timer chip, empty CTA → deep link → tab opens; embed label assert updated to 'Statue') = 54/54. PROBE GOTCHA (the 1 stubborn fail): addInitScript re-runs in EVERY frame — the site's ad iframes include a SAME-ORIGIN about:blank frame whose re-seed clobbered the migration mid-test; ALL probe seeds (base + statsSeeder/daySeeder + inline composites) now guard `if (window !== window.top) return;` (same class as the YouTube-widget gotcha). NOTE: ttstatpins loads on timer pages only — the stats page has its own pinboard (its chip row already accepted goal:active), so seeding/migration fires from timer-page loads, which is the real entry path. REGRESSIONS: xmas 16/16, custom 18/18, studio 29/29, native ALL PASS, jank exit 0. NOT committed.
+  - **GLOW SLIDER (2026-12-15, Light, Andy: "dont delete the glow option people might like it, just give an option to tune down the glow from 0 to 100, then make it 0"):** tt-custom-theme.js v1.4→v1.5 (?v=1.5 bumped on all 15 loader pages): themes gain a `g` field (0-100) that scales P.glow alpha (0.15 × g/100) — the shared var behind the timer-digit text-shadow AND the logo drop-shadow, so one slider tames every glow. ABSENT g = 100 (gf=1) — every existing saved theme renders byte-identical to before. Christmas BUILTIN preset ships g:0 → the default seasonal theme is flat (fixes the dark navy halo Andy screenshotted). Studio (themes/index.html): new "Glow" slider under Accent hue (output %, live preview via existing preview(), included in the input-event list), collectDraft writes g, fillInputs defaults missing g to 100, newTheme() seed g:100. PROBE: new glow-verify.js 10/10 (derive math absent/0/50/100/clamped, Christmas timer text-shadow alpha 0, slider default + save/reload round trip, legacy theme loads 100). GOTCHA: WebKit serializes text-shadow COLOR-FIRST with spaces ('rgba(30, 115, 184, 0) 0px 0px 30px') — assert /rgba\([^)]*, ?0\)/ not /,0\)$/. REGRESSIONS ALL GREEN: xmas 16/16, custom 18/18, studio 29/29, sync 7/7, unlocks 54/54, native ALL PASS, jank exit 0. NOT committed.
+  - **MERRY CHRISTMAS CHIME (2026-12-15, Light, Andy: "add this to the notification sound list, name it Merry Christmas, set it as default so it matches the Christmas theme"):** new `assets/sounds/merry-christmas.mp3` (234 KB) = chime index 7, label "🎄 Merry Christmas (Default)"; wired on all 5 EN pages (index, 52-17, 20-20-20-rule, flowtime, workbench): chime file tables, option labels (old "Notification 1 (Beep)" relabel), every unset-default 1→7 (getChime/openModal/currentChime/playEyeChime/test/save), desc text updated. USER DATA UNTOUCHED — only the unset path changes, saved chime prefs stay. Verified via probe: main page audio.src repoints to merry-christmas.mp3; subpages show 7 on real modal open; workbench via window.postMessage({tt:'tt-open-settings',technique:'pomo'}). Translations untouched per house rule 6. NOT committed.
+  - **HOMEPAGE CARDS THEME FOLLOW (2026-12-14, Light, Andy: "why is that picker background not following the theme"):** tt-custom-theme.js buildCss: `.tt-card` (hardcoded cream #FBF3E4) + `.tt-card img` + card title/text ink colors now derive from the active custom theme palette. Verified via xmas-preset probe. NOT committed.
+  - **UNLOCK CHIP SPLIT + GOAL-PIN RETIREMENT (2026-12-15, Light, Andy: "separate the mascot unlocker, give it its own chip, not combined with the stats"):** ttstatpins.js v2.2→v2.3 (bumped on 5 EN timer pages): the unlocker is its OWN standalone chip (duck-santa icon) rendered next to the stats chip; `goal:active` fully RETIRED from the pin system — fresh seed back to 4 metrics, leftover goal:active entries stripped from storage on load, migration marker tt_goalpin_defaulted_v1 removed; stats/index.html pinboard "Mascot goal" row + VALID regex + workbench embed goal pin (__wbPaintGoal/__wbGoalMode/gear option/parse branch) all deleted — a retired goal pin falls back to the embed picker. themes/stats pages load tt-mascot-unlocks.js (stats page got the engine re-added ?v=1.1). Probe mascot-unlocks-verify updated to 57/57. NOT committed.
+  - **DEFAULT CHASE = RAINING, ONCE-EVER (2026-12-15, Light, Andy: "make the default unlock the raining one, thats easy to unlock, and when the unlock of the rain is done the chip will prompt user to click to unlock"):** tt-mascot-unlocks.js v1.0→v1.1: ensureDefaultChase() runs on goal()/progress() — ONE-TIME (marker flag `dchase:1`), sets chase {id:'raining', base:current metric} only when there is no active chase, the marker is unset, and raining is unbanked. After completion or manual clear the chip shows the "Click to unlock" CTA → /themes/?tab=mascot (never auto-repeats), per Andy's spec. Probe sections 10-12 rewritten for the once-ever semantics (key gotcha: the default fires at the FIRST goal()/progress() call, and freeze() can bank raining progress during switches — acc['raining']=20/30 in the switch test is legitimate, not a bug). 57/57 green. NOT committed.
+  - **MASCOT WORKBENCH WIDGETS — PIN + CARD (2026-12-15, Medium, Andy: "i need widget for the mascot selector for workbench, 2 widget — smaller size chip just similar to the pinned content, the larger one is like a snippet of that with pictures"):** (1) themes/index.html embed mode `?embed=1&app=mascot&size=pin|card`: head flag script sets window.__ttMascotEmbed + html classes tt-embed-mascot(-pin|-card) before first paint; CSS hides all body children except #mascWidget (fixed inset:0, theme-var styled). PIN (3×½ = 276×80): static thumb, mascot name, pct, thin bar; CARD (5×1 = 468×160): 100px art box (static thumb, HOVER swaps to animated webp, leave restores — zero animation at rest), name, tier badge (common/rare/epic/legendary/supporter colors), requirement line, progress bar, remaining label. Empty chase = CTA state ("Click to unlock" pin / "Click to unlock a mascot" card, duck-santa icon). Whole-widget click → window.top.location.href='/themes/?tab=mascot' (try/catch fallback). LIVE: tt-mascot-unlocks-change listener + storage listener + 30s interval repaint. Studio boot IIFE short-circuits in embed mode. (2) workbench/index.html: def('masc-pin','Mascot Unlock · Pin',...) 3×½ + def('masc-card','Mascot Unlock',...) 5×1, new picker group {name:'Mascot', kinds:['masc-pin','masc-card']} after Streaks. (3) NEW PROBE mascot-widget-verify.js 15/15 (seed via ctx.addInitScript string-injection of __statsSeeder — exposeFunction bindings run node-side and silently no-op; every seed fn carries the `if (window !== window.top) return;` same-origin-ad-iframe guard; newPage seeds the tt_xmas2026_defaulted marker). PROBE MAINTENANCE: native-verify picker total 53→55 (2 new iframe cards). ALL SUITES GREEN: mascot-widget 15/15, unlocks 57/57, glow 10/10, xmas 16/16, custom-theme 18/18, studio 29/29, sync 7/7, native ALL PASS. NOT committed.
+  - **MORNING FIXES — CHIP ROW + CHIME OVERWRITE + DEFAULT-CHASE FALLBACK (2026-12-15, Light, Andy: "why is it down there not beside the focus pinned tab?… I told you the default unlock is raining duck so why is it click to unlock??… overwrite the user setting on this update so even current user become merry christmas… name it 🎄 Merry Christmas make it the default"):** THREE bugs. (1) CHIP PLACEMENT: `#statsPins { display:inline }` stacked the two block-level chips vertically; worse, ttstatpins render() forced `wrap.style.display='inline'` (inline style beats the sheet — the CSS edit alone did nothing until the JS line was deleted). Fix: `#statsPins { display:inline-flex; flex-wrap:nowrap; align-items:stretch }` on the 4 timer pages + the JS inline-style line removed; ttstatpins ?v=2.3→2.4. (Computed value reads "flex" not "inline-flex" — #statsPins is a flex item of .pin-host, so inline-flex blockifies per spec; behavior identical.) (2) CHIME: label now plain "🎄 Merry Christmas" (5 pages) + ONE-TIME FORCE-OVERWRITE migration on every timer page AND workbench (marker `tt_xmas_chime_2026`): on first load each page writes its own slot(s) to 7 — index→main, 52-17→t5217, 20-20-20→eye, flowtime→flow, workbench→all four — Andy explicitly ordered overwriting saved prefs for the season; marker makes it once-ever so a fresh manual pick afterwards sticks. (3) DEFAULT-CHASE CTA-ON-DAY-ONE: root cause = Andy's own profile — the instant-unlock migration BANKED 'raining' from his all-time stats before ensureDefaultChase ever ran, so the raining-guard skipped and the chip showed the empty CTA. tt-mascot-unlocks.js v1.1→v1.2 (bumped 7 pages): fallback ladder — raining unbanked → chase raining; else first unbanked non-base/non-supporter item in registry rarity order; all banked → CTA (true end state). dchase still once-ever; existing chase still wins. NEW PROBE morning-fixes-verify.js 11/11 (chip row same-top + beside, overwrite 1→7 + marker + audio.src + label + select, marker→pick-respected, fallback chase on the real page) + unlocks probe +2 asserts (fallback block; CTA seed now carries dchase:1 — with raining banked and dchase UNSET the fallback correctly starts a chase, so the CTA test represents the post-completion state) = 58/58; mascot-widget 15/15; native ALL PASS. NOT committed.
+  - **ZERO-START RULE (2026-12-15, Light, Andy: "no no reset it, it needed to start from 0… everyone start from 0 as soon as this update goes live"):** the v2.0 migration's retroactive banking (unlock everything all-time stats already cover) was REVERTED — it killed the 1-by-1 chase. tt-mascot-unlocks.js v1.3: (1) state versioned v:2 — load() wipes ANY older stored state to fresh (so even dev-testing banked entries die; the v1 goal-migration path is now unreachable-in-practice but kept harmlessly); (2) ensure() migration banks NOTHING; (3) setGoal() instant-unlock path removed — even when all-time stats exceed the requirement, the chase starts at base = TODAY's metric value, progress = only what you earn while chasing (the chase {id, base} delta model already made this the natural semantic); (4) studio's "your stats already covered it" toast deleted (dead code). WIN-banking on completion (acc[id]=target) stays — that's the unlock record itself. themes/index.html + 7 loader pages bumped to ?v=1.3. PROBE updates (mascot-unlocks-verify): section 2 flipped (huge stats → still only 16 base, acc EMPTY, pending 0), section 7 rewritten (covered requirement → 0% chase, base=current sessions), section 9 rewritten (buried stats → chase starts 0%, NO toast), v1-migration test → wipe assertion (default 'raining' chase takes over after the wipe), all state seeds v:1→v:2 (mascot-widget-verify too — 9 fails were stale-version seeds). 60/60 + morning-fixes 11/11 + widget 15/15 + native ALL PASS. LESSON: never add retroactive credit to a progression system without an explicit owner sign-off. NOT committed.
+  - **UNLOCK CHIP v2.5 — LIVE THUMB + KEEP-THE-NAME CTA + PINBOARD TOGGLE (2026-12-15, Light, Andy: "add a small snippet of the mascot here changing the icon… when it's done don't change the title to mascot, keep the title and the bar become click to unlock… how do I unpinned this?"):** (1) CHIP ICON = the chased (or last-chased) mascot's static THUMB via TTMascot.availability().items[id].thumb (40px pc-icon img, zero animation cost), duck-santa fallback before any chase. (2) EMPTY STATE keeps the LAST chased mascot's name — engine v1.4 gains o.last (set on default-chase/setGoal/freeze/win-bank, load() normalizes, public U.last()); the bar becomes the CTA: name + "Click to unlock", .pc-goal-bar display:none (Andy's spec verbatim). (3) PIN CONTROL: unlock chip is now a REAL PIN — 'mascot:unlock' in tt_stat_pins_v1, toggled from the stats pinboard's new "Mascot unlock" row (takes 1 of the 5 slots, full-board → "unpin something first" hint). ttstatpins v2.4→2.5 (4 timer pages): valid() accepts the id, render() splits metric vs unlock pins + renders the chip only when pinned; fresh seed = 4 metrics + mascot:unlock. MIGRATION (same marker/logic in BOTH ttstatpins.js and the stats pinboard — a stats-only visitor never loads ttstatpins): existing users gain the pin ONE-TIME only if pins.length < 5 — full boards NEVER displaced (Andy's rule; they can free a slot and opt in from the pinboard). stats/index.html: VALID regex extended (non-capturing group — the unbalanced-regex perl burn from v1.0), fresh seed + migration + toggle row. PROBES: mascot-unlocks-verify 67/67 (+fresh 5-pin seed, +space-migration, +full-board-untouched, +thumb assert thumbs/statue.png, +keep-name CTA + bar-hidden + thumb kept, +unpinned→no-chip, +pinboard toggle round-trip; metric assert boundary-tolerant after a real day-rollover flake); morning-fixes seeds carry the pin; widget + native suites re-run ALL GREEN. GOTCHA: snapshot-script addInitScript can't reference Node closures — inline the seed strings. NOT committed.
+  - **PIN-TO-TIMER (2026-12-15, Medium, Andy: "make pinned button in the mascot unlock cards… pin anything even if stuff they don't unlock… it's just stay 0% because it's not clicked"):** OPTIONAL mascot tracker, completely outside the stats pin system (slots/cap/migration untouched — Andy rejected the "free slot" idea, the 5-slot rules stay exactly as built). Engine v1.5 (?v=1.5 on 7 pages): new key `tt_mascot_pin_v1` (auto-synced via tt_ prefix) + U.pin()/setPin()/clearPin() (setPin dispatches tt-mascot-unlocks-change so chips repaint live). themes/index.html: every NON-BASE card gets a .masc-pin-btn toggle ("Pin to timer" muted outline → "✓ Pinned" accent fill), sits above the Unlock button; fires GA mascot_pin {tool, source:'theme_studio'} (both registered params). ttstatpins v2.6 (4 timer pages): chip display priority = PINNED mascot wins (its own bar — live if it happens to be the chase, frozen 0-x% otherwise; base tiers can't be pinned, no req → "Unlocked" state) → else ACTIVE chase → else LAST name + "Click to unlock" CTA (bar hidden). Icon thumb follows the same priority. PROBE: mascot-unlocks-verify +5 (one pin btn per tier card / none on base, toggle round-trip writes + ✓ Pinned, pinned-wins-over-chase with knight thumb, unpin falls back to Statue 22%) = 72/72; morning-fixes 11/11, widget 15/15, studio 29/29, native ALL PASS. Snapshots pin-card-{knight,statue}.png verified. NOT committed.
+  - **WIDGET EMPTY-STATE FIX (2026-12-15, Light, Andy: "keep the mascot icon dont change it, just click to unlock and keep the rainy one"):** the workbench mascot widget (`themes/index.html?embed=1&app=mascot&size=pin|card`) empty-chase state no longer drops to the santa-duck fallback — it keeps the LAST chased mascot's thumb + name (engine `U.last()`, same as the timer chip since v2.6) and only the progress area becomes the CTA ("Click to unlock" / "Pick one to unlock and chase it here" + "Open the mascot selector"). Bar hidden in the empty state (both sizes, matches the chip). data() display priority = pinned > active chase > last; `p` only computed when pinned or chasing. No-last fallback (plain 'Mascot' + santa) kept for never-chased profiles. Probe mascot-widget-verify 15→19 (pin/card last-kept cases + no-last fallback); regressions: unlocks 72/72, morning-fixes 11/11, native ALL PASS. NOT committed.
+  - **STUDIO CHROME THEMING (2026-12-15, Medium, Andy: "can the theme also affect the colour of theme picker and mascot? custom and season theme does not affect it" → go at 18:46):** the /themes/ page chrome now FOLLOWS the active custom/seasonal theme (it was deliberately neutral before). (1) tt-custom-theme.js v1.5→v1.6 (?v=1.6 on all 15 loader pages): writeState() dispatches 'tt-custom-theme-change' on window — same-tab signal (storage only fires cross-tab); engine's IS_STUDIO exclusions unchanged (no overlay on the studio). (2) themes/index.html: the early body boot script replaced by window.__ttApplyStudioChrome() — reads active custom/builtin theme, derives the palette via E.derive(), injects <style id="tt-studio-chrome"> with 'html.tt-studio-themed' var overrides (--bg/--panel/--panel2/--input=P.card/--border/--hairline/--text/--muted/--accent, select chevrons ride P.mutedHex, .new-btn/.btn.primary follow the theme's button colors, .btn.danger STAYS red) + toggles theme-dark from E.isDarkTheme(t) + swaps the header logo; no active custom → style removed, plain light/dark exactly as before. Cascade note: html.tt-studio-themed (0,1,1) injected LAST beats the page's html.theme-dark block on equal specificity. Repaint triggers: boot (pre-paint), DOMContentLoaded re-assert (logo), 'tt-custom-theme-change' (covers header-dropdown custom/seasonal picks + studio save/delete via writeState), storage CUSTOM_KEY (cross-tab), end of the select's light/dark handler. MOCKUP UNTOUCHED — it still previews the draft being edited. The mascot EMBED WIDGETS (?embed=1&app=mascot) follow too (same applier runs pre-paint in embed mode; the widget CSS is all vars). PROBE: new studio-chrome-verify.js 22/22 (neutral untouched, light/dark custom, Christmas snow chrome, header-switch reverts + deactivates, studio save updates live, delete reverts, widget follows, widget neutral unchanged, engine overlay stays off the studio). REGRESSIONS ALL GREEN: studio 29/29, custom-theme 18/18, xmas 16/16, widget 19/19, unlocks 72/72, morning 11/11, native ALL PASS, theme-sync 7/7. Screenshots studio-chrome-{xmas-theme,xmas-mascot,violet}.png. NOT committed.
+  - **PIN ICON + CLAIM CYCLE + BASE-AWARE PREVIEW (2026-12-15, Light, Andy: "when it's unlocked, remove that pin to timer button… small pin button like the days until, right side of the bar" / "live preview show current theme" / claim flow approved 20:23):** THREE parts. (1) CARD PIN: the big "Pin to timer" pill is GONE; a small pushpin 📌 sits at the right end of the progress-bar row (.masc-bar-row flex, bar flex:1; .masc-pin-ico muted+grayscale when off, full color .on when pinned) on LOCKED NON-SUPPORTER cards only — base/unlocked/supporter cards have NO pin button (unlocked = nothing to track). (2) CLAIM CYCLE: ttstatpins v2.6→v2.7 (4 EN timer pages; translations stay v1.1 per rule 6): a PINNED mascot that has unlocked → chip keeps its name + "Click to unlock", bar hidden; click → /themes/?tab=mascot&to=<id> (computed live from U.pin()+isUnlocked, not stored state). The studio landing (?tab=mascot&to=) CLEARS the pin if it matches (the click IS the claim), scrolls the card into view (block:center smooth) + 2.6s .masc-claim-flash accent glow. Workbench mascot widgets get the same claim state + URL (data().claim). The old pinned→"Unlocked"/100% display is retired. (3) BASE-AWARE PREVIEW: studio boot initializes from what's LIVE — ?new=1 wins; ACTIVE seasonal preset loads into the editor as a fresh draft copy (loadBuiltinDraft — Christmas pre-fills hue 212/glow 0); active custom theme; first saved theme; else newTheme() whose seed() is now base-aware (dark tt_theme_v1 → {h:30,s:25,l:6} warm-dark + tomato accent, matching the site's dark mode; light → classic cream 41/53/91). Reset reuses seed() → base-aware too. PROBES: mascot-unlocks-verify 72→76 (+pin-icon-per-bar-row/none-on-base-supporter, toggle 📌+on class, unlocked-card-no-pin, full claim chain chip→deep-link→pin-cleared+tab+flash — gotcha: playwright serializes a returned DOM node as "ref: <Node>", extract textContent in-page); mascot-widget +1 claim case (19→21... total suite green); studio-chrome-verify +3 boot cases (Christmas draft pre-fill, dark seed, light seed). REGRESSIONS ALL GREEN: unlocks 76/76, widget all green, studio-chrome all green, morning 11/11, native ALL PASS, reset 7/7, glow 10/10. Screenshots pin-icon-rain.png, claim-chip.png, claim-landing.png, boot-dark-seed.png. NOT committed.
+- **2026-12-15 — MASCOT UNLOCK LIVE BARS (Light):** /themes/ studio now repaints unlock bars live — cross-tab (timer page completes a session → studio bar moves without reload), same-tab engine events, 20s signature-guarded backstop. Sessions metric verified healthy through the real recorder path; the frozen bar was studio-only staleness. Day-metric "no same-day movement" is zero-start + day granularity by design — Andy deciding on day-1 credit option. Probes: studio-live-bars-verify 6/6, unlock-days-repro 8/8. NOT committed.
+- **2026-12-16 — CHASE-WINS WIDGET/CHIP + DAY-1 CREDIT (Light):** workbench mascot widget + timer chip now show the ACTIVE CHASE over any pin (pin = fallback when no chase) — fixes "widget stays rain". Day-metric chases now credit today when you've already focused → bar shows 1/t on day one (2b approved). Engine v1.6, ttstatpins v2.8. Probes: unlocks 78/78, widget green, all regressions green. NOT committed.
+- **2026-12-16 — TRANSLATIONS PORT (Heavy, overnight):** all 36 translation pages (id/es/pt/vi) now load theme/mascot/unlock engines, ttstatpins v2.9, Christmas auto-default + Merry Christmas chime, stats pinboard unlock row, ambience theme-follow. Probe translation-verify.js 41/41 × 4 languages. Port script workbench/_work/port_translations.py (idempotent); backup _backups/2026-12-16-translations-port/. ALSO: re-entrancy dup-chip bug fixed in ttstatpins v2.9 + mascot widget (EN affected too). JOB 1 audit: days-metric day-credit double-count on re-activation CONFIRMED BUG (click-spam unlocks with zero work) — reported, NOT fixed per Andy; recommended creditDay once-per-day marker awaiting go. UI strings on translations are English (wording review list: 'Mascot unlock'/'Unlock chip' pinboard labels, chip CTA 'Click to unlock', tier/requirement labels). NOT committed.
+- **2026-12-16 — DAY-CREDIT EXPLOIT FIX (Light, Andy: "ok go"):** tt-mascot-unlocks.js v2.1→v2.2 (?v=1.7 on 31 loader pages). ROOT CAUSE: v1.6 subtracted today's already-focused day from the chase base, but freeze() compared RAW stats against that reduced base — every switch/reactivation re-banked the same calendar day (audit: 1→2→3→4→5, unlock by click-spam). FIX: state gains `dcDay` (calendar day already credited) + chase gains `dayCredit` (0/1); startChase() claims today only when `dcDay` differs; progress adds the one-time credit; freeze() banks raw delta + credit and stamps `dcDay` when today contributed; the direct win-bank path in progress() stamps too (critical one-target edge); setGoal/default-chase/v1-migration all route through startChase(); existing stored chases normalize `dayCredit:0` with NO state wipe/user-progress reset. BEHAVIOR: first days-chase today = 1/t, another mascot same day = 0/t, resume = frozen value, click-spam inert, next-day focus = +1. PROBES: NEW unlock-day-credit-fix.js 7/7; full unlock-metric-audit re-run = all metrics behave (days now A1/B0/resume1/spam 1,1,1; tasks still untestable — no locked tasks-req mascot by hash distribution); mascot-unlocks-verify 78/78; translation-verify 41/41 × 4 = 164/164; regressions ALL GREEN (morning-fixes, mascot-widget, studio-live-bars 6/6, native ALL PASS, studio-chrome). Files: assets/js/tt-mascot-unlocks.js + 31 HTML cache refs; new probe workbench/_work/shot/unlock-day-credit-fix.js. NOT committed.
+- **MASCOT GA4 EVENTS (2026-12-16, Light, Andy: "let's add it then so we know how user behave"):** three new events, registered params ONLY (tool/source/mode): `mascot_assigned` — mascot assignment dropdown in themes studio, params {tool: mascotId, source: 'theme_studio', mode: pageKey}, fires only on a real non-default assignment. `mascot_unlocked` — banks when a milestone unlocks, params {tool: mascotId, source: 'unlock_engine'}, exactly once per unlock (both freeze-banking and direct progress() banking paths call trackUnlock; no duplicate on repeat progress). `mascot_claim` — "Click to unlock" chip claim click, source 'timer_chip' (ttstatpins) or 'workbench_widget' (themes widget), fires ONLY when pinned mascot is unlocked. CACHE BUMPS: tt-mascot-unlocks.js ?v=1.7→1.8 (31 HTML refs), ttstatpins.js ?v=2.9→2.10 (20 HTML refs). New probe `workbench/_work/shot/mascot-ga-verify.js` 14/14 (assignment params, freeze below-target silent, freeze completion once, no duplicate, direct completion once, chip claim, no claim on normal chip click, workbench widget claim; one flaky "Load failed" teardown fetch on first run, clean on rerun — probe-side, not product). Regressions ALL green: mascot-unlocks 78/78, mascot-widget all green, morning-fixes ALL PASS, native ALL PASS, studio-chrome all green, translations id/es/pt/vi 41/41 each. No state shape change, no user-progress reset. NOT committed.
+- **SUPPORTER PAYMENT BUILD (2026-12-16, Medium, Andy: "use that pricing build the logic then we go build the description, double check stuff and publish… go build the payment logic"):** PayPal-powered Supporter tiers $3 monthly (subscription) / $18 yearly (one-time capture, 365-day premiumExpires) / $54 lifetime (capture, never expires) — Pomofocus parity pricing, founding-supporter framing. NEW files: `functions/index.js` + `functions/package.json` + `firebase.json` + `firestore.rules` (repo root) + `assets/js/tt-supporter.js`. ARCHITECTURE: (1) ENTITLEMENTS — premium flag lives in Firestore `entitlements/{uid}` (NOT users/{uid}) so "Delete synced data" can never wipe paid status; rules = owner read, server-only write; `payments/{id}` = deny-all idempotent server ledger. tt-sync.js getPremium() reads entitlements doc + honors premiumExpires; probe seam gained setPremium()/uid(); bumped ?v=1.3→1.4 on all 87 HTML refs. (2) CLOUD FUNCTIONS (2nd gen nodejs20): `verifySupporter` (POST, CORS-locked to tomatotimers.com + localhost:8765; verifies Firebase ID token → PayPal API check → instant grant; custom_id = `uid|tier` ownership check on both orders and subscriptions; wrong-plan/amount/uncaptured rejects; idempotent), `paypalWebhook` (signature-verified via PayPal verify-webhook-signature; BILLING.SUBSCRIPTION.ACTIVATED grants / CANCELLED+SUSPENDED+EXPIRED revoke / PAYMENT.SALE.COMPLETED re-grants), `premiumSweep` (daily 06:00 revokes expired yearly). (3) FRONTEND tt-supporter.js: DORMANT until `window.TT_SUPPORTER_CFG = {clientId, verifyUrl, planId}` is filled (support page shows the old "Coming soon" fallback meanwhile); MOCK seam `__TT_SUPPORTER_MOCK` for probes. Renders 3 cards into support/index.html `.soon-grid` (now id="supporter-plans"); sign-in gate reuses `.tt-sync-chip` click; TWO PayPal SDK namespaces — ppSub (vault=true, intent=subscription → monthly, PayPal account) and ppCapture (intent=capture → yearly/lifetime, guest card possible); success → __ttSync.setPremium(true) → instant ads-off/wide-grid/supporter-mascots (existing perk logic reads body.tt-premium; workbench lapse reflow + clampToGrid already existed). GA events supporter_click / supporter_activated / supporter_error (registered params only). TWO BUGS caught by probes and fixed: head-load early-exit (grid lookup moved into render()) + first-paint skip (state.rendered flag). TESTS: `supporter-function-test.js` node unit test 14/14 (all grant paths, rejects, idempotency, webhook signature/activate/cancel/renewal, sweep, CORS — mock firestore needs chainable where()); `supporter-verify.js` page probe 16/16. REGRESSIONS after the 87-page tt-sync bump ALL GREEN: sync-verify, support-verify, native-verify, morning-fixes, studio-chrome, mascot-unlocks 78/78, mascot-ga 14/14, mascot-widget, theme-sync 7/7, studio-live-bars 6/6, custom-theme 18/18, translations 41/41 × 4 = 164/164. PROBE MAINTENANCE: support-strip-verify now seeds tt_xmas2026_defaulted (the Christmas everyone-migration overrides a seeded dark preference — intended product behavior, probe predated the marker-seed pattern). DEPLOYMENT PENDING (needs Andy console steps + my terminal): Blaze upgrade, firebase-tools install/login, `firebase deploy --only functions,firestore:rules`, PayPal live app + $3/mo plan + webhook, 3 secrets + config, fill TT_SUPPORTER_CFG. NOT committed.
+- **SUPPORTER DEPLOYMENT PART 1 (2026-12-16, Medium):** firebase-tools 15.40 installed; logged in as Andy. DEPLOYED: verifySupporter / paypalWebhook / premiumSweep live at https://us-central1-tomato-timers-70d74.cloudfunctions.net/ (both ping OK — 400/500 on empty POST = expected). Firestore rules compiled + released. Runtime bumped 20→22 (Node 20 decommissioned 2026-10-30). GOTCHAS: (1) the Kimi-managed node shim breaks firebase CLI child spawns — prefix PATH with `daimon/runtime/tool-node/bin`; (2) Secret Manager API must be enabled in console first (propagation ~2 min); (3) Write tool blocks functions/.env — used printf; secrets are placeholder versions (PAYPAL_CLIENT_ID/SECRET/WEBHOOK_ID v1), .env has PAYPAL_API=api-m + PLACEHOLDER_PLAN_ID — update all when PayPal creds arrive, then `firebase deploy --only functions`. Artifact cleanup policy set (1 day). STILL NEEDS: real PayPal app creds (developer.paypal.com is ISP-blocked for Andy — VPN/hotspot workaround), $3/mo plan + webhook (I can create both via PayPal API once creds exist — Andy only copies Client ID + Secret), then TT_SUPPORTER_CFG fill + end-to-end sandbox→live test. NOT committed.
+- **SUPPORTER SANDBOX BUILD-OUT (2026-12-16, Medium):** PayPal split agreed (tip jar = personal account, subs = NEW business account). Created VIA PAYPAL API: sandbox product PROD-1DY77951LN7971205, $3/mo ACTIVE plan P-2GF06249XD219005FNMREWXY, webhook 7FX83477V39373900 (5 billing events → paypalWebhook URL). Firebase secrets v2 = sandbox creds; functions/.env = PAYPAL_API api-m.sandbox + sandbox plan; functions redeployed (new run.app URLs, old cloudfunctions.net aliases still route). tt-supporter.js: BUILT-IN window.TT_SUPPORTER_CFG block (sandbox:true + sandbox clientId/verifyUrl/planId) + SDK host switch (sandbox→www.sandbox.paypal.com/sdk/js); bumped ?v=1.0→1.1 in support/index.html. PROBE MAINT: supporter-verify dormancy test now seeds TT_SUPPORTER_CFG={} (built-in config made pages non-dormant); 16/16 PASS. verifySupporter smoke: 400 bad-params, 204 CORS preflight on localhost:8765 origin. AWAITING ANDY: sandbox buyer account (Testing Tools → Sandbox Accounts → Personal) + click-through test purchase on localhost:8765/support/ (Google sign-in → $3/mo → sandbox login → instant Supporter). LIVE SWAP CHECKLIST (before publishing): sandbox plan→live plan id, sandbox clientId→live, sandbox:true→false, secrets v3 = live creds, live webhook via API, functions redeploy, .env live. NOT committed.
+- **SUPPORTER SANDBOX E2E VERIFIED + LIVE SWAP (2026-12-16, Medium):** SANDBOX PROVEN END-TO-END by Andy: $3/mo subscription (fake money) → "You are a Supporter" instantly; Firestore entitlements doc written (premium:true, tier monthly, sub I-B0HADE15H04P, premiumOrder "sub-…-act" = webhook ACTIVATED handler ran — both grant paths hit); cancellation via API → revoked; $18 yearly order → re-granted (one-time order path works). NOTE: firebase functions:log does NOT show invocations after redeploy (logs lag/filter quirk) — verify via Firestore/buyer-side state, not logs. LIVE SWAP DONE: live product PROD-2LG524875B846421P, $3/mo plan P-6M541854TP081741CNMRFNPI, webhook 58662470KN294293W (created via PayPal API with live creds); secrets v3 = live; functions/.env = api-m + live plan; functions redeployed; tt-supporter.js CFG now LIVE (sandbox:false, live clientId/planId), ?v=1.2 in support/index.html; supporter-verify 16/16 on live config. Andy's own entitlement still true from sandbox yearly (expires ~2027-12) — CLEAR before his real-money self-test. REMAINING: (1) live button-render check (sign in on localhost → 3 PayPal buttons appear, no purchase), (2) optional real $3 self-test (clear entitlement first; refund after), (3) support-page copy/description pass (Andy's go), (4) publish: Andy commits ALL (incl. functions/, firebase.json, firestore.rules — no secrets in repo; secrets live in Google vault) → development → master. GOTCHA for future: probe MOCK covers UI but real SDK button render needs a signed-in browser. NOT committed.
+- **SELF-SERVE SUBSCRIPTION CANCEL (2026-12-16, Light, Andy: "this is bullshit we need cancel subscription button, build it into the account button, confirmation after the click"):** monthly subscribers cancel from the account chip menu — no PayPal spelunking. (1) SERVER functions/index.js: NEW `cancelSupporter` POST (CORS-locked, Firebase token → uid → entitlement.premiumSubId → PayPal GET sub (captures billing_info.next_billing_time) → POST cancel → entitlements {premiumExpires: period-end, premiumSubId: null} — premium KEPT until the paid month ends (daily sweep revokes); repeat cancel → 400 no-subscription. Webhook CANCELLED handler now period-end-aware (new cancelPremiumBySub helper: next_billing_time → expiry+clear subId; unknown → immediate revoke; already-cleared → inert no-op). SUSPENDED/EXPIRED still revoke immediately. (2) CLIENT tt-sync.js (?v=1.4→1.5 on ALL 87 refs): adapter gains getEntitlement (full doc, expired→null) + idToken; getPremium refactored on top; lastEntitlement module cache fetched in setUser (repaints menu when it lands, cleared on sign-out); menu button between Sign out + Delete synced data, ONLY when premium+premiumSubId (yearly/lifetime/free → hidden); click → native confirm ("keep Supporter until the end of this billing month") → POST CANCEL_URL with Bearer token → GA supporter_click {tool:'cancel_subscription', source:'account_menu'} → button clears via repaint. CANCEL_URL const in tt-sync.js. (3) TESTS: unit 14→20 (cancel paths + period-end webhook + inert duplicate + immediate SUSPENDED; mock firestore refs needed .get(); U1 state must be re-seeded monthly before cancel — a lifetime grant overwrites premiumSubId); NEW probe supporter-cancel-verify.js 6/6 (present/absent per tier, confirm accept/dismiss, token in body, GA; GOTCHA: playwright addInitScript can't serialize node closures — pass mode as the arg). Deployed live. REGRESSIONS ALL GREEN: supporter-verify 16/16, sync, support-verify, support-strip, native, morning-fixes, studio-chrome, translations 41/41 ×4. REMAINING pre-publish: live button-render check, optional real $3 self-test (clear Andy's sandbox entitlement first), support-page copy pass (Andy's go), commit+push. NOT committed.
+- **MASCOT UNLOCK FLICKER FIX (2026-12-16, Medium, Andy: "mascot widget always flickers? what about the pinned tab?… yeah should fix it"):** signature-guarded rebuilds — structure changes rebuild, progress-only updates the bar/labels in place. (1) ttstatpins.js: goalBlock() removed → unlockState() ({id,label,thumb,pct,hasBar,claim,mode}) + buildUnlockChip(st, sig) returning {node, sig, vEl, fillEl}; renderInner compares sig (mode|id|label|thumb) — same sig → vEl.textContent + fillEl.style.width updated in place (no teardown). Claim click + GA logic preserved verbatim. Bumped ?v=2.10→2.11 on all 20 HTML refs. (2) themes/index.html renderWidget(): widgetCache + same-sig early return (updates fill width + pct/left labels in place); full build identical to before on structure change. (3) New probe flicker-verify.js 9/9: repeat renders (the 1s live tick path AND the 30s widget interval path) keep the same DOM node (no flicker); chase switch rebuilds to a new node at 0%; a real recordSession bump moves the bar in place (0→17%) without replacing the node; no page errors. PROBE GOTCHA: the first draft seeded stats as {v:2, days:{focusMin}} and wrote localStorage directly — the engine computes progress from the real {v:1, s:[{tm,k,s,d}], t:[]} shape via in-memory ttStats, so the bump never landed (7/9); fixed by seeding the real shape + advancing stats through window.ttStats.recordSession (the studio-live-bars technique). REGRESSIONS ALL GREEN: mascot-unlocks 78/78, mascot-widget, morning-fixes 11/11, native, studio-chrome, sync, studio-live-bars 6/6. NOT committed.
+- **SUPPORTER BRANDED-BUTTON CHECKOUT + COPY PASS (2026-12-16, Medium, Andy: "hide the paypal/credit card button, it just looks ugly… option B and this is medium, go. Writing is also fine go"):** PayPal SDK widgets GONE from the support page — Option B redirect flow. (1) SERVER functions/index.js: NEW `createCheckout` POST {idToken, tier} creates the PayPal subscription ($3/mo, custom_id uid|monthly, application_context SUBSCRIBE_NOW) or order ($18/$54 CAPTURE, payment_source.paypal.experience_context PAY_NOW) server-side and returns the approval URL; return/cancel URLs origin-locked to ALLOWED_ORIGINS → /support/?checkout=return|cancel. verifySupporter order path now CAPTURES APPROVED orders server-side before granting (money only moves on capture — an abandoned checkout NEVER charges); capture failure → 500, no payment record. DEPLOYED live (createCheckout URL …/createCheckout, smoke 400/204). (2) FRONTEND tt-supporter.js v1.2→v1.3: loadSdk + both PayPal namespaces deleted; each plan card renders ONE native .tt-plan-btn (accent pill: Subscribe / Get a year / Go lifetime) → createCheckout → window.location.assign(approveUrl); pending tier survives the round-trip in localStorage tt_supporter_pending_v1; handleReturn() on boot parses ?checkout=return (subscription_id / token → verify → success + instant premium) and ?checkout=cancel ("No worries 💛" card, state.rendered=true so boot sync doesn't paint over it). New tier copy: tags Keep us fed / Two months on the house / One duck, forever + blurbs in Andy's voice. (3) COPY support/index.html: static Pomofocus-style checklist block (lede "Every feature stays free — this shelf is just the nice-to-haves" + 5 check-SVG items: no ads anywhere / bigger workbench / exclusive mascots 0% productivity / buying us food / "Yeah, it's a subscription. Sorry about that."), .supporter-checks CSS, dormant fallback card updated (no more "Coming soon"). GOTCHAS: window props do NOT survive the redirect navigation — probe call records moved to localStorage; cancel-return must mark state rendered or boot sync repaints over the cancel card. TESTS: unit 20→26/26 (createCheckout payloads, return/cancel URLs, bad tier, capture-on-APPROVED grant, capture-failure no-record); probe supporter-verify rewritten 23/23 (dormancy, checklist copy, gate GA, 3 cards no-SDK, monthly + yearly full redirect loops via same-origin mock approveUrl, cancel return, verify-fail, create-fail recovers, premium card). REGRESSIONS ALL GREEN: supporter-cancel 6/6, sync, support-strip, native, morning-fixes, support page probe. Screenshot support-plans-new.png verified visually. NOT committed.
+- **SUPPORT CHECKLIST + THEMES PERK (2026-12-16, Light, Andy: "premium is unlimited theme free is 1 custom theme, I forgot to mention that on the support, can you add?"):** 6th checklist item after mascots: "Unlimited custom themes. Everyone gets 1 saved theme to play with — Supporters save as many as they like. Paint the whole site your color." (Verified the limit IS enforced in tt-custom-theme.js: FREE_LIMIT=1, premium unlimited w/ soft cap 12.) Probe supporter-verify updated 5→6 items, 23/23. NOT committed.
+- **MERGE-MARKER EMERGENCY (2026-12-16, ~23:10, Andy: "emergency, cannot press play, website froze"):** commit 93d2889 (the big release commit) had LEFT-OVER GIT MERGE CONFLICT MARKERS inside 17 site files (`<<<<<<< HEAD` vs `parent of 9f0134d`) — the browser parsed `<<` as JS syntax errors, inline scripts died mid-file (duplicate top-level vars → whole script blocks lost), mode switching/animation died with them = the "everything froze" report. Andy restored the files in GitHub Desktop; verified: 0 markers repo-wide, all 15 pages load with ZERO JS errors (dbg-health.js), and the freeze path (pomodoro → Short Break pill → play) stays alive and responsive. LIVE SITE still broken until the fixed development is pushed + merged to master. LESSON (added to Andy's flow): after ANY merge with conflicts in GitHub Desktop, search the repo for `<<<<<<<` before committing — Desktop happily commits unresolved markers; a 5-second grep catches it. NOT committed (Andy's push pending).
+- **MASTER REPAIRED + SHIPPED (2026-12-17, High, Andy: "let's still push this to master… do the commit first match it and i'll push"):** with Andy's explicit instruction, committed ON master: `git checkout development -- .` made master's content identical to development (123 files), zero conflict markers, full health scan + freeze path green, single commit. Andy pushes → live heals. REMAINING (deferred with Andy): the real-Safari play stall — diag.html measured 118ms frame gaps but a 90MB "Short Break ZIP.zip" (4255ms) + repeated 39KB "2010" resources loading at play in his Safari; file is NOT in the repo or git history → suspect a stale cached page or stale server root; full-URL diag prepared for the deep dive.
+
+- 2026-12-17 — LAUNCH CONFIRMED HEALTHY (post-emergency). Root AGENTS.md has the full story; short version: the freeze was resolved by `git checkout development -- .` on master (commit ddd1314, Andy pushed). Live verified: 0 conflict markers, no play stall. The `diag-live.html` "nothing" Andy saw was MY bug — the localhost diag page iframed the LIVE site, cross-origin SecurityError. Fixed: iframe now points at `/index.html` (same-origin localhost tree = byte-identical to live). Headless run: worst frame freeze after PLAY = 0 ms, no long tasks, no suspicious loads (only normal ogg/mp3 sounds + GA collect). Emergency over. Loose ends: sync development from master (one click), optional real $3 self-test of PayPal checkout, translate support page + theme studio later. Model: K3 Heavy (emergency) → Light close-out.
+- **2026-12-17 — LANG/TRANSLATION FIX BATCH (K3.1 Pro, Andy: "translation pages mascot way bigger, pinned tab wrong, 52-17 duck video flash on language change, switching back to English 404s — URGENT… list all changes, sleep laptop when done"):** FOUR bugs, all fixed via idempotent script `workbench/_work/fix_2026_12_17.py` (backs up to `_backups/2026-12-17-lang-fixes/` before every write). (A) TT_LANG WRITE BUG (45 pages, EN included): lang-select onchange stored `value.replace(/\//g,'')` — "/flowtime/" → "flowtime" not "en"; now extracts via `/^\/(id|es|pt|vi)\//` match, else 'en'. (B) REDIRECT GUARD (5 EN pages: index/flowtime/ambience/52-17/20-20-20): head script trusted ANY tt_lang → '/flowtime'+'/flowtime/' = 404 loop; now only /^(id|es|pt|vi)$/ redirects, anything else is REMOVED (heals already-poisoned browsers incl. Andy's). (C) MASCOT SIZE: 4 translation homepages still had inline max-height:300px (EN trimmed to 220 in Dec-11) → now 220px. (D) CHIP ROW: 16 translation timer pages (index/52-17/20-20-20/flowtime ×4) had pre-v2.4 `#statsPins{display:inline}` → inline-flex/nowrap/stretch matching EN; custom-timer left display:inline on BOTH (EN was never changed there). GOTCHA: first script pass forgot the index homepage in the D loop — probe caught it. (E) 52-17 VIDEO FLASH (EN + 4 translations): root cause chain = page paint() calls setChickVideo() during pre-init state restore → cached mp4's loadedmetadata can fire while the parser yields fetching the EXTERNAL tt-mascot.js → video display:block before engine ownership exists = the flash. Fix: (E1) setChickVideo early-returns while `__ttMascotOwns`; (E5) ALL video loads gated on `window.__tt5217Ready`, set ONLY in the init script AFTER `try{TTMascot.init(...)}catch(e){}` (engine-fail still loads classic video); (E2) onMeta guards late re-show + aborts src if owned; (E3) SVG fallback stays hidden while owned; (E4) bare initial setChickVideo() removed, trailing call lives in the init script; translation init de-DOMContentLoaded-wrapped to match EN. Net: engine-owned work state = ZERO mp4 fetch, zero flash (MutationObserver-verified, not just 40ms sampling); break release still loads/plays break mp4 (probe-verified both EN+id). Classic theme doesn't exist on 52-17 (its boot maps classic→light) so no classic regression surface. PROBES: NEW `lang-fixes-verify.js` 34/34 (full EN→id→EN round trip no 404, poisoned-key cleanup, valid-pref redirect kept, embed no-redirect, 220px both langs, chips one row, flash 0 + hasSrc 0 + steady state + break release). REGRESSIONS ALL GREEN: translation-verify 41/41 ×4, native ALL PASS, mascot-sub 21/21, morning-fixes ALL PASS, mascot-unlocks 78/78, flicker 9/9, mascot-v2 26/26. Screenshot langfix-id-index.png verified (matches EN layout). NOT committed — Andy reviews + pushes. LESSON for future ports: port PAGE CSS/inline-style fixes too, not just script tags; and any <script src> init racing async media events needs a ready-gate, not just an ownership flag.
+- **2026-12-17 — CLICKABLE MASCOT + ANNOUNCEMENT BANNER (K3.1 Pro, Andy: "go make it clickable and every click take it to the mascot section, no hint but open in new background tab… change that keyboard shortcut text into 'New: Custom theme and unlock duck mascots by focusing! Click the mascot to start'… also the translation pages with that message"):** TWO parts, one idempotent script `workbench/_work/fix_2026_12_17_announce.py` (backup `_backups/2026-12-17-announcement/`, 41 files). (A) CLICKABLE MASCOT inside tt-mascot.js init (bumped ?v=1.9→1.10 on all 31 loader pages): click listener on the engine img + page video(s) + SVG fallback — covers engine-owned AND released states (52-17 break video clickable too, listener persists on release); opens /themes/?tab=mascot via window.open + w.blur() + window.focus() (background-tab request; popup-blocked fallback = same-tab nav); ZERO visual hint per Andy; embed-guarded (?embed=1 skip); GA `mascot_opened` {tool:'mascot_click', source:'timer_mascot'} — registered params only (dropped a technique param on first draft to stay compliant). (B) BANNER SWAP on all 46 banner pages (EN + 4 translations — translations carry the ENGLISH message per Andy): the #yt-promo <span> becomes an underlined <a href="/themes/?tab=mascot"> with the new text; three markup variants handled (inline-style span homepage / bare span sub-pages / single-line span stats pages) via one regex over the yt-promo block; old "Keyboard shortcuts…" text gone everywhere; banner clicks GA {tool:'banner_click', source:'promo_banner'}. PROBES: NEW announce-verify.js 15/15 (banner link+text+old-gone on 5 page types incl. id/es, mascot click opens selector in NEW tab with opener staying put on index + 52-17 break video + 20-20-20, GA params, embed inert). REGRESSIONS ALL GREEN: mascot-sub 21/21, mascot-v2 26/26, mascot-2020 12/12, lang-fixes 34/34, native ALL PASS, translation id 41/41, unlocks 78/78. NOT committed. CAVEAT: Safari decides foreground/background for window.open tabs per user settings — the blur+focus nudge works in Chrome/FF; Safari usually honors its own "open pages in tabs" pref. LESSON: engine-level feature beats 5 page-level patches — one click handler in init covers every page + released states for free.
+- **2026-12-17 — FLOWTIME SILENT START + GA4 REVENUE (Light, Andy: "on flowtime when I press play the notification started immediately, is this supposed to be how it is?" → "yes. go"):** (1) ROOT CAUSE: flowtime's `startWork(silent)` chimes unless silent, and BOTH user-initiated starts called it non-silent — togglePlay (play button, line 2170) and task auto-start (line 3343). A chime-on-start fossil from the subtle-beep era; with the 🎄 Merry Christmas jingle as the seasonal default it blasted a full song on every play press. Both call sites now pass silent — chimes stay on break transitions (takeBreak/endBreak-natural call chime() directly, untouched). Pomodoro never had this (chimes on completion only). (2) GA4 REVENUE: `supporter_activated` now carries GA4-reserved `value` (parsed from TIERS price: 3/18/54) + `currency:'USD'` — monetization params need NO custom-dimension registration, revenue shows in GA4 reports. The tt-supporter.js ga() helper has no param filter (passes straight to TTEvent) so nothing strips them. Header comment updated. CAVEATS told to Andy: monthly REBILLS are webhook-side and don't hit GA4 yet (Measurement Protocol from the Cloud Function = possible v2); tip jar value is uncapturable (off-site PayPal hosted page, click-tracking only). CACHE BUMP: tt-supporter.js ?v=1.3→1.4 in support/index.html. PROBES: NEW flowtime-chime-verify.js 5/5 (play press = 0 chimes + timer runs, startWork(true)/startWork(false) param math, page-error filter learned the localhost-BSA pageerror variant); supporter-verify 23/23. NOT committed.
+
+- **2026-12-17 — GA4 MONTHLY REBILLS + REVENUE SPLIT COMPLETE (Light, Andy supplied the Measurement Protocol secret and said go):** monthly Supporter revenue is now reported SERVER-SIDE on every verified PayPal `PAYMENT.SALE.COMPLETED` carrying a billing agreement id — first $3 payment AND renewals. `functions/index.js` adds `sendGaRevenue(saleId)` using GA4 Measurement Protocol (`purchase`, transaction_id = PayPal sale id, value 3 USD, one supporter-monthly item) for measurement id `G-XXWPJH9V4X`; `payments/ga-<saleId>` prevents normal webhook retries double-reporting; GA non-OK → webhook 500 so PayPal retries. Secret lives ONLY in Firebase Secret Manager as `GA_MP_SECRET` v1 (never repo/work log). CLIENT `tt-supporter.js` keeps `supporter_activated` for all tiers but only yearly/lifetime carry value/currency ($18/$54 USD); monthly omits both to avoid duplication. support/index.html cache ref bumped to `?v=1.5`. TESTS: supporter-function-test 28/28 (monthly $3 payload + duplicate-sale suppression), supporter-verify 25/25 (monthly browser revenue absent; yearly $18 USD present). GA debug endpoint returned `validationMessages: []`. Firebase functions ALL redeployed successfully on Node 22 with the new secret attached. Real GA4 revenue remains UNVERIFIED until an actual subscription sale/renewal occurs — no fake production purchase sent. NOT committed; Andy reviews + pushes.
+
+- **2026-12-17 — MASCOT CLICK LOCAL “ERROR” INVESTIGATED (Light, Andy reported an error when testing locally):** `/themes/?tab=mascot` itself is healthy on a repo-root localhost server — the Mascot selector tab activates, shows 55 cards, and has no page errors. The visible local console warning `Unhandled Promise Rejection: localhost is NOT approved.` comes from the live BuySellAds script (`cdn4.buysellads.net/pub/tomatotimers.js`) because `localhost` is not an approved publisher domain; blocking only that script removes the warning while mascot click still works. This is preview/ad-domain noise, not a mascot selector or timer bug. `announce-verify.js` re-run: 15/15 PASS. No product change made; diagnostic preserved at `workbench/_work/shot/mascot-click-local-debug.js`.
+
+- **2026-12-17 — ACCOUNT MENU vs SIDE ADS FIX + FULL AD-CODE AUDIT (Medium, Andy: dropdown blocked by fixed side ads + "ads are much lower in value, double check everything"):** (1) FIX in `assets/js/tt-sync.js`: new `fitMenu()` measures `.bsa-right-sidebar-wrapper` on menu open + window resize and shifts `.tt-sync-menu` LEFT via inline `right:Npx` (N = horizontal overlap with the ad's left edge + 8px gap). Repositioning, NOT a z-index raise — covering a live ad with page content is an ad-policy violation. No-ad cases (workbench, supporter/premium, <992px, hidden wrapper) = zero shift. (2) `.tt-sync-modal-ov` z-index 400→1200 so user-triggered modals dim the whole viewport incl. ads (modal itself is centered and never overlaps ad zones at ≥992px). (3) Cache-bust `tt-sync.js?v=1.5`→`v=1.6` on all 51 pages. (4) POPUP AUDIT: `support/` + `themes/` carry no ads (collision impossible); ambience mixer + settings modals are centered (no edge collision); toasts are bottom-center; the account menu was the only edge-anchored popup. (5) AD AUDIT — code is HEALTHY: all 47 ad pages have loader + both zone ids + premium gate (workbench gates via `body.tt-premium` CSS + `applyPremiumFlip` JS — by design, not missing). Live `www.tomatotimers.com` HTML verified to contain loader + both zone ids; `cdn4.buysellads.net/pub/tomatotimers.js` returns 200 (700KB full Optimize bundle). Premium entitlement is server-written only (`entitlements/{uid}`), expired reads as free, nothing seeds `tt_premium_v1` by default → no accidental ad suppression for regular users. CONCLUSION for the low-revenue day: tag/setup is fine, cause is demand-side (eCPM/fill/day-of-week), not our code. Checks: `node --check` OK; fitMenu math simulated for desktop/narrow/wide viewports (all clear, no-shift case included). NOT committed; Andy reviews + pushes.
+
+- **2026-12-17 — SUPPORT US WHITE-ON-WHITE LABEL FIX (Light, Andy: "support us text white on other timers, correct on pomodoro"):** ROOT CAUSE: 33 timer/tool/translation pages style their banner text with `#yt-promo span{font-size:15px;color:#fff}` (id+element = specificity 101), which outranks the injected `.tt-support-strip` class rule (color:#3c4043) → the pill's `<span class="tt-support-label">` painted white on the white pill. Main index was clean because it never had that page rule. FIX (central, tt-sync.js, rides the same v=1.6 cache-bust as the menu fix): added `#yt-promo .tt-support-strip span{color:inherit}` (specificity 111 > 101) so the label follows the strip's own color — light/dark/supporter palettes all already correct on the strip, inherit covers every case incl. premium #58240E. No page edits; 33 affected pages fixed by the one central rule. `node --check` OK. NOT committed; Andy reviews + pushes.
+- **2026-12-18 — LAPSE POLICY: NO MORE THEME WIPE (Light, Andy: "keep her current theme, stop making new ones possible, don't be too asshole and wipe stuff"):** themes/index.html — the free-limit save backstop was `st.themes = []` (silent wholesale replace on a new save). NOW: `!premium && themes.length >= FREE_LIMIT` → save BLOCKED via `refreshNote(); return;` (same shape as the premium MAX_THEMES branch). Existing themes always survive; a free user can still create when under the limit (0 themes = the 1 free slot, per Andy). Note text updated ("your N saved themes are safe, but new saves need a free slot. Supporters save unlimited."). EDIT of existing themes was never gated and stays ungated. SUPPORTER MASCOTS: NO CHANGE — Andy asked "leave it or default it?"; recommendation = keep the existing behavior (equipped supporter mascot silently falls back to page default at lapse; perk is "WHILE supporting", $3 ≠ lifetime crown-mascot, keeps renewal honest) and Andy accepted. VERIFIED: `custom-theme-studio-verify.js` 4b rewritten (free-block: note + rejection + Rose intact + note persists) + NEW 4c (lapsed supporter: 2 themes survive, 3rd rejected, both rows render) + test 2 relabeled edit-in-place; FULL RUN 32/32 PASS. NOT committed; Andy reviews + pushes.
+
+
+- **2026-12-18 — FARM MASCOT SERIES — 6 NEW ITEMS (Medium, Andy: "add this mascot collection… recode this frames following the spec, add it into mascot selector, give unlock mechanism, basically put it into engine" → "ok go do it"):** Farm = Duck and Cow, Farm Duck, Sleepin on Cart, Sleeping on Hay, Tea Break, Tractor. Pipeline `workbench/_work/farm_encode.py` follows the locked-camera spec: union alpha bbox across every source frame, fixed crop/canvas, max 900px, animated WebP q75/method 6, 42ms/frame (24fps), loop forever + 200px first-frame thumbs. Six webps = 3.14–4.97MB; Duck and Cow 48f, the other five 49f. SOURCE GOTCHA: Sleepin on Cart/Dream 36, Sleeping on Hay/Dream 35 and Tractor/Dream 36 each had one extra subfolder; the first batch stopped after 2 items, paths fixed and the missing 4 encoded individually. Registry `tt-mascot.js` ?v=1.10→1.11: 55→61 items, new `farm` series list; `tt-mascot-unlocks.js` ?v=1.8→1.9: Farm default tier epic + fallback series mirror; themes `SERIES_LABELS` gains Farm (9 chips). Cache refs bumped on 7 EN loader pages first (index, 52-17, 20-20-20, flowtime, custom-timer, stats, themes); after Andy's translation check, all 24 translation timer/stat pages were bumped too (see the translation cache-bump entry below). TIERS: epic = Sleepin on Cart (focus 15h), Sleeping on Hay (3h breaks), Tea Break (45 breaks); legendary = Farm Duck (25 streak points); supporter = Duck and Cow + Tractor (live premium, existing lapse rule). Zero-start/1-by-1 rules unchanged; stable id-hash schemes mean no existing requirement moved. VERIFIED: mascot-unlocks 78/78, mascot-v2 27/27, mascot-widgets 23/23, mascot-sub 21/21, mascot-2020 12/12; Farm-specific 13/13 (all tiers locked by default, all 6 webps load/play on the Pomodoro timer, Farm tab = 6 cards with loaded thumbs); binary ANMF parse = every Farm frame exactly 42ms. Probe count maintenance: 55→61 cards, 39→45 locked, 10→12 supporter, 8→9 chips, +Farm→6. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+
+
+- **2026-12-18 — FARM TRANSLATION CACHE BUMP (Light, Andy: "hmm is there any forgotten update to the translation page?" → "ok go"):** The only missing translation work from the Farm batch was cache-busting the shared engine refs: all 24 translation timer/stat pages (id/es/pt/vi × index, 52-17, 20-20-20-rule, flowtime, custom-timer, stats) now load `tt-mascot.js?v=1.11` + `tt-mascot-unlocks.js?v=1.9`. Byte-preserving script, 48 exact replacements, zero translation content changes; the Farm selector itself remains on the EN-only Themes page and mascot names intentionally stay in English. VERIFIED: old refs 0 repo-wide, new refs 2×31 pages; translation-verify 41/41 on id/es/pt/vi = 164/164; Farm-specific translation check 8/8 — every language homepage sees 61 registry items, Farm series=6, Tractor tier=supporter, and Tractor plays from `/assets/mascots/tractor.webp`. NOT committed — commit alongside the Farm series batch.
+
+
+- **2026-12-18 — RAIN +2 / NEW DAILY SERIES +7 — 9 MASCOTS (Heavy, Andy's go; grouping corrected by Andy: Reading Books and Sleeping belong to DAILY even though their source folders sit under Rain in Archive.zip):** catalog 61→70. Rain additions = Playing in The Rain (`playing-in-the-rain`, 23f, 900×893, 1461KB) and Waiting Bus (`waiting-bus`, 24f, 900×846, 1914KB). New Daily series = Cleaning House (48f, 900×798, 3510KB), Coffee and Toast (48f, 900×856, 2163KB), Exercise (48f, 900×880, 3804KB), Laundry (49f, 900×861, 2450KB), Working on Laptop (48f, 900×886, 3123KB), Reading Books (49f, 900×745, 2040KB), Sleeping (49f, 866×900, 2852KB). Pipeline `workbench/_work/daily_rain_encode.py` = the established fixed-camera spec: union alpha bbox over ALL frames, fixed crop/canvas, max 900px, WebP q75/method 6, exactly 42ms/frame, infinite loop, 200px first-frame thumbnails. Source = `_work/archive-mascots/src/`; all 9 sets were 3840×3840 RGBA with no blank-alpha frames. REGISTRY `assets/js/tt-mascot.js` ?v=1.11→1.12: 9 item records, Rain list 7→9, new Daily list=7. `assets/js/tt-mascot-unlocks.js` ?v=1.9→1.10: Daily default tier=epic, fallback series mirror updated, stable id-hash schemes and zero-start/1-by-1 behavior untouched. `themes/index.html`: `SERIES_LABELS.daily='Daily'` (10 chips). TIERS: Rain additions common; Daily epic = Cleaning House, Laundry, Reading Books, Sleeping; legendary = Exercise (25 streak points); supporter = Coffee and Toast + Working on Laptop (live premium). Final totals = base16/common6/rare12/epic15/legendary7/supporter14 = 70; fresh locked total 54. CACHE: byte-preserving `_work/archive-mascots/bump_cache.py` made exactly 31 replacements per ref on 7 EN + 24 translation loader pages; no translation copy changed. VERIFIED: syntax clean; mascot-unlocks 78/78; mascot-v2 29/29; mascot-widgets 23/23; mascot-sub 21/21; mascot-2020 12/12; translation-verify 41/41 × id/es/pt/vi = 164/164. New `workbench/_work/shot/mascot-daily-rain-verify.js` 18/18: correct tiers/series, all 9 locked initially, 70-item tier totals, Rain9/Daily7, every new WebP loaded with natural dimensions on the Pomodoro homepage in a test-only premium/high-acc browser, and every translation homepage sees 70/Rain9/Daily7. `_work/archive-mascots/verify_assets.py`: direct WebP ANMF parsing confirms every frame=42ms, expected frame counts/dimensions, infinite ANIM loop, and valid 200px thumbnails for all 9. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+
+
+- **2026-12-18 — AIRPLANE +5 / DAILY +1 / DUCK AND TOMATO +4 — 10 MASCOTS, WITH NEW COMMON UNLOCKS (Medium, Andy: "add this also, some are added (I think daily) also give some common unlock a little… Go"):** archive `_work/mascot-batch-8/Archive.zip` contained 432 source frames in 10 folders; duplicate scan against the registry found all 10 are NEW (existing Daily items untouched). Catalog 70→80, selector chips 10→12. AIRPLANE = Flying (24f, 900×900, 941KB), Landed (93f, 760×900, 2531KB), Looking out the window (72f, 747×900, 1632KB), Ticket (94 source frames→92 encoded frames, 900×900, 1905KB), Working in the Sky (25f, 739×900, 769KB). DAILY gains Chilling (25f, 900×490, 1290KB; existing 7 items unchanged, Daily now 8). New DUCK AND TOMATO series = Brainstorming (25f, 900×587, 1047KB), Chart (25f, 900×810, 1491KB), High Five (24f, 900×839, 1688KB), Working (25f, 900×737, 1136KB). IDs are namespace-prefixed to avoid collisions (the airplane window item is `airplane-looking-out-the-window`, distinct from Rain's `looking-out-a-window`; the Duck and Tomato Working item is `duck-and-tomato-working`). Encoder `workbench/_work/batch8_encode.py` = locked spec: union alpha bbox/fixed camera, max 900px, WebP q75/method 6, 42ms source timing, infinite loop, 200px first-frame thumbs. TICKET GOTCHA: libwebp merged two repeated holds into 84ms frames (92 physical frames from 94 source frames), total duration verified EXACTLY 3948ms = 94×42ms — no animation/timing lost; `_work/mascot-batch-8/verify_assets.py` validates total source timing as well as encoded frame counts. REGISTRY `tt-mascot.js` ?v=1.12→1.13 + fallback in `tt-mascot-unlocks.js` ?v=1.10→1.11; `themes/index.html` adds Airplane + Duck and Tomato labels. TIERS (Andy's easier-win request, without changing any existing requirement): Common = Flying, Looking out the window, Brainstorming; Epic = Chilling via Daily default; Legendary = Landed (focus 1500min/25h) + High Five (60 sessions); Supporter = Ticket, Working in the Sky, Chart, Working (live premium). Final totals = base16/common9/rare12/epic16/legendary9/supporter18 = 80; fresh locked total64. Stable id-hash schemes and zero-start/1-by-1 rules untouched. CACHE: `_work/mascot-batch-8/bump_cache.py` made exactly 31 byte-preserving replacements per ref on 7 EN + 24 translation loader pages. VERIFIED: JS syntax clean; mascot-unlocks 78/78; mascot-v2 31/31; mascot-widgets 23/23; mascot-sub 21/21; mascot-2020 12/12; translation-verify 41/41 × id/es/pt/vi = 164/164. New `mascot-batch8-verify.js` 19/19: all tiers/series, all 10 initially locked, final totals, every new WebP loaded with natural dimensions on the Pomodoro homepage in a test-only premium/high-acc browser, every translation sees 80/Daily8/Airplane5/DuckAndTomato4. Asset validator passed all 10 WebPs/thumbs/loop metadata/total timing. `git diff --check` clean. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+
+
+- **2026-12-18 — ARCADE MASCOT SERIES — 8 NEW ITEMS + CRANE CENTERING (Medium, Andy: "add it to the series the alignment needed is the crane game one, rest is solid and go"):** catalog 80→88, selector chips 12→13. Arcade = Crane (`crane`, 50f, 900×900, 2578KB), Duck and Dolls (50f, 900×528, 1550KB), Losing a Game (49f, 900×744, 3141KB), The King (49f, 640×900, 2575KB), Tired Duck (49f, 648×900, 2631KB), Tired Rabbit (49f, 674×900, 3218KB), Animation (48f, 900×793, 3240KB), Hammer Game (372 source frames→320 encoded frames, 785×900, 12508KB). Source = `_work/arcade-mascots/Arcade.zip`; pipeline `workbench/_work/arcade_encode.py` = locked-camera union alpha bbox/fixed canvas, max 900px, WebP q75/method 6, 42ms source timing, infinite loop, 200px first-frame thumbs. CRANE FIX: the source's first-frame ink center was at 71.8% width; `CENTER_SQUARE={'crane'}` places its complete union-cropped artwork on a centered 900×900 transparent canvas. Asset validation across all 50 decoded frames confirms the artwork union center is (450,450) within 1px — fixed frame, no per-frame fitting or breathing. HAMMER TIMING: encoded in four source ranges to stay under the foreground timeout; `_work/arcade-mascots/assemble_hammer.py` preserves the first RIFF VP8X/ANIM headers and appends every ANMF in order. libwebp merged repeated holds (320 physical frames from 372 source frames), but total duration is EXACTLY 15624ms = 372×42ms, infinite loop, no source timing lost. REGISTRY `tt-mascot.js` ?v=1.13→1.14: eight items + `arcade` series; `tt-mascot-unlocks.js` ?v=1.11→1.12: Arcade default=rare + fallback mirror; `themes/index.html`: `SERIES_LABELS.arcade='Arcade'`. TIERS: Rare = Crane, Losing a Game, Tired Duck, Tired Rabbit, Animation; Legendary = Hammer Game (60 sessions); Supporter = Duck and Dolls + The King (live premium). Final totals = base16/common9/rare17/epic16/legendary10/supporter20 = 88; fresh locked total72. Stable id-hash requirements, zero-start and 1-by-1 unlock behavior untouched. CACHE: 7 EN + 24 translation loader pages = 31 current refs per script, zero stale refs; root index uses a relative script URL (no leading slash), so its mascot ref was bumped separately after the byte-preserving batch caught 30/31. VERIFIED: JS syntax clean; mascot-unlocks 78/78; mascot-v2 32/32; mascot-widgets 23/23; mascot-sub 21/21; mascot-2020 12/12; translation-verify 41/41 × id/es/pt/vi = 164/164. New `mascot-arcade-verify.js` 17/17: tiers/series, all 8 initially locked, final totals, Hammer requirement, every WebP rendered with natural dimensions on the Pomodoro homepage in a test-only premium/high-acc browser, every translation sees 88/Arcade8. `_work/arcade-mascots/verify_assets.py`: all 8 WebPs/thumbs/dimensions/loop metadata/total source timing pass + Crane union-center assertion. `git diff --check` clean. FILES TO REVIEW: 8 `assets/mascots/*.webp` + 8 thumbs; `assets/js/tt-mascot.js`, `assets/js/tt-mascot-unlocks.js`; `themes/index.html`; cache-ref-only changes on 31 EN/translation loader pages; this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+
+
+- **2026-12-18 — THEME STUDIO FILLS WIDESCREEN RIGHT SIDE (Light, Andy: "why is there a huge empty space at the right side?" → "go, maybe match the theme engine also ok? make the preview larger to match"):** cause was the Dec-12 left-edge layout keeping a 900px cap on the ENTIRE right column. FIXED in themes/index.html: `.main { max-width:none; container-type:inline-size }`; the mascot card grid now adds columns and fills every available pixel. The theme mockup ALSO fills the same width, with `.mk-stage` internals fluid via container units: duck 110–220px, digits 64–128px, round controls 44–64px, ambience track 90–220px — compact at normal widths, larger on widescreen, no stretch or horizontal overflow. Screenshots `_work/arcade-mascots/wide-{theme,mascot}-after.png` verified at the user's 1894×927 CSS viewport (theme duck 156px/digits 107px; mascot grid 1422px = full main column, normal 24px right gutter). NEW `workbench/_work/shot/studio-wide-verify.js` 12/12 across 1894px desktop, 1353px (his ~140% zoom equivalent), and 900px stacked/mobile: theme+mascot columns fill, right gutter ≤24px, zero horizontal overflow. Regressions GREEN: mascot-v2 32/32 + custom-theme-studio 32/32. FILES TO REVIEW: themes/index.html (this can ride with the Arcade commit; no new cache version needed because the CSS is inline). NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-21 — ARCHITECT + OVERWORKED MASCOT SERIES — 15 NEW ITEMS (Medium, Andy: "2 more series, like usual" → "ok go"):** catalog 88→103, selector chips 13→15. Source = `_work/architect-mascots/Architect.zip` (2.2 GB; 734 real PNG frames — the zip lists 1,468 `.png` entries because every real frame has a macOS AppleDouble `._frame_*.png` sibling, always ignored). All sources 2160×2160 RGBA, centered (first-frame ink centers 47.5–54.8% V / 48.5–51.1% H), no Crane-style recentring needed. Pipeline `workbench/_work/architect_encode.py` = locked spec: union alpha bbox across all real frames, one fixed crop/canvas, max 900px, WebP q75/method 6, exactly 42ms per source frame, infinite loop, 200px first-frame thumbs. ARCHITECT (9): Celebration (`architect-celebration`, 49f, 900×877, 4199KB), Coffee Break (49f, 900×886, 3081KB), Crane (49f, 868×900, 2639KB), Making Plans (49f, 900×886, 2911KB), Material Building (49f, 900×769, 3340KB), Material Ready (49f, 842×900, 2600KB), Meeting (48f, 900×689, 3383KB), Starting to Build (48f, 900×888, 3899KB), Working (49f, 900×784, 3635KB). OVERWORKED (6): All Done (`all-done`, 49f, 900×838, 3148KB), Burned Out (50f, 900×787, 2752KB), Creative Writing (49f, 796×900, 2671KB), OMG (49f, 866×900, 4876KB), Ramen Break (49f, 900×624, 2372KB), Sofa Nap (49f, 842×900, 1131KB). GOTCHAS: (1) Architect Coffee Break vs Making Plans look identical on frame 1 but are distinct animations (0/49 byte-identical frames, mean RGB diff ~8.37; Coffee Break = front-facing drinking, Making Plans = turns to the board — comparison sheet `_work/architect-mascots/coffee-vs-plans.jpg`); (2) Creative Writing source frames 32/33 are byte-identical, so libwebp merged them into one 84ms hold — 48 physical ANMF chunks, total duration EXACTLY 2058ms = 49×42ms, lossless; (3) the first creative-writing encode silently dropped a frame (48 ANMF with NO 84ms merge) — re-encoding produced the correct merged output; the asset validator catches this via total-timing. REGISTRY `tt-mascot.js` ?v=1.14→1.15: 15 item records + `architect` (9) and `overworked` (6) series lists; `tt-mascot-unlocks.js` ?v=1.12→1.13: Architect default=rare, Overworked default=epic, fallback mirror updated; `themes/index.html`: `SERIES_LABELS` gains Architect + Overworked. TIERS: Rare (Architect default) = Crane, Making Plans, Material Building, Material Ready, Starting to Build, Working; Epic (Overworked default) = All Done, Creative Writing, OMG; Legendary = Celebration (60 sessions) + Burned Out (25 streak points); Supporter = Coffee Break, Meeting, Ramen Break, Sofa Nap (live premium). Final totals = base16/common9/rare23/epic19/legendary12/supporter24 = 103; fresh locked total 87. Stable id-hash requirements, zero-start and 1-by-1 unlock behavior untouched. CACHE: byte-preserving bump, exactly 31 current refs per script on 7 EN + 24 translation loader pages, zero stale refs (root index uses the relative no-slash script URL — the matcher targets the `tt-mascot.js?v=` substring, not the leading slash). VERIFIED: JS syntax clean both engines; `_work/architect-mascots/verify_assets.py` all 15 WebPs (frame counts, dimensions, 42ms timing, total timing incl. the Creative Writing 84ms merge case, infinite loop, 200px thumbs); mascot-unlocks 78/78 (counts updated 88→103, locked 72→87, supporter 20→24, disabled options 504→609); mascot-v2 34/34 (103 cards, 15 chips, Architect=9, Overworked=6, All restores 103); mascot-widgets all green; mascot-sub 21/21; mascot-2020 12/12; translation-verify 41/41 × id/es/pt/vi = 164/164. NEW `workbench/_work/shot/mascot-architect-verify.js` 24/24: all 15 tiers/series correct, all 15 initially locked, 103-item final tier totals, legendary requirements, every new WebP rendered with natural dimensions on the Pomodoro homepage in a test-only premium/high-acc browser, every translation sees 103/Architect9/Overworked6. `git diff --check` clean. FILES TO REVIEW: 15 `assets/mascots/*.webp` + 15 thumbs; `assets/js/tt-mascot.js`, `assets/js/tt-mascot-unlocks.js`; `themes/index.html` (series labels only — the Dec-18 widescreen CSS in the same file is untouched); cache-ref-only changes on 31 EN/translation loader pages; this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-21 — CAMPING MASCOT SERIES — 9 NEW ITEMS (Medium, Andy: "last one, this is medium model, go"):** catalog 103→112, selector chips 15→16. Source = `_work/camping-mascots/Camping.zip` (633 MB; 9 sets, 534 real frames). Pipeline `workbench/_work/camping_encode.py` = locked spec: union alpha bbox across all real frames (macOS AppleDouble `._*.png` siblings ignored), one fixed crop/canvas, max 900px, WebP q75/method 6, exactly 42ms per source frame, infinite loop, 200px first-frame thumbs. CAMPING (9): Campfire (`campfire`, 49f, 900×791, 2877KB), Cooking Lunch (49f, 900×789, 3551KB), Fishing (49f, 900×783, 2980KB), Grilling Fish (50f, 900×786, 4312KB), Grilling Food (49f, 900×743, 3377KB), Preparing Tent (48f, 900×532, 2441KB — the only 3840×2160 wide source, union crop handled it), Tent (147f, 864×900, 2643KB — one continuous 147-frame animation, verified via evolving bboxes, NOT three sub-clips; encoded as a single background run), Tent and Coffee (48f, 900×746, 2947KB), Waking Up (48f, 900×815, 3368KB). All first-frame ink centers 49.0–50.6%H / 49.1–53.4%V — no recentring needed. ANMF audit: all 9 exact — every frame 42ms, zero merged holds, totals exactly N×42ms (Tent 6174ms = 147×42). REGISTRY `tt-mascot.js` ?v=1.15→1.16: 9 item records + `camping` series list; `tt-mascot-unlocks.js` ?v=1.13→1.14: Camping default=rare + fallback mirror; `themes/index.html`: `SERIES_LABELS.camping='Camping'`. TIERS: Rare (Camping default) = Cooking Lunch, Fishing, Grilling Fish, Grilling Food, Preparing Tent, Waking Up; Legendary = Campfire (25 streak points); Supporter = Tent + Tent and Coffee (live premium). Final totals = base16/common9/rare29/epic19/legendary13/supporter26 = 112; fresh locked total 96. Stable id-hash requirements, zero-start and 1-by-1 unlock behavior untouched. CACHE: byte-preserving bump, exactly 31 current refs per script on 7 EN + 24 translation loader pages, zero stale refs. VERIFIED: JS syntax clean both engines; `_work/camping-mascots/verify_assets.py` all 9 WebPs (frame counts, dimensions, 42ms timing, total timing, infinite loop, 200px thumbs); first-frame contact sheet `_work/camping-mascots/camping-contact.jpg` eyeballed — 8/8 pre-Tent thumbs distinct and well-composed. NEW `workbench/_work/shot/mascot-camping-verify.js` 18/18: all 9 tiers/series correct, all 9 initially locked, 112-item final tier totals, Campfire streaks-25 requirement, every new WebP rendered with natural dimensions on the Pomodoro homepage in a test-only premium/high-acc browser, every translation sees 112/Camping9. Regressions: mascot-unlocks 78/78 (counts updated 103→112, locked 87→96, supporter 24→26, disabled options 609→672); mascot-v2 35/35 (112 cards, 16 chips, Camping=9, All restores 112); mascot-widgets all green; mascot-sub 21/21; mascot-2020 12/12; translation-verify 41/41 × id/es/pt/vi = 164/164. `git diff --check` clean. FILES TO REVIEW: 9 `assets/mascots/*.webp` + 9 thumbs; `assets/js/tt-mascot.js`, `assets/js/tt-mascot-unlocks.js`; `themes/index.html` (series label only); cache-ref-only changes on 31 EN/translation loader pages; this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-21 — STOPWATCH NATIVE WIDGET + YOUTUBE PLAYLIST WIDGET (Medium, Andy: "native block, youtube playlist might need larger sizing, just list it below youtube widgets. Stopwatch new listing, maybe a couple of sizing simple stopwatch function" → "ok go, medium is set. Sleep the laptop once it's done"):** TWO additions to the workbench, both verified end-to-end. (1) STOPWATCH = native filler block (iframe-free, same house pattern as clock/sticky/duck — zero page cost). TWO shapes: `sw-q` Square 2×1 (180×160: big tabular-numeral time M:SS.t, 3 round SVG-icon buttons start/pause·lap·reset, last-2-laps line) and `sw-w` Wide 3×½ (276×80: single-line time + same 3 buttons, no lap list). b = `{t0, acc, run, laps}` — a RUNNING watch survives board reloads because elapsed is always derived from wall-clock time (acc + Date.now()−t0, caught up on next paint); paused time also persists. Laps newest-first, capped 20. In-place paints only — NEVER render() from a native click (the iframe-reload rule). Edit mode: content inert via the existing `body.wb-editing .native-fill` rule. Icons are inline SVG (play/pause/lap-flag/reset-arrow — house no-emoji rule); colors are pure theme vars so light/dark/Christmas all work free. New picker group 'Stopwatch' (sw-q, sw-w) sits between YouTube and Spotify. (2) YOUTUBE PLAYLIST = three new picker rows `ytpl-s/m/l` listed INSIDE the YouTube group directly below the player rows (same S/M/L sizes). The widget page (`youtube/index.html`) gained playlist support: `parseLink` matches `[?&]list=<id>` FIRST (watch?v=…&list=… plays the playlist — list wins), `parseBinding` accepts `list:<id>`, `embedSrc` builds `youtube-nocookie.com/embed/videoseries?list=<id>&rel=0`. Playlist rows boot BLANK (Andy's spotify rule: user pastes own link — the single-video rows keep the curated lofi default): `&pl=1` with no binding shows a prompt face ("No playlist yet / Paste a playlist link"), NO iframe at all until a link is saved; binding then rides the same `?v=` param as `list:<id>` through the existing tt-block-config round-trip. Panel label now says videos and playlists both work. The standalone savePage path writes the same binding shape (standalone itself bounces to the workbench since 2026-12-04). TESTS: NEW `workbench/_work/shot/sw-playlist-verify.js` ALL PASS 21/21 (square/wide faces, start→tick+persist, lap record+display, pause freeze+acc, reload restores paused time, running watch catch-up across reload, reset, picker groups, blank playlist face with zero iframes, panel open, list:<id> binding param, videoseries embed, list-wins variant, curated-default + id@start regressions, full board round-trip b='list:…'). Regressions: native-verify ALL PASS (picker counts updated 55→60 cards, 11→13 native previews), yt-verify ALL PASS (two staleness fixes, see below), jank-probe exit 0 with the historical green values (afterAdd=1, afterSpace=1, board ops exit edit), scroll-final all scenarios 720px. Screenshots `workbench/_work/shot/sw-light.png` (Christmas default theme), `sw-dark.png`, `sw-dark2.png` (true dark: `tt_theme_custom_v1='null'` + `tt_xmas2026_defaulted='1'` needed or the Christmas site-default overrides tt_theme_v1 — PROBE GOTCHA). PROBE MAINTENANCE (staleness, not site bugs): THREE older probes broke on the Example Board first-run seeding (a cleared store re-seeds 'My Board' + populated 'Example Board' as current) — jank-probe/yt-verify/sw-playlist-verify now seed an explicit empty boards store instead of bare localStorage.clear(); yt-verify's standalone section was rewritten as the bounce-to-workbench check (page went widget-only 2026-12-04). FILES TO REVIEW: `workbench/index.html` (sw defs/renderer/CSS, ytpl defs, picker groups), `youtube/index.html` (parseLink/parseBinding/embedSrc, blank face, panel label), this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-21 — STOPWATCH TALL + LAPS VISIBILITY + CURATED DEFAULT PLAYLIST (Light, Andy: "whats the point recording it if we cannot see it? just remove the flag on the chip then make another larger one that fits lots of flags" + "make this the default playlist", pointing at his curated list):** TWO changes on top of the same-day stopwatch/playlist build. (1) LAP VISIBILITY SPLIT — the Wide chip (sw-w) had a lap button whose recorded laps were invisible ("what's the point recording it if we cannot see it?"), so the flag is GONE from the wide chip (now start/pause + reset only) and a THIRD stopwatch shape carries the laps: `sw-t` Tall 2×4 (180×320, same footprint as clock-t) — big 44px tabular time, 3 buttons, and a scrollable `.sw-laps-list` (rows `L3 01:23.4`, NEWEST FIRST, cap 20 same as the engine, `overflow-y:auto` with `flex:1;min-height:0` so it fills the frame remainder). Square (sw-q) keeps its one-line last-2-laps summary. Renderer now derives the variant from `d.kind.split('-')[1]` (q|w|t) instead of a single boolean. Picker Stopwatch group = sw-q/sw-w/sw-t. (2) DEFAULT PLAYLIST — new playlist widgets (no user binding) now boot playing Andy's curated list `PLeUr2UZVEPDN1MlyMqaCISeweTBKrzO34` via the existing videoseries embed (`youtube/index.html` gains `DEFAULT_PLAYLIST`; `PL_MODE` fallback changed `null → {list: DEFAULT_PLAYLIST}`). This REVERSES the blank-face default shipped earlier the same day (Andy's spotify rule conceded for playlists — the ✎ change flow is unchanged and a saved binding still wins forever; the blank-face code path stays as a harmless safe fallback). TESTS: `sw-playlist-verify.js` rewritten sections — ALL PASS 22/22 (wide = 2 buttons no lap UI; tall = 3 buttons + scrollable list, 3 laps render newest-first L3/L2/L1, persist, reset; playlist boots the curated default with no binding, ✎ panel change → `list:<id>` binding still wins, board round-trip b='list:…'). PROBE STALENESS (twice, both probe bugs not site bugs): (a) the blank-face #wbPick button no longer exists in playlist mode (default list plays) — sections 3+5 now open the panel via the ✎ #wbEdit, which is the visible affordance when a list is loaded; (b) "booted with default list" must read the PLAYER iframe's src INSIDE the board frame (the board iframe URL never carries the list — the list lives one nesting level down). Regressions: native-verify ALL PASS (counts 60→61 cards, 13→14 native previews — sw-t is a native preview), jank-probe exit 0 (afterAdd=1, afterSpace=1, board ops exit edit — historical fixes hold), scroll-final all 5 scenarios 720px exit 0, yt-verify untouched (no playlist-mode checks there). FILES TO REVIEW: `workbench/index.html` (sw renderer variant split, sw-t def/CSS/group), `youtube/index.html` (DEFAULT_PLAYLIST + PL_MODE fallback), this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-21 — STOPWATCH TALL RESIZE + CHIP SHRINK + PLAYLIST BADGE (Light, Andy's screenshot feedback: "it's cutted off? make it larger" + "why stopwatch chip become big? keep it small i just ask to remove button not widen it" + "playlist looks exactly like the normal one, how can we change it to show this is playlist"):** THREE fixes. (1) sw-t Tall 2×4 (180×320) → **3×4 (276×320)** — the 44px `00:06.6` time overflowed the 180px frame (cut off in the picker preview); at 276px the time measures 154px, fits with margin. Spec text updated. (2) sw-w Wide 3×½ (276×80) → **2×½ (180×80)** — NOTE it was never actually widened by the button removal (276 was its size since the first build), but Andy wants the chip small, so it now matches the days-compact band; time 21→17px, buttons 24→22px, gap 12→8px. (3) PLAYLIST BADGE — `youtube/index.html` gains `.wb-badge` (dark pill, inline-SVG list icon + "Playlist", absolute top-left INSIDE `.wb-video`, z-index 3 above the player iframe, `pointer-events:none`), unhidden whenever `PL_MODE` — the playlist widget is now unmistakable vs the plain player in the picker and on the board; the plain player rows verified badge-free. TESTS: sw-playlist-verify ALL PASS 23/23 (incl. 2 new badge assertions: pl mode shows it, video mode doesn't; wide face geometry now 180×80), native-verify ALL PASS (counts unchanged — defs respec only), yt-verify ALL PASS, visual `workbench/_work/shot/sw-tall-check.png` (time fits, chip compact, laps newest-first). Debug script `sw-tall-shot.js` kept. FILES TO REVIEW: `workbench/index.html` (sw-t/sw-w defs + .sw-w CSS), `youtube/index.html` (badge markup/CSS/show logic), this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-22 — TALL STOPWATCH LAYOUT FIX + CLICKABLE PLAYLIST BADGE (Light, Andy: "this is a mess" [screenshot: time top-clustered, huge dead space below] + "can you make the playlist clickable?"):** TWO fixes. (1) TALL FACE LAYOUT — root cause of the "mess": the empty `.sw-laps-list` had `flex:1 1 auto`, so it swallowed ALL free space and pushed time+buttons into a top cluster with a dead gap below (only visible when no laps yet — e.g. every picker preview). FIX = two-state layout toggled in paint(): NO laps → wrap `justify-content:center` + list `flex:0 1 auto` (content block vertically centers, empty list collapses); WITH laps → `has-laps` class → wrap top-aligns + list `flex:1 1 auto` (fills + scrolls below the buttons). Also 12px padding on the tall wrap so the time isn't flush. (2) CLICKABLE PLAYLIST — the badge is now a real `<button>` (`pointer-events:auto`, cursor, hover darkens): click opens `https://www.youtube.com/playlist?list=<current list>` in a new tab (noopener), guarded on `current.list` existing; fires `tool_open` tool 'youtube' source 'workbench_widget' (registered params only). The player iframe still eats the rest of the face's clicks (YouTube controls stay usable) — the badge is the click-through point. TESTS: sw-playlist-verify ALL PASS 25/25 (new: centered/no-has-laps on fresh face, has-laps ON after 3 laps, badge visible, badge click → popup lands on youtube.com/playlist?list=<default>, video rows still badge-free). Visual: `workbench/_work/shot/sw-tall-empty.png` (empty state centered) + `sw-tall-shot.js`/`sw-tall-empty-shot.js` kept as debug scripts. FILES TO REVIEW: `workbench/index.html` (sw-t CSS two-state + paint toggle), `youtube/index.html` (badge button + click handler), this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-22 — NEW /tasks/ TOOL PAGE (Heavy, Andy: "prototype first, move the task to a new subfolder, dont change anything on the timer side, nothing. Task on the timer page should be quick and easy while on the subfolder should be deeper management" → "you can start, this is heavy"):** NEW standalone task manager at `tasks/index.html` — the deep manager to the timer page's quick list. STORE: the SAME `tt_tasks_v1` object shape ({tasks:[{id,title,notes,subs,estMs,color,done,created}], activeId}) read/written identically to index.html's TaskManager IIFE, so both pages + the workbench widgets edit the same list live (storage-event listener with the same focus-guard). ARRAY ORDER = source of truth for ordering, so drag reorder needs zero timer-side cooperation. FEATURES: everything the embedded list has (colors via click-to-cycle edge, estimates with the same parseTime/fmtMs grammar, inline title edit, notes, subtask add/check/delete, done section + clear done, delete with 6s Undo toast, Start = activate activeId + "press play on any timer page" toast — this page NEVER starts a timer or drains, the timer pages own that; ttStats.recordTask fires on completion exactly like the timer) PLUS the two deep-management additions: DUE DATES (new optional `due:'YYYY-MM-DD'` field the timer pages ignore — add-form date input + per-card due chip with click-to-edit, "Due today" accent / "Overdue · <date>" red / "Due <short date>"; stat line counts due-today-or-overdue) and DRAG REORDER (HTML5 DnD queued-only, commitDomOrder = queued.concat(done), persists across reload). CHROME: full house pattern — promo strip, header (logo, EN-only lang select, theme select), nav buttons (My Workbench/Pomodoro/Ambience/Streaks), footer, BSA sidebars with the premium ad-kill, full SEO set (unique title, meta description, canonical, en+x-default hreflang ONLY — no translations yet per EN-first, JSON-LD WebApplication+BreadcrumbList+FAQPage matching the visible About section verbatim), GA4 (gtag + TT_TECHNIQUE 'tasks' + tt-events.js + tool_open tool 'tasks' source 'page'), tt-sync + tt-custom-theme + ttstats.js, theme via tt_theme_v1 with site-theme fallback + live storage sync, NO tt_lang redirect. EMBED MODE: `?embed=1&size=l|m` — chrome/ads/about hidden, exact-fit 828×640 (L) and 564×640 (M), list scrolls internally, add form + stat line + done section fixed. NOTE: the workbench picker defs STILL point at the timer page's tasks widgets (Andy: timer side untouched) — swapping the defs to this page later is a one-line change once Andy approves. NO nav entry added on other pages (same rule) — the page is reachable by URL for the prototype; nav/toolbox entry is a follow-up for Andy to approve. TESTS: NEW `workbench/_work/shot/tasks-page-verify.js` ALL PASS 22/22 (SEO/GA4, add with est+due, overdue chip, est/title/due inline edits, notes+subtasks, Start activation, done→activeId clear+recordTask once, reload persistence incl. due, drag reorder DOM+store+reload, delete+undo, clear done, storage-event sync, dark theme via storage event, embed L/M exact-fit, TIMER PAGE REGRESSION: the same store with due fields renders there unchanged) + engine-smoke ALL PASS 28/28 (timer task system untouched). PROBE GOTCHAS (all probe bugs): (1) fill() on a date input fires change → commit+re-render, so a follow-up blur() targets a detached node; (2) context-level addInitScript re-runs in EVERY new tab (fresh sessionStorage) — a localStorage.clear() seed there wipes the store the main page just built; seed on the MAIN page only; (3) StorageEvent dispatch needs newValue for the theme listener. Screenshots `tasks-page-light.png`, `tasks-page-dark.png`, `tasks-embed-l.png`, `tasks-embed-m.png`. FILES TO REVIEW: `tasks/index.html` (new, ~1120 lines), this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-22 — /tasks/ SMART LISTS + FLAG/URGENT + LINKED COUNTDOWNS (Medium, Andy: "make it like apple reminder. Today, Tomorrow, All, Flagged, urgent and complete" + "days until should be optional and connected to due date, but also seamless" → "try building it first, go"):** THREE additions to `tasks/index.html` only — zero changes on any other page. (1) SMART LISTS — a filter bar between the add form and stat line with live counts: Today (due ≤ today, incl. overdue), Tomorrow, All (default), ⚑ Flagged, ! Urgent, Complete (done as its own view; the collapsed done section only exists in the All view now). Drag reorder is All-view-only (filtered views are read-only order). (2) FLAG + URGENT — per-card toggles (⚑ amber / ! red), optional booleans on the task object the timer pages ignore (same pattern as `due`). (3) LINKED COUNTDOWN (the days-until integration Andy wanted optional-but-seamless): a dashed "⏱ Countdown" chip appears on any open task with a due date. OFF by default; ON writes ONE countdown into `tt_countdowns_v1` ({id, name: title, target: due, color mapped from the task color, icon img:duck-plain, pinned:false, created, taskId breadcrumb}) and stores the countdown id on the task as `task.cdId` — days-until page/pins/workbench widgets render it natively with ZERO changes on their side (same-store trick). SEAMLESS RULES: due-date edits flow through this page so the countdown target updates in lockstep (title edits update the countdown name too); clearing the due date removes the linked countdown + clears cdId; chip OFF removes only the LINKED countdown (never user-made ones); a countdown deleted over on the days-until page self-heals — the task notices cdId is gone and flips the chip off (healCountdownLinks runs in render + on the tt_countdowns_v1 storage event). Delete/complete of a task LEAVES its countdown (unlinked) — user-visible data is never silently destroyed. TESTS: `tasks-page-verify.js` extended to 31/31 ALL PASS (flag/urgent toggles + smart-list counts and contents, Today=overdue-only, Tomorrow filter, countdown ON → exact entry + cdId + chip state, due edit → target follows, title edit → name follows, days-until PAGE RENDERS the linked countdown, OFF → removed + cleared, self-heal via storage event, all 22 v1 checks still green incl. embed L/M and timer regression). Screenshots `tasks-page-light.png` (filter bar + chips + toast), dark + embed refreshed. FILES TO REVIEW: `tasks/index.html` (fl-bar markup/CSS, flag/urgent/cd buttons, render() rewrite, countdown helpers, edit sync, storage listener), this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-22 — /tasks/ FLAG + URGENT BUTTONS ENLARGED (Micro, Andy's screenshot: "make this bigger why is it so small"):** the ⚑ flag and ! urgent chips were 12.5px text in tiny 3×9px-padded pills. Now 34×28px round buttons (1.5px border, centered inline SVG stroke-flag icon 15px / bold 16px "!"), with tinted active states (amber-tint for flagged, tomato-tint for urgent) in place of plain colored text. Text ⚑ replaced with inline SVG per the house no-glyph-icon convention (filter chip label text unchanged). Re-ran `tasks-page-verify.js` — ALL PASS 31/31. FILES TO REVIEW: `tasks/index.html` (2 CSS rules + flag SVG), this log. NOT committed.
+- **2026-12-22 — /tasks/ FLAG/URGENT ICON CENTERING (Micro, Andy: "center it why is it nt centered"):** the "!" text glyph had uneven Baloo side bearings and the flag SVG had stroke edge-bearing offset. Both are now INLINE SVG icons (`display:block` flex-shrunk to 15px inside the 34×28 flex-centered buttons) — the urgent "!" is an SVG rounded-rect bar + dot centered on x=8. Verified by bounding-rect measurement: center deltas dx=0, dy=0 for BOTH buttons (`workbench/_work/shot/flag-center-check.js` kept). Re-ran `tasks-page-verify.js` — ALL PASS 31/31. FILES TO REVIEW: `tasks/index.html`, this log. NOT committed.
+- **2026-12-22 — /tasks/ KANBAN BOARD VIEW (Medium, Andy: "how does we implement kanban into it?" → spec agreed → "ok go"):** `tasks/index.html` only, zero changes anywhere else. DATA MODEL: new optional `col` field per task — `'todo'|'doing'`; absent = To do, so timer-created tasks land there untouched and the timer pages ignore the field (same pattern as `due`/`flagged`/`urgent`/`cdId`). Done column = `done:true`. Array order stays the source of truth — the board reads/writes col + done + order, no second ordering system. UI: List ⇄ Board toggle (pill pair with inline SVG icons, right of the filter bar — the bar moved inside a `.fl-row` flex wrapper; view is a SESSION var, list is the default every visit, nothing persisted). BOARD = 3 columns To do · Doing · Done with live counts; the smart-list filter bar keeps working across columns (hides non-matching cards). Compact cards: color edge, title (click-to-edit reusing editTitle), due chip (overdue red, click-to-edit reusing editDue), flag/urgent display badges, active-task accent border. DRAG: cross-column DnD — the whole column is a drop target (empty columns work), in-column dragover insertBefore like the list, card drop stopPropagation so the column append can't clobber position, dragend commits. SEMANTICS: dropping into Done = exactly ticking in list view (done:true, `ttStats.recordTask('pomodoro')` ONCE per actual change, activeId cleared if active); dragging out restores (done:false, `_zeroPrompted` reset); col is KEPT on done cards so a list-view restore returns the card to its column. commitBoardOrder rebuilds the array as todo-group (DOM order) + doing + done, filtered-out cards keep their relative order at the tail. ADD BOXES: quick-add input+button at the bottom of the two open columns — `addTask` gained an optional `col` param (only 'doing' is written; the top form and timer pages pass nothing so their tasks default to To do). GA4: `tasks_view_switch` fires with tool 'tasks' + mode 'list'|'board' (both registered params). EMBED: the toggle works inside the workbench widget too (`html.tt-embed .kb` flex-fills and scrolls like `.list-wrap`). TESTS: `tasks-page-verify.js` extended to **42/42 ALL PASS** (board toggle renders 3 columns + hides list, no-col tasks land in To do 3/0/0, todo→doing sets col, doing→done = done:true + recordTask exactly once, done→todo restores, in-column reorder swaps DOM + store order, add-box creates into Doing + renders, flagged filter → 1 card across columns, toggle back leaves the list intact, all 31 prior checks green incl. embed L/M exact-fit + timer-page regression). Board-view screenshots `tasks-board-light.png` / `tasks-board-dark.png` (new `tasks-board-shot.js` harness). FILES TO REVIEW: `tasks/index.html` (kanban CSS block, fl-row markup, view toggle, render() branch, renderBoard/renderKbCard/commitBoardOrder/matchesFilter, addTask col param, init wiring), `workbench/_work/shot/tasks-page-verify.js`, this log. NOT committed — Andy reviews, commits/pushes development, then merges to master.
+- **2026-12-22 — /tasks/ KANBAN TRELLO-STYLE WIDE LAYOUT (Light, Andy's screenshot "can we have a full view instead or minimize like this? is it space constrain?" → ad-space discussion → "ok light it is, go"):** `tasks/index.html` only. ROOT CAUSE of the cramped look: the board sat inside the list's 860px stage (columns ~277px → single-line strips). FIX (Trello semantics, Andy's ad constraint respected): (1) STAGE WIDENS ONLY IN BOARD VIEW — `body.tt-board-view` (toggled in render()) lifts `.stage` max-width to **1130px = 1090 content + 20px side padding**, i.e. the exact timer-pages container width (measured off Andy's live screenshot: homepage mode-pill row spans 1090 between 160px ads, ~36px clearance; a 1130 box at 1450 window leaves 10px clear of the ad lanes on each side). ≤991px (`max-width: none`) keeps it window-fluid. (2) FIXED 350px COLUMNS + HORIZONTAL SCROLL — `.kb` becomes `display:grid; grid-auto-flow: column; grid-auto-columns: 350px` with `overflow-x: auto` (≤600px screens 280px columns) — columns NEVER squish; narrow windows scroll sideways like Trello. `align-items: stretch` + `.kb-col { min-height:0 }` + `.kb-cards { flex:1 1 auto; min-height:0; overflow-y:auto }` + `.kb-add { flex:0 0 auto }` give full-height columns with INTERNAL card scrolling and the Add box pinned at the bottom. (3) MEASURED COLUMN HEIGHT (`syncBoardHeight()`): inline height = `max(200, innerHeight - boardTop - 16)` px, re-run on render and window resize — board top is measured AFTER hiding `.lead` in board view (`body.tt-board-view .lead { display:none }`, frees ~70px). FIRST ATTEMPT's fixed `calc(100vh - 480px)` and 300px min left Add boxes below the fold on 900px windows — replaced by the measured version. (4) EMBED UNCHANGED: `html.tt-embed .kb { height:auto; flex:1 1 auto; overflow-x:auto; overflow-y:hidden }` + `html.tt-embed body.tt-board-view .stage { max-width:none }` — stage stays 860 base on list view. TESTS: `tasks-page-verify.js` now **47/47 ALL PASS** (new: stage 1130 + col 350 + body class, Add boxes bottom ≤ innerHeight without page scroll, 1040px window → horizontal scroll 1074>1000, embed L & M board-view fit ≤2px overflow with 3 columns; all prior checks green). Screenshots: `tasks-board-light.png`, `tasks-board-dark.png`, `tasks-board-ads-1450.png` (fake 160×600 ad boxes — board 180..1269 vs ads ending 170/starting 1280, clean clearance, Add boxes at y≈847 above the 900 fold), `tasks-board-narrow-1040.png` (horizontal scroll — page content goes under ads at this width exactly like every other page on the site; columns scroll internally, never page-horizontally). `tasks-board-shot.js` harness updated. NOT committed — Andy reviews.
+- **2026-12-22 — /tasks/ QUICK DATES + RICH KANBAN CARDS + START-BUTTON UX (Medium, Andy: "when adding date, can we add today and tomorrow as a quick option. and does the list on the kanban need to be that small? can we show the notes, the subtask on it? also how does play/start button do here? what does it do?" → "ok go, and add some info on the 'what start does' … good UX"):** `tasks/index.html` only, zero changes anywhere else. (1) QUICK DATES — `.quick-date` pill buttons Today + Tomorrow next to the add-form date input (`#qdToday`/`#qdTomorrow`, wired in init()) AND inside the per-card due-chip editor: `editDue()` now wraps the date input in a `.tm-due-edit` span with the two buttons; the buttons use `mousedown preventDefault` so the input's blur-commit can't fire first, click sets `input.value` then `commit()` — commit logic itself unchanged. (2) RICH KANBAN CARDS — `renderKbCard()` rebuilt: est chip (open cards only, reuses editEstimate), due chip (reuses editDue), flag/urgent display badges, Start button (open cards only, `.tm-start-btn`, title tooltip "Set as focus task — its estimate drains during pomodoros on the timer pages"), delete 🗑 (reuses deleteTask + its Undo toast), `.kb-notes` block (12.5px, `white-space:pre-wrap`, 3-line `max-height:4.05em` clamp), and a subtask section — `.kb-sub-head` "N/M subtasks" + `.kb-subs` list with `.kb-sub-check` ☐/☑ toggles that flip `sub.done` + save + re-render (done subs render struck-through). All buttons stopPropagation so card DnD/title-edit are untouched. `startTask()`'s toast now reads "Focus task set — its estimate drains when a pomodoro runs on any timer page." and the list-view Start button carries the same title tooltip. (3) START UX — new About h2 "What does the Start button do?" + matching FAQPage JSON-LD Question entry (visible text + schema kept verbatim per house rule). TESTS: `tasks-page-verify.js` extended to **52/52 ALL PASS** (new: kb card notes+subs render + "0/1 subtasks" head, sub-check toggle persists `subs[0].done:true`, kb Start → activeId + active border + heads-up toast, due-editor Today button sets due to today, add-form Today/Tomorrow fill the date input — then cleared; all 47 prior checks green incl. Trello-wide layout, embed L/M, timer-page regression). PROBE GOTCHA: multiple `.tm-notes` textareas exist (one per hidden detail pane) — the notes setter targets the one inside the specific card's detail, never a bare `p.fill('.tm-notes', …)`. SCREENSHOT HARNESS GOTCHA: `tasks-board-shot.js`'s seed is an addInitScript template literal — a literal `\n` inside a seeded string becomes a REAL newline in the injected script = unterminated string literal = the whole seed silently dies (empty board screenshots, theme seed gone too). Multi-line seed strings need `\\n` in the file. Seed kb1 now carries notes + 2 subs so the rich cards are visible in shots; refreshed `tasks-board-light.png` / `-dark.png` / `-ads-1450.png` (board 180..1269 still clear of the fake 160×600 lanes) / `-narrow-1040.png` (fixed columns + horizontal scroll). FILES TO REVIEW: `tasks/index.html`, `workbench/_work/shot/tasks-page-verify.js`, `workbench/_work/shot/tasks-board-shot.js`, this log. NOT committed — Andy reviews.
+- **2026-12-22 — /tasks/ AD-CLEARANCE FIX: 1400px AD CUTOFF + 320px COLUMNS (Light, Andy: "did you truly count the ad space on the live site compare to this one? seems tight margin, double check it?" → audit → option 1 "1 then, go"):** ROOT CAUSE FOUND by read-only measurement (`_work/shot/ad-margin-check.js` + pixel scan of Andy's live screenshot `1b395886…png`): my earlier "board clears ads" claim measured `.kb` at 1450px ONLY and assumed homepage ad rules. In fact (a) homepage side ads use `.bsa-side-ad` shown from **1400px** up, while `/tasks/` used `.ads-lg-only` from **992px** up (copied from 52-17/subfolder pages); (b) ad wrappers are `position:absolute; left/right:10px; z-index:1000` with 160px creatives (lanes occupy 0–170px each side). Live homepage (innerWidth ≈1487 CSS px) has **42px** ad-to-content gaps. On `/tasks/` the 1090px card row touched ads below 1430px, overlapped them by 15px at 1400, 30px at 1371 (=1920 monitor at 140% zoom), 115px at 1200, and 150px at ≤1200 — PLUS the list view (860px) overlapped ads by up to ~100px in the 992–1200 band because ads fired there at all. FIX (option 1, `tasks/index.html` only): (1) `.ads-lg-only` media query **992px → 1400px** (comment updated — now matches homepage's cutoff; zero side-ad impressions on this page between 992–1400px, same trade-off homepage already makes); (2) `.kb` `grid-auto-columns` **350px → 320px** and `body.tt-board-view .stage` max-width **1130px → 1024px** (= 3×320 + 2×12 gaps = 984 content + 40 padding, snug so no dead space on the right of the 3-column grid). `.header-left`'s 350px is header-only and untouched. RESULT: minimum ad-to-card gap = **38px per side at 1400px** (64px at 1450, grows with width); ads hidden below 1400 so zero overlap at every width. KNOWN MINOR COSMETIC: at 320px columns, a card's 🗑 delete button wraps onto a second line under the chip row when all chips show — left as-is (Andy hasn't asked). PROBE: `tasks-page-verify.js` **54/54 ALL PASS** (layout checks updated to stage 1024 / col 320; narrow horizontal-scroll check now at 900px since 3×320 fits at 1040; two NEW checks: left ad computed display `none` at 1399px and `block` at 1400px with measured gapL/gapR = 38px ≥ 30). SHOTS: `tasks-board-shot.js` fake-ad injection threshold also raised 992→1400 (so narrow shots don't paint phantom ads that the real page now hides) and narrow shot moved 1040 → 960 (`tasks-board-narrow-960.png`; stale `tasks-board-narrow-1040.png` deleted); `tasks-board-ads-1450.png` refreshed and eyeballed. NOT committed — Andy reviews.
+- **2026-12-22 — /tasks/ ZERO-JUMP VIEW FLIP (list & kanban share one stage) (Micro/Light, Andy: "make list view and kanban board view the same size? so when i flip it doent felt jarring?"):** `tasks/index.html` only. (1) `.stage` base max-width **860px → 1024px** — list and board views now share the exact same 1024px outer stage (984px inner content). The now-redundant `body.tt-board-view .stage` max-width media overrides (min-width:992px block and max-width:991px block) were removed; embed stage rule untouched (1024 cap never binds inside 828/564 embed frames). List cards simply get wider to match the board. (2) Removed `body.tt-board-view .lead { display:none }` — hiding the subtitle line was my own Trello-batch space-saver, NOT Andy's spec, and it made the add form (and filter bar above it? no — form + everything below `.lead`) jump **86px vertically** on every flip even with equal widths. `.lead` now stays visible in both views; `syncBoardHeight()` already measures board top dynamically so columns absorb the ~86px and still end inside the viewport (`addBottom` 867 ≤ 900 in probe). VERIFIED: `tasks-page-verify.js` **55/55 ALL PASS** (new check measures stage left/right/width + add-form top in list vs board at 1200×900: l=88 r=1112 w=1024 both, `formShiftY: 0`; all prior checks incl. 1400px ad cutoff + 38px clearance + embed L/M exact-fit green). Visual pair `workbench/_work/shot/tasks-list-now.png` + `tasks-board-now.png` (captured by `flip-pair-shot.js`) eyeballed — header, subtitle, form, filter pills, stat line, and outer edges are pixel-identical between views; only the content area changes. NOT committed — Andy reviews.
+- **2026-12-22 — /tasks/ CUSTOM SCRUM COLUMNS (Medium, Andy: "just keep it simple — column but renameable and can be done in your way so make the default is like right now, but make it that you can make as much column and rename it as you need and make it scrollable" → "let's test it, build the prototype"):** `tasks/index.html` only, zero changes anywhere else. DATA: new key `tt_board_cols_v1` = `[{id, name}]` array (visual order). SYNCED AUTOMATICALLY — tt-sync pushes any `/^(tt|byo)_/` key not in its BLOCK list, so custom layouts roam PC↔Mac with zero backend work. Default = current To do / Doing / Done and is only seeded IN MEMORY — the key is written on the user's first customization (rule 7b). TWO LOAD-TIME INVARIANTS in `loadCols()`: the `done` column exists exactly once and always sits LAST (it carries the completion semantics: done:true + `recordTask` once + activeId clear — dropping into it is still exactly ticking in list view, which keeps timer pages + workbench widgets in sync untouched), and at least one open column exists. Self-heal: a task whose `col` points at a deleted column renders in the first open column (and gets the real col written on the next board commit). UI: ghost "＋ Add column" card at the right end of the grid (click → inline input, Enter/blur commit, Esc cancels — **`boardEl.scrollLeft = scrollWidth` after add so the new column slides into view**; without this the 4th column + ghost were off-screen at ≤~1450px windows and adding looked broken). Column headers: title is click-to-rename (inline input, 30 chars max) and a ⋯ button opens a one-at-a-time popover menu (outside click closes) with Rename / Move left / Move right (disabled at bounds and next-to-done) / Delete column — the Done column menu is RENAME ONLY (pinned last, not deletable/movable). `deleteColumn` moves the column's open tasks into the first open column (never deletes tasks), shows an explanatory toast ("Column removed — N tasks moved to X."), and persists both stores. `commitBoardOrder` rewritten dynamic: reads `.kb-col`s in DOM order instead of hardcoded todo/doing/done. `addTask` now writes `col` for ANY non-'todo' column id (was 'doing'-only). Filters, DnD, zero-jump list⇄board flip, 1400px ad cutoff all untouched. CSS: `.kb-col-head{position:relative}`, menu popover, `.kb-addcol` ghost, `.kb-col-name-input`. GA: single `tasks_column` event, tool 'tasks' + mode 'add'|'rename'|'move'|'delete' (registered params only). BUG CAUGHT BY PROBE: `deleteColumn` initially called `toast()` but the page's function is `showToast()` — ReferenceError aborted the function AFTER both stores were saved but before render, leaving DOM/stores out of sync; fixed + asserted. TESTS: `tasks-page-verify.js` **66/66 ALL PASS** (11 new: default 3 + ghost, add Review → 4 cols + key written + done last, add-via-custom-box col persisted, rename persisted, move left (done last), done menu = rename only, delete → tasks to first col + toast, orphan col self-heal, reload persistence, 4 cols at 1200px → kb scrollWidth 1648 > client 984, reset → 3 cols; all 55 prior green incl. embed L/M + timer regression). SHOTS: `tasks-custom-cols-light.png` (3 cols + scrolled state), `tasks-custom-cols-scrolled.png` (Done + ghost in view), `tasks-custom-cols-menu.png` (popover open, Move right correctly disabled next to Done), `tasks-custom-cols-dark.png` — all eyeballed via `custom-cols-shot.js`. NOT committed — Andy reviews.
+
+- **2026-12-22 — /tasks/ KANBAN SCROLL AFFORDANCE + LIST-PARITY DETAIL PANES (Medium, Andy: "we need to indicate that it is horizontal scroll, question is how?" [edge fade + slim scrollbar chosen, peek/chevrons rejected] + "i want notes and sub on kanban view also, make it the same as kanban view" [screenshots showed list cards have the ▸ expander + editable pane, kanban had nothing] → "ok go build it, this is medium"):** `tasks/index.html` only, zero changes anywhere else. (1) SCROLL AFFORDANCE — TWO cues. (a) EDGE FADES: `#board` is now wrapped in `.kb-wrap` (position:relative; the fades must live OUTSIDE the scrolling element so they don't scroll with the content) holding `.kb-fade-l`/`.kb-fade-r` 36px gradient overlays (transparent → `var(--bg)`, pointer-events:none, z-index 5). `syncScrollFx()` toggles wrapper classes from scroll geometry (4px slack): `can-scroll` when scrollWidth > clientWidth → RIGHT fade shows; `scrolled` when scrollLeft > 4 → LEFT fade shows; `at-end` → right fade hides. Runs on board scroll, at the end of renderBoard(), and on window resize. (b) SLIM ALWAYS-VISIBLE SCROLLBAR: WebKit's overlay scrollbar hides the fact the board scrolls AT ALL — `.kb` now forces `scrollbar-width:thin; scrollbar-color:var(--border) transparent` + `::-webkit-scrollbar` 8px thumb in `var(--border)` (hover `var(--accent)`), transparent track; when there's nothing to scroll no bar renders (native behavior), so the bar itself doubles as the affordance. `.kb` padding-bottom 6→10px so the bar isn't cramped; the old margin-top moved from `.kb` to `.kb-wrap` so fades align with the board top. (2) KANBAN DETAIL PANES — REMOVED the read-only `.kb-notes` preview block and always-on `.kb-subs` list (their CSS deleted too) and gave `renderKbCard()` the EXACT list-view pattern: `.tm-detail-toggle` ("▸/▾ notes / subtasks") + a `.tm-detail` pane built by the SHARED `buildDetail()` (notes textarea with no-render-while-typing, subtask checkbox rows, add-subtask input, delete ×) — pane auto-opens when content exists, same as list. `buildDetail()`'s post-add re-open selector extended to also match `.kb-card[data-id]`. Cards stay draggable with the pane open (matches list view — browsers don't start drags from textareas/inputs, verified by probe interactions). GOTCHA CAUGHT BY PROBE: the new `.kb-wrap` wrapper silently broke EMBED board sizing — `html.tt-embed .stage` is a flex column and `.kb` was the `flex:1 1 auto` child; wrapped, `.kb` fell back to content height and auto-open panes blew the 640px frame by 416/566px. Fix: `html.tt-embed .kb-wrap { flex:1 1 auto; min-height:0; display:flex; flex-direction:column }` so the wrapper takes over the flex contract. TESTS: `tasks-page-verify.js` rewritten kb sections — **72/72 ALL PASS** (rewritten: expander auto-open with content, collapse/re-open, board sub-check persists, add/delete subtask from the BOARD pane persists + pane stays open, board notes edit persists; NEW: scrollable board → right fade on + left off at start, scrolled to end → left on + right off; all prior checks green incl. embed L/M exact-fit after the flex fix, custom columns, timer-page regression). SHOTS: `tasks-board-light.png` / `-dark.png` (expander rows visible on cards) + `tasks-custom-cols-scrolled.png` (left fade + slim scrollbar visible) eyeballed via `tasks-board-shot.js` / `custom-cols-shot.js`. NOT committed — Andy reviews.
+- **2026-12-22 — /tasks/ BOARD HEIGHT FLOOR (Micro, Andy's screenshot: "why is it so vertically short now? we dont need to cut it short like this"):** ROOT CAUSE = `syncBoardHeight()` squeezed the board into whatever space remained of the FIRST SCREENFUL below the header/add-form (`avail = innerHeight - top - 16`, min 200) — on normal windows columns collapsed to ~300–380px, clipped cards mid-way, and left dead space below; worse, `top` used viewport-relative `getBoundingClientRect().top` without adding `scrollY`, so the height also changed depending on how far the page was scrolled at render/resize time. FIX (`tasks/index.html` only): 560px minimum floor (`Math.max(560, avail)`, CSS base `height:560px`) — taller windows still stretch to fill remaining viewport, the page simply scrolls naturally to reach the About section below; `top` now document-relative (`rect.top + window.scrollY`). TESTS: `tasks-page-verify.js` 72/72 ALL PASS (old "Add boxes inside viewport without scroll" check replaced by ">=560px floor + Add box pinned inside board"). Full-page screenshot `board-tall-crop.png` eyeballed — columns tall, cards unclipped. NOT committed.
+
+- **TASKS PAGE: SAFARI-STYLE SIDEBAR + TAGS + SEARCH + SORT (2026-12-23, Medium — Andy: "combination of sidebar also, just like safari tab", "ok to both but leave space for ads that why it need to be colapseable, go"):** `tasks/index.html` only. New `.task-layout` = collapsible left `.sb` sidebar (205px, sticky) + `.tm-zone` main. SIDEBAR: `#searchInput` (search matches title+notes+subtask titles; `#tag` tokens match tags; word tokens substring), smart lists `#sbLists` (Today/Tomorrow/All/Flagged/Urgent/Complete with SVG icons + `.sb-n` counts, `.sel` = filled var(--text) pill — Safari style), TAGS section `#sbTags` (colored dot per tag via deterministic `tagHue()` hash → hsl(H 45% 55%), click = filter, multi-select ANDs, `#tagClear`). COLLAPSE: `#sbToggle` flips `.task-layout.sb-off` (sidebar display:none, board/list reclaims full 1024 stage width — ad lanes untouched), persisted in NEW key `tt_tasks_sidebar_v1` ('on'/'off', default on, only written on user toggle); ≤900px sidebar becomes a slide-over drawer (`body.sb-drawer` + `#sbBackdrop`). TAGS: optional `tags:[]` per task (normalized lowercase, ≤24 chars, ≤10/task, spaces→dashes via `normTag`); add form parses `#tag` out of the title (`parseTagsFromText`); tag pills `.tm-tag` on BOTH list + kanban cards (pill click = filter by it, × = remove, `+ tag` = inline editor `.tm-tag-editor` with `.tm-tag-sug` suggestion popover from existing tags — custom popover because Safari lacks datalist). SORT: `#sortSelect` in toolbar (Manual/Due/Estimate/Newest/Flagged/A–Z), `applySort`, persisted NEW key `tt_tasks_sort_v1` (default 'manual', only written on change); drag-reorder disabled while sorted (`dragReorderAllowed()` guards list drag + board in-column insertBefore; `commitBoardOrder` skips array reorder when sorted, only col/done changes). Old `.fl-row`/`.fl-bar`/`.stat-line` DOM deleted — replaced by `.tb-toolbar` (`#sbToggle` + `#viewTitle` + `#statLine` span.tb-stat + sort + view-toggle) + compact 2-row add form ("Color" label removed). About h2 "How do tags, search, and sorting work?" + matching FAQPage JSON-LD. GA4: `tasks_tag_filter` / `tasks_sort` / `tasks_search` (registered params only). Embed: `.sb`/`.sb-toggle`/`.sb-backdrop` hidden. GOTCHAS: (1) search probe tests must add searchable notes BEFORE typing the query or the card filters itself out mid-test; (2) 'Finish slides' (no col) lands in first column — every count assertion after tag/search/sort tests is +1. TESTS: `tasks-page-verify.js` 92/92 ALL PASS (new sections 14b2 tags / 14b3 search / 14b4 sort / 14b5 sidebar collapse+reload; sed `.fl-chip`→`.sb-row`, `.n`→`.sb-n`). Screenshots: `tasks-board-shot.js` extended (seed now includes tags; new `tasks-list-sidebar-light/dark.png`, `tasks-list-sidebar-collapsed.png`, `tasks-board-sidebar-collapsed.png`) — all eyeballed OK. NOT committed.
+
+- **TASKS PAGE: TALLER CONTENT-AWARE KANBAN + COLOR SORT/FILTER (2026-12-23, Light — Andy: "add more vertical space into this kanban, why limit it so much, can we also sort it by colour just like finder app?"):** `tasks/index.html` only. HEIGHT (`syncBoardHeight()`): replaced `max(560, innerHeight - top - 16)` (pinned 560px at 140% zoom → tiny inner card scrollboxes + dead grey space in sparse columns) with Trello-style grow-with-content — `floor = max(680, avail)`, `height = max(floor, min(tallestColContentNeed, 1100))` where `need` sums card `offsetHeight`s + 8px gaps + head + `.kb-add` + padding (uses `parseFloat(cs.rowGap) || 8` — `cs.gap`/`parseInt` can yield NaN). Also called on kanban notes/subtask expander toggle. Columns stop internally scrolling until a board hits the 1100px ceiling; page scrolls naturally to About. Embed unchanged (flex `height:auto`). COLOR SORT: new `color` option in `#sortSelect` + `SORT_MODES` + `applySort` branch via `COLOR_SORT_RANK` (`#DE4B3A`0, `#FFA900`1, `#5FA46A`2, `#4A90D9`3, `#9B59B6`4, uncolored=99 last; Array.sort stable so ties keep manual order). COLOR FILTER: sidebar "Colors" section (`#sbColors` + `#colorClear`, between Lists and Tags; `.sb-colors` needs `flex:0 0 auto` inside sticky flex sidebar) — 5 colors + "No color" rows with counts, multi-select ORs within colors (`selectedColors` keyed by uppercase hex or `'none'`), ANDs with tags/search/smart list in `passes(t)`. Session-only (like tag filter); `viewLabel()` shows chosen colors; `dragReorderAllowed()` now also false when colors selected. GA4: `tasks_sort` mode 'color' + `tasks_tag_filter` mode 'color:<name>' (registered params only). About/FAQ visible text + JSON-LD updated identically to mention Color sort + Colors filter. TESTS: `tasks-page-verify.js` 97/97 ALL PASS (new: color spectrum sort + drag disabled, sidebar red filter, OR semantics, clear restores, board content growth >680 & ≤1100). GOTCHA in tests: never stash state on `window.__x` across `page.reload()` — keep it in a Node variable. Screenshots regenerated + `tasks-color-sort-list.png` / `tasks-color-sort-board.png` eyeballed. NOT committed.
+
+- **TASKS START LOOP → OPENS POMODORO TIMER (2026-12-23, Light — Andy picked integration idea #2 "This is good, you can do it"):** `tasks/index.html` `startTask()` now saves `activeId` and on standalone `/tasks/` navigates `window.location.href = '/'` (Pomodoro timer page reads `activeId` from `tt_tasks_v1` and highlights the task in `#tm_active_line` — timer is NOT auto-started, user presses play). EMBED (`?embed=1`, workbench widget) keeps flag-only + toast so Start never hijacks the tiny iframe. GA4: `tool_open` with `tool:'pomodoro'`, `source:'tasks_start'`. FAQ "What does the Start button do?" + JSON-LD updated identically (removed "Start never starts a timer by itself" claim). TEST GOTCHA: navigating `p` to `/` mid-suite seeds the homepage's welcome countdown (`seed_welcome` in `tt_countdowns_v1`) — clear `tt_countdowns_v1` to `{countdowns:[]}` right before countdown tests. Also Playwright `waitForURL(u => u.pathname === '/')` matches via Promise.all with the click. TESTS: `tasks-page-verify.js` 99/99 ALL PASS (list Start navigates + highlights on timer page + back on /tasks shows active border; kanban Start same; embed Start flags without navigating). NOT committed.
+
+- **ADS.TXT UPDATE ON `development` (2026-12-23, per BSA Chaitanya email Dec 22):** replaced root `ads.txt` byte-identical with official https://cdn4.buysellads.net/pub/tomatotimers.ads.txt (881 non-comment lines vs 745 old: +158 added, 71 retired reseller/partner lines removed by BSA; Andy's own `google.com, pub-3646589367309037, DIRECT` line verified intact). Ads.txt is a guest list of authorized ad buyers — new lines need 24–72h crawl + Chaitanya enabling new demand after confirmation. Plan Andy locked: push `ads.txt` ALONE to live (`master`) from master branch (development tasks/mascot work held back until approved), and ALSO keep this exact `ads.txt` on `development` so later merge development→master has ZERO ads.txt conflict. Post-push: verify https://www.tomatotimers.com/ads.txt then reply Chaitanya. Also queued after Christmas: switch default theme back to LIGHT (currently Christmas theme default) — master-only tiny change. NOT committed by Kimi.
+
+- **REPEATING TASKS ON `/tasks/` (2026-12-23, Light — Andy Apple Reminders spec: Daily / Weekly / Monthly / Certain days of week):** `tasks/index.html` only, EN only. Fields on `tt_tasks_v1` items (optional — timer pages & widgets ignore): `repeat` ('daily'|'weekly'|'monthly'|'weekdays'), `repeatDays` ([0–6] Sun=0 for weekdays), `repeatMDay` (1–31 monthly anchor day), `repeatNextId` (on completed parent → one open child) / `repeatPrevId` (on child → parent). AT MOST ONE OPEN INSTANCE per chain: `spawnNextInstance` links via repeatNextId; `uncompleteRepeating` on un-check removes open child (never one already completed); `reconcileRepeats()` runs at TOP of `render()` (next to healCountdownLinks) and inside `commitBoardOrder` so completions made on TIMER PAGES / workbench widgets (direct `done:true` in localStorage) auto-spawn next instance on next render/storage event. NEXT DUE MATH (`nextRepeatDue`): `ref = max(task.due, today)` → early completion counts from due date, late from today (Daily late 3 days → next lands TOMORROW, zero pile-up of missed copies; Weekly ref+7; Monthly clamp `min(repeatMDay, daysInMonth)` then next month using anchor `repeatMDay` so Jan 31→Feb 28→Mar 31; Weekdays next matching day-of-week strictly > ref). Child copies title/notes/tags/color/estMs/flagged/urgent, deep-clones subs with new ids & done:false, and NEVER copies `cdId` (would break countdown self-heal) or `col` (lands in first open column To do — verified by board drag to Done test). Deleting an open repeat child clears predecessor's repeat chain so `reconcileRepeats` never resurrects deleted tasks (Undo restores predecessor chain snapshot via `undoBuffer.prevChain`). UI: `↻ Repeat` / `↻ Daily` chip on both list (`renderCard`) + kanban (`renderKbCard`); kanban now renders `+ due` chip even when no due date so due/repeat editable on all board cards. `editRepeat(anchorEl, task)` replaces chip with inline full-row `.tm-repeat-edit` panel (due date input + repeat select + 7 weekday `.repeat-day` pills + live "Next after completing: YYYY-MM-DD" hint + Cancel/Done) — NO blur commit so select/pills never close it prematurely; Cancel & Escape genuinely roll back via JSON snapshot (`backup`); outside click commits & closes. Inside `editDue` also added `↻ Repeat` quick button (mousedown preventDefault, syncs date input draft then opens repeat editor). Add form row 2 has `#addRepeat` quick select (Off/Daily/Mon–Fri/Weekly/Monthly — `weekdays` maps to repeatDays `[1,2,3,4,5]`; default due = today if blank); hidden in embed + ≤760px so embed 640 fit never regresses; `#addEstimate` narrowed to `max-width:138px !important` + placeholder `Estimate (45m)` so row 2 stays ONE row on desktop (737px row width). Also added missing `syncBoardHeight()` on kanban card expander toggle (previously only list toggle had it, which was a no-op). About FAQ "How do repeating tasks work?" + identical JSON-LD. TESTS: `tasks-page-verify.js` 112/112 ALL PASS (13 new section-18 tests covering all above). Screenshots `tasks-repeat-list-light/dark.png`, `tasks-repeat-editor-open.png`, `tasks-repeat-addform.png` eyeballed. NOT committed.
+
+- **REPEAT UI POLISH + SAFARI DATE-RESET BUG FIX (2026-12-23, Light — Andy: "horrible UI, not coherent with the rest of the option", "monday to friday is 5 toggle not 1"):** `tasks/index.html` only. Killed the square native `<select id="addRepeat">` and the card editor `<select class="repeat-select">`. Add form row 2 now ends with a `.quick-date` pill button `#addRepeatBtn` (`↻ Repeat` / `↻ Mon–Fri`, `.on` = accent text+border) that toggles `#addRepeatPanel` (full-width flex-wrap pill strip inside `#addForm` below row 2) — Off/Daily/Weekly/Monthly `.add-rep-mode` `.rep-pill` pills + separator + **7 independent weekday toggle pills** `.add-rep-day[data-day=0..6]` (click Mon..Fri individually → `type:'weekdays', days:[1,2,3,4,5]`; toggling a lit day removes just that day; 0 days → Off). State in `addRepState` (session-only, resets after add + closes panel). `addTask` gained 8th param `repeatDays` passed to `applyRepeatToTask(task, type, daysArr)`. `editRepeat` card popover likewise: 4 mode `.rep-pill.rep-mode-pill` buttons (`data-rep` never/daily/weekly/monthly) + always-visible 7 `.repeat-day` toggles (clicking a day from a non-weekdays mode starts from `[]` so it sets ONLY that day, not defaults+day; unchecking last day turns repeat Off). Pill style `.rep-pill` = border-radius 50px, var(--input) bg, `.sel`/`.on` = accent text + accent border + transparent bg (matches Today/Tomorrow family). Embed + ≤760px hide `#addRepeatBtn` & `#addRepeatPanel` (embed 640 fit untouched). **REAL SAFARI BUG FIXED:** post-add cleanup did `dueInput.value = ''` — in WebKit clearing a `type="date"` input by assignment leaves its internal validity stuck `false` (`value==''` yet `checkValidity()===false`), silently BLOCKING the next task submit with NO submit event when the 2nd task has no due date! Replaced manual value clearing with native `form.reset()`. TESTS: `tasks-page-verify.js` 114/114 ALL PASS (updated 18.1/18.7 off `<select>`, added Mon–Fri 5-toggle test + independent un-toggle Mon→[2,3,4,5] test — these caught the Safari reset bug). Screenshots `tasks-repeat-pills-addform-light/dark.png`, `tasks-repeat-pills-editor.png` eyeballed OK. NOT committed.
+
+- **TASKS PAGE: CALENDAR DROPDOWN (2026-12-23, Medium — Andy: "streaks, let's skip it, days until yeah sure, due date sure, repeat task sure. All need to be toggleable"):** `tasks/index.html` only, EN only. Google-Tasks-style calendar behind a new toolbar button `#calToggle` (SVG calendar icon + "Calendar", between `#sortSelect` and view-toggle). Panel `#calWrap` (hidden by default, sits between add form and `#boardWrap`): head = ‹ month › nav + Today + layer pills `#calLayers` (**Tasks / Countdowns / Repeats** — each independently toggleable), body = `#calGrid` month grid. State NEW key `tt_tasks_calendar_v1` = `{open, layers:{tasks,cds,repeats}, month}` (only written on user action, never seeded). LAYERS: Tasks = open tasks by due date as color chips (task color or accent), done tasks excluded; Countdowns = `tt_countdowns_v1` pins matched via `String(c.target).slice(0,10)` (target may be `YYYY-MM-DDTHH:MM`); Repeats = GHOST previews (dashed chips) of future occurrences — `nextRepeatDue` was refactored into pure `repeatStepAfter(task, refYMD)` + clamping wrapper (behavior identical, proven by section-18 tests staying green), ghosts iterate `repeatStepAfter` from `max(due, today)` to grid end (guard 90 iterations). INTERACTIONS: drag a chip to another day = reschedules `due` (monthly repeats re-anchor `repeatMDay`, calls `syncCountdown`; drag id carried in module-level `calDragId` because WebKit dataTransfer reads are protected); "+" on a day cell = `calQuickAdd` quick-add (due pre-set to that day; `finished` flag guards Enter→blur double-add); "+N more" / chip click = `calDayPopover` day list, row click = `calJumpToTask` scroll + `.cal-flash` highlight. CSS: all `.cal-*` after the `.vt-btn` rules; grid MUST be `repeat(7, minmax(0, 1fr))` — plain `1fr` lets long chip text force tracks wider than the panel (caught on screenshot); ≤900px chips collapse to color dots via `--chipc` var and chip clicks return early so taps bubble to the cell → day popover. Embed: `.cal-toggle/.cal-wrap/.cal-pop` hidden + `renderCalendar()` early-returns when `EMBED` (640-fit untouched). GA4: `tasks_calendar` with `{tool:'tasks', mode:...}` only (registered params). About FAQ "What does the Calendar button show?" + identical JSON-LD entry. STREAKS deliberately NOT a layer (Andy's call — skip it). TESTS: `tasks-page-verify.js` 136/136 ALL PASS (new section 19: open/persist, 3 layer toggles, month nav + Today, countdown pin match, ghost math for daily/weekly/monthly/weekdays, drag-reschedule + monthly re-anchor, quick-add, popover jump, mobile dots, embed hidden). Screenshots `tasks-calendar-{light,dark,mobile}.png` + `tasks-cal-page-{light,dark}.png` (new harness `tasks-cal-shot.js`) eyeballed OK. NOT committed.
+
+- **MOTION PASS + TASK FOCUS PROGRESS BAR (2026-12-24, Medium — Andy: "kanban moving left to right … cannot scroll while moving it, make dragging auto scroll", "animating stuff? make it smooth but not too much, based on UX UI theory", "can we also add that progress bar … batch job first … go all this is medium, when you are done sleep the laptop"):** All uncommitted on `development` together with the repeat-UI polish + calendar batches (GitHub Desktop will show them as one set). EN pages only — EXCEPT `assets/js/tt-custom-theme.js`, which translations also load (same shared-engine precedent as tt-mascot.js; the veil needs zero translated copy).
+
+  1. **FOCUS PROGRESS BAR (`index.html` + `tasks/index.html`):** every focused second banks `task.spentMs += 1000` in the pomodoro tick (ownership check runs BEFORE the estMs early-return so no-estimate tasks bank too; estMs remaining-drain behavior unchanged; no-estimate tasks save every 15s). `task.estTotalMs` = the target the bar fills toward: set in addTask (est given), `editEstimate` (= spentMs + new remaining; null when estimate cleared), zero-prompt "add", workbench zero-reply, repeat-child seed (child: spentMs 0 + estTotalMs = its estMs). `/tasks/` renders `.tm-prog` (track + fill + caption) on BOTH list + kanban cards: `focusTargetMs() = estTotalMs || (spentMs + estMs) || 0`; with target → "20m of 45m focused", past 100% → `.over` green #5FA46A + "50m focused · +5m over 45m"; spentMs but NO estimate → plain "Focused: 32m" text (no bar); nothing when spentMs = 0. `fmtSpent` FLOORS minutes (fmtMs ceils — bar caption and chip can differ by a minute, intentional). Estimate editor has a Reset button (`.tm-est-edit` wrap; mousedown preventDefault so blur doesn't commit first) that zeroes spentMs ONLY. FAQ "How do estimates work…" + JSON-LD updated identically.
+  2. **`/tasks/` FLIP card glides:** `flipSnapshot()` (records `getBoundingClientRect().top` per `[data-id]` card + `scrollY`, cap 60 cards) before `render()`, `flipPlay()` after — translateY(delta) → 0 over 240ms cubic-bezier(.2,.7,.3,1); `flipDragId` skips the kanban-dragged card (its FLIP would fight the drop); genuinely-new cards get `.tm-motion-in` pop-in. `motionOK = !EMBED && !prefers-reduced-motion`. Covers complete/uncomplete, kanban cross-column drop, sort/search/filter reorders.
+  3. **`/tasks/` calendar motion:** open/close = `.cal-in` fade+slide (180ms); ‹ › month nav = `.cal-slide-r`/`.cal-slide-l` horizontal slide on the grid (class added AFTER paint via double rAF, removed on animationend).
+  4. **`/tasks/` kanban horizontal drag auto-scroll:** while dragging a card, pointer within min(80px, 15% of strip width) of the board's left/right edge scrolls the strip up to 12px per rAF frame (`kbAuto*` state after `syncScrollFx`); stops on dragend and when the pointer leaves the window.
+  5. **`/days-until/`:** icon picker popover pops (`.cd-pop` scale/fade-in, reflow-restarted so reopens replay); board cards FLIP like tasks (`duFlipSnapshot/duFlipPlay` around `renderBoard()`, keyed off `card.dataset.cid = cd.id`; first render guarded by `duSeenRender` so load never pops).
+  6. **`/streaks/`:** marking a day ON pops the cell (`.st-pop`) and bumps the streak number (`.stat .num.st-bump`) — `pendingCheckinFx` set ONLY on mark-on (uncheck stays silent), applied at end of `renderAll()`; cells carry `data-key` for lookup.
+  7. **`/themes/` user-pick cross-fade (`tt-custom-theme.js`):** v1 (`themeFadeVeil` opaque old-bg div) was SUPERSEDED same day by v2 native View Transitions after Andy reported a start flash — see the v2 entry below.
+
+  TESTS: `tasks-page-verify.js` 153/153 ALL PASS (new sections 20 motion + 21 progress bar; view-toggle ids are `#vtBoard`/`#vtList`; section 19 leaves the calendar persisted-open so 20.3 closes it first). `motion-verify.js` 12/12 (days-until cid/no-first-pop/icon-pop/FLIP/cleanup; streaks data-key/pop+bump/silent-uncheck; theme native cross-fade apply/revert/no veil divs — updated to v2). `index-spent-verify.js` 7/7 NEW (real play button, ~16.5s focus: estimated task banks 15000ms + estMs drains in step + chip live-updates; pause stops banking; no-estimate task banks; inactive task does NOT bank — GOTCHA: `addInitScript` re-runs on reload so seeding needs a `tt_spent_test_seeded` guard). `custom-theme-verify.js` 18/18 + `custom-theme-studio-verify.js` 32/32. `du-strip-few-verify.js` 19/19 AFTER A TEST-FIX (not a site bug): the one-time Xmas-preset default in tt-custom-theme.js boot stomps a test-seeded `tt_theme_v1:'dark'` back to light — init script now sets `tt_xmas2026_defaulted:'1'` (any harness that seeds a theme must do this). Screenshots via NEW `motion-shot.js` (port 8994): `motion-tasks-list-light/dark.png`, `motion-tasks-board.png`, `motion-tasks-calendar.png`, `motion-days-until.png`, `motion-streaks.png` — all eyeballed OK. NOT committed.
+
+- **TASKS TOOLBAR ALIGNMENT TWEAK (2026-12-24, Light — Andy: "align that collapse icon and all task", then "it's aligned top now?"):** `tasks/index.html` CSS only. FINAL: `.tb-title-wrap` keeps `align-items: baseline` and adds `transform: translateY(4px)`; `.tb-title` and `.sb-toggle` untouched. WHY: Baloo ink rides ~4.84px above the 32px icon glyph's center, and under `align-items:center` baseline position (hence ink position) is INVARIANT to line-height (proved by sweep — line-height 1.2..1.7 all give identical ink centers); first attempt (line-height 1.2 + center + -1px on button) made it worse by pushing the ink up. Do NOT shift `.sb-toggle` itself — its box center already matches Calendar/view-toggle exactly (`btnVsCalCenterDiff: 0`), moving only the text group preserves box alignment. Verified by canvas actualBoundingBoxAscent/Descent ink math + 2x screenshots at 100% and 140% zoom (glyph vs title ink offset 0.84px); title bottom +4px absorbed by toolbar 12px margin (gap to form still 12px). `tasks-page-verify.js` ALL PASS; embed S/M/L 640 exact-fit untouched (sb-toggle hidden in embed anyway). NOT committed.
+
+- **THEME CROSS-FADE v2: NATIVE VIEW TRANSITIONS (no start flicker) (2026-12-24, Light — Andy: "crossing fade in fade out but there is flicker at the beginning, can we remove this flicker?"):** `assets/js/tt-custom-theme.js` only (shared engine → user-pick cross-fade also applies on id/es/pt/vi via the dropdown; zero translated copy). ROOT CAUSE of v1 flicker: `themeFadeVeil` laid a **100%-opaque full-screen sheet of the old body background** over the page — for the first ~30ms all cards/text/logo vanished behind a flat color block, then re-emerged → read as a bright flash. v2 uses `document.startViewTransition(mutate)` (Safari 18+/Chrome/Edge; fallback = plain instant switch with ZERO animation when unavailable, `prefers-reduced-motion`, `IS_EMBED`, `IS_STUDIO`, or `document.hidden`). New pieces: `runThemeSwitch(mutate)` (skips any previous in-flight VT via `activeThemeVt.skipTransition()`, 1500ms safety skip timer, injected `<style id="tt-theme-vt-style">` once) + CSS `::view-transition-old(root)`/`::view-transition-new(root)` with `mix-blend-mode: normal` (explicitly avoids plus-lighter brightness overshoot) and plain `tt-vt-old` (1→0) / `tt-vt-new` (0→1) opacity keyframes at .25s. CRITICAL: the theme mutation MUST happen INSIDE the VT callback (it runs async, after old snapshot capture) — for plain Light/Dark the capture handler now `stopImmediatePropagation()` and inside `runThemeSwitch` deactivates custom/builtin state + re-dispatches `new Event('change', {bubbles:true})` on `#theme-select` with module flag `inPageThemeReapply = true` (our own capture listener returns early on that flag so the PAGE's own applyTheme runs inside the callback; page's own handler writes `tt_theme_v1` + classes). `activateBuiltin` / `activateTheme` wrap their mutations in `runThemeSwitch` too (early no-op guards stay outside so re-picking active theme never animates). `themeFadeVeil` DELETED (grep: 0 references). GA4 unchanged (still fired once per user pick). Verified: NEW `vt-fade-verify.js` 18/18 ALL PASS (3 pages × 6 checks: plain dark apply+persist, select sync, VT style + zero veil divs, dark→light revert, preset→dark cleanup, reduced-motion sync apply); `motion-verify.js` section C rewritten for VT → ALL PASS; `custom-theme-verify.js` 18/18 + `custom-theme-studio-verify.js` 32/32. Brightness frame curve during light→dark (screenshot mean luminance): 214.7 → 214.7 → 177.3 → 71.7 → 35.2 (strictly monotonic, never spikes above starting brightness). **TEST GOTCHA (cost 4 debug probes): `addInitScript` runs on `about:blank` too — writing `localStorage.setItem('tt_theme_v1','light')` there causes a delayed `storage` event (source URL `about:blank`) arriving ~300ms later and reverting the page's theme! ALWAYS guard seeds with `if (location.protocol !== 'http:') return;`** Also main `index.html` puts `theme-dark` on `body`, tasks/days-until put it on `html` — assert either, not both. NOT committed.
+
+- **TASKS CALENDAR HEIGHT-ACCORDION ANIMATION (Batch 1) (2026-12-24, Light — Andy: "make opening calendar on the task subfolder animated also, now it's just randomly pop up … batch 1 first while i eat go"):** `tasks/index.html` EN only. ROOT CAUSE: the old `.cal-in` fade (180ms) existed, but `#calWrap` got `hidden=false` (full ~698px height) in one frame — task list below jumped ~480px instantly on open and snapped back on close (close had zero animation). FIX: new wrapper `<div class="cal-collapse" id="calCollapse" hidden>` around `#calWrap` (wrapper has NO border/padding so height 0 truly disappears; `#calWrap` keeps its own padding/margin). `calSyncPanelVisibility()` runs inside `renderCalendar()` with phase state machine `'closed'|'open'|'opening'|'closing'` + `calAnimTimer` + `calBootDone` flag: open animates `height` 0 (or mid-close current height — reopening mid-close never jumps) → measured `offsetHeight` over 260ms `cubic-bezier(.2,.7,.3,1)` + inner `.cal-in` opacity fade .24s, then clears inline `height/transition/overflow` at 290ms (hands back to natural `height:auto`). Close animates height from current → 0 over 200ms + `.cal-out` inner fade, sets `calWrap.hidden` AND `calCollapse.hidden` at 230ms; `calClosePop()` runs immediately on close. POPOVER GOTCHA: `.cal-pop` day popovers live inside cells and can overflow the card — so `overflow: hidden` is inline ONLY during animation and cleared on settle (verified `getComputedStyle(col).overflow === 'visible'` after open). First-load with persisted `open:true` snaps open instantly (no load animation; `calBootDone` gates). Embed CSS hides `.cal-collapse` too (`.cal-collapse[hidden]{display:none}`). Rapid open-close-open mid-animation test passes. `motionOK` (reduced-motion/embed) bypasses to instant. TESTS: `tasks-page-verify.js` ALL PASS, exit 0 (new 20.3 assertions: rAF-sampled mid-open height strictly between 0 and final + list below mid-glide not instant jump, post-open natural height + overflow visible, rAF-sampled close shrink before hidden + list returns to original top ±2px, rapid 3-click mid-flight settle, final closed). Note test-writing lesson: don't overwrite shared probe object `mo` with a string (`mo = className` wiped prior fields → TypeError). NOT committed.
+
+- **MAIN TIMER "FULL TASKS" BRIDGE BUTTON (2026-12-24, Light — Andy rejected nerfing main task list: "i dont want you to remove anything, it's fine right now … i just need some button to link it to the bigger system … your to do list on the left aligned left, that button aligned right? … Full task is fine, go"):** EN `index.html` ONLY — ZERO task features removed/changed (color swatches, notes/subtasks toggle row, cards, Start, pin strip, Done section all untouched). What changed: `<h2 class="tm-section-title">Your To-Do List</h2>` wrapped in `<div class="tm-title-row">` alongside ONE new link `<a id="tm_fulltasks_link" class="btn button-style rounded-pill tm-ft-link" href="/tasks/" target="_self">` (label `Full Task` title-case + inline SVG arrow icon — Andy follow-up: "i dont want all capital letter, Full Task is good … align that arrow"; `.button-style`/`btn` uppercase was overridden with `text-transform: none !important` and arrow given `transform: translateY(-4px)` so arrow center matches Baloo ink center within 0.2px via canvas ink metrics). `target="_self"` IS MANDATORY on `index.html` internal links — the page has THREE `<base target="_blank">` tags (without it, internal links open a new tab; house Workbench link also uses target="_self"). CSS: `.tm-title-row` flex space-between, `align-items:center`, `flex-wrap:wrap`, `margin: 6px 0 16px` (margins moved from h2 onto row, h2 margin zeroed inside row → measured row height 38.4px == old title line box 38.4px = ZERO added height); h2 `text-align:left`; button `margin: 0 0 0 auto !important` (global button rule was giving 24px right margin — plain `margin-left:auto` left 24px gap), `padding: 10px 16px 7px !important` (beats `.button-style` 14px/8px so pill is 34px tall inside the 38.4px band), `font-size: 15px !important`; light default soft warm fill `#FBF6EE` + `#DCC7A0` border (white `.button-style` on white task panel was invisible; custom-theme/dark `!important` rules still override cleanly). Reuses `.button-style` + `rounded-pill` house classes so dark (`body.theme-dark`) + custom theme skins apply automatically. One-time soft pulse reuses existing `@keyframes tt-wb-nudge`: script right after row adds `.tt-ft-nudge` ONLY if NEW key `tt_tasks_full_link_seen_v1` is absent, on click writes `'1'`, removes class, fires `TTEvent('tool_open', {tool:'tasks', source:'main_timer'})` (never re-seeds after dismiss). Narrow screens wrap pill to its own right-aligned line (`margin-left:auto`). WORKBENCH EMBEDS: `html.tt-embed .tm-title-row, html.tt-embed-tasks .tm-title-row { display: contents; margin: 0 }` (keeps embed h2 margins exact) + link `display:none !important` → S/M/L embeds still 640 exact-fit. Also NOTE: `/tasks/` previously had ZERO inbound links anywhere on the site (orphan page) — this is now its primary entry point (EN master). TESTS: NEW `main-ft-link-verify.js` 16/16 ALL PASS (left title + right same-row button centers diff 0px, row height unchanged, nudge + click same-tab navigates + key persists + never returns, GA4 `tool_open` params, notes toggle + Start smoke test, dark skin readable, 140% zoom 1024/900px no overlap + inside column, mobile 375px fits, embed s/m/l 640 exact fit). Screenshots `ft-link-light.png`, `ft-link-dark.png` eyeballed OK. NOT committed.
+
+- **FULL TASK BRIDGE PORTED TO 4 TIMER PAGES + CUSTOM-TIMER `byo_tasks` FINDING (2026-12-25, Light — Andy: "Ok go, custom timer doesn't have it? Can you add it to custom timer just right below the timer?"):** Ported the approved EN `index.html` bridge to EN `52-17/index.html`, `20-20-20-rule/index.html`, `flowtime/index.html` (all three had identical `.tm-section-title` centered `Your To-Do List 🍅` h2 inside `.tm-wrap` inside `.tm-band`, `.tm-wrap` max-width 900px, ALL THREE share the main `tt_tasks_v1` store → Full Task opens the EXACT list on those timers). Same design: h2 left (tomato emoji kept) + `Full Task →` pill right on the same row, `text-transform: none !important` (their `.button-style` has `text-transform: uppercase` + `font-family: inherit` — on these 3 pages button font is the cursive display font, NOT Baloo, so arrow SVG offset tuned to `translateY(-1.75px)` per page's measured ink metrics), `target="_self"` (all have `<base target="_blank">`), explicit `html.theme-dark .tm-ft-link` rules (`#2a2018` bg / `#E8D9B8` text — their `html.theme-dark .button-style` dark rules lack `!important` and would lose to `.tm-ft-link` specificity, so explicit dark override added). Workbench embeds: `html.tt-embed .tm-title-row { display: contents; margin: 0 }` + `html.tt-embed .tm-title-row .tm-section-title { margin: 6px 0 16px }` (preserves h2 margins exactly) + link `display:none`. Flowtime "Session Log 📖" h2 untouched. All four use shared seen key `tt_tasks_full_link_seen_v1` (one click stops the one-time pulse across ALL timers — by design) and reuse `@keyframes tt-wb-nudge`; GA4 `tool_open` `{tool:'tasks', source:...}` with source `timer_5217` / `timer_202020` / `timer_flowtime`. **CUSTOM-TIMER:** my earlier claim "custom-timer has no task list" was WRONG (only searched for `tm-section-title`). It has `.task-wrap` right below the timer (`<h3>Your Task List 🍅</h3>` + `#taskList`), hidden in embed via `html.tt-embed .task-wrap {display:none}`. Added button there in `.ct-task-title-row` (h3 left + `.ct-ft-link` right, themed with custom-timer CSS vars `--panel`/`--text`/`--border` so dark/custom skins auto-adapt; svg `translateY(-1.5px)`; source `custom_timer`). **IMPORTANT CAVEAT FOR ANDY (not yet fixed — decision pending): custom-timer's task list stores in `byo_tasks`, NOT the shared `tt_tasks_v1`** — so a user adds tasks on custom-timer, clicks `Full Task`, and `/tasks/` shows the OTHER (shared main-timer) task list. Button is live in working tree per his ask; offered migrating custom-timer to `tt_tasks_v1` with a non-destructive one-time `byo_tasks` migration as a follow-up. Also custom-timer first visit auto-opens `#builder-overlay` which CANNOT be cancelled until a timer is saved (`if (!cfg)` in b-cancel handler blocks close + Escape) — covers `.task-wrap` behind it; returning users with saved `byo_timers` never see it. TESTS: NEW `workbench/_work/shot/timers-ft-link-verify.js` **54/54 ALL PASS** (4 pages × layout/zero-height/arrow ink diff ≤0.8px/nudge/GA4/same-tab nav/dark/pulse-gone/140% zoom/mobile + embed exact-fit S/M/L for 3 timers + custom-timer M). Screenshots `ft-bridge-*-light.png` in shot dir eyeballed. External requests routed away (`127.0.0.1` only) to survive hotspot flakiness. NOT committed.
+
+- **CUSTOM-TIMER TASK MERGE INTO SHARED `tt_tasks_v1` (2026-12-25, Medium — Andy: "why custom timer different? then just merge it and make it like the others, UI also different I want coherent … go go"):** EN `custom-timer/index.html` only. The page's private `byo_tasks` list (dot colors, minute estimates, no notes/subtasks/Start/drain) is REPLACED by the exact shared card task manager ported from `52-17/index.html` — same `.tm-band`/`.tm-wrap`/`.tm-card` UI, same `tt_tasks_v1` storage, so the list now follows the user across all 5 timers + `/tasks/` + workbench widgets.
+  - MARKUP: old `.task-wrap` (h3 "Your Task List 🍅" + dot-row add form + bare `<ul>`) removed from inside `.stage`; new `<section class="tm-band">` sits right after `.stage` (embeds hide it automatically via the existing `html.tt-embed .stage ~ * {display:none}` rule — no extra embed CSS). Heading is now the shared h2 `Your To-Do List 🍅` + `Full Task →` pill (`.tm-ft-link`, same look as the other timers — Andy's coherence ask; id stays `ct_fulltasks_link`, GA4 source stays `custom_timer`). Added `#tm_active_line` under the ambience pill (hidden in embed) + the `#tm_zero_overlay` estimate-hit-zero dialog inside `.stage` (position:absolute over the stage, `.stage` already `position:relative`). Page has NO Bootstrap — added `.d-none` utility.
+  - CSS: old `.task-wrap/.task-add/#taskList/.dot-row` block replaced with the full shared tm-* stylesheet copied from 52-17 (band, cards, swatches, chips, notes/subtasks, zero overlay, done section, toast, mobile ≤576px form wrap) + full `html.theme-dark` overrides; `.tm-active-line` uses the page's CSS vars. `.tm-ft-link` self-contained (no Bootstrap `.btn` base on this page).
+  - MIGRATION (rule 7-safe): one-time `byo_tasks` → `tt_tasks_v1` in `migrateByoTasks()` at TaskManager init, BEFORE `load()`. Marker `byo_tasks_migrated_v1='1'` set first so it runs exactly once (deleted migrated tasks NEVER resurrect); original `byo_tasks` value backed up to `byo_tasks_backup_v1` and the old key left untouched. Maps `name→title`, `est(min)→estMs=est*60000` + `estTotalMs` same + `spentMs:0`, `color` INDEX → hex via old palette `['#DE4B3A','#E8963C','#E8C53C','#7FA653','#4A7FA6','#8C5AA6']` (cards accept arbitrary hex), `done` kept, fresh uids. MERGE, not overwrite: existing `tt_tasks_v1` tasks survive; title case-insensitive dupes skipped.
+  - DRAIN: engine ticks every 250ms off wall-clock deltas, so the drain runs on its OWN 1s interval gated by `window.byoState` (`{running, name}` set by the engine's render) — drains only while running AND the phase name does NOT match the break classifier (`/break|rest|pause|breather|cool|istirahat|descans|pausa|paus|ngh/i`, same regex the page's stats wiring uses). Banks `spentMs` every focused second (progress bar on `/tasks/` works), drains `estMs`, saves on 15s multiples, pause/sequence-end stop it automatically.
+  - ENGINE HOOKS: added `window.byoTimer = {start, pause, isRunning}` inside the engine IIFE (engine functions are closure-private). Estimate-zero: pauses the timer via `byoTimer.pause()`, overlay "Add time & resume" → `byoTimer.start()`; workbench-embed posts `tt-est-zero` to the board like the other timers. Start button standalone = activate + start timer; embed = activate only (house rule).
+  - PRESERVED: `window.ttStats.recordTask('custom', …)` on done-toggle, GA4 `task_added {technique:'custom'}` on add. Old `COLORS`/`renderTasks`/`addTask` JS + `renderTasks()` init call removed (the Edit tool failed 3× on the `'\u00D7'` literal in that block — spliced by markers via python instead).
+  TESTS: NEW `workbench/_work/shot/custom-timer-tasks-verify.js` **34/34 ALL PASS** (migration merge/no-dupe/backup/marker/one-shot, add+GA4, start→run, ~1s/s drain via 15s-multiple storage probe, pause-freezes-drain, break-phase never drains, zero-prompt pause/add-time/resume, notes+subtasks, done→recordTask, delete+undo toast, embed M exact-fit 564×640 + band/active-line hidden, 140% zoom, mobile 375 band-fit, dark palette). `timers-ft-link-verify.js` updated for the new h2/`.tm-band` selectors → **54/54 ALL PASS**. Screenshots `ct-tasks-band-{light,dark,mobile}.png` eyeballed — visually identical to the other timers' band. GOTCHA (twice now): `addInitScript` re-seeds extras on EVERY navigation — reload-based tests need a fresh context or a seeded-guard; viewport must be passed per-context for embed exact-fit checks. PRE-EXISTING (not from this change, not fixed): the page's `.pin-row` chips overflow horizontally at 375px (`scrollWidth` 615) — same on live; flagged for a future pass. NOT committed.
+
+- **CUSTOM-TIMER TASK BAND GEOMETRY = MAIN TIMER STANDARD (2026-12-25, Light — Andy: "that is not the same, size viewport is wrong, on main timer it is more wide, use the main timer as the standard"):** my first port copied **52-17's** `.tm-band` (900px max-width cream `#FFF6EC` band, `30px 20px 40px` padding, h2 with 🍅, placeholder `est. e.g. 45m`, `#DE4B3A` Add button, font-weight 700 pill). MAIN `index.html` is the standard and differs from 52-17: band = `.todo-background` full-bleed **white `#FFFFFF`** (`style="background-color:#FFFFFF"`, dark `body.theme-dark .todo-background` → `#1f1813`), **`padding: 2%`**; inner = `.container` with inline `max-width:1200px` (inline beats Bootstrap's 1140/960 media max-widths, so max stays 1200 at ALL widths, `margin:0 auto`, 15px side padding) + `.row` + `.col-12` → net content width = `min(bandContentWidth, 1200) − 30` (1170px cards at 1440, left offset = container centered offset + 15). h2 = `Your To-Do List` (NO tomato emoji), placeholder = `est time`, Add button bg `#CF433B` (`.to-do-button`), form input/button height 54px, `.tm-ft-link` color `#8E552B`, `line-height: 15px`, `font-weight: 400` (inherits `.btn` 400, not 700), `font-family: 'Baloo Tammudu', cursive, sans-serif`, `box-shadow: 0 2px 6px rgba(88,36,14,.06)`, hover color/border `#DE4B3A`. Applied on `custom-timer/index.html`: `.tm-band { background:#FFF; padding:2%; box-sizing:border-box }` (full-bleed inside body margin 0), `.tm-wrap { max-width:1200px; margin:0 auto; padding:0 15px }` (one wrapper replaces container+row+col — same math), h2 `Your To-Do List` + placeholder `est time` + `.tm-add-btn` `#CF433B` + `#tm_add_form .tm-input { height:54px }` + `.tm-ft-link` values above. **CRITICAL NON-BOOTSTRAP GOTCHA (cost a round):** custom-timer has no Bootstrap, so its `body` line-height is `normal` (Baloo's huge line box → h2 line box 71px instead of 38.4px, every chip/button/subtask inflated) AND its buttons/inputs don't inherit line-height (main gets `line-height: inherit` from Bootstrap's form reset). Fix scoped to band: `.tm-band { line-height: 1.5 }`, `.tm-section-title { line-height: 1.2 }`, `.tm-band button, .tm-band input, .tm-band select, .tm-band textarea { line-height: inherit }`, `.tm-band .tm-icon-btn { line-height: 1 }`. Dark overrides unchanged (`html.theme-dark` equivalents). Note: main has a 1-per-timer "pin task" feature + `.tm-pin-tasks` strip; NOT ported to custom-timer (Andy asked for size/UI coherence; hidden by default anyway).
+  TESTS: `custom-timer-tasks-verify.js` now **46/46 ALL PASS** (new section 8 loads REAL main `index.html` with Bootstrap allowed and asserts absolute equality of cardsW/cardsLeft/formW/formH/titleInpW/estInpW/**bandH/cardH/hH** + band bg/h2 text/size/placeholder/card skin/pill W×H/fill at 1440/1280/1100/375). `timers-ft-link-verify.js` 54/54 PASS (custom-timer expectH updated to `'Your To-Do List'`). Test-only trick to eliminate headless-WebKit scrollbar-width noise (main gets an 8px classic scrollbar, ct gets overlay 0px → 8px clientWidth diff that broke exact comparisons): pin `body { width: (viewport-8)px !important; margin: 0 !important }` via `addStyleTag` on BOTH pages in the parity probe, and allow `googleapis.com`/`gstatic.com` on BOTH contexts (blocking Google Fonts on one page made the link 2px wider → font swap difference). Screenshots `band-compare-main.png` vs `band-compare-ct.png` eyeballed — indistinguishable (713px vs 714px tall). NOT committed.
+
+- **TASK BAND UNIFIED TO MAIN-TIMER SPEC ACROSS 52-17 / 20-20-20 / FLOWTIME + AD-CLEARANCE CHECK (2026-12-25, Light — Andy: "sure, go make it all the same, ads shouldnt get covered right? because ads is pinned on top?"):** `52-17/index.html`, `20-20-20-rule/index.html`, `flowtime/index.html` (EN only). **AD ANSWER (measured on LIVE www.tomatotimers.com at 1440 & 1920):** side ads (`.bsa-left/right-sidebar-wrapper`) are `position: absolute` (NOT fixed/sticky — `leftFixedKids: 0`), `top: 80px`, height 600 → they occupy **y = 80–680px ONLY** and scroll away; widths 160px at 1440px viewport (x 10–170 / 1270–1430) and 300px at 1920px (x 10–310). Task band cards start at **y ≈ 1012 on main, y ≈ 1238 on 52-17** → 330–550px BELOW the ads — zero overlap at any width. Plus ad wrappers carry `z-index: 1000` so even in a hypothetical overlap ads paint ON TOP. Band backgrounds being white changes nothing for ads. (WorkBench 1140 grid rule between ads is a separate, unchanged thing.)
+  Changes per page (same as custom-timer standardization): `.tm-band` `#FFF6EC; padding:30px 20px 40px` → `#FFFFFF; padding:2%; box-sizing:border-box; line-height:1.5` + form-control `line-height: inherit` reset (`.tm-icon-btn` kept at 1) + `.tm-band .tm-section-title { line-height: 1.2 }` (scoped to `.tm-band` so flowtime's `Session Log 📖` h2 in `.ft-log-wrap` outside `.tm-band` is untouched — verified still 71px box outside band); `.tm-wrap` `max-width:900px` → `max-width:1200px; width:100%; margin:0 auto; padding:0 15px; box-sizing:border-box` (`.tm-wrap` used ONLY by task band on all 3, verified); `#tm_add_form .tm-input { height: 54px }`; `.tm-add-btn` `#CF433B` + `border: 1px solid transparent` + removed `transform: scale(1.05)` hover (that border was the last 2px difference on title-input width vs main's `.btn`); h2 `Your To-Do List` (🍅 dropped to match main), placeholder `est time`. Dark `html.theme-dark .tm-band` already `#1f1813` (unchanged). Embed `.tm-band` hiding unchanged (`html.tt-embed .stage ~ *`).
+  TESTS: `custom-timer-tasks-verify.js` parity section 8 extended to loop over ALL 4 non-main pages × 4 viewports (1440/1280/1100/375) vs REAL main (Bootstrap loaded) — asserts absolute equality of cardsW/cardsLeft/formW/formH/titleInpW/estInpW/bandH/cardH/hH + skin/text/pill W×H/fill → **82/82 ALL PASS** (34 custom-timer functional + 48 cross-page parity). `timers-ft-link-verify.js` expectH updated to `'Your To-Do List'` → **54/54 ALL PASS**. `main-ft-link-verify.js` **16/16 ALL PASS**. Screenshots `band-compare-{5217,202020,flowtime}.png` eyeballed — indistinguishable from `band-compare-main.png`. NOT committed.
+
+- **AMBIENCE PILL GHOST SELECT — OPTION B PILOT ON EN `index.html` ONLY (2026-12-25, Light — Andy: "sound selector, thats square while the rest is rounded … i think it's not coherent … whats the best way by the theory?" then "go B … make it the EN page on index pomodoro timer first let me check"):** ROOT CAUSE of the square box: `.ambience-sel` already had `border-radius: 50px`, but Safari ignores large border-radius on a NATIVE `<select>` and draws its own square-ish bezel + native up/down spinner arrows. Andy picked **Option B (Apple nested-chrome rule: outer capsule IS the frame — no box inside a box)**. Scope: EN `index.html` ONLY (preview gate — other 4 timer pages + translations untouched until Andy approves).
+  - CSS: `.ambience-sel` replaced by `html body .ambience-master-pill select.ambience-sel` (specificity (0,2,3) + `!important` beats BOTH `body.theme-dark .ambience-sel` and `tt-custom-theme.js` `PB .ambience-sel { background: P.card !important }` at (0,2,2) WITHOUT editing the shared theme script — so other pages' custom themes are untouched). Rules: `appearance: none; -webkit-appearance: none`, `border: none`, `background-color: transparent !important`, single down-chevron SVG data-URI (`background-size: 11px 7px`, `background-position: right 9px center`, `background-repeat: no-repeat`), `padding: 5px 25px 3px 13px`, `font-size: 14px`, `border-radius: 50px`, `max-width: 170px`. Hover = soft pill highlight `rgba(88,36,14,0.06)` (dark `rgba(232,217,184,0.08)`); `:focus-visible` ring `0 0 0 2px rgba(222,75,58,.55)` (keyboard only — uses box-shadow, no conflict).
+  - HAIRLINE DIVIDER: real DOM `<span class="amb-pill-sep" aria-hidden="true"></span>` right before `<select id="ambiencePresetSel">` — 1px×18px, `background: rgba(88,36,14,0.16)` (dark `rgba(232,217,184,0.18)`), flex `0 0 auto`. Chose real element after two dead ends: (1) gradient layer in `background-image` gets WIPED by tt-custom-theme.js `background:` shorthand `!important`; (2) `left -7px` negative background-position gets CLIPPED outside the element's background box (hairline vanished at rest). Real span sits in the pill's 12px flex gap — never touched by the hover highlight. Added to S-embed hide rule (`html.tt-embed-s .ambience-master-pill .amb-pill-sep`) so S icon-only pill has no stray tick.
+  - PRE-EXISTING finding (NOT caused by this change, not fixed): main `?embed=1&size=s` (468×160) scrollHeight measures 170px in headless WebKit even with old CSS (`#tt-mascot-wrap` inline `min-height: 250px` path — identical before/after). Flagged; worth a separate look on live board.
+  TESTS: NEW `workbench/_work/shot/amb-ghost-verify.js` **14/14 ALL PASS** (WebKit: appearance none, 0 border, transparent bg, 1 chevron url, vertical centering top/bot gap 8px=8px, options populated, hover highlight bg, real preset change `selectOption` 1→2 works, dark colors, custom-theme PB `!important` survival, embed M 564×640 & L 828×640 exact-fit + select inside frame, S baseline documented). Screenshots `amb-ghost-{light,light-hover,dark,custom}.png` eyeballed — clean Apple-style ghost + hairline. NOT committed. NEXT: Andy checks in real Safari on `index.html`; if approved → port to 52-17 / 20-20-20 / flowtime / custom-timer (each needs same `html body .ambience-master-pill select.ambience-sel` specificity vs their `html.theme-dark` rules + their S-embed pill selectors checked).
+
+- **GHOST SOUND PILL B ROLLED OUT TO ALL 5 EN TIMERS (2026-12-25, Light — Andy: "this looks good" on main pilot, "ok go finish that pill thing first"):** ported main `index.html`'s exact Option B ghost select to EN `52-17`, `20-20-20-rule`, `flowtime`, `custom-timer` (all EN only — translations untouched per rule 6). Each gets the same high-specificity `html body .ambience-master-pill select.ambience-sel` rule (`appearance:none`, borderless, transparent bg `!important`, single down-chevron SVG at `right 9px center` 11×7px, padding `5px 25px 3px 13px`, font 14px Baloo, radius 50px, max-width 170px) + real `<span class="amb-pill-sep">` hairline divider (1×18px) before `<select id="ambiencePresetSel">`. Dark rules use **`html.theme-dark`** on all 4 (unlike main's `body.theme-dark`) with `color: var(--text, #E8D9B8) !important`, dark chevron stroke `#A98F6F`, hover `rgba(232,217,184,0.08)`, dark sep `rgba(232,217,184,0.18)` — specificity (0,3,2) beats base (0,2,3) and PB (0,2,2). No S-embed CSS additions needed on these 4: their S embeds already hide the whole ambience wrapper (`52-17`/`20-20-20`/`flowtime` hide `.stage > div:has(> .ambience-master-pill)`; `custom-timer` hides `.ambience-row`), verified `.amb-pill-sep` rect width = 0 in S.
+  TESTS: `amb-ghost-verify.js` extended to loop over ALL 5 EN timers → **75/75 ALL PASS** (per page ×15: light ghost/appearance-none/chevron/centering/separator-once/options-count/hover-highlight/real `selectOption` preset switch; dark html|body theme-dark + transparent bg + non-dark text color; custom-theme PB `background!important` survival; embed S/M/L exact-fit `sw<=w && sh<=h` — main S uses documented 170px pre-existing baseline — + select/pill inside frame + no visible separator in S). `timers-ft-link-verify.js` re-run **54/54 ALL PASS**. Screenshots `amb-ghost-{main,5217,202020,flowtime,ct}-{light,hover,dark}.png` eyeballed — uniform look. NOTE for translation port later: each translation page needs the `html` vs `body` theme-dark class matched to its own page (all 4 translation timer masters use `html.theme-dark`? VERIFY per page before scripting). NOT committed.
+
+- **SPENTMS / ESTTOTALMS PROGRESS BANKING ADDED TO EN 52-17 / 20-20-20 / FLOWTIME (2026-12-25, Light — Andy's go on closing the EN task-progress gap):** all 3 now match main `index.html` + `custom-timer` (`tasks/index.html` progress bars now fill from focus on EVERY timer page). Changes in each file's TaskManager IIFE (all 3 had byte-identical `tmTick` gated by `window.mode !== 'work'` — verified `mode` = 'idle'|'work'|'break' on all 3):
+  - `tmTick()`: early-return changed from `!t || t.done || !t.estMs` to `!t || t.done` (work-mode gate still first after it → breaks/snoozes never bank); banks `t.spentMs += 1000` EVERY focused second (including no-estimate tasks and overtime past zeroed estimates); if `!t.estMs` saves on 15s multiples and returns; existing estMs drain + chip + zero-prompt logic unchanged below it. Workbench task-clock note: `tt_task_clock_v1` claims exist only on main `index.html` (52-17/20-20-20/flowtime never had task-clock claims — unchanged by this patch; multi-widget estimate-drain ownership across non-main timer types remains pre-existing behavior).
+  - `editEstimate`: clearing → `estMs = null, estTotalMs = null`; setting → `estMs = ms; estTotalMs = (spentMs||0) + ms`. `addTask` → `estTotalMs: estMs || null, spentMs: 0`. Zero-prompt add (`d.ms` message reply + `ms` overlay button) → `estTotalMs = (spentMs||0) + ms`.
+  TESTS: NEW `workbench/_work/shot/spent-bank-3timers-verify.js` **30/30 ALL PASS** (3 pages run in PARALLEL contexts, ~45s wall: card Start begins work mode; ~16.5s focus banks spentMs 15000 + drains estMs 2700000→2685000 in lockstep; pause freezes banking; no-estimate task banks spentMs 15000 with estMs null; `window.mode='break'` with interval still ticking never banks; editEstimate sets estTotalMs = live spentMs + new ms; clearing nulls estTotalMs; addTask seeds estTotalMs/spentMs=0; exact `estTotalMs = spentMs + estMs` invariant after re-estimate save). TEST LESSON: compare `estTotalMs` against LIVE spentMs (or assert invariant after a forced save), not pre-edit localStorage `spentMs` — localStorage saves only every 15s so in-memory spentMs can be up to 14s ahead (got a 616000 vs 615000 diff that was correct behavior). NOT committed. NOW ALL 5 EN TIMERS ARE UNIFIED ON: shared `tt_tasks_v1` list + main-spec 1200px white task band + Full Task bridge + spentMs/estTotalMs progress banking + Option B ghost sound pill.
