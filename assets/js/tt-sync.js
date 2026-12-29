@@ -707,9 +707,13 @@
       var cs = getComputedStyle(ad);
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
       var ar = ad.getBoundingClientRect();
-      if (!ar.width) return;
+      /* 2026-12-29: an ad that is still loading or refreshing measures 0 wide,
+         so the menu stayed put and the ad then painted over it. Always keep
+         the whole lane free (160px ad + 10px edge), filled or not. */
+      var lane = document.documentElement.clientWidth - 170;
+      var adLeft = ar.width ? Math.min(ar.left, lane) : lane;
       var mr = menu.getBoundingClientRect();
-      var overlap = mr.right - (ar.left - 8);
+      var overlap = mr.right - (adLeft - 8);
       if (overlap > 0) menu.style.right = Math.round(overlap) + 'px';
     }
     window.addEventListener('resize', function () {

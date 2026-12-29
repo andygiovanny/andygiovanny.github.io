@@ -21,6 +21,9 @@
 .tt-top-strip span:has(> .tt-sync-chip) { display: inline-flex; align-items: center; line-height: 0; }
 /* the account menu opens inside that span: give it its own line height back */
 .tt-top-strip .tt-sync-menu { line-height: 20px; }
+/* room for a full email address; very long ones still end in dots */
+.tt-top-strip .tt-sync-menu .tt-sync-name,
+.tt-top-strip .tt-sync-menu .tt-sync-email { max-width: min(260px, calc(100vw - 120px)); }
 
 /* phones: the short version */
 @media (max-width: 575px) {

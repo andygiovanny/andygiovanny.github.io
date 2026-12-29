@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **ACCOUNT MENU: ROOM FOR THE EMAIL, ALWAYS CLEAR OF THE SIDE AD (2026-12-29, Opus — Andy: "when I click the account, it open up behind the advertisement").** `fitMenu()` (2026-12-17) only slid the menu when the ad already had a width; an ad that loaded or refreshed after opening painted over it. It now always keeps the 170px ad lane free while side ads show, so nothing covers an ad and ads never move (still `position:absolute`, 10px from the edge). Name and email get up to 260px (`tt-top-bar.css` v=1.2). Shared sync script v=1.7 on every page that loads it.
+
 - **ACCOUNT MENU NO LONGER SQUEEZED (2026-12-29, Opus — Andy: "Why is everything is kind of squeezed?").** Caused by the slim bar change below: the menu sits inside the sign-in button's wrapper and inherited its zero line height, on all 56 pages. `tt-top-bar.css` v=1.1 gives the menu its own 20px. After changing the bar, also open the signed-in menu.
 
 - **ONE SLIM RED BAR ON EVERY PAGE (2026-12-29, Opus — Andy: "I like the smaller one, and then just center it ... double check on every page").** The bar was 41px on Home and 57px elsewhere, with the YouTube logo 8px too high. New shared `assets/css/tt-top-bar.css` v=1.0, linked last in the head of all 56 pages that have the bar (all languages, Workbench included): 41px on desktop, logo, text and buttons on one middle line, same button size. Phones 76 to 77px (96px on Spanish Ambience, longer text). It styles `.tt-top-strip`, so change the bar there, not per page. Support and Themes have no bar. Checked in Chromium on every page at 393, 768, 1280 and 1440px.
