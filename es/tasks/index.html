@@ -1009,7 +1009,7 @@
   <div class="foot-links">
     <a class="foot-brand" href="https://www.tomatotimers.com/es/" target="_self">Tomato Timer</a>
     <span>&bull;</span>
-    <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Advertise Here &#127919;</a>
+    <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Anuncia Aquí &#127919;</a>
   </div>
   <div>
     Found a bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Envíame un correo</a>
@@ -1954,7 +1954,7 @@
             var estChip = document.createElement('button');
             estChip.type = 'button';
             estChip.className = 'tm-chip tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-            estChip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
+            estChip.textContent = task.estMs ? fmtMs(task.estMs) + ' restantes' : '+ est.';
             estChip.title = 'Clic para editar la estimación';
             estChip.addEventListener('click', function (e) {
                 e.stopPropagation();
@@ -2169,7 +2169,7 @@
             var chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'tm-chip tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-            chip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
+            chip.textContent = task.estMs ? fmtMs(task.estMs) + ' restantes' : '+ est.';
             chip.title = 'Clic para editar la estimación';
             chip.addEventListener('click', function () { editEstimate(row, chip, task); });
             row.appendChild(chip);
@@ -3075,7 +3075,7 @@
         var MOBILE = '(max-width: 900px)';
         if (it.kind === 'task') {
             var id = it.task.id;
-            el.title = it.label + ' — click to find it in the list, drag to reschedule';
+            el.title = it.label + ' — clic para encontrarla en la lista, arrastra para reprogramar';
             el.draggable = true;
             el.addEventListener('dragstart', function (e) {
                 calDragId = id;
@@ -3095,7 +3095,7 @@
                 calJumpToTask(id);
             });
         } else if (it.kind === 'ghost') {
-            el.title = 'Se repite ' + repeatShortLabel(it.task) + ' — preview only; the real copy appears when you complete the current one';
+            el.title = 'Se repite ' + repeatShortLabel(it.task) + ' — solo vista previa; la copia real aparece cuando completas la actual';
         } else {
             el.addEventListener('click', function (e) {
                 if (window.matchMedia(MOBILE).matches) { e.preventDefault(); return; }

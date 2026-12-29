@@ -2879,7 +2879,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 </div>
 
 
-<script src="assets/js/tomato.js?v=1.0"></script>
+<script src="assets/js/tomato.js?v=1.1"></script>
 <script src="assets/js/jquery-confirm/dist/jquery-confirm.min.js"></script>
 <script type="text/javascript" src="https://s7.addthis.com/js/300/addthis_widget.js#pubid=ra-59bf5fb7954a0abb"></script>
     
@@ -2890,7 +2890,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: #DE4B3A; text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Quảng Cáo Ở Đây 🎯</a>
     </div>
      <div>Phát hiện lỗi?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Gửi email cho tôi</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">sao chép</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Đã sao chép!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">sao chép</button>
     </div>
   <div class="foot-note">Miễn phí mãi mãi — mỗi tab giữ nhật ký phiên riêng; danh sách việc của bạn lưu trong trình duyệt này cho đến khi bạn xóa.</div>
 </footer>
@@ -4367,7 +4367,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Chưa có việc nào — thêm một việc ở trên. Danh sách của bạn được lưu trong trình duyệt này cho đến khi bạn xóa.</div>';
         }
         var visible = applyFilterSort(queued);
         updateFilterBadge(queued.length, visible.length);
@@ -4406,7 +4406,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         // Clickable color edge: cycles the palette, works after creation too
         var edge = document.createElement('div');
         edge.className = 'tm-color-edge';
-        edge.title = 'Click to change color';
+        edge.title = 'Bấm để đổi màu';
         edge.addEventListener('click', function (e) {
             e.stopPropagation();
             var PALETTE = [null, '#DE4B3A', '#FFA900', '#5FA46A', '#4A90D9', '#9B59B6'];
@@ -4430,14 +4430,14 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         var title = document.createElement('span');
         title.className = 'tm-title';
         title.textContent = task.title;
-        title.title = 'Click to edit';
+        title.title = 'Bấm để chỉnh';
         title.addEventListener('click', function () { editTitle(card, task); });
 
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
-        chip.title = 'Click to edit estimate';
+        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' còn lại' : '+ ước tính';
+        chip.title = 'Bấm để chỉnh ước tính';
         chip.addEventListener('click', function () { editEstimate(card, task); });
 
         top.appendChild(title);
@@ -4453,7 +4453,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
             var startBtn = document.createElement('button');
             startBtn.type = 'button';
             startBtn.className = 'tm-start-btn' + (isActive ? ' tm-focusing' : '');
-            startBtn.textContent = isActive ? '● Focusing' : '▶ Start';
+            startBtn.textContent = isActive ? '● Đang tập trung' : '▶ Bắt đầu';
             startBtn.addEventListener('click', function () { startTask(task.id); });
             top.appendChild(startBtn);
         } else {
@@ -4461,7 +4461,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
             restoreBtn.type = 'button';
             restoreBtn.className = 'tm-icon-btn';
             restoreBtn.textContent = '↩';
-            restoreBtn.title = 'Move back to list';
+            restoreBtn.title = 'Chuyển lại danh sách';
             restoreBtn.addEventListener('click', function () {
                 task.done = false;
                 save(); render();
@@ -4473,14 +4473,14 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         doneBtn.type = 'button';
         doneBtn.className = 'tm-icon-btn';
         doneBtn.textContent = task.done ? '☑' : '☐';
-        doneBtn.title = task.done ? 'Mark not done' : 'Mark done';
+        doneBtn.title = task.done ? 'Đánh dấu chưa xong' : 'Đánh dấu hoàn thành';
         doneBtn.addEventListener('click', function () { toggleDone(task.id); });
 
         var delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'tm-icon-btn';
         delBtn.textContent = '🗑';
-        delBtn.title = 'Delete';
+        delBtn.title = 'Xóa';
         delBtn.addEventListener('click', function () { deleteTask(task.id); });
 
         top.appendChild(doneBtn);
@@ -4504,11 +4504,11 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'tm-detail-toggle';
-        toggle.textContent = hasDetail ? '▾ notes / subtasks' : '▸ notes / subtasks';
+        toggle.textContent = hasDetail ? '▾ ghi chú / việc con' : '▸ ghi chú / việc con';
         toggle.addEventListener('click', function () {
             var open = detail.style.display !== 'none';
             detail.style.display = open ? 'none' : 'block';
-            toggle.textContent = open ? '▸ notes / subtasks' : '▾ notes / subtasks';
+            toggle.textContent = open ? '▸ ghi chú / việc con' : '▾ ghi chú / việc con';
         });
         card.appendChild(toggle);
 
@@ -4545,7 +4545,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         var notes = document.createElement('textarea');
         notes.className = 'tm-notes';
         notes.rows = 4;
-        notes.placeholder = 'Notes…';
+        notes.placeholder = 'Ghi chú…';
         notes.value = task.notes || '';
         notes.addEventListener('input', function () {
             task.notes = notes.value;
@@ -4564,13 +4564,13 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         addRow.className = 'tm-sub-add';
         var input = document.createElement('input');
         input.className = 'tm-input';
-        input.placeholder = 'Add subtask…';
+        input.placeholder = 'Thêm việc con…';
         input.maxLength = 80;
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tm-icon-btn';
         btn.textContent = '＋';
-        btn.title = 'Add subtask';
+        btn.title = 'Thêm việc con';
         function addSub() {
             var v = input.value.trim();
             if (!v) return;
@@ -4613,7 +4613,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         del.type = 'button';
         del.className = 'tm-icon-btn';
         del.textContent = '✕';
-        del.title = 'Delete subtask';
+        del.title = 'Xóa việc con';
         del.addEventListener('click', function () {
             task.subs = task.subs.filter(function (s) { return s.id !== sub.id; });
             save();
@@ -4726,7 +4726,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         save(); render();
 
         undoBuffer = { task: task, index: idx, wasActive: wasActive };
-        showToast('Task deleted', 'Undo', function () {
+        showToast('Đã xóa công việc', 'Hoàn tác', function () {
             if (!undoBuffer) return;
             var at = Math.min(undoBuffer.index, state.tasks.length);
             state.tasks.splice(at, 0, undoBuffer.task);
@@ -4751,7 +4751,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     var zeroOverlayEl, zeroTextEl, zeroInputEl;
 
     function showZeroOverlay(task) {
-        zeroTextEl.textContent = '⏱ Estimate reached for "' + task.title + '". The timer is paused — add more time, or mark the task done.';
+        zeroTextEl.textContent = '⏱ Đã đến ước tính cho "' + task.title + '". Hẹn giờ đang tạm dừng — thêm thời gian hoặc đánh dấu hoàn thành.';
         zeroInputEl.value = '';
         zeroOverlayEl.classList.remove('d-none');
         setTimeout(function () { zeroInputEl.focus(); }, 50);
@@ -4810,8 +4810,8 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
             activeLineEl.innerHTML = '';
             return;
         }
-        var html = 'Working on: <strong>' + esc(t.title) + '</strong>';
-        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' left</span>';
+        var html = 'Đang làm: <strong>' + esc(t.title) + '</strong>';
+        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' còn lại</span>';
         activeLineEl.innerHTML = html;
     }
 
@@ -4849,7 +4849,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 
         // light-touch UI update without full re-render
         var chip = cardsEl.querySelector('.tm-card[data-id="' + t.id + '"] .tm-est-chip');
-        if (chip) chip.textContent = fmtMs(t.estMs) + ' left';
+        if (chip) chip.textContent = fmtMs(t.estMs) + ' còn lại';
         renderActiveLine();
 
         if (t.estMs <= 0 && !t._zeroPrompted) {
@@ -4979,25 +4979,25 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         resetBtn.addEventListener('click', function () {
             if (!armed) {
                 armed = true;
-                resetBtn.textContent = 'Click again to confirm reset';
+                resetBtn.textContent = 'Bấm lần nữa để xác nhận đặt lại';
                 resetBtn.style.color = '#DE4B3A';
                 armTimer = setTimeout(function () {
                     armed = false;
-                    resetBtn.textContent = 'Reset list';
+                    resetBtn.textContent = 'Đặt lại danh sách';
                     resetBtn.style.color = '';
                 }, 3000);
                 return;
             }
             clearTimeout(armTimer);
             armed = false;
-            resetBtn.textContent = 'Reset list';
+            resetBtn.textContent = 'Đặt lại danh sách';
             resetBtn.style.color = '';
             state.tasks = [];
             state.activeId = null;
             zeroPromptFor = null;
             hideZeroOverlay();
             save(); render();
-            showToast('List cleared', null, null);
+            showToast('Đã xóa danh sách', null, null);
         });
     }
 

@@ -1031,7 +1031,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <div id="yt-promo" class="tt-top-strip">
   <div class="yt-promo-left">
     <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
-      <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
+      <img src="/assets/images/YT.png" alt="Langganan" style="height: 28px;"
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/YT.png';}">
     </a>
     <a href="/themes/?tab=mascot" style="font-size: 15px; color: #fff; text-decoration: underline;" onclick="try{if(window.TTEvent)window.TTEvent('mascot_opened',{tool:'banner_click',source:'promo_banner'})}catch(e){}">New: Custom theme and unlock duck mascots by focusing! Click the mascot to start</a>
@@ -1480,12 +1480,12 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     <div class="set-row" id="soundRow">
       <label for="soundSel">Suara akhir</label>
       <select id="soundSel">
-        <option value="beep.mp3">Notification 1</option>
-        <option value="Notification%201.mp3">Notification 2</option>
-        <option value="Notification%202.mp3">Notification 3</option>
-        <option value="Notification%203.mp3">Notification 4</option>
-        <option value="Notification%204.mp3">Notification 5</option>
-        <option value="Notification%205.mp3">Notification 6</option>
+        <option value="beep.mp3">Notifikasi 1</option>
+        <option value="Notification%201.mp3">Notifikasi 2</option>
+        <option value="Notification%202.mp3">Notifikasi 3</option>
+        <option value="Notification%203.mp3">Notifikasi 4</option>
+        <option value="Notification%204.mp3">Notifikasi 5</option>
+        <option value="Notification%205.mp3">Notifikasi 6</option>
       </select>
       <label for="volRange">Volume</label>
       <input type="range" id="volRange" min="0" max="100" value="80">
@@ -1881,7 +1881,7 @@ function finish() {
   $('digits').textContent = 'Selesai!';
   $('digits').classList.add('done');
   $('secPos').textContent = 'Urutan selesai \u2014 tekan play untuk mulai lagi';
-  document.title = 'Done \u2014 Timer Kustom | TomatoTimers';
+  document.title = 'Selesai \u2014 Timer Kustom | TomatoTimers';
 }
 $('playBtn').addEventListener('click', function () { running ? pause() : start(); });
 $('resetBtn').addEventListener('click', function () {
@@ -2827,7 +2827,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Belum ada tugas — tambahkan di atas. Daftarmu tersimpan di browser ini sampai kamu menghapusnya.</div>';
         }
         var visible = applyFilterSort(queued);
         updateFilterBadge(queued.length, visible.length);
@@ -2896,7 +2896,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
+        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' tersisa' : '+ perkiraan';
         chip.title = 'Klik untuk mengedit perkiraan';
         chip.addEventListener('click', function () { editEstimate(card, task); });
 
@@ -2913,7 +2913,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var startBtn = document.createElement('button');
             startBtn.type = 'button';
             startBtn.className = 'tm-start-btn' + (isActive ? ' tm-focusing' : '');
-            startBtn.textContent = isActive ? '● Focusing' : '▶ Start';
+            startBtn.textContent = isActive ? '● Sedang fokus' : '▶ Mulai';
             startBtn.addEventListener('click', function () { startTask(task.id); });
             top.appendChild(startBtn);
         } else {
@@ -2940,7 +2940,7 @@ document.addEventListener('DOMContentLoaded', function () {
         delBtn.type = 'button';
         delBtn.className = 'tm-icon-btn';
         delBtn.textContent = '🗑';
-        delBtn.title = 'Delete';
+        delBtn.title = 'Hapus';
         delBtn.addEventListener('click', function () { deleteTask(task.id); });
 
         top.appendChild(doneBtn);
@@ -2964,11 +2964,11 @@ document.addEventListener('DOMContentLoaded', function () {
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'tm-detail-toggle';
-        toggle.textContent = hasDetail ? '▾ notes / subtasks' : '▸ notes / subtasks';
+        toggle.textContent = hasDetail ? '▾ catatan / sub-tugas' : '▸ catatan / sub-tugas';
         toggle.addEventListener('click', function () {
             var open = detail.style.display !== 'none';
             detail.style.display = open ? 'none' : 'block';
-            toggle.textContent = open ? '▸ notes / subtasks' : '▾ notes / subtasks';
+            toggle.textContent = open ? '▸ catatan / sub-tugas' : '▾ catatan / sub-tugas';
         });
         card.appendChild(toggle);
 
@@ -3005,7 +3005,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var notes = document.createElement('textarea');
         notes.className = 'tm-notes';
         notes.rows = 4;
-        notes.placeholder = 'Notes…';
+        notes.placeholder = 'Catatan…';
         notes.value = task.notes || '';
         notes.addEventListener('input', function () {
             task.notes = notes.value;
@@ -3189,7 +3189,7 @@ document.addEventListener('DOMContentLoaded', function () {
         save(); render();
 
         undoBuffer = { task: task, index: idx, wasActive: wasActive };
-        showToast('Tugas dihapus', 'Undo', function () {
+        showToast('Tugas dihapus', 'Urungkan', function () {
             if (!undoBuffer) return;
             var at = Math.min(undoBuffer.index, state.tasks.length);
             state.tasks.splice(at, 0, undoBuffer.task);
@@ -3311,8 +3311,8 @@ document.addEventListener('DOMContentLoaded', function () {
             activeLineEl.innerHTML = '';
             return;
         }
-        var html = 'Working on: <strong>' + esc(t.title) + '</strong>';
-        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' left</span>';
+        var html = 'Sedang dikerjakan: <strong>' + esc(t.title) + '</strong>';
+        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' tersisa</span>';
         activeLineEl.innerHTML = html;
     }
 
@@ -3359,7 +3359,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // light-touch UI update without full re-render
         var chip = cardsEl.querySelector('.tm-card[data-id="' + t.id + '"] .tm-est-chip');
-        if (chip) chip.textContent = fmtMs(t.estMs) + ' left';
+        if (chip) chip.textContent = fmtMs(t.estMs) + ' tersisa';
         renderActiveLine();
 
         if (t.estMs <= 0 && !t._zeroPrompted) {

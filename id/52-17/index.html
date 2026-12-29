@@ -25,7 +25,7 @@
     <meta property="og:locale" content="id_ID">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="52/17 Timer — Free Deep-Work Sprint & Break Timer">
+<meta name="twitter:title" content="Timer 52/17 — Timer Sprint Kerja Fokus &amp; Istirahat">
 <meta name="twitter:description" content="52 menit kerja fokus, 17 menit istirahat nyata — ritme produktivitas dari data nyata. Timer 52/17 gratis.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
@@ -2023,7 +2023,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Pasang Iklan di Sini 🎯</a>
   </div>
        <div>Menemukan bug?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email saya</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">salin</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Tersalin!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">salin</button>
     </div>
   <div class="foot-note">Gratis selamanya — setiap tab menyimpan log sesinya sendiri; daftar tugasmu tersimpan di browser ini sampai kamu menghapusnya.</div>
 </footer>
@@ -2144,8 +2144,8 @@ function paint() {
   var shown = mode === 'break' ? fmt(breakLeft) : fmt(left);
   $('digits').textContent = shown;
   document.title = mode === 'idle' ? DEFAULT_TITLE
-    : mode === 'break' ? '(' + shown + ') Break — walk away from the screen'
-    : '(' + shown + ') 52/17 Timer';
+    : mode === 'break' ? '(' + shown + ') Istirahat — tinggalkan layar'
+    : '(' + shown + ') Timer 52/17';
   $('energyFill').style.width = hp + '%';
   $('energyFill').style.background = hp > 60 ? 'linear-gradient(90deg,#7fa653,#b5cf7d)'
     : hp > 30 ? 'linear-gradient(90deg,#E0A458,#f0c47f)' : 'linear-gradient(90deg,#DE4B3A,#F0806F)';
@@ -2332,8 +2332,8 @@ function fmtDur(totalMin) {
   return totalMin >= 60 ? Math.floor(totalMin / 60) + 'h ' + (totalMin % 60) + 'm' : totalMin + 'm';
 }
 function sessionSummary() {
-  return sessionSprints + (sessionSprints === 1 ? ' sprint' : ' sprints') + ' · ' +
-         fmtDur(sessionWorkSec / 60) + ' focused — 52/17 timer';
+  return sessionSprints + (sessionSprints === 1 ? ' sprint' : ' sprint') + ' · ' +
+         fmtDur(sessionWorkSec / 60) + ' fokus — timer 52/17';
 }
 function loadSessions() { try { return JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]'); } catch (e) { return []; } }
 var sessionFinalized = false;
@@ -2351,7 +2351,7 @@ function paintSessions() {
   if (!box) return;
   var list = loadSessions();
   if (!list.length) {
-    box.innerHTML = '<div class="sess-empty">No past sessions yet — each finished session appears here after you close the tab.</div>';
+    box.innerHTML = '<div class="sess-empty">Belum ada sesi sebelumnya — setiap sesi yang selesai muncul di sini setelah kamu menutup tab.</div>';
     return;
   }
   var html = '';
@@ -2359,7 +2359,7 @@ function paintSessions() {
     var e = list[i], d = new Date(e.t);
     var when = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' +
                d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-    html += '<div>' + e.s + (e.s === 1 ? ' sprint' : ' sprints') + ' · ' + fmtDur(e.w / 60) +
+    html += '<div>' + e.s + (e.s === 1 ? ' sprint' : ' sprint') + ' · ' + fmtDur(e.w / 60) +
             ' &middot; <span style="opacity:.65">' + when + '</span></div>';
   }
   box.innerHTML = html;
@@ -3582,7 +3582,7 @@ window.startWork = function () {
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Belum ada tugas — tambahkan di atas. Daftarmu tersimpan di browser ini sampai kamu menghapusnya.</div>';
         }
         var visible = applyFilterSort(queued);
         updateFilterBadge(queued.length, visible.length);
@@ -3651,7 +3651,7 @@ window.startWork = function () {
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
+        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' tersisa' : '+ perkiraan';
         chip.title = 'Klik untuk mengedit perkiraan';
         chip.addEventListener('click', function () { editEstimate(card, task); });
 
@@ -3668,7 +3668,7 @@ window.startWork = function () {
             var startBtn = document.createElement('button');
             startBtn.type = 'button';
             startBtn.className = 'tm-start-btn' + (isActive ? ' tm-focusing' : '');
-            startBtn.textContent = isActive ? '● Focusing' : '▶ Start';
+            startBtn.textContent = isActive ? '● Sedang fokus' : '▶ Mulai';
             startBtn.addEventListener('click', function () { startTask(task.id); });
             top.appendChild(startBtn);
         } else {
@@ -3695,7 +3695,7 @@ window.startWork = function () {
         delBtn.type = 'button';
         delBtn.className = 'tm-icon-btn';
         delBtn.textContent = '🗑';
-        delBtn.title = 'Delete';
+        delBtn.title = 'Hapus';
         delBtn.addEventListener('click', function () { deleteTask(task.id); });
 
         top.appendChild(doneBtn);
@@ -3719,11 +3719,11 @@ window.startWork = function () {
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'tm-detail-toggle';
-        toggle.textContent = hasDetail ? '▾ notes / subtasks' : '▸ notes / subtasks';
+        toggle.textContent = hasDetail ? '▾ catatan / sub-tugas' : '▸ catatan / sub-tugas';
         toggle.addEventListener('click', function () {
             var open = detail.style.display !== 'none';
             detail.style.display = open ? 'none' : 'block';
-            toggle.textContent = open ? '▸ notes / subtasks' : '▾ notes / subtasks';
+            toggle.textContent = open ? '▸ catatan / sub-tugas' : '▾ catatan / sub-tugas';
         });
         card.appendChild(toggle);
 
@@ -3760,7 +3760,7 @@ window.startWork = function () {
         var notes = document.createElement('textarea');
         notes.className = 'tm-notes';
         notes.rows = 4;
-        notes.placeholder = 'Notes…';
+        notes.placeholder = 'Catatan…';
         notes.value = task.notes || '';
         notes.addEventListener('input', function () {
             task.notes = notes.value;
@@ -3940,7 +3940,7 @@ window.startWork = function () {
         save(); render();
 
         undoBuffer = { task: task, index: idx, wasActive: wasActive };
-        showToast('Tugas dihapus', 'Undo', function () {
+        showToast('Tugas dihapus', 'Urungkan', function () {
             if (!undoBuffer) return;
             var at = Math.min(undoBuffer.index, state.tasks.length);
             state.tasks.splice(at, 0, undoBuffer.task);
@@ -4023,8 +4023,8 @@ window.startWork = function () {
             activeLineEl.innerHTML = '';
             return;
         }
-        var html = 'Working on: <strong>' + esc(t.title) + '</strong>';
-        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' left</span>';
+        var html = 'Sedang dikerjakan: <strong>' + esc(t.title) + '</strong>';
+        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' tersisa</span>';
         activeLineEl.innerHTML = html;
     }
 
@@ -4062,7 +4062,7 @@ window.startWork = function () {
 
         // light-touch UI update without full re-render
         var chip = cardsEl.querySelector('.tm-card[data-id="' + t.id + '"] .tm-est-chip');
-        if (chip) chip.textContent = fmtMs(t.estMs) + ' left';
+        if (chip) chip.textContent = fmtMs(t.estMs) + ' tersisa';
         renderActiveLine();
 
         if (t.estMs <= 0 && !t._zeroPrompted) {

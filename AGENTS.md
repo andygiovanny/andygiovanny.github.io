@@ -732,6 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **LAST ENGLISH TEXT ON THE TRANSLATED PAGES, AMBIENCE FITS PHONES (2026-12-29, Opus — Andy: "the rest is a small fix, right? Maybe you can do that").** All 20 translated timers: "Working on:", time left, "+ est", Start/Focusing, notes/subtasks, Undo, empty lists, Flowtime break messages, 52/17 sessions, browser tab names, sound names on Custom Timer. `assets/js/tomato.js` v=1.1 picks the tab name and finished message from the page's `lang`. The same leftovers were fixed on translated Tasks, Stats and Reward. Wording reuses what each language already had.
+  - **Still English on purpose:** the red bar sentence (Andy, 2026-12-17), sound preset names and "Off", feature names, Themes, Workbench, duck names.
+  - **Ambience on phones (up to 600px):** the two card rows in the text section were wider than the screen in id/es/pt and cut the headings. Now two cards per row in the four translations; English unchanged.
+  - Also fixed: the copy fallback in the Indonesian Home footer had its command word translated (`execCommand('salin')`).
+  - **Noticed, not changed:** many translated texts miss the space around bold words.
+
 - **ACCOUNT MENU: ROOM FOR THE EMAIL, ALWAYS CLEAR OF THE SIDE AD (2026-12-29, Opus — Andy: "when I click the account, it open up behind the advertisement").** `fitMenu()` (2026-12-17) only slid the menu when the ad already had a width; an ad that loaded or refreshed after opening painted over it. It now always keeps the 170px ad lane free while side ads show, so nothing covers an ad and ads never move (still `position:absolute`, 10px from the edge). Name and email get up to 260px (`tt-top-bar.css` v=1.2). Shared sync script v=1.7 on every page that loads it.
 
 - **ACCOUNT MENU NO LONGER SQUEEZED (2026-12-29, Opus — Andy: "Why is everything is kind of squeezed?").** Caused by the slim bar change below: the menu sits inside the sign-in button's wrapper and inherited its zero line height, on all 56 pages. `tt-top-bar.css` v=1.1 gives the menu its own 20px. After changing the bar, also open the signed-in menu.

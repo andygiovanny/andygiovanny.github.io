@@ -460,7 +460,7 @@ function startAlarm() {
         try { audio.currentTime = 0; } catch (e) {}   // rewind: re-rings even if a previous chime is mid-play
         var alarmPlay = audio.play();
         if (alarmPlay && alarmPlay.catch) { alarmPlay.catch(function () {}); }
-        notify('Timer Complete');
+        notify(DONE_TEXT);
     }
     if (remainingTime < 1000 && isLoopClicked == true)
         onLoop();
@@ -478,11 +478,15 @@ function stopTimer() {
 
 }
 
+// Browser tab name while the timer is used, in the page's language
+var TAB_NAME = { id: "Timer Pomodoro", es: "Temporizador Pomodoro", pt: "Timer Pomodoro", vi: "Hẹn Giờ Pomodoro" }[document.documentElement.lang] || "Pomodoro Timer";
+var DONE_TEXT = { id: "Timer selesai", es: "Temporizador terminado", pt: "Timer concluído", vi: "Hẹn giờ đã kết thúc" }[document.documentElement.lang] || "Timer Complete";
+
 function resetTimer() {
     // Force math to ignore gHours and just use total minutes
     remainingTime = (gMinutes * 60 * 1000) + (gSeconds * 1000);
     renderTimer();
-    document.title = "Pomodoro Timer";
+    document.title = TAB_NAME;
 }
 
 function renderTimer() {
@@ -502,7 +506,7 @@ function renderTimer() {
     // Update the Browser Tab Title
     // If hours > 0, show H:MM:SS, otherwise just MM:SS
     var titleDisplay = (hoursValue > 0 ? hoursValue + ":" : "") + formatTime(minutesValue) + ":" + formatTime(secondsValue);
-    document.title = "(" + titleDisplay + ") Pomodoro Timer";
+    document.title = "(" + titleDisplay + ") " + TAB_NAME;
 
     // Send all three values to your animation function
     animateTime(hoursValue, minutesValue, secondsValue);

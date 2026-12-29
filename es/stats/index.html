@@ -967,7 +967,7 @@ function renderDeltas(r, from, to) {
     var cur = m[1], was = prev ? prev[i] : 0;
     if (prev === null || (cur === 0 && was === 0)) { el.style.display = 'none'; return; }
     el.style.display = '';
-    if (was === 0) { el.textContent = '↑ new'; el.classList.add('up'); return; }
+    if (was === 0) { el.textContent = '↑ nuevo'; el.classList.add('up'); return; }
     var pct = Math.round((cur - was) / was * 100);
     if (pct > 0)      { el.textContent = '↑ ' + pct + '%';  el.classList.add('up'); }
     else if (pct < 0) { el.textContent = '↓ ' + (-pct) + '%'; el.classList.remove('up'); }
@@ -1425,7 +1425,7 @@ function toast(msg) {
       if (i === -1) {
         if (p.length >= 5) { toast('Max 5 pins — unpin something first.'); return; }
         p.push(UNLOCK_PIN);
-        toast('Pinned — check your timer pages.');
+        toast('Fijado — revisa tus páginas de temporizador.');
       } else {
         p.splice(i, 1);
         toast('Unpinned.');

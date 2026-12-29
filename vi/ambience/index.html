@@ -1232,6 +1232,12 @@
                         </button>
                     </div>
 <link rel="stylesheet" href="/assets/css/tt-side-ads.css?v=1.1">
+<style>
+/* Phones: the longer translated words pushed these card rows wider than the screen, cutting the headings and text around them */
+@media (max-width: 600px) {
+  #ambience-content div[style*="repeat(3, 1fr)"], #ambience-content div[style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+</style>
 
                     <div class="hero-toolbar">
                         <div class="sleep-timer-pill">

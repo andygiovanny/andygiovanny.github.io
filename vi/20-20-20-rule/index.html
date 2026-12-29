@@ -25,7 +25,7 @@
     <meta property="og:locale" content="vi_VN">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="20-20-20 Rule Timer — Free Online Eye Break Reminder">
+<meta name="twitter:title" content="Hẹn Giờ Quy Tắc 20-20-20 — Nhắc Nghỉ Mắt Online Miễn Phí">
 <meta name="twitter:description" content="Mỗi 20 phút, nhìn ra xa 6 mét trong 20 giây. Hẹn giờ mắt 20-20-20 miễn phí chống mỏi mắt do màn hình.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">
@@ -2166,8 +2166,8 @@ function paint() {
   var shown = mode === 'break' ? fmt(breakLeft) : mode === 'snooze' ? fmt(snoozeLeft) : fmt(left);
   $('digits').textContent = shown;
   document.title = mode === 'idle' ? DEFAULT_TITLE
-    : mode === 'break' ? '(' + shown + ') Eye break — look 20 feet away'
-    : '(' + shown + ') 20-20-20 Rule Timer';
+    : mode === 'break' ? '(' + shown + ') Nghỉ mắt — nhìn ra xa 6 mét'
+    : '(' + shown + ') Hẹn Giờ 20-20-20';
   $('energyFill').style.width = hp + '%';
   $('energyFill').style.background = hp > 60 ? 'linear-gradient(90deg,#7fa653,#b5cf7d)'
     : hp > 30 ? 'linear-gradient(90deg,#E0A458,#f0c47f)' : 'linear-gradient(90deg,#DE4B3A,#F0806F)';
@@ -3492,7 +3492,7 @@ window.startWork = function () {
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Chưa có việc nào — thêm một việc ở trên. Danh sách của bạn được lưu trong trình duyệt này cho đến khi bạn xóa.</div>';
         }
         var visible = applyFilterSort(queued);
         updateFilterBadge(queued.length, visible.length);
@@ -3561,7 +3561,7 @@ window.startWork = function () {
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
+        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' còn lại' : '+ ước tính';
         chip.title = 'Bấm để chỉnh ước tính';
         chip.addEventListener('click', function () { editEstimate(card, task); });
 
@@ -3578,7 +3578,7 @@ window.startWork = function () {
             var startBtn = document.createElement('button');
             startBtn.type = 'button';
             startBtn.className = 'tm-start-btn' + (isActive ? ' tm-focusing' : '');
-            startBtn.textContent = isActive ? '● Focusing' : '▶ Start';
+            startBtn.textContent = isActive ? '● Đang tập trung' : '▶ Bắt đầu';
             startBtn.addEventListener('click', function () { startTask(task.id); });
             top.appendChild(startBtn);
         } else {
@@ -3605,7 +3605,7 @@ window.startWork = function () {
         delBtn.type = 'button';
         delBtn.className = 'tm-icon-btn';
         delBtn.textContent = '🗑';
-        delBtn.title = 'Delete';
+        delBtn.title = 'Xóa';
         delBtn.addEventListener('click', function () { deleteTask(task.id); });
 
         top.appendChild(doneBtn);
@@ -3629,11 +3629,11 @@ window.startWork = function () {
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'tm-detail-toggle';
-        toggle.textContent = hasDetail ? '▾ notes / subtasks' : '▸ notes / subtasks';
+        toggle.textContent = hasDetail ? '▾ ghi chú / việc con' : '▸ ghi chú / việc con';
         toggle.addEventListener('click', function () {
             var open = detail.style.display !== 'none';
             detail.style.display = open ? 'none' : 'block';
-            toggle.textContent = open ? '▸ notes / subtasks' : '▾ notes / subtasks';
+            toggle.textContent = open ? '▸ ghi chú / việc con' : '▾ ghi chú / việc con';
         });
         card.appendChild(toggle);
 
@@ -3670,7 +3670,7 @@ window.startWork = function () {
         var notes = document.createElement('textarea');
         notes.className = 'tm-notes';
         notes.rows = 4;
-        notes.placeholder = 'Notes…';
+        notes.placeholder = 'Ghi chú…';
         notes.value = task.notes || '';
         notes.addEventListener('input', function () {
             task.notes = notes.value;
@@ -3850,7 +3850,7 @@ window.startWork = function () {
         save(); render();
 
         undoBuffer = { task: task, index: idx, wasActive: wasActive };
-        showToast('Đã xóa công việc', 'Undo', function () {
+        showToast('Đã xóa công việc', 'Hoàn tác', function () {
             if (!undoBuffer) return;
             var at = Math.min(undoBuffer.index, state.tasks.length);
             state.tasks.splice(at, 0, undoBuffer.task);
@@ -3933,8 +3933,8 @@ window.startWork = function () {
             activeLineEl.innerHTML = '';
             return;
         }
-        var html = 'Working on: <strong>' + esc(t.title) + '</strong>';
-        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' left</span>';
+        var html = 'Đang làm: <strong>' + esc(t.title) + '</strong>';
+        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' còn lại</span>';
         activeLineEl.innerHTML = html;
     }
 
@@ -3972,7 +3972,7 @@ window.startWork = function () {
 
         // light-touch UI update without full re-render
         var chip = cardsEl.querySelector('.tm-card[data-id="' + t.id + '"] .tm-est-chip');
-        if (chip) chip.textContent = fmtMs(t.estMs) + ' left';
+        if (chip) chip.textContent = fmtMs(t.estMs) + ' còn lại';
         renderActiveLine();
 
         if (t.estMs <= 0 && !t._zeroPrompted) {

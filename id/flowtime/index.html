@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Flowtime Technique Timer — Work Now, Earn Your Break">
+<meta name="twitter:title" content="Timer Teknik Flowtime — Kerja Dulu, Dapatkan Istirahatmu">
 <meta name="twitter:description" content="Bekerja dalam flow sementara istirahatmu terisi secara real-time. Teknik flowtime dengan maskot bebek — gratis.">
 <meta name="twitter:image" content="https://www.tomatotimers.com/assets/images/og-image.png">
 <script type="application/ld+json">{
@@ -2079,7 +2079,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Pasang Iklan di Sini 🎯</a>
   </div>
     <div>Menemukan bug?<a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Email saya</a>
-        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">salin</button>
+        <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Tersalin!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">salin</button>
     </div>
   <div class="foot-note">Gratis selamanya — daftar, bank, dan logmu tersimpan di browser ini sampai kamu menghapusnya.</div>
 </footer>
@@ -2187,7 +2187,7 @@ function addToBank(ms) {
   var room = BANK_CAP_MS - bankMs;
   var added = Math.min(ms, Math.max(0, room));
   bankMs += added; saveBank();
-  if (ms - added > 0) toast('🏦 break bank is full (1h max)');
+  if (ms - added > 0) toast('🏦 bank istirahat penuh (maks. 1 jam)');
   return added;
 }
 
@@ -2301,7 +2301,7 @@ function saveLog() { try { localStorage.setItem(LOG_KEY, JSON.stringify(logArr.s
 function renderLog() {
   var box = $('logRows');
   if (!logArr.length) {
-    box.innerHTML = '<div class="ft-log-empty">No sessions yet — press play and your focus stints will appear here.</div>';
+    box.innerHTML = '<div class="ft-log-empty">Belum ada sesi — tekan putar dan sesi fokusmu akan muncul di sini.</div>';
     return;
   }
   var html = '';
@@ -2310,8 +2310,8 @@ function renderLog() {
     var d = new Date(e.t);
     var hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
     var state = e.state === 'live'
-      ? '<span class="ft-l-state live">● on break now</span>'
-      : '<span class="ft-l-state">✓ done</span>';
+      ? '<span class="ft-l-state live">● sedang istirahat</span>'
+      : '<span class="ft-l-state">✓ selesai</span>';
     html += '<div class="ft-log-row"><span class="ft-l-time">' + hh + ':' + mm + '</span>'
       + '<span class="ft-l-work">🔥 ' + fmt(e.workMs) + '</span>'
       + '<span class="ft-l-arrow">→</span>'
@@ -2379,7 +2379,7 @@ function endBreak(natural) {
   var taken = breakTotalMs - leftover;
   if (!natural && leftover > 0) {
     var added = addToBank(leftover);
-    if (added > 0) toast('🏦 +' + fmt(added) + ' banked for later');
+    if (added > 0) toast('🏦 +' + fmt(added) + ' disimpan untuk nanti');
   }
   for (var i = logArr.length - 1; i >= 0; i--) {
     if (logArr[i].state === 'live') { logArr[i].state = 'done'; logArr[i].breakMs = taken; break; }
@@ -2424,7 +2424,7 @@ function paint() {
   var bpct, earnedShown;
   if (phase === 'break') {
     bpct = breakTotalMs > 0 ? breakLeftMs / breakTotalMs * 100 : 0;
-    earnedShown = fmt(breakLeftMs) + ' left';
+    earnedShown = fmt(breakLeftMs) + ' tersisa';
   } else {
     bpct = sessionEarnedMs / BREAK_BAR_CAP_MS * 100;
     earnedShown = fmt(sessionEarnedMs);
@@ -2439,10 +2439,10 @@ function paint() {
   if (phase === 'work') {
     var running = !!window.timer;
     label = running ? 'mengalir — setiap menit mengisi istirahatmu' : 'dijeda — kredit istirahatmu aman';
-    title = '(' + shown + ') Flowtime — charging break';
+    title = '(' + shown + ') Flowtime — mengisi istirahat';
   } else if (phase === 'break') {
     label = 'waktunya istirahat — nikmati yang sudah kamu hasilkan ☕';
-    title = '(' + shown + ') Break time! — flowtime';
+    title = '(' + shown + ') Waktunya istirahat! — flowtime';
   } else {
     label = 'tekan putar dan mulailah mengalir — istirahatmu terisi saat kamu bekerja';
     title = DEFAULT_TITLE;
@@ -2455,11 +2455,11 @@ function paint() {
   // the break button becomes the resume button while on break
   var bb = $('breakBtn');
   if (phase === 'break') {
-    bb.textContent = '💪 RESUME WORK';
+    bb.textContent = '💪 LANJUT KERJA';
     bb.classList.add('cool');
     bb.title = 'Akhiri istirahat lebih awal — sisanya masuk ke bank';
   } else {
-    bb.textContent = '☕ BREAK';
+    bb.textContent = '☕ ISTIRAHAT';
     bb.classList.remove('cool');
     bb.title = 'Cairkan yang sudah kamu hasilkan dan istirahat';
   }
@@ -2491,7 +2491,7 @@ function rsRatioPreview() {
   if (!el) return;
   var n = parseInt($('rsRatioN').value, 10);
   if (!(n >= 1)) { el.textContent = ''; return; }
-  el.innerHTML = 'so <b>' + (n * 5) + ' min</b> worked = <b>5 min</b> break';
+  el.innerHTML = 'jadi <b>' + (n * 5) + ' mnt</b> kerja = istirahat <b>5 mnt</b>';
 }
 function rsRenderTiers() {
   var box = $('rsTierRows');
@@ -2499,12 +2499,12 @@ function rsRenderTiers() {
   for (var i = 0; i < settings.tiers.length; i++) {
     var w = settings.tiers[i][0], b = settings.tiers[i][1];
     if (w === null) {
-      html += '<div class="rs-tier-row" data-i="' + i + '"><span class="rs-open">past the last tier →</span>'
-        + '<input type="number" class="ct-input rs-b" min="1" max="120" value="' + b + '" title="break minutes earned at this point (cap)">'
+      html += '<div class="rs-tier-row" data-i="' + i + '"><span class="rs-open">di atas tingkat terakhir →</span>'
+        + '<input type="number" class="ct-input rs-b" min="1" max="120" value="' + b + '" title="menit istirahat yang didapat di titik ini (batas)">'
         + '<button type="button" class="rs-tier-x" disabled title="last tier stays open-ended" style="opacity:.35">✕</button></div>';
     } else {
-      html += '<div class="rs-tier-row" data-i="' + i + '"><input type="number" class="ct-input rs-w" min="1" max="600" value="' + w + '" title="work minutes at this point">'
-        + '<input type="number" class="ct-input rs-b" min="0" max="120" value="' + b + '" title="break minutes earned at this point">'
+      html += '<div class="rs-tier-row" data-i="' + i + '"><input type="number" class="ct-input rs-w" min="1" max="600" value="' + w + '" title="menit kerja di titik ini">'
+        + '<input type="number" class="ct-input rs-b" min="0" max="120" value="' + b + '" title="menit istirahat yang didapat di titik ini">'
         + '<button type="button" class="rs-tier-x" title="remove tier">✕</button></div>';
     }
   }
@@ -2531,7 +2531,7 @@ function rsValidate(tiers) {
     if (i === tiers.length - 1) {
       if (w !== null) return 'Tingkat terakhir harus terbuka.';
     } else {
-      if (!(w > prevW)) return 'Tier ' + (i + 1) + ': work minutes must increase down the list.';
+      if (!(w > prevW)) return 'Tingkat ' + (i + 1) + ': menit kerja harus makin besar ke bawah.';
     }
     if (!(b >= prevB)) return 'Istirahat terhasil tidak boleh turun antar tingkat.';
     if (w !== null) prevW = w;
@@ -2627,7 +2627,7 @@ $('rsAddTier').addEventListener('click', function () {
 $('rsResetZoe').addEventListener('click', function () {
   settings.tiers = ZOE_TIERS.map(function (t) { return t.slice(); });
   rsRenderTiers();
-  toast('Kembali ke metode Zoe\u2019s ↺');
+  toast('Kembali ke metode Zoe ↺');
 });
 $('ct_notify_test').addEventListener('click', function () {
   var n = parseInt($('ct_notify').value, 10) || 1;
@@ -3700,7 +3700,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 
         cardsEl.innerHTML = '';
         if (!queued.length && !done.length) {
-            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">No tasks yet — add one above. Your list is saved in this browser until you clear it.</div>';
+            cardsEl.innerHTML = '<div style="color:rgba(140,90,62,0.55);font-size:0.88rem;padding:14px 4px;">Belum ada tugas — tambahkan di atas. Daftarmu tersimpan di browser ini sampai kamu menghapusnya.</div>';
         }
         var visible = applyFilterSort(queued);
         updateFilterBadge(queued.length, visible.length);
@@ -3769,7 +3769,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'tm-est-chip' + (task.estMs ? '' : ' tm-est-empty');
-        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' left' : '+ est';
+        chip.textContent = task.estMs ? fmtMs(task.estMs) + ' tersisa' : '+ perkiraan';
         chip.title = 'Klik untuk mengedit perkiraan';
         chip.addEventListener('click', function () { editEstimate(card, task); });
 
@@ -3786,7 +3786,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
             var startBtn = document.createElement('button');
             startBtn.type = 'button';
             startBtn.className = 'tm-start-btn' + (isActive ? ' tm-focusing' : '');
-            startBtn.textContent = isActive ? '● Focusing' : '▶ Start';
+            startBtn.textContent = isActive ? '● Sedang fokus' : '▶ Mulai';
             startBtn.addEventListener('click', function () { startTask(task.id); });
             top.appendChild(startBtn);
         } else {
@@ -3813,7 +3813,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         delBtn.type = 'button';
         delBtn.className = 'tm-icon-btn';
         delBtn.textContent = '🗑';
-        delBtn.title = 'Delete';
+        delBtn.title = 'Hapus';
         delBtn.addEventListener('click', function () { deleteTask(task.id); });
 
         top.appendChild(doneBtn);
@@ -3837,11 +3837,11 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'tm-detail-toggle';
-        toggle.textContent = hasDetail ? '▾ notes / subtasks' : '▸ notes / subtasks';
+        toggle.textContent = hasDetail ? '▾ catatan / sub-tugas' : '▸ catatan / sub-tugas';
         toggle.addEventListener('click', function () {
             var open = detail.style.display !== 'none';
             detail.style.display = open ? 'none' : 'block';
-            toggle.textContent = open ? '▸ notes / subtasks' : '▾ notes / subtasks';
+            toggle.textContent = open ? '▸ catatan / sub-tugas' : '▾ catatan / sub-tugas';
         });
         card.appendChild(toggle);
 
@@ -3878,7 +3878,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         var notes = document.createElement('textarea');
         notes.className = 'tm-notes';
         notes.rows = 4;
-        notes.placeholder = 'Notes…';
+        notes.placeholder = 'Catatan…';
         notes.value = task.notes || '';
         notes.addEventListener('input', function () {
             task.notes = notes.value;
@@ -4058,7 +4058,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
         save(); render();
 
         undoBuffer = { task: task, index: idx, wasActive: wasActive };
-        showToast('Tugas dihapus', 'Undo', function () {
+        showToast('Tugas dihapus', 'Urungkan', function () {
             if (!undoBuffer) return;
             var at = Math.min(undoBuffer.index, state.tasks.length);
             state.tasks.splice(at, 0, undoBuffer.task);
@@ -4141,8 +4141,8 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
             activeLineEl.innerHTML = '';
             return;
         }
-        var html = 'Working on: <strong>' + esc(t.title) + '</strong>';
-        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' left</span>';
+        var html = 'Sedang dikerjakan: <strong>' + esc(t.title) + '</strong>';
+        if (t.estMs) html += ' — <span class="tm-est-left">' + fmtMs(t.estMs) + ' tersisa</span>';
         activeLineEl.innerHTML = html;
     }
 
@@ -4180,7 +4180,7 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 
         // light-touch UI update without full re-render
         var chip = cardsEl.querySelector('.tm-card[data-id="' + t.id + '"] .tm-est-chip');
-        if (chip) chip.textContent = fmtMs(t.estMs) + ' left';
+        if (chip) chip.textContent = fmtMs(t.estMs) + ' tersisa';
         renderActiveLine();
 
         if (t.estMs <= 0 && !t._zeroPrompted) {
