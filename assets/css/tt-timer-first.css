@@ -95,3 +95,46 @@
   .builder .b-row .b-sound { flex: 1 1 0; max-width: none; min-width: 0; }
   .builder .b-row .b-del { padding-left: 2px; padding-right: 2px; }
 }
+
+/* ── Side ads (2026-12-29) ──
+   Rule for every timer: ads are 160px wide, 10px from the edge, shown from 1200px.
+   The content keeps 190px free on each side (ad + edge + 20px gap), up to 1060px wide.
+   Supporters have no side ads (their wrappers are hidden inline), so they keep the full width. */
+@media (min-width: 1200px) and (max-width: 1459px) {
+  html:not(.tt-embed) body:not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header,
+  html:not(.tt-embed) body:not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .pin-row { max-width: min(1060px, calc(100% - 380px)); padding-left: 0; padding-right: 0; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  html body .pin-chip, html body #statsPins .pin-chip { gap: 6px; padding: 6px 8px 6px 6px; }
+  html body .pin-chip .pc-icon, html body .pin-chip .pc-icon img { width: 28px; height: 28px; }
+  html body .pin-chip .pc-name, html body .pin-chip .pc-time { font-size: 12px; }
+  html body #statsPins .pc-time { column-gap: 8px; }
+}
+
+/* Laptop windows: a compact top and a smaller duck, so the clock clears the bottom ad */
+@media (min-width: 1200px) and (max-height: 1000px) and (pointer: fine) {
+  html:not(.tt-embed) .header { padding-top: 8px; padding-bottom: 6px; align-items: center; }
+  html:not(.tt-embed) .header-left { flex-basis: 370px; gap: 8px; padding-left: 0; }
+  html:not(.tt-embed) .header-left .header-logo { width: 150px; margin-left: 8px; }
+  html:not(.tt-embed) .header-left > div { flex-wrap: nowrap !important; gap: 8px !important; }
+  html:not(.tt-embed) .header-left .theme-select { width: 180px; }
+  html:not(.tt-embed) .header-nav { flex: 1 1 0; justify-content: end; padding-top: 0; }
+  html:not(.tt-embed) .header-nav .button-style { padding-left: 12px; padding-right: 12px; }
+  html:not(.tt-embed) .stage { padding-top: 4px; }
+  html:not(.tt-embed) .stage .mascot-wrap { min-height: 0; height: clamp(106px, calc(100vh - 574px), 232px); }
+  /* Custom Timer has a timer picker and a phase name above the clock */
+  html:not(.tt-embed) .stage .timer-bar { margin: 0 0 2px; }
+  html:not(.tt-embed) .stage .timer-bar ~ .mascot-wrap { height: clamp(96px, calc(100vh - 600px), 232px); }
+  html:not(.tt-embed) .stage .mascot-wrap > img,
+  html:not(.tt-embed) .stage .mascot-wrap > video { width: auto; height: 100%; max-width: 100%; max-height: 100%; }
+  html:not(.tt-embed) .stage .energy-wrap { margin-top: 2px; margin-bottom: 6px; }
+  html:not(.tt-embed) .stage .sec-label { margin: 0; }
+  html:not(.tt-embed) .stage #digits { margin-top: 18px; margin-bottom: -16px; line-height: 1; }
+  html:not(.tt-embed) .stage .controls { margin-top: 6px; }
+  html:not(.tt-embed) .stage .ft-bank { margin-bottom: 0; }
+  html:not(.tt-embed) .stage .ft-phase { min-height: 0; margin-top: 2px; line-height: 1.25; font-size: 13px; }
+  html:not(.tt-embed) .stage .ft-duck-wrap { width: auto; max-width: 100%; height: 100%; border-radius: 18px; }
+  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(80px, calc(100vh - 684px), 232px); }
+  html:not(.tt-embed) .stage:has(.ft-duck-wrap) #digits { margin-bottom: 0; }
+  html:not(.tt-embed) .stage:has(.ft-duck-wrap) .energy-wrap { margin-top: 0; margin-bottom: 4px; }
+}
