@@ -817,6 +817,7 @@
         html:not(.tt-embed) .dot-row .dot { width: 34px !important; height: 34px !important; }
       }
     </style>
+<link rel="stylesheet" href="/assets/css/tt-side-ads.css?v=1.0">
 </head>
 <body>
 
@@ -3839,18 +3840,6 @@ window.addEventListener('load', function () {
 </script>
 
 <style>
-    /* Sidebar ad wrappers — pinned to the screen edges at ≥1400px,
-       matching the homepage's .bsa-side-ad cutoff so ads never overlap content */
-    .ads-lg-only { display: none; }
-    @media (min-width: 1400px) { .ads-lg-only { display: block; } }
-    .bsa-left-sidebar-wrapper {
-        position: absolute; left: 10px; top: 80px; z-index: 1000;
-        overflow: hidden; border-radius: 12px; background-color: transparent;
-    }
-    .bsa-right-sidebar-wrapper {
-        position: absolute; right: 10px; top: 80px; z-index: 1000;
-        overflow: hidden; border-radius: 12px; background-color: transparent;
-    }
     /* SUPPORTER FULL-WIDTH (2026-12-27): premium = ads gone (kill switch
        above) → the two 160px side lanes become content. Stage widens from
        1024 to the same 1332px content band the workbench uses at premium

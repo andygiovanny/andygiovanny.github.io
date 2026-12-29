@@ -867,19 +867,6 @@
             width: 100%;
         }
 
-        .bsa-left-sidebar-wrapper,
-        .bsa-right-sidebar-wrapper {
-            position: absolute;
-            top: 40px;
-            z-index: 1000;
-            overflow: hidden;
-            border-radius: 12px;
-            background-color: transparent;
-        }
-
-        .bsa-left-sidebar-wrapper { left: 10px; }
-        .bsa-right-sidebar-wrapper { right: 10px; }
-
         /* ─── How It Works Modal ─── */
         .modal-overlay {
             position: fixed;
@@ -970,13 +957,6 @@
         .modal-card ul {
             margin: 6px 0 6px 22px;
         }
-
-        @media (max-width: 991px) {
-            .bsa-left-sidebar-wrapper,
-            .bsa-right-sidebar-wrapper {
-                display: none !important;
-        }
-            }
 
         @media (max-width: 900px) {
             .sound-grid {
@@ -1327,6 +1307,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/tt-side-ads.css?v=1.0">
 </head>
 <body>
 <script>

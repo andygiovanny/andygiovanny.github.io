@@ -1,0 +1,45 @@
+/* TomatoTimers side ads on the tool pages (2026-12-29)
+   Days Until, Streaks, Stats, Reward, Tasks and Ambience. The timers have the same rule in
+   index.html and tt-timer-first.css.
+   Rule: ads are 160px wide, 10px from the edge, shown from 1200px. The content keeps 190px
+   free on each side (ad + edge + 20px gap). Supporters have no side ads (their wrappers are
+   hidden inline or removed), so they keep the full width. Embeds never show ads. */
+
+.bsa-left-sidebar-wrapper,
+.bsa-right-sidebar-wrapper {
+  display: none;
+  position: absolute; top: 80px; z-index: 1000;
+  overflow: hidden; border-radius: 12px; background-color: transparent;
+}
+.bsa-left-sidebar-wrapper { left: 10px; }
+.bsa-right-sidebar-wrapper { right: 10px; }
+@media (min-width: 1200px) {
+  .bsa-left-sidebar-wrapper,
+  .bsa-right-sidebar-wrapper { display: block; }
+}
+html.tt-embed .bsa-left-sidebar-wrapper,
+html.tt-embed .bsa-right-sidebar-wrapper,
+body.tt-premium .bsa-left-sidebar-wrapper,
+body.tt-premium .bsa-right-sidebar-wrapper { display: none !important; }
+
+/* Ambience: the ads sit inside .page-wrapper, which starts below the promo bar */
+.page-wrapper > .bsa-left-sidebar-wrapper,
+.page-wrapper > .bsa-right-sidebar-wrapper { top: 40px; }
+
+/* Between 1200px and the width where everything fits by itself */
+@media (min-width: 1200px) and (max-width: 1459px) {
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header,
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .stage {
+    max-width: min(1060px, calc(100% - 380px)); padding-left: 0; padding-right: 0;
+  }
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) .page-wrapper .main-container {
+    max-width: min(1000px, calc(100% - 380px)); padding-left: 0; padding-right: 0;
+  }
+  /* keep the header in one row: logo and the two dropdowns on the left, menu on the right */
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header { flex-wrap: nowrap; align-items: center; gap: 14px; }
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-left { flex: 0 0 368px; padding-left: 0; }
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-left > div { flex-wrap: nowrap !important; gap: 8px !important; }
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-left .theme-select { width: 180px; }
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-nav { flex: 1 1 0; min-width: 0; justify-content: end; padding-top: 0; }
+  html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-nav .button-style { padding-left: 10px; padding-right: 10px; }
+}
