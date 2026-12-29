@@ -422,6 +422,10 @@
          paints the label white-on-white. inherit keeps it on the strip's own
          color, which handles light/dark/supporter already. Spec 111 > 101. */
       '#yt-promo .tt-support-strip span{color:inherit}' +
+      /* same bug for the Sign in with Google chip: "#yt-promo span" (101)
+         paints its label white on the white pill on 9 English pages.
+         Spec 111 > 101 keeps the label on the chip's own color. */
+      '#yt-promo .tt-sync-chip span{color:inherit}' +
       '.tt-sync-chip svg{display:block;flex:0 0 auto}' +
       '.tt-sync-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;' +
       'background:#fff;border:0;border-radius:14px;' +

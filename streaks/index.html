@@ -313,6 +313,10 @@
     .bar { height: 4px; }
     .bar.big { height: 7px; }
     .dnum { font-size: 11px; }
+    /* phones: the manage row's buttons (pin, edit, csv, delete) drop to their
+       own line instead of running past the card's right edge */
+    .mrow { flex-wrap: wrap; }
+    .mactions { flex-wrap: wrap; justify-content: flex-end; flex: 1 1 100%; }
   }
 
   /* stats band under the calendar */
