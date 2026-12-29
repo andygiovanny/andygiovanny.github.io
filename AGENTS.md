@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **UNLOCK POP-UPS AND SHARE CARDS IN ALL LANGUAGES (2026-12-29, Sonnet — Andy: "let's do the translation right now").** Duck unlock pop-ups now show on `id/ es/ pt/ vi/` timer pages (and their 20-20-20 pages, where the reward pop-up also works now). `tt-share-card.js` v1.5 is translated (Vietnamese uses the system font: Baloo Tammudu lacks the letters). The four `*/stats/` pages got the Share button. Duck names stay English, and "Meet your duck" opens the English Themes page. No storage changes. New wording is not reviewed by a native speaker. Chip layout fix is still English only.
+
 - **CHIPS ON ONE ROW / PHONE GRID; TEST BUTTON REMOVED (2026-12-29, Sonnet — Andy: "Okay, do that… remove the testing").** 5 English timer pages: at 992px and up the chips are slightly smaller and sit on one row (replaces the wrap from earlier today; still wraps if someone pins more than fits); below that an even two-column grid with stats full width. The "TEST: all card colors" button and code are gone; no test code left on development. Translated pages not changed.
 
 - **TEMPORARY "TEST: all card colors" BUTTON (2026-12-29, Sonnet — Andy: "let's go finish this first").** On `/stats/`, preview hosts only (hidden on tomatotimers.com): opens the stats card with any duck, cycling common, rare, epic, legendary, supporter. Reads only, no storage writes, no GA. **Remove before master:** search "TEST ALL DUCKS" in `stats/index.html` and `tt-share-card.js`.

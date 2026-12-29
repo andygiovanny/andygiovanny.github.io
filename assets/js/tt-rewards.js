@@ -356,6 +356,16 @@
   };
   function T(k) { return (STR[LANG] && STR[LANG][k]) || STR.en[k]; }
 
+  /* duck unlock cards (2026-12-29: all five languages) */
+  var DUCK_STR = {
+    en: { title: 'You unlocked {name}!', meet: 'Meet your duck', share: 'Share', close: 'Close', dismiss: 'Dismiss unlocked duck', more: '+{n} more' },
+    id: { title: 'Kamu membuka {name}!', meet: 'Temui bebekmu', share: 'Bagikan', close: 'Tutup', dismiss: 'Tutup notifikasi bebek', more: '+{n} lagi' },
+    es: { title: '¡Desbloqueaste {name}!', meet: 'Conoce a tu pato', share: 'Compartir', close: 'Cerrar', dismiss: 'Cerrar el aviso del pato', more: '+{n} más' },
+    pt: { title: 'Você desbloqueou {name}!', meet: 'Conheça seu pato', share: 'Compartilhar', close: 'Fechar', dismiss: 'Fechar o aviso do pato', more: '+{n} mais' },
+    vi: { title: 'Bạn đã mở khóa {name}!', meet: 'Gặp vịt của bạn', share: 'Chia sẻ', close: 'Đóng', dismiss: 'Đóng thông báo vịt', more: '+{n} nữa' }
+  };
+  function D(k) { return (DUCK_STR[LANG] || DUCK_STR.en)[k]; }
+
   /* migration: a pool item missing color/icon — or still carrying an old
      generic-emoji icon — gets palette slots + a duck by position. Additive
      only, never touches the user's name/id (rule 7a) */
@@ -1047,11 +1057,10 @@
         never hijacks a running pomodoro. Each stays until used or closed (no
         auto-hide). One shared stack, newest card in front. Reward × is
         permanent for that goal cycle. On the 5 timer pages AND the workbench
-        (TT_TECHNIQUE guard), never inside workbench embed iframes. Duck cards
-        are English only for now. */
+        (TT_TECHNIQUE guard), never inside workbench embed iframes. */
   var POP_TECHNIQUES = { pomodoro: 1, '52-17': 1, '202020': 1, flowtime: 1, custom: 1, workbench: 1 };
-  /* the eye-break page calls itself '20-20-20', not '202020' (English only) */
-  if (LANG === 'en') POP_TECHNIQUES['20-20-20'] = 1;
+  /* the eye-break page calls itself '20-20-20', not '202020' */
+  POP_TECHNIQUES['20-20-20'] = 1;
   var popEl = null, popSig = '', popFront = '';
   function closePop() { if (popEl) { popEl.remove(); popEl = null; } popSig = ''; }
 
@@ -1059,7 +1068,7 @@
      when one exists — never starts one from here). */
   function duckCards() {
     var U = window.TTMascotUnlocks, M = window.TTMascot;
-    if (LANG !== 'en' || !U || !U.loadCards || !M) return [];
+    if (!U || !U.loadCards || !M) return [];
     try {
       var st = JSON.parse(localStorage.getItem(U.KEY) || 'null');
       if (st && st.chase && st.chase.id) U.progress(st.chase.id);
@@ -1077,7 +1086,7 @@
   /* when the reward card first showed, so it can be ordered against ducks */
   function rewardSince(key) {
     var U = window.TTMascotUnlocks;
-    if (LANG !== 'en' || !U || !U.loadCards) return 0;
+    if (!U || !U.loadCards) return 0;
     var o = U.loadCards();
     if (!o.reward || o.reward.key !== key) {
       o.reward = { key: key, at: Date.now() };
@@ -1103,7 +1112,7 @@
     if (document.getElementById('tt-share-js')) return;
     var s = document.createElement('script');
     s.id = 'tt-share-js';
-    s.src = '/assets/js/tt-share-card.js?v=1.4';
+    s.src = '/assets/js/tt-share-card.js?v=1.5';
     s.onload = function () { window.TTShareCard.open(c.id, c.item, c.entry); };
     s.onerror = function () { s.remove(); };
     document.head.appendChild(s);
@@ -1113,15 +1122,15 @@
     var card = el('div', 'tp-card ' + (front ? 'tp-front' : 'tp-back'));
     var head = el('div', 'tp-head');
     head.appendChild(el('div', 'tp-title', c.type === 'duck'
-      ? 'You unlocked ' + c.item.label + '!'
+      ? D('title').replace('{name}', c.item.label)
       : '🎉 ' + T('pop_ready') + c.ns.goalLabel));
     var x = el('button', 'tp-x', '×');
     x.type = 'button';
-    x.title = c.type === 'duck' ? 'Close' : T('pop_later');
-    x.setAttribute('aria-label', c.type === 'duck' ? 'Dismiss unlocked duck' : T('pop_dismiss_aria'));
+    x.title = c.type === 'duck' ? D('close') : T('pop_later');
+    x.setAttribute('aria-label', c.type === 'duck' ? D('dismiss') : T('pop_dismiss_aria'));
     head.appendChild(x);
     card.appendChild(head);
-    var btn = el('button', 'tp-claim', c.type === 'duck' ? 'Meet your duck' : T('pop_claim'));
+    var btn = el('button', 'tp-claim', c.type === 'duck' ? D('meet') : T('pop_claim'));
     btn.type = 'button';
 
     if (c.type === 'duck') {
@@ -1130,7 +1139,7 @@
       art.src = c.item.thumb;     /* still picture first */
       card.appendChild(art);
       var acts = el('div', 'tp-acts');
-      var share = el('button', 'tp-claim tp-share', 'Share');
+      var share = el('button', 'tp-claim tp-share', D('share'));
       share.type = 'button';
       if (front) share.addEventListener('click', function (e) { e.stopPropagation(); shareDuck(c); });
       else share.tabIndex = -1;
@@ -1219,7 +1228,7 @@
     var front = buildCard(cards[0], true);
     if (slid) front.className += ' tp-forward';
     popEl.appendChild(front);
-    if (cards.length > 4) popEl.appendChild(el('div', 'tp-more', '+' + (cards.length - 4) + ' more'));
+    if (cards.length > 4) popEl.appendChild(el('div', 'tp-more', D('more').replace('{n}', cards.length - 4)));
     document.body.appendChild(popEl);
     if (oldSrc) front.querySelector('.tp-art').src = oldSrc;
     animate(front, cards[0], cards[1]);
@@ -1237,7 +1246,7 @@
     window.addEventListener('tt-duck-cards-change', tickNotify);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tickNotify);
     else tickNotify();
-    setInterval(tickNotify, LANG === 'en' ? 5000 : 15000);
+    setInterval(tickNotify, 5000);
   }
 
   window.TTRewards = {

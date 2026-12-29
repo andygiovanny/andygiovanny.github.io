@@ -986,8 +986,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/tt-mascot.js?v=1.21"></script>
-<script src="/assets/js/tt-mascot-unlocks.js?v=1.21"></script>
+<script src="/assets/js/tt-mascot.js?v=1.22"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.22"></script>
 <script>
 (function () {
 'use strict';
@@ -1088,7 +1088,7 @@ $('shareStats').addEventListener('click', function () {
   if (document.getElementById('tt-share-js')) return;
   var s = document.createElement('script');
   s.id = 'tt-share-js';
-  s.src = '/assets/js/tt-share-card.js?v=1.4';
+  s.src = '/assets/js/tt-share-card.js?v=1.5';
   s.onload = function () { window.TTShareCard.openStats(st); };
   s.onerror = function () { s.remove(); };
   document.head.appendChild(s);

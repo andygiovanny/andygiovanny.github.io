@@ -244,6 +244,14 @@
     gap: 10px; flex-wrap: nowrap; position: relative; }
   .s-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
   .s-numrow { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  /* ── share card ── */
+  .share-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .share-hint { font-size: 12.5px; color: var(--muted); }
+  .share-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 3px 18px 0;
+    border-radius: 50px; border: 2px solid var(--accent); background: transparent; color: var(--accent);
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .share-btn svg { margin-top: -3px; }
+  .share-btn:disabled { opacity: .5; cursor: default; }
   /* ── pin board ── */
   #pinBoard { margin-top: 24px; }
   .pinboard { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
@@ -601,6 +609,14 @@
     </div>
   </div>
 
+  <div class="share-row">
+    <span class="share-hint" id="shareHint"></span>
+    <button type="button" class="share-btn" id="shareStats">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      Bagikan statistikku
+    </button>
+  </div>
+
   <div class="panel" id="pinBoard">
     <h3 class="panel-title">Disematkan ke timer</h3>
     <p class="panel-sub">Pilih maksimal 5 angka — tampil sebagai satu pin di setiap halaman timer.</p>
@@ -873,6 +889,7 @@ function render() {
   $('nTasks').textContent    = String(r.tasks);
   $('nSessions').textContent = String(r.focusN);
   renderDeltas(r, from, to);
+  renderShareBtn(r);
 
   renderBars();
   renderShare(r, from);
@@ -880,6 +897,38 @@ function render() {
   renderHeatmap(from, to);
   renderRecords();
 }
+
+/* ── share card: the numbers of the selected period ── */
+function renderShareBtn(r) {
+  var none = r.focusSec < 60;
+  $('shareStats').disabled = none;
+  $('shareHint').textContent = none ? 'Fokus dulu satu menit untuk membagikan periode ini' : '';
+}
+function periodLabel() {
+  if (curSeg === 'week') return '7 hari terakhir';
+  if (curSeg === 'month') return '30 hari terakhir';
+  if (curSeg === 'all') return 'Sepanjang waktu';
+  var fmt = function (ts) { return new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); };
+  if (curSeg === 'custom') {
+    var b = customBounds(), a = fmt(b.from), z = fmt(b.to - 864e5);
+    return a === z ? a : a + ' – ' + z;
+  }
+  return 'Hari ini, ' + fmt(Date.now());
+}
+$('shareStats').addEventListener('click', function () {
+  var rg = segRange[curSeg]();
+  var r = window.ttStats.report(rg.from, rg.to);
+  var st = { period: periodLabel(), focus: fmtDur(r.focusSec), sessions: r.focusN,
+    tasks: r.tasks, streak: window.ttStats.focusStreaks().current };
+  if (window.TTShareCard) { window.TTShareCard.openStats(st); return; }
+  if (document.getElementById('tt-share-js')) return;
+  var s = document.createElement('script');
+  s.id = 'tt-share-js';
+  s.src = '/assets/js/tt-share-card.js?v=1.5';
+  s.onload = function () { window.TTShareCard.openStats(st); };
+  s.onerror = function () { s.remove(); };
+  document.head.appendChild(s);
+});
 
 /* ── hero deltas: compare each card with the previous matching window ── */
 function renderDeltas(r, from, to) {
@@ -1557,7 +1606,7 @@ window.addEventListener('load', function () {
     }
 });
 </script>
-<script src="/assets/js/tt-mascot.js?v=1.16"></script>
-<script src="/assets/js/tt-mascot-unlocks.js?v=1.14"></script>
+<script src="/assets/js/tt-mascot.js?v=1.22"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.22"></script>
 </body>
 </html>
