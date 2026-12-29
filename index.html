@@ -2041,13 +2041,13 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) .header-background #logo { width: 46%; max-width: 190px; margin-left: 0 !important; }
   html:not(.tt-embed) .header-background .logo-mobile { padding-left: 15px !important; }
 
-  html:not(.tt-embed) #tt-mascot-wrap { min-height: 0 !important; height: clamp(110px, calc(60vh - 258px), 220px);
-    height: clamp(110px, calc(60svh - 258px), 220px); }
+  html:not(.tt-embed) #tt-mascot-wrap { min-height: 0 !important; height: clamp(110px, calc(60vh - 268px), 220px);
+    height: clamp(110px, calc(60svh - 268px), 220px); }
   html:not(.tt-embed) #tt-mascot-wrap > img,
   html:not(.tt-embed) #tt-mascot-wrap > video { max-height: 100% !important; width: auto !important; max-width: 100%; }
 
   /* the clock is about four times as wide as its font size */
-  html:not(.tt-embed) #tt-widget-core .timer-time.timer-container { font-size: min(600%, 21vw); margin-top: 6px; }
+  html:not(.tt-embed) #tt-widget-core .timer-time.timer-container { font-size: min(600%, 21vw); margin-top: 16px; }
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
 
   html:not(.tt-embed) .ambience-master-pill { max-width: calc(100vw - 32px); box-sizing: border-box; margin-top: 10px; }
@@ -2074,9 +2074,11 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) .header-background .row.p-2 > .theme-toggle-wrapper { order: 6; width: 100%; margin-left: 0; margin-top: 8px; justify-content: center; padding-right: 30px; }
   html:not(.tt-embed) .header-background .row.p-2 > .bsa-side-ad { order: 7; }
   html:not(.tt-embed) .header-background #logo { width: 150px; margin-left: 0 !important; }
-  html:not(.tt-embed) #tt-mascot-wrap { min-height: 0 !important; height: clamp(120px, calc(100vh - 460px), 230px); }
+  html:not(.tt-embed) #tt-mascot-wrap { min-height: 0 !important; height: clamp(120px, calc(100vh - 476px), 230px); }
   html:not(.tt-embed) #tt-mascot-wrap > img,
   html:not(.tt-embed) #tt-mascot-wrap > video { max-height: 100% !important; width: auto !important; max-width: 100%; }
+  /* clear gap between the mascot and the clock */
+  html:not(.tt-embed) #tt-widget-core .timer-time.timer-container { margin-top: 16px; }
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
   /* room under the page so the bottom ad never hides the last content */
   html:not(.tt-embed) body { padding-bottom: 110px !important; }

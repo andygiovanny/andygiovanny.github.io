@@ -34,7 +34,7 @@
   html:not(.tt-embed) .stage .mascot-wrap > video { width: auto; height: 100%; max-width: 100%; max-height: 100%; }
   html:not(.tt-embed) .stage .energy-wrap { margin-top: 2px; margin-bottom: 6px; }
   html:not(.tt-embed) .stage .sec-label { margin: 0; }
-  html:not(.tt-embed) .stage #digits { margin-top: 4px; margin-bottom: 0; line-height: 1; }
+  html:not(.tt-embed) .stage #digits { margin-top: 14px; margin-bottom: 0; line-height: 1; }
   html:not(.tt-embed) .stage .controls { margin-top: 6px; }
   html:not(.tt-embed) .stage .ft-bank { margin-bottom: 0; }
   html:not(.tt-embed) .stage .ft-phase { min-height: 0; margin-top: 2px; line-height: 1.25; font-size: 13px; }
@@ -45,36 +45,38 @@
 @media (min-width: 576px) and (max-width: 991px),
        (min-width: 992px) and (max-width: 1199px) and (orientation: portrait),
        (min-width: 900px) and (max-width: 1400px) and (min-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-  html:not(.tt-embed) .stage .mascot-wrap { height: clamp(120px, calc(100vh - 500px), 230px); }
+  html:not(.tt-embed) .stage .mascot-wrap { height: clamp(120px, calc(100vh - 514px), 230px); }
   html:not(.tt-embed) .header > .header-nav { width: 100%; max-width: 750px; margin: 0 auto;
     display: grid; grid-template-columns: 1fr 1fr; }
+  /* clear gap between the bars or mascot and the clock */
+  html:not(.tt-embed) .stage #digits { margin-top: 18px; }
   /* Flowtime has two bars and a break bank above the clock: a smaller duck on short
      screens keeps its play button clear of the bottom ad */
-  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(90px, calc(100vh - 570px), 230px); }
+  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(90px, calc(100vh - 584px), 230px); }
   /* room under the page so the bottom ad never hides the last content */
   html:not(.tt-embed) body { padding-bottom: 110px; }
 }
 
 /* the top strip wraps to two lines here, so short windows get a smaller duck */
 @media (min-width: 576px) and (max-width: 991px) {
-  html:not(.tt-embed) .stage .mascot-wrap { height: clamp(120px, calc(100vh - 550px), 230px); }
-  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(80px, calc(100vh - 625px), 230px); }
+  html:not(.tt-embed) .stage .mascot-wrap { height: clamp(120px, calc(100vh - 564px), 230px); }
+  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(74px, calc(100vh - 639px), 230px); }
 }
 
 /* phones */
 @media (max-width: 575px) {
-  html:not(.tt-embed) .stage .mascot-wrap { height: clamp(90px, calc(60vh - 275px), 210px);
-    height: clamp(90px, calc(60svh - 275px), 210px); }
+  html:not(.tt-embed) .stage .mascot-wrap { height: clamp(90px, calc(60vh - 285px), 210px);
+    height: clamp(90px, calc(60svh - 285px), 210px); }
   html:not(.tt-embed) .stage #digits:not(.done) { font-size: min(96px, 21vw); }
   html:not(.tt-embed) .stage .energy-label { font-size: 13px; line-height: 1.2; margin-bottom: 2px; }
   html:not(.tt-embed) .stage .energy-bar { height: 12px; }
   /* Flowtime has two bars and a break bank above the clock, so its duck is smaller */
-  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(80px, calc(60vh - 325px), 160px);
-    height: clamp(80px, calc(60svh - 325px), 160px); }
+  html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(80px, calc(60vh - 335px), 160px);
+    height: clamp(80px, calc(60svh - 335px), 160px); }
   html:not(.tt-embed) .stage .ft-bank { padding-top: 5px; padding-bottom: 3px; font-size: 13px; }
   /* Custom Timer has a timer picker and a phase name above the clock, so its duck is smaller */
-  html:not(.tt-embed) .stage .timer-bar ~ .mascot-wrap { height: clamp(70px, calc(60vh - 335px), 150px);
-    height: clamp(70px, calc(60svh - 335px), 150px); }
+  html:not(.tt-embed) .stage .timer-bar ~ .mascot-wrap { height: clamp(70px, calc(60vh - 345px), 150px);
+    height: clamp(70px, calc(60svh - 345px), 150px); }
   html:not(.tt-embed) .stage .sec-label { font-size: 15px; line-height: 1.2; gap: 8px; }
   html:not(.tt-embed) .stage #secName { font-size: 18px; }
   html:not(.tt-embed) .stage .controls .cbtn { margin-top: 0; }
