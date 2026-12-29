@@ -332,6 +332,7 @@
     var cur = metrics()[req.m] || 0;
     var credit = claimDayCredit(o, req);
     o.chase = { id: id, base: cur, dayCredit: credit };
+    logStart(id, o.acc[id] || 0);
     o.last = id;                 /* empty-state chip keeps this name */
     return true;
   }
@@ -393,7 +394,10 @@
   function addCard(id) {
     var o = loadCards();
     if (o.cards.some(function (c) { return c.id === id; })) return;
-    o.cards.push({ id: id, at: Date.now() });
+    var card = { id: id, at: Date.now() };
+    var l = o.log && o.log[id];
+    if (l && !l.from) { card.focusSec = l.sec; card.tasks = l.tasks; delete o.log[id]; }
+    o.cards.push(card);
     saveCards(o);
   }
   function removeCards(ids) {
@@ -402,6 +406,46 @@
     if (left.length === o.cards.length) return;
     o.cards = left;
     saveCards(o);
+  }
+
+  /* what went into an unlock (for the shareable card), kept beside the cards:
+     log[id] = { sec, tasks:[title], from: null | { sec, done:[taskId] } }.
+     Only for chases recorded from their very first start, so the numbers are
+     never partial. Written quietly: no change event mid-save. */
+  function focusSecNow() {
+    try { return (window.ttStats.report(0, Infinity) || {}).focusSec || 0; } catch (e) { return 0; }
+  }
+  function doneTasks() {
+    try {
+      var t = JSON.parse(localStorage.getItem('tt_tasks_v1') || 'null');
+      return (t && Array.isArray(t.tasks) ? t.tasks : []).filter(function (x) { return x && x.done; });
+    } catch (e) { return []; }
+  }
+  function writeLog(id, fn) {
+    var o = loadCards();
+    if (!o.log || typeof o.log !== 'object') o.log = {};
+    if (fn(o.log) === false) return;
+    try { localStorage.setItem(CARDS_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function logStart(id, banked) {
+    writeLog(id, function (log) {
+      if (!log[id] && banked > 0) return false;
+      var l = log[id] || { sec: 0, tasks: [] };
+      l.from = { sec: focusSecNow(), done: doneTasks().map(function (t) { return String(t.id); }) };
+      log[id] = l;
+    });
+  }
+  function logStop(id) {
+    writeLog(id, function (log) {
+      var l = log[id];
+      if (!l || !l.from) return false;
+      l.sec += Math.max(0, focusSecNow() - l.from.sec);
+      doneTasks().forEach(function (t) {
+        var title = String(t.title || '').slice(0, 80);
+        if (l.from.done.indexOf(String(t.id)) === -1 && title && l.tasks.length < 30) l.tasks.push(title);
+      });
+      l.from = null;
+    });
   }
 
   /* GA4: one event at the moment a milestone mascot transitions to unlocked
@@ -419,6 +463,7 @@
     if (!o.chase) return;
     o.last = o.chase.id;         /* empty-state chip keeps this name */
     var req = reqOf(o.chase.id);
+    logStop(o.chase.id);
     if (req) {
       var cur = metrics()[req.m] || 0;
       var gained = Math.max(0, cur - (o.chase.base || 0));
@@ -460,6 +505,7 @@
       o2.last = id;              /* empty-state chip keeps this name */
       if (req.m === 'days' && dayCredit()) o2.dcDay = todayKey();
       save(o2);
+      logStop(id);
       trackUnlock(id);
       cur = req.t;
     }

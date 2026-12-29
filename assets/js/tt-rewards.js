@@ -677,7 +677,10 @@
       '#ttr-pop .tp-art{display:block;width:100%;height:140px;object-fit:contain;margin:6px 0 8px;}' +
       '#ttr-pop .tp-claim{width:100%;padding:8px;border-radius:50px;border:2px solid #DE4B3A;' +
         'background:#DE4B3A;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}' +
-      'html.theme-dark #ttr-pop .tp-claim,body.theme-dark #ttr-pop .tp-claim{border-color:#E0A458;background:#E0A458;color:#241b14;}';
+      'html.theme-dark #ttr-pop .tp-claim,body.theme-dark #ttr-pop .tp-claim{border-color:#E0A458;background:#E0A458;color:#241b14;}' +
+      '#ttr-pop .tp-acts{display:flex;gap:8px;}' +
+      '#ttr-pop .tp-acts .tp-share{flex:0 0 84px;background:transparent;color:#DE4B3A;}' +
+      'html.theme-dark #ttr-pop .tp-acts .tp-share,body.theme-dark #ttr-pop .tp-acts .tp-share{background:transparent;color:#E0A458;}';
     document.head.appendChild(st);
   }
 
@@ -1067,7 +1070,7 @@
       U.removeCards(U.loadCards().cards.map(function (c) { return c.id; })
         .filter(function (id) { return used.indexOf(id) !== -1; }));
       return U.loadCards().cards.filter(function (c) { return items[c.id]; }).map(function (c) {
-        return { type: 'duck', key: 'duck:' + c.id, at: c.at || 0, id: c.id, item: items[c.id] };
+        return { type: 'duck', key: 'duck:' + c.id, at: c.at || 0, id: c.id, item: items[c.id], entry: c };
       });
     } catch (e) { return []; }
   }
@@ -1094,6 +1097,18 @@
     if (!w) window.location.href = url;
   }
 
+  /* the share card code is fetched only when someone presses Share */
+  function shareDuck(c) {
+    if (window.TTShareCard) { window.TTShareCard.open(c.id, c.item, c.entry); return; }
+    if (document.getElementById('tt-share-js')) return;
+    var s = document.createElement('script');
+    s.id = 'tt-share-js';
+    s.src = '/assets/js/tt-share-card.js?v=1.0';
+    s.onload = function () { window.TTShareCard.open(c.id, c.item, c.entry); };
+    s.onerror = function () { s.remove(); };
+    document.head.appendChild(s);
+  }
+
   function buildCard(c, front) {
     var card = el('div', 'tp-card ' + (front ? 'tp-front' : 'tp-back'));
     var head = el('div', 'tp-head');
@@ -1114,7 +1129,14 @@
       art.alt = c.item.label;
       art.src = c.item.thumb;     /* still picture first */
       card.appendChild(art);
-      card.appendChild(btn);
+      var acts = el('div', 'tp-acts');
+      var share = el('button', 'tp-claim tp-share', 'Share');
+      share.type = 'button';
+      if (front) share.addEventListener('click', function (e) { e.stopPropagation(); shareDuck(c); });
+      else share.tabIndex = -1;
+      acts.appendChild(share);
+      acts.appendChild(btn);
+      card.appendChild(acts);
     } else {
       card.appendChild(el('div', 'tp-sub', c.ns.mode === 'draw'
         ? T('pop_draw')

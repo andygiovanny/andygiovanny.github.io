@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **UNLOCK TRADING CARD SHARE (2026-12-29, Sonnet — Andy: "do that… and make sharing a part of like a Google Analytic event").** English only. The duck unlock card has a Share button that opens a preview of a 1080×1350 PNG (duck, rarity, focus time, finished tasks, requirement, tomatotimers.com), with a "Show my task names" tick box, then the system share sheet (or Copy image) and Download image. New `assets/js/tt-share-card.js`, loaded only on press. `tt-mascot-unlocks.js` now records focus time and newly finished tasks per chase in `tt_duck_cards_v1` (`log`, additive; no existing key changed). Chases already under way have no record, so their card shows only the requirement. GA4 `duck_share` {tool, source: unlock_card, mode: open|share|copy|download}. Tested in headless Chromium (copy, download, events); the phone share sheet was not tested. Stats card not built yet.
+
 - **DEFAULT FIRST DUCK is now Brainstorming (2026-12-29, Sonnet — Andy: "change it into like brainstorming… it's more animated").** Was Raining; same tier (common) and requirement (30 min focus). `ensureDefaultChase` in `tt-mascot-unlocks.js` only: it applies to people with no chase yet, so saved chases and unlocks are untouched. Shared file, so translated pages get it too. Tested in Node: new visitor gets Brainstorming; a saved Raining chase stays.
 
 - **TEST DUCK removed (2026-12-29, Sonnet — Andy: "revert it back because it's working and the test is done").** All `TEST DUCK` code from the entry below is gone from `tt-mascot.js` and `tt-mascot-unlocks.js`; version numbers bumped on the English pages.
