@@ -19,6 +19,8 @@
 .tt-top-strip .tt-sync-chip span,
 .tt-top-strip .tt-support-strip span { font-size: 12.5px !important; line-height: 16px !important; }
 .tt-top-strip span:has(> .tt-sync-chip) { display: inline-flex; align-items: center; line-height: 0; }
+/* the account menu opens inside that span: give it its own line height back */
+.tt-top-strip .tt-sync-menu { line-height: 20px; }
 
 /* phones: the short version */
 @media (max-width: 575px) {

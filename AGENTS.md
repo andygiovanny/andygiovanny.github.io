@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **ACCOUNT MENU NO LONGER SQUEEZED (2026-12-29, Opus — Andy: "Why is everything is kind of squeezed?").** Caused by the slim bar change below: the menu sits inside the sign-in button's wrapper and inherited its zero line height, on all 56 pages. `tt-top-bar.css` v=1.1 gives the menu its own 20px. After changing the bar, also open the signed-in menu.
+
 - **ONE SLIM RED BAR ON EVERY PAGE (2026-12-29, Opus — Andy: "I like the smaller one, and then just center it ... double check on every page").** The bar was 41px on Home and 57px elsewhere, with the YouTube logo 8px too high. New shared `assets/css/tt-top-bar.css` v=1.0, linked last in the head of all 56 pages that have the bar (all languages, Workbench included): 41px on desktop, logo, text and buttons on one middle line, same button size. Phones 76 to 77px (96px on Spanish Ambience, longer text). It styles `.tt-top-strip`, so change the bar there, not per page. Support and Themes have no bar. Checked in Chromium on every page at 393, 768, 1280 and 1440px.
 
 - **ONE TOP STRIP ON TRANSLATED AMBIENCE (2026-12-29, Opus — Andy: "Okay, yeah, you can fix that").** `id/ es/ pt/ vi/ambience/` showed two red strips, a translated one and the English one. Now one: the translated sentence in the `.tt-top-strip` bar, which carries Support Us and Sign in. Also on master until Andy publishes.
