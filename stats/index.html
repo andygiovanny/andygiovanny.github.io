@@ -246,6 +246,14 @@
     padding: 14px 16px 12px; box-shadow: 0 3px 10px rgba(88,36,14,.06);
     display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
     gap: 10px; flex-wrap: nowrap; position: relative; }
+  /* ── share card ── */
+  .share-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .share-hint { font-size: 12.5px; color: var(--muted); }
+  .share-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 3px 18px 0;
+    border-radius: 50px; border: 2px solid var(--accent); background: transparent; color: var(--accent);
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .share-btn svg { margin-top: -3px; }
+  .share-btn:disabled { opacity: .5; cursor: default; }
   /* ── pin board ── */
   #pinBoard { margin-top: 24px; }
   .pinboard { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
@@ -756,6 +764,14 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     </div>
   </div>
 
+  <div class="share-row">
+    <span class="share-hint" id="shareHint"></span>
+    <button type="button" class="share-btn" id="shareStats">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      Share my stats
+    </button>
+  </div>
+
   <div class="panel" id="pinBoard">
     <h3 class="panel-title">Pinned to your timers</h3>
     <p class="panel-sub">Pick up to 5 numbers — they show as one pin chip on every timer page.</p>
@@ -870,7 +886,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     <li><strong>Focus</strong> — total time spent in focus stretches, summed across every timer technique.</li>
     <li><strong>Breaks</strong> — total time spent in break stretches: short breaks, long breaks, or any phase you named like one.</li>
     <li><strong>Tasks Completed</strong> — tasks you checked off the list on any timer page.</li>
-    <li><strong>Sessions</strong> — one timer run from play to pause or phase end. Focus stints and break stints each count as one session, and pausing splits a stint into two.</li>
+    <li><strong>Sessions</strong> — finished focus sessions: one focus run from play to pause or phase end, so pausing splits it into two. Breaks are not counted.</li>
   </ul>
 
   <h2>Where does the stats data come from?</h2>
@@ -970,8 +986,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </footer>
 
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/tt-mascot.js?v=1.16"></script>
-<script src="/assets/js/tt-mascot-unlocks.js?v=1.14"></script>
+<script src="/assets/js/tt-mascot.js?v=1.22"></script>
+<script src="/assets/js/tt-mascot-unlocks.js?v=1.22"></script>
 <script>
 (function () {
 'use strict';
@@ -1035,8 +1051,9 @@ function render() {
   $('nFocus').textContent    = fmtDur(r.focusSec);
   $('nBreak').textContent    = fmtDur(r.breakSec);
   $('nTasks').textContent    = String(r.tasks);
-  $('nSessions').textContent = String(r.focusN + r.breakN);
+  $('nSessions').textContent = String(r.focusN);
   renderDeltas(r, from, to);
+  renderShareBtn(r);
 
   renderBars();
   renderShare(r, from);
@@ -1045,19 +1062,51 @@ function render() {
   renderRecords();
 }
 
+/* ── share card: the numbers of the selected period ── */
+function renderShareBtn(r) {
+  var none = r.focusSec < 60;
+  $('shareStats').disabled = none;
+  $('shareHint').textContent = none ? 'Focus for a minute to share this period' : '';
+}
+function periodLabel() {
+  if (curSeg === 'week') return 'Last 7 days';
+  if (curSeg === 'month') return 'Last 30 days';
+  if (curSeg === 'all') return 'All time';
+  var fmt = function (ts) { return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+  if (curSeg === 'custom') {
+    var b = customBounds(), a = fmt(b.from), z = fmt(b.to - 864e5);
+    return a === z ? a : a + ' – ' + z;
+  }
+  return 'Today, ' + fmt(Date.now());
+}
+$('shareStats').addEventListener('click', function () {
+  var rg = segRange[curSeg]();
+  var r = window.ttStats.report(rg.from, rg.to);
+  var st = { period: periodLabel(), focus: fmtDur(r.focusSec), sessions: r.focusN,
+    tasks: r.tasks, streak: window.ttStats.focusStreaks().current };
+  if (window.TTShareCard) { window.TTShareCard.openStats(st); return; }
+  if (document.getElementById('tt-share-js')) return;
+  var s = document.createElement('script');
+  s.id = 'tt-share-js';
+  s.src = '/assets/js/tt-share-card.js?v=1.5';
+  s.onload = function () { window.TTShareCard.openStats(st); };
+  s.onerror = function () { s.remove(); };
+  document.head.appendChild(s);
+});
+
 /* ── hero deltas: compare each card with the previous matching window ── */
 function renderDeltas(r, from, to) {
   var cards = [
     ['dFocus',    r.focusSec],
     ['dBreak',    r.breakSec],
     ['dTasks',    r.tasks],
-    ['dSessions', r.focusN + r.breakN]
+    ['dSessions', r.focusN]
   ];
   var prev = null;
   if (curSeg !== 'all') {
     var len = (to == null ? Date.now() : to) - from;
     var p = window.ttStats.report(from - len, from);
-    prev = [p.focusSec, p.breakSec, p.tasks, p.focusN + p.breakN];
+    prev = [p.focusSec, p.breakSec, p.tasks, p.focusN];
   }
   cards.forEach(function (m, i) {
     var el = $(m[0]);
@@ -1123,7 +1172,7 @@ function renderShare(r, from) {
   var wrap = $('donutWrap');
   var rows = Object.keys(r.perTimer).map(function (id) {
     var p = r.perTimer[id];
-    return { id: id, focusSec: p.focusSec, n: p.focusN + p.breakN, tasks: p.tasks };
+    return { id: id, focusSec: p.focusSec, n: p.focusN, tasks: p.tasks };
   }).filter(function (x) {
     return x.focusSec > 0 || x.n > 0 || x.tasks > 0;
   }).sort(function (a, b) { return b.focusSec - a.focusSec; });
@@ -1314,11 +1363,12 @@ function renderHourStrip(from) {
 /* ── records & streaks ── */
 function computeRecords() {
   var d = window.ttStats.data();
-  var longest = null, byDay = {}, tasksByDay = {}, totFocus = 0;
+  var longest = null, byDay = {}, tasksByDay = {}, totFocus = 0, focusN = 0;
   for (var i = 0; i < d.s.length; i++) {
     var s = d.s[i];
     if (s.k !== 'focus') continue;
     totFocus += s.d;
+    focusN++;
     if (!longest || s.d >= longest.d) longest = s;
     var k = window.ttStats.dayKey(s.s);
     byDay[k] = (byDay[k] || 0) + s.d;
@@ -1336,7 +1386,7 @@ function computeRecords() {
   });
   return { longest: longest, bestDay: bestDay, bestDaySec: bestDay ? byDay[bestDay] : 0,
            bestTasks: bestTasks, bestTasksN: bestTasks ? tasksByDay[bestTasks] : 0,
-           totFocus: totFocus, sessN: d.s.length, taskN: d.t.length };
+           totFocus: totFocus, sessN: focusN, taskN: d.t.length };
 }
 function fmtDay(k) {
   var dt = new Date(k + 'T00:00:00');
@@ -1787,7 +1837,7 @@ function __wbPaintPin() {
   box.textContent = __wbPin.metric === 'focus' ? fmtDur(r.focusSec)
     : __wbPin.metric === 'breaks' ? fmtDur(r.breakSec)
     : __wbPin.metric === 'tasks' ? String(r.tasks)
-    : String(r.focusN + r.breakN);
+    : String(r.focusN);
 }
 function __wbPinMode() {
   var m = __WB_METRICS[__wbPin.metric];

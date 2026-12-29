@@ -56,6 +56,144 @@
                 blurb: 'Pay once, Supporter forever. No renewals, no reminders, no regrets. Card works — no PayPal account needed.' }
   };
 
+  /* translated copy, picked from the page path; English strings are the keys */
+  var I18N = {
+    id: {
+      "Monthly": "Bulanan",
+      "Yearly": "Tahunan",
+      "Lifetime": "Seumur Hidup",
+      "$3 / month": "$3 / bulan",
+      "$18 / year": "$18 / tahun",
+      "$54 once": "$54 sekali bayar",
+      "Subscribe": "Langganan",
+      "Get a year": "Ambil setahun",
+      "Go lifetime": "Ambil seumur hidup",
+      "Keep us fed": "Biar kami kenyang",
+      "Two months on the house": "Gratis dua bulan",
+      "One duck, forever": "Satu bebek, selamanya",
+      "The classic. Yes, a subscription — sorry — but it keeps the duck fed every month, and you can cancel anytime right from your account menu. There is literally a button.": "Paket klasik. Iya, langganan — maaf — tapi ini yang memberi makan bebek tiap bulan, dan kamu bisa berhenti kapan saja dari menu akun. Benar-benar ada tombolnya.",
+      "One payment, a full year of Supporter. Card works — no PayPal account needed.": "Sekali bayar, Supporter setahun penuh. Bisa pakai kartu — tanpa akun PayPal.",
+      "Pay once, Supporter forever. No renewals, no reminders, no regrets. Card works — no PayPal account needed.": "Bayar sekali, Supporter selamanya. Tanpa perpanjangan, tanpa pengingat, tanpa sesal. Bisa pakai kartu — tanpa akun PayPal.",
+      "best value": "paling hemat",
+      "One sec — walking you over to PayPal…": "Sebentar — kami antar kamu ke PayPal…",
+      "Sign in with Google to subscribe": "Masuk dengan Google untuk berlangganan",
+      "Sign-in uses your Google account — same as the sync button, top right.": "Masuk memakai akun Google-mu — sama seperti tombol sinkron di kanan atas.",
+      "Welcome, Supporter 💛": "Selamat datang, Supporter 💛",
+      "Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!": "Pembayaran terverifikasi — iklan mati, workbench makin lebar, dan maskot supporter jadi milikmu. Terima kasih banyak!",
+      "Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.": "Langsung berlaku di perangkat ini dan mengikuti akunmu ke mana pun. Muat ulang halaman timer untuk melihatnya.",
+      "No worries 💛": "Tidak apa-apa 💛",
+      "Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.": "Pembayaran dibatalkan — tidak ada yang ditagih, dan bebek tidak dendam. Semua timer tetap gratis, selalu.",
+      "Almost there…": "Sebentar lagi…",
+      "Verifying your payment with PayPal — one moment.": "Memverifikasi pembayaranmu dengan PayPal — tunggu sebentar.",
+      "You are a Supporter 💛": "Kamu seorang Supporter 💛",
+      "Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.": "Iklan mati, workbench lebih lebar, maskot supporter — semuanya aktif di akunmu. Terima kasih sudah memberi makan bebek.",
+      "Pick your flavor": "Pilih sesukamu",
+      "Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.": "Bulanan, tahunan, atau seumur hidup — yang mana saja cocok. Masuk dulu agar status Supporter ikut akunmu di semua perangkat, bukan hanya browser ini.",
+      "fail": "Ada gangguan — tidak ada yang ditagih. Muat ulang lalu coba lagi, atau kirim email agar kami bereskan:"
+    },
+    es: {
+      "Monthly": "Mensual",
+      "Yearly": "Anual",
+      "Lifetime": "De por vida",
+      "$3 / month": "$3 / mes",
+      "$18 / year": "$18 / año",
+      "$54 once": "$54 una vez",
+      "Subscribe": "Suscribirme",
+      "Get a year": "Quiero un año",
+      "Go lifetime": "De por vida",
+      "Keep us fed": "Danos de comer",
+      "Two months on the house": "Dos meses de regalo",
+      "One duck, forever": "Un pato, para siempre",
+      "The classic. Yes, a subscription — sorry — but it keeps the duck fed every month, and you can cancel anytime right from your account menu. There is literally a button.": "El clásico. Sí, es una suscripción — perdón — pero alimenta al pato cada mes y puedes cancelar cuando quieras desde el menú de tu cuenta. Hay un botón, literalmente.",
+      "One payment, a full year of Supporter. Card works — no PayPal account needed.": "Un solo pago, un año entero de Supporter. Sirve con tarjeta — sin cuenta PayPal.",
+      "Pay once, Supporter forever. No renewals, no reminders, no regrets. Card works — no PayPal account needed.": "Paga una vez, Supporter para siempre. Sin renovaciones, sin recordatorios, sin arrepentimientos. Sirve con tarjeta — sin cuenta PayPal.",
+      "best value": "mejor precio",
+      "One sec — walking you over to PayPal…": "Un segundo — te llevamos a PayPal…",
+      "Sign in with Google to subscribe": "Inicia sesión con Google para suscribirte",
+      "Sign-in uses your Google account — same as the sync button, top right.": "El inicio de sesión usa tu cuenta de Google — igual que el botón de sincronizar, arriba a la derecha.",
+      "Welcome, Supporter 💛": "¡Bienvenido, Supporter! 💛",
+      "Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!": "Pago verificado — sin anuncios, el workbench se ensanchó y las mascotas supporter son tuyas. ¡Muchísimas gracias!",
+      "Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.": "Se aplica al instante en este dispositivo y sigue a tu cuenta en todas partes. Recarga cualquier temporizador para verlo.",
+      "No worries 💛": "Sin problema 💛",
+      "Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.": "Pago cancelado — no se cobró nada y el pato no guarda rencor. Los temporizadores siguen gratis, siempre.",
+      "Almost there…": "Ya casi…",
+      "Verifying your payment with PayPal — one moment.": "Verificando tu pago con PayPal — un momento.",
+      "You are a Supporter 💛": "Eres Supporter 💛",
+      "Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.": "Sin anuncios, workbench más ancho y mascotas supporter — todo activo en tu cuenta. Gracias por alimentar al pato.",
+      "Pick your flavor": "Elige tu opción",
+      "Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.": "Mensual, anual o de por vida — la que te vaya. Inicia sesión primero para que Supporter siga a tu cuenta en todos tus dispositivos, no solo en este navegador.",
+      "fail": "Algo falló — no se cobró nada. Recarga e inténtalo de nuevo, o escríbenos y lo arreglamos:"
+    },
+    pt: {
+      "Monthly": "Mensal",
+      "Yearly": "Anual",
+      "Lifetime": "Vitalício",
+      "$3 / month": "$3 / mês",
+      "$18 / year": "$18 / ano",
+      "$54 once": "$54 uma vez",
+      "Subscribe": "Assinar",
+      "Get a year": "Quero um ano",
+      "Go lifetime": "Quero vitalício",
+      "Keep us fed": "Alimente a equipe",
+      "Two months on the house": "Dois meses por nossa conta",
+      "One duck, forever": "Um pato, para sempre",
+      "The classic. Yes, a subscription — sorry — but it keeps the duck fed every month, and you can cancel anytime right from your account menu. There is literally a button.": "O clássico. Sim, é uma assinatura — foi mal — mas alimenta o pato todo mês, e você cancela quando quiser no menu da conta. Tem um botão, literalmente.",
+      "One payment, a full year of Supporter. Card works — no PayPal account needed.": "Um pagamento, um ano inteiro de Supporter. Aceita cartão — sem conta PayPal.",
+      "Pay once, Supporter forever. No renewals, no reminders, no regrets. Card works — no PayPal account needed.": "Pague uma vez, Supporter para sempre. Sem renovação, sem lembrete, sem arrependimento. Aceita cartão — sem conta PayPal.",
+      "best value": "melhor preço",
+      "One sec — walking you over to PayPal…": "Um instante — estamos te levando ao PayPal…",
+      "Sign in with Google to subscribe": "Entrar com o Google para assinar",
+      "Sign-in uses your Google account — same as the sync button, top right.": "O login usa sua conta do Google — o mesmo do botão de sincronizar, no canto superior direito.",
+      "Welcome, Supporter 💛": "Boas-vindas, Supporter 💛",
+      "Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!": "Pagamento confirmado — sem anúncios, o workbench ficou mais largo e os mascotes supporter são seus. Muito obrigado!",
+      "Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.": "Vale na hora neste aparelho e acompanha sua conta em qualquer lugar. Atualize qualquer timer para ver.",
+      "No worries 💛": "Sem problema 💛",
+      "Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.": "Pagamento cancelado — nada foi cobrado, e o pato não guarda mágoa. Os timers continuam grátis, sempre.",
+      "Almost there…": "Quase lá…",
+      "Verifying your payment with PayPal — one moment.": "Confirmando seu pagamento com o PayPal — um momento.",
+      "You are a Supporter 💛": "Você é Supporter 💛",
+      "Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.": "Sem anúncios, workbench mais largo, mascotes supporter — tudo ativo na sua conta. Obrigado por alimentar o pato.",
+      "Pick your flavor": "Escolha a sua",
+      "Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.": "Mensal, anual ou vitalício — o que couber. Entre primeiro para o Supporter acompanhar sua conta em todos os aparelhos, não só neste navegador.",
+      "fail": "Algo deu errado — nada foi cobrado. Atualize e tente de novo, ou mande um e-mail que a gente resolve:"
+    },
+    vi: {
+      "Monthly": "Hàng tháng",
+      "Yearly": "Hàng năm",
+      "Lifetime": "Trọn đời",
+      "$3 / month": "$3 / tháng",
+      "$18 / year": "$18 / năm",
+      "$54 once": "$54 một lần",
+      "Subscribe": "Đăng ký",
+      "Get a year": "Mua một năm",
+      "Go lifetime": "Mua trọn đời",
+      "Keep us fed": "Nuôi chúng mình",
+      "Two months on the house": "Tặng hai tháng",
+      "One duck, forever": "Một chú vịt, mãi mãi",
+      "The classic. Yes, a subscription — sorry — but it keeps the duck fed every month, and you can cancel anytime right from your account menu. There is literally a button.": "Gói quen thuộc. Ừ, là gói định kỳ — xin lỗi — nhưng nó nuôi chú vịt mỗi tháng, và bạn hủy lúc nào cũng được ngay trong menu tài khoản. Có hẳn một cái nút.",
+      "One payment, a full year of Supporter. Card works — no PayPal account needed.": "Trả một lần, làm Supporter cả năm. Dùng thẻ được — không cần tài khoản PayPal.",
+      "Pay once, Supporter forever. No renewals, no reminders, no regrets. Card works — no PayPal account needed.": "Trả một lần, làm Supporter mãi mãi. Không gia hạn, không nhắc nhở, không hối tiếc. Dùng thẻ được — không cần tài khoản PayPal.",
+      "best value": "đáng tiền nhất",
+      "One sec — walking you over to PayPal…": "Chờ chút — đang đưa bạn sang PayPal…",
+      "Sign in with Google to subscribe": "Đăng nhập bằng Google để đăng ký",
+      "Sign-in uses your Google account — same as the sync button, top right.": "Đăng nhập bằng tài khoản Google — giống nút đồng bộ ở góc trên bên phải.",
+      "Welcome, Supporter 💛": "Chào mừng, Supporter 💛",
+      "Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!": "Đã xác minh thanh toán — tắt quảng cáo, workbench rộng hơn, và linh vật supporter là của bạn. Cảm ơn bạn rất nhiều!",
+      "Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.": "Áp dụng ngay trên thiết bị này và theo tài khoản của bạn ở mọi nơi. Tải lại trang đồng hồ để thấy.",
+      "No worries 💛": "Không sao 💛",
+      "Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.": "Đã hủy thanh toán — không bị trừ tiền, và chú vịt không giận đâu. Các đồng hồ vẫn luôn miễn phí.",
+      "Almost there…": "Sắp xong…",
+      "Verifying your payment with PayPal — one moment.": "Đang xác minh thanh toán với PayPal — chờ một chút.",
+      "You are a Supporter 💛": "Bạn là Supporter 💛",
+      "Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.": "Tắt quảng cáo, workbench rộng hơn, linh vật supporter — đã bật trên tài khoản của bạn. Cảm ơn bạn đã nuôi chú vịt.",
+      "Pick your flavor": "Chọn gói",
+      "Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.": "Hàng tháng, hàng năm hay trọn đời — tùy bạn. Hãy đăng nhập trước để quyền Supporter theo tài khoản trên mọi thiết bị, không chỉ trình duyệt này.",
+      "fail": "Có trục trặc — bạn chưa bị trừ tiền. Tải lại rồi thử lại, hoặc gửi email để chúng mình xử lý:"
+    }
+  };
+  var L = I18N[(location.pathname.match(/^\/(id|es|pt|vi)(\/|$)/) || [])[1]] || {};
+  function tr(s) { return L[s] || s; }
+
   var SDK_VERSION = '13.4.0'; /* matches tt-sync's firebase SDK */
 
   function ga(ev, params) {
@@ -80,7 +218,7 @@
       '.tt-plan .tt-plan-blurb{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 6px;flex:1 0 auto}' +
       '.tt-plan .tt-plan-note{font-size:11.5px;color:var(--muted);margin:4px 0 0;line-height:1.4}' +
       '.tt-plan-hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}' +
-      '.tt-plan-hot::after{content:"best value";position:absolute;top:-10px;right:14px;' +
+      '.tt-plan-hot::after{content:"' + tr('best value') + '";position:absolute;top:-10px;right:14px;' +
       'background:var(--accent);color:#fff;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;' +
       'border-radius:8px;padding:3px 8px 1px}' +
       '.tt-plan-btn{display:inline-block;background:var(--accent);color:#fff;border:0;' +
@@ -147,13 +285,14 @@
     }
     ga('supporter_activated', gaParams);
     card.innerHTML =
-      '<h3 class="baloo">Welcome, Supporter 💛</h3>' +
-      '<p class="tt-supporter-msg good">Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!</p>' +
-      '<p class="tt-plan-note">Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.</p>';
+      '<h3 class="baloo">' + tr('Welcome, Supporter 💛') + '</h3>' +
+      '<p class="tt-supporter-msg good">' + tr('Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!') + '</p>' +
+      '<p class="tt-plan-note">' + tr('Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.') + '</p>';
   }
   function fail(card, msgEl) {
     ga('supporter_error', { tool: 'supporter' });
     msgEl.textContent = 'Something hiccuped — nothing was charged. Please refresh and try again, or email andygiovannyfebrianto@gmail.com and we will sort it out.';
+    if (L.fail) msgEl.textContent = L.fail + ' ' + msgEl.textContent.match(/\S+@\S+/)[0];
     msgEl.className = 'tt-supporter-msg bad';
   }
 
@@ -163,18 +302,18 @@
     var card = document.createElement('div');
     card.className = 'tt-plan' + (tier === 'yearly' ? ' tt-plan-hot' : '');
     card.innerHTML =
-      '<h3 class="baloo">' + tier.charAt(0).toUpperCase() + tier.slice(1) + '</h3>' +
-      '<p class="tt-plan-price">' + t.label + '</p>' +
-      '<p class="tt-plan-tag">' + t.tag + '</p>' +
-      '<p class="tt-plan-blurb">' + t.blurb + '</p>' +
-      '<button type="button" class="tt-plan-btn">' + t.cta + '</button>' +
+      '<h3 class="baloo">' + tr(tier.charAt(0).toUpperCase() + tier.slice(1)) + '</h3>' +
+      '<p class="tt-plan-price">' + tr(t.label) + '</p>' +
+      '<p class="tt-plan-tag">' + tr(t.tag) + '</p>' +
+      '<p class="tt-plan-blurb">' + tr(t.blurb) + '</p>' +
+      '<button type="button" class="tt-plan-btn">' + tr(t.cta) + '</button>' +
       '<p class="tt-supporter-msg" aria-live="polite"></p>';
     var msgEl = card.querySelector('.tt-supporter-msg');
     var btn = card.querySelector('.tt-plan-btn');
     btn.addEventListener('click', async function () {
       ga('supporter_click', { tool: 'supporter', source: tier });
       btn.disabled = true;
-      msgEl.textContent = 'One sec — walking you over to PayPal…';
+      msgEl.textContent = tr('One sec — walking you over to PayPal…');
       msgEl.className = 'tt-supporter-msg';
       try {
         var res = await post(CFG.createUrl, { idToken: await idToken(), tier: tier }, MOCK && MOCK.createCheckout);
@@ -211,8 +350,8 @@
     if (mode === 'cancel') {
       try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
       card.innerHTML =
-        '<h3 class="baloo">No worries 💛</h3>' +
-        '<p class="tt-supporter-msg">Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.</p>';
+        '<h3 class="baloo">' + tr('No worries 💛') + '</h3>' +
+        '<p class="tt-supporter-msg">' + tr('Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.') + '</p>';
       cleanUrl();
       state.returning = false;
       /* keep the cancel card on screen: mark the current auth/premium as
@@ -230,8 +369,8 @@
     if (!tier) tier = subId ? 'monthly' : 'yearly'; /* pending key lost — best guess, server validates anyway */
 
     card.innerHTML =
-      '<h3 class="baloo">Almost there…</h3>' +
-      '<p class="tt-supporter-msg">Verifying your payment with PayPal — one moment.</p>';
+      '<h3 class="baloo">' + tr('Almost there…') + '</h3>' +
+      '<p class="tt-supporter-msg">' + tr('Verifying your payment with PayPal — one moment.') + '</p>';
     var msgEl = card.querySelector('.tt-supporter-msg');
 
     verify(tier, { subscriptionId: subId || undefined, orderId: subId ? undefined : orderId })
@@ -262,8 +401,8 @@
       var done = document.createElement('div');
       done.className = 'tt-plan';
       done.innerHTML =
-        '<h3 class="baloo">You are a Supporter 💛</h3>' +
-        '<p class="tt-supporter-msg good">Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.</p>';
+        '<h3 class="baloo">' + tr('You are a Supporter 💛') + '</h3>' +
+        '<p class="tt-supporter-msg good">' + tr('Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.') + '</p>';
       grid.appendChild(done);
       return;
     }
@@ -271,12 +410,12 @@
       var gate = document.createElement('div');
       gate.className = 'tt-plan';
       gate.innerHTML =
-        '<h3 class="baloo">Pick your flavor</h3>' +
-        '<p class="tt-plan-blurb">Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.</p>';
+        '<h3 class="baloo">' + tr('Pick your flavor') + '</h3>' +
+        '<p class="tt-plan-blurb">' + tr('Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.') + '</p>';
       var btn = document.createElement('button');
       btn.className = 'tt-signin-pill';
       btn.type = 'button';
-      btn.textContent = 'Sign in with Google to subscribe';
+      btn.textContent = tr('Sign in with Google to subscribe');
       btn.addEventListener('click', function () {
         ga('supporter_click', { tool: 'supporter', source: 'signin_gate' });
         var chip = document.querySelector('.tt-sync-chip');
@@ -285,7 +424,7 @@
       gate.appendChild(btn);
       var note = document.createElement('p');
       note.className = 'tt-plan-note';
-      note.textContent = 'Sign-in uses your Google account — same as the sync button, top right.';
+      note.textContent = tr('Sign-in uses your Google account — same as the sync button, top right.');
       gate.appendChild(note);
       grid.appendChild(gate);
       return;

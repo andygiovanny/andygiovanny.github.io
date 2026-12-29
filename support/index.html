@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* returning visitors go to their language; the query is kept so a PayPal return still verifies */
+(function(){try{var l=localStorage.getItem('tt_lang');if(!l){var m=document.referrer.indexOf(location.origin+'/')===0&&document.referrer.slice(location.origin.length).match(/^\/(id|es|pt|vi)\//);l=m&&m[1]}if(/^(id|es|pt|vi)$/.test(l||''))location.replace('/'+l+'/support/'+location.search+location.hash)}catch(e){}})();
+</script>
 <title>Support Us — Keep TomatoTimers Free (Tips, Membership &amp; Ad-Free)</title>
 <link rel="shortcut icon" type="image/png" href="/assets/images/favicon.png"/>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
@@ -12,6 +16,10 @@
 <meta name="author" content="TomatoTimers">
 <link rel="canonical" href="https://www.tomatotimers.com/support/">
 <link rel="alternate" hreflang="en" href="https://www.tomatotimers.com/support/">
+<link rel="alternate" hreflang="id" href="https://www.tomatotimers.com/id/support/">
+<link rel="alternate" hreflang="es" href="https://www.tomatotimers.com/es/support/">
+<link rel="alternate" hreflang="pt" href="https://www.tomatotimers.com/pt/support/">
+<link rel="alternate" hreflang="vi" href="https://www.tomatotimers.com/vi/support/">
 <link rel="alternate" hreflang="x-default" href="https://www.tomatotimers.com/support/">
 <meta property="og:title" content="Support Us — Keep TomatoTimers Free">
 <meta property="og:description" content="Free on functionality, forever. This page is for everyone who wants to chip in — coffee and cake both accepted.">
@@ -85,7 +93,7 @@
 <script>window.TT_TECHNIQUE = 'support';</script>
 <script src="/assets/js/tt-events.js?v=1.0"></script>
 <script src="/assets/js/tt-sync.js?v=1.6"></script>
-<script src="/assets/js/tt-supporter.js?v=1.5"></script>
+<script src="/assets/js/tt-supporter.js?v=1.6"></script>
     <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
 <link href="https://fonts.googleapis.com/css?family=Baloo+Tammudu&display=swap" rel="stylesheet">
 <style>
@@ -345,6 +353,13 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
     </a>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <select id="lang-select" class="theme-select" aria-label="Choose language" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}">
+      <option value="/support/" selected>English</option>
+      <option value="/id/support/">Bahasa Indonesia</option>
+      <option value="/es/support/">Español</option>
+      <option value="/pt/support/">Português</option>
+      <option value="/vi/support/">Tiếng Việt</option>
+    </select>
     <select id="theme-select" class="theme-select" aria-label="Choose site theme">
       <option value="light">Light Theme</option>
       <option value="dark">Dark Theme</option>
