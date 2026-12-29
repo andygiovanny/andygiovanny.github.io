@@ -194,6 +194,19 @@
     }
   };
 
+  /* TEST DUCK start (2026-12-29, Andy): a stand-in for Cleaning House that
+     unlocks after 1 minute of focus, to check the unlock card. Never appears
+     on tomatotimers.com. REMOVE before master: search "TEST DUCK". */
+  if (window.location && !/(^|\.)tomatotimers\.com$/i.test(window.location.hostname)) {
+    REGISTRY.items['test-cleaning'] = {
+      label: 'TEST Cleaning House',
+      file: REGISTRY.items['cleaning-house'].file,
+      thumb: REGISTRY.items['cleaning-house'].thumb
+    };
+    REGISTRY.series.daily.push('test-cleaning');
+  }
+  /* TEST DUCK end */
+
   var PAGE_KEY = null;      // 'index' | '52-17' | ...
   var HOST = 'img';         // 'img' (index) | 'video' (sub-pages)
   var $img = null;          // mascot <img> element (index: #tomato-cartoon)
