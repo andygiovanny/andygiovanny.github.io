@@ -43,3 +43,12 @@ body.tt-premium .bsa-right-sidebar-wrapper { display: none !important; }
   html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-nav { flex: 1 1 0; min-width: 0; justify-content: end; padding-top: 0; }
   html:not(.tt-embed) body:has(.bsa-left-sidebar-wrapper):not(.tt-premium):not(:has(.bsa-left-sidebar-wrapper[style*="none"])) > .header .header-nav .button-style { padding-left: 10px; padding-right: 10px; }
 }
+
+/* Longer words: Spanish menu buttons, and "Bahasa Indonesia" in the language dropdown */
+@media (min-width: 1200px) and (max-width: 1299px) {
+  html:lang(es):not(.tt-embed) .header .header-nav .button-style { font-size: 13px; }
+}
+@media (min-width: 1200px) and (max-width: 1459px) {
+  html:lang(id):not(.tt-embed) .header .header-left .lang-select,
+  html:lang(id):not(.tt-embed) .header .header-left #lang-select { font-size: 13px; }
+}

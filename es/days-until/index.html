@@ -530,6 +530,7 @@
         html:not(.tt-embed) .dot-row .dot { width: 34px !important; height: 34px !important; }
       }
     </style>
+<link rel="stylesheet" href="/assets/css/tt-side-ads.css?v=1.1">
   <h2>¿Qué hace fijar una cuenta regresiva?</h2>
   <p>Fijar marca una cuenta regresiva como tu enfoque actual — el plazo que estás persiguiendo activamente. Tu cuenta regresiva fijada puede mostrarse en tus páginas de temporizador de TomatoTimers, así que sigue visible mientras trabajas.</p>
 
@@ -1284,20 +1285,6 @@ runTicker();
 })();
 </script>
 
-<style>
-    /* Sidebar ad wrappers — pinned to the screen edges at ≥992px,
-       same as the other timer pages */
-    .ads-lg-only { display: none; }
-    @media (min-width: 992px) { .ads-lg-only { display: block; } }
-    .bsa-left-sidebar-wrapper {
-        position: absolute; left: 10px; top: 80px; z-index: 1000;
-        overflow: hidden; border-radius: 12px; background-color: transparent;
-    }
-    .bsa-right-sidebar-wrapper {
-        position: absolute; right: 10px; top: 80px; z-index: 1000;
-        overflow: hidden; border-radius: 12px; background-color: transparent;
-    }
-</style>
 <script>
 /* GA4 events — days-until: tool view + pin toggles (pinCd is a page global). */
 window.addEventListener('load', function () {
