@@ -1257,6 +1257,8 @@ body.theme-classic .lang-globe { color: #c65e5e; }
 .energy-fill.ft-break-fill { background: linear-gradient(90deg,#7fa653,#b5cf7d); transition: width .5s linear, background .6s; }
 .ft-duck-wrap { position: relative; width: 480px; max-width: 88vw; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; }
 .ft-duck-video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+/* the mascot script sizes its image from the zoomed video, so keep it inside the frame */
+.ft-duck-wrap > img.tt-mascot-anim { width: 100% !important; height: 100% !important; }
 /* the WORK BAR shakes once it's full — the duck itself stays still (it gets
    real animation art later) */
 .energy-bar.over { animation: ft-shake .45s infinite; border-color: #fc4a1a; }
