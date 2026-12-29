@@ -936,6 +936,14 @@
                 justify-content: center;
             }
 
+            /* phones: language + theme and the three nav buttons wrap instead
+               of running off both edges (the centered row clipped the left) */
+            .nav-dropdowns-row,
+            .nav-buttons-row {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
             .main-container, .content-section {
                 padding: 0 20px;
             }

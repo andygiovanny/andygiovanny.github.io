@@ -309,6 +309,10 @@
     .bar { height: 4px; }
     .bar.big { height: 7px; }
     .dnum { font-size: 11px; }
+    /* phones: the manage row's buttons (pin, edit, csv, delete) drop to their
+       own line instead of running past the card's right edge */
+    .mrow { flex-wrap: wrap; }
+    .mactions { flex-wrap: wrap; justify-content: flex-end; flex: 1 1 100%; }
   }
 
   /* stats band under the calendar */
@@ -544,6 +548,21 @@
   <div class="cal-wrap" id="calWrap" style="display:none;">
     <div class="cal-head">
       <div class="cal-title" id="calTitle"></div>
+    <style id="tt-phone-tools">
+      /* Phone and tablet plan, step 4 (tool pages, English): shorter top
+         section, bigger color dots, no iPhone zoom on text boxes. Phones only. */
+      @media (max-width: 575px) {
+        #yt-promo, #yt-promo span { line-height: 1.3 !important; }
+        #yt-promo { padding: 4px 12px !important; }
+        .lead { margin-bottom: 8px !important; }
+        html:not(.tt-embed) input, html:not(.tt-embed) select, html:not(.tt-embed) textarea { font-size: 16px !important; }
+        #sortSelect { font-size: 16px !important; }
+      }
+      @media (max-width: 1024px) {
+        html:not(.tt-embed) .dot-row { gap: 8px !important; }
+        html:not(.tt-embed) .dot-row .dot { width: 34px !important; height: 34px !important; }
+      }
+    </style>
       <div class="cal-nav">
         <button type="button" id="calPrev" aria-label="Mes anterior">‹ Ant.</button>
         <button type="button" id="calToday">Hoy</button>
