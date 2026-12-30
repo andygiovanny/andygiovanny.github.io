@@ -504,7 +504,7 @@
     <script>window.TT_TECHNIQUE = 'pomodoro';</script>
     <script src="assets/js/tt-events.js?v=1.0"></script>
     <script src="assets/js/tt-sync.js?v=1.7"></script>
-    <script src="assets/js/tt-custom-theme.js?v=1.7"></script>
+    <script src="assets/js/tt-custom-theme.js?v=1.8"></script>
     <script>
     /* Workbench embed mode: ?embed=1&size=s|m|l — flags <html> so the CSS
        below can strip page chrome; the page then lives as a block on the
@@ -2111,6 +2111,60 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
 }
 </style>
+<style>
+/* Home top area (2026-12-30): the four timer modes are one bar with the current one filled,
+   the four page buttons are one row on desktop, language and theme are small buttons in the
+   red bar on desktop. Workbench embeds (.tt-embed) keep their own layout. */
+.theme-pick { position: relative; display: inline-block; }
+.theme-sun { display: none; }
+
+html:not(.tt-embed) #modeBar { --bar: #fff; --bar-line: #E2D0AF; --on: #58240E; --on-text: #fff; --part: #DE4B3A; --focus: #58240E;
+  display: flex; gap: 4px; box-sizing: border-box; padding: 4px;
+  flex: 0 0 calc(100% - 30px); width: calc(100% - 30px); max-width: calc(100% - 30px); margin-left: 15px; margin-right: 15px;
+  background: var(--bar); border: 1px solid var(--bar-line); border-radius: 26px; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
+body.theme-dark #modeBar { --bar: #2a2018 !important; --bar-line: #3a2d20 !important; --on: #E0A458 !important; --on-text: #14100c !important; --part: #E0A458 !important; --focus: #E8D9B8 !important; }
+body.theme-classic #modeBar { --bar: #feece5 !important; --bar-line: #feece5 !important; --on: #a34a4a !important; --part: #a34a4a !important; --focus: #58240E !important; }
+html:not(.tt-embed) #modeBar .btn { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; border: 0 !important;
+  background-color: transparent !important; box-shadow: none !important; }
+html:not(.tt-embed) #modeBar .btn[aria-current] { box-shadow: inset 0 0 0 2.5px var(--part) !important; }
+html:not(.tt-embed) #modeBar .btn[aria-pressed="true"] { background-color: var(--on) !important; color: var(--on-text) !important; }
+html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 425px) {
+  html:not(.tt-embed) #modeBar { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1200px) and (pointer: fine), (min-width: 1401px) {
+  html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { flex: 0 0 auto; width: auto; max-width: none; }
+  html:not(.tt-embed) .header-background .row.p-2 > .button-align { flex: 1 1 0; width: auto; min-width: 0; max-width: none;
+    display: flex; justify-content: flex-end; align-items: center; align-self: center; margin-top: 0; padding-top: 6px; }
+  html:not(.tt-embed) .button-row .button-style { flex: none; width: auto; margin: 0 !important; }
+  html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { margin-top: 16px !important; }
+
+  /* one line always: on smaller laptops the sentence ends in dots instead of pushing the bar to two lines */
+  html:not(.tt-embed) #yt-promo { flex-wrap: nowrap !important; }
+  #yt-promo > div:first-child { flex: 0 1 auto; min-width: 0; }
+  #yt-promo > div:first-child > a:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html:not(.tt-embed) #yt-promo > .theme-toggle-wrapper { margin: 0 0 0 auto; padding: 0 !important; gap: 8px; flex: none; line-height: 0; }
+  html:not(.tt-embed) #yt-promo > .theme-toggle-wrapper + div { margin-left: 0 !important; }
+  #yt-promo > .theme-toggle-wrapper > span { margin: 0 !important; color: #fff; }
+  #yt-promo > .theme-toggle-wrapper svg { display: block; position: absolute; left: 9px !important; top: 5px !important; width: 14px; height: 14px;
+    transform: none !important; color: #fff !important; pointer-events: none; }
+  #yt-promo > .theme-toggle-wrapper .theme-select { box-sizing: border-box; height: 24px; width: 118px; field-sizing: content;
+    max-width: 140px; padding: 0 12px 0 28px !important; border: 0 !important; border-radius: 12px; box-shadow: none !important;
+    background: rgba(255, 255, 255, .16) !important; color: #fff !important; text-overflow: ellipsis;
+    font: 500 12.5px/24px 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+  #yt-promo > .theme-toggle-wrapper .theme-select:hover { background: rgba(255, 255, 255, .28) !important; }
+  #yt-promo > .theme-toggle-wrapper .theme-select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+@supports (field-sizing: content) {
+  #yt-promo > .theme-toggle-wrapper .theme-select { width: auto !important; }
+}
+/* narrower desktops: slimmer buttons so all four stay on one row beside the logo */
+@media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
+  html:not(.tt-embed) .header-background #logo { margin-left: 0 !important; }
+  html:not(.tt-embed) .header-background .button-align .button-style { font-size: 14px !important; padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
     
@@ -2156,13 +2210,13 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     <div class="button-row">
         <a href="https://www.tomatotimers.com/workbench/" target="_self" class="btn button-style rounded-pill">My Workbench
         </a>
-        <button type="button" class="btn button-style rounded-pill"
-                onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Other Rhythm
+        <button type="button" class="btn button-style rounded-pill" data-toggle="modal"
+                data-target="#custom-timer">Custom Timer
         </button>
     </div>
     <div class="button-row">
-        <button type="button" class="btn button-style rounded-pill" data-toggle="modal"
-                data-target="#custom-timer">Custom Timer
+        <button type="button" class="btn button-style rounded-pill"
+                onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers &amp; Tools
         </button>
         <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer"
            class="btn button-style rounded-pill">Ambience Studio 🎵
@@ -2182,22 +2236,67 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     <option value="/vi/">Tiếng Việt</option>
   </select>
   </span>
+  <span class="theme-pick">
+  <svg class="theme-sun" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></g></svg>
   <select id="theme-select" class="theme-select" aria-label="Choose site theme">
     <option value="light">Light Theme</option>
     <option value="dark">Dark Theme</option>
     <option value="classic">Classic Tomato</option>
   </select>
+  </span>
   <!-- Hidden legacy toggle: tomato.js reads it for the Classic Tomato image swaps + mascot set -->
   <input type="checkbox" id="theme-toggle" style="display:none" aria-hidden="true" tabindex="-1">
 </div>
+<script>
+/* Desktop: language and theme sit in the red bar. Tablets, phones and narrow windows keep them in the header. */
+(function () {
+  if (document.documentElement.classList.contains('tt-embed')) return;
+  var box = document.querySelector('.theme-toggle-wrapper'), strip = document.getElementById('yt-promo');
+  if (!box || !strip || !window.matchMedia) return;
+  var home = document.createComment('language and theme'), mq = window.matchMedia('(min-width: 1200px) and (pointer: fine), (min-width: 1401px)');
+  box.parentNode.insertBefore(home, box);
+  function place() {
+    if (mq.matches) {
+      var sup = strip.querySelector('.tt-support-strip');
+      strip.insertBefore(box, sup ? sup.parentNode : null);
+    } else home.parentNode.insertBefore(box, home.nextSibling);
+  }
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+})();
+</script>
 
             
-<div class="col-lg-12 text-center mt-4 mode-tabs">
+<div class="col-lg-12 text-center mt-4 mode-tabs" id="modeBar" role="group" aria-label="Timer mode">
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onPomodoroTimer()" id="pomodoro_timer_button">Pomodoro</button>
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onShortTimer()" id="short_break_timer_button">Short Break</button>
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onLongTimer()" id="long_break_timer_button">Long break</button>
     <button type="button" class="btn button-style-1 rounded-pill" onclick="onLoopTimer()" id="loop_timer_button">Loop</button>
 </div>
+<script>
+/* Mode bar highlight: reads tomato.js's mode flags, never changes the timer.
+   Selected mode = aria-pressed. In Loop, the part that is on = aria-current. */
+(function () {
+  var ids = { focus: 'pomodoro_timer_button', short: 'short_break_timer_button', long: 'long_break_timer_button', loop: 'loop_timer_button' };
+  function set(el, name, val) {
+    if (val === null) { if (el.hasAttribute(name)) el.removeAttribute(name); }
+    else if (el.getAttribute(name) !== val) el.setAttribute(name, val);
+  }
+  function paint() {
+    var part = window.isShortCliked === true ? 'short' : window.isLongClicked === true ? 'long' : 'focus';
+    var loop = window.isLoopClicked === true;
+    for (var k in ids) {
+      var el = document.getElementById(ids[k]);
+      if (!el) continue;
+      set(el, 'aria-pressed', String(k === (loop ? 'loop' : part)));
+      set(el, 'aria-current', loop && k === part ? 'step' : null);
+    }
+  }
+  paint();
+  document.addEventListener('click', function () { setTimeout(paint, 0); });
+  setInterval(paint, 500);
+})();
+</script>
 
 <div class="col-lg-12 pin-host" style="text-align:left">
             <!-- Pinned countdown chip (days-until) — populated by the script below;

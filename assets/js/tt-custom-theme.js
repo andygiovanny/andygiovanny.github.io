@@ -354,6 +354,9 @@
     R.push(PB + ' .tt-card p{color:' + P.muted + '!important}');
     R.push(PB + ' .tt-cards-title{color:' + P.accent + '!important}');
 
+    /* English Home: the timer mode bar (the selected mode is the button colors swapped) */
+    R.push(PB + ' #modeBar{--bar:' + P.btnBg + '!important;--bar-line:' + P.btnBorder + '!important;--on:' + P.btnText + '!important;--on-text:' + P.btnBg + '!important;--part:' + P.btnText + '!important;--focus:' + P.text + '!important}');
+
     /* Buttons (house pills) — v2: user-picked fill/outline, else house style */
     R.push(PB + ' .button-style,' + PB + ' .button-style-1{background-color:' + P.btnBg + '!important;color:' + P.btnText + '!important;border:1px solid ' + P.btnBorder + '!important;box-shadow:none!important}');
     R.push(PB + ' .button-style:hover,' + PB + ' .button-style-1:hover{background-color:' + P.btnHoverBg + '!important;color:' + P.btnHoverText + '!important;border-color:' + P.btnHoverBorder + '!important}');

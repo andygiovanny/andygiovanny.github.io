@@ -732,6 +732,14 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **HOME TOP AREA, ENGLISH ONLY: ONE MODE BAR, ONE BUTTON ROW, LANGUAGE AND THEME IN THE RED BAR (2026-12-30, Opus — Andy: "ok try prototype it then on development").** Waiting for Andy's review; translated Homes and the other timers are unchanged.
+  - **Mode bar (`#modeBar`):** Pomodoro, Short Break, Long Break and Loop share one bar and the current mode is filled. In Loop, Loop is filled and the part that is on has an outline. A small script reads tomato.js's flags (`aria-pressed`, `aria-current`) and never changes the timer. Up to 425px the bar holds two by two.
+  - **Buttons:** My Workbench, Custom Timer, Timers & Tools (was Other Rhythm, still scrolls to `#other-rhythm`), Ambience Studio. One row on desktop, two by two below.
+  - **Language and theme:** the same two menus move into `#yt-promo` from 1200px with a mouse, or from 1401px; otherwise they stay in the header. The bar stays one line, so on smaller laptops the red bar sentence ends in dots.
+  - Custom themes color the bar through `tt-custom-theme.js` (v=1.8 on English Home only; the rule matches nothing elsewhere). Embeds keep their old layout.
+  - `style.css` gives `.button-style` a 24px right margin with `!important` at desktop widths: reset it when buttons sit side by side.
+  - Checked in Chromium from 360 to 1920px, light, dark, classic and Christmas, all Loop steps, embeds S, M and L. Not checked: Safari, live ads, signed in.
+
 - **MISSING SPACES AROUND BOLD WORDS (2026-12-29, Opus — Andy: "Okay, just fix it then").** 300 gaps put back next to bold, italic and linked words on 19 translated pages (five timers' texts and Ambience), plus the matching FAQ text for Google, which again equals the visible text. Only spaces changed. They were lost in the first translations (commit 64b41a2, 2026-10-12), probably because text was split at the tags; English never had it. When generating translations, check for letters touching a tag. "streak terbaik" + "mu" on Indonesian Streaks is correct Indonesian.
 
 - **LAST ENGLISH TEXT ON THE TRANSLATED PAGES, AMBIENCE FITS PHONES (2026-12-29, Opus — Andy: "the rest is a small fix, right? Maybe you can do that").** All 20 translated timers: "Working on:", time left, "+ est", Start/Focusing, notes/subtasks, Undo, empty lists, Flowtime break messages, 52/17 sessions, browser tab names, sound names on Custom Timer. `assets/js/tomato.js` v=1.1 picks the tab name and finished message from the page's `lang`. The same leftovers were fixed on translated Tasks, Stats and Reward. Wording reuses what each language already had.
