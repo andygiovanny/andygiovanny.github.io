@@ -112,6 +112,8 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
 }
 /* Support Us: room for the globe inside the language menu where it stays in the header */
 body.tt-open-header .header #lang-select { padding-left: 34px; }
+/* Support Us: the grass art starts right under the red bar, behind the logo and buttons */
 @media (min-width: 700px) {
-  html:not(.tt-embed) body.tt-open-header:has(.hero) .header { padding-bottom: 14px; }
+  html:not(.tt-embed) body.tt-open-header:has(.hero) .header { position: relative; z-index: 2; height: 80px; margin-bottom: -80px; }
+  html:not(.tt-embed) body.tt-open-header .hero { padding-top: 150px; }
 }
