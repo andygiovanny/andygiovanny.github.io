@@ -1,4 +1,4 @@
-/* TomatoTimers: the other English pages on tablets, phones and small windows (2026-12-30)
+/* TomatoTimers: the other pages on tablets, phones and small windows (2026-12-30)
    Tasks, Days Until, Streaks, Stats, Reward, Ambience, Workbench, Themes and Support Us.
    Link it last, after tt-small-screens.css, which already puts the logo and four buttons on one
    row from 700px. Here: the same pills, two by two, on phones, and things that used to
@@ -125,4 +125,34 @@
 /* Support Us in dark: the fade reaches the right edge, so the text stays readable over the grass */
 @media (max-width: 1199px) {
   html.theme-dark:not(.tt-embed) .hero::before { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ── longer words in translations ── */
+@media (min-width: 700px) and (max-width: 1199px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) {
+  html:is([lang="es"], [lang="pt"], [lang="vi"]):not(.tt-embed) .nav-links-right .nav-buttons-row > .pill-btn { font-size: clamp(10.5px, 1.36vw, 14.5px); letter-spacing: 0; padding-left: clamp(6px, 1vw, 14px); padding-right: clamp(6px, 1vw, 14px); }
+  html:is([lang="es"], [lang="pt"], [lang="vi"]):not(.tt-embed) .header-top-row { gap: 8px; }
+}
+@media (max-width: 699px) {
+  html:is([lang="es"], [lang="pt"], [lang="vi"]):not(.tt-embed) .nav-links-right .nav-buttons-row > .pill-btn { font-size: clamp(9.5px, 2.95vw, 13px); letter-spacing: 0; padding-left: 4px; padding-right: 4px; }
+  /* Stats: the period buttons and pin choices fill two rows */
+  html:not([lang="en"]):not(.tt-embed) :is(.hero-copy .seg-tabs, .pinboard .pb-chips) { flex-wrap: wrap; gap: 6px; }
+  html:not([lang="en"]):not(.tt-embed) .hero-copy .seg-tab { flex: 1 1 auto; padding-left: 9px; padding-right: 9px; font-size: 13px; }
+  html:not([lang="en"]):not(.tt-embed) .pinboard .pb-chip { flex: 1 1 auto; text-align: center; padding-left: 9px; padding-right: 9px; font-size: 12px; }
+  /* Tasks: a longer title fits beside Calendar; estimate and date share a row of their own */
+  html:not([lang="en"]):not(.tt-embed) .tm-zone .tb-title { font-size: 14.5px; }
+  html:not([lang="en"]):not(.tt-embed) .add-form .add-row > :is(#addEstimate, #addDue) { flex-basis: 44%; }
+  /* Streaks: labels may take two lines */
+  html:not([lang="en"]):not(.tt-embed) #stats > .stat .lbl { white-space: normal; line-height: 1.25; }
+  /* Ambience */
+  html[lang="es"]:not(.tt-embed) .mode-pills-row > .mode-pill { font-size: clamp(9.5px, 3.1vw, 13px); letter-spacing: 0; }
+}
+/* Streaks, Indonesian: the month arrows stand alone (screen readers still get their names) */
+@media (max-width: 500px) {
+  html[lang="id"]:not(.tt-embed) .cal-wrap .cal-nav :is(#calPrev, #calNext) { font-size: 0; min-width: 34px; }
+  html[lang="id"]:not(.tt-embed) .cal-wrap #calPrev::before { content: "\2039"; font-size: 18px; }
+  html[lang="id"]:not(.tt-embed) .cal-wrap #calNext::before { content: "\203A"; font-size: 18px; }
+}
+@media (max-width: 350px) {
+  html:not([lang="en"]):not(.tt-embed) .mactions { flex: 1 1 100%; }
+  html:not([lang="en"]):not(.tt-embed) .cd-foot { flex-wrap: wrap; }
 }

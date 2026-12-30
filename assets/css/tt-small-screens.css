@@ -1,4 +1,4 @@
-/* TomatoTimers: the five English timers on tablets, phones and small windows (2026-12-30)
+/* TomatoTimers: the five timers on tablets, phones and small windows (2026-12-30)
    Link it last, after tt-top-menu.css. Tablets and small windows (700px up) follow the computer's
    order: logo and four buttons on one row, mode bar, pinned cards, timer. Phones stay timer first,
    and the pinned cards are one row you swipe. Embeds (.tt-embed) and ads are not touched.
@@ -100,4 +100,20 @@
 /* the smallest phones: the globe alone leaves room for the sign-in button */
 @media (max-width: 350px) {
   html:not(.tt-embed) #yt-promo .tt-lang-theme .lang-code { display: none; }
+}
+
+/* ── longer words in translations: the buttons get smaller text and less padding, so they still fit ── */
+@media (min-width: 700px) and (max-width: 1199px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) {
+  html:is([lang="es"], [lang="pt"], [lang="vi"]):not(.tt-embed) body img#logo:not(#_) { width: clamp(118px, 16vw, 170px) !important; }
+  html:is([lang="pt"], [lang="vi"]):not(.tt-embed) .button-row .button-style.button-style { font-size: clamp(11px, 1.48vw, 15px) !important; letter-spacing: 0; padding-left: clamp(7px, 1.15vw, 16px) !important; padding-right: clamp(7px, 1.15vw, 16px) !important; }
+  html[lang="es"]:not(.tt-embed) .button-row .button-style.button-style { font-size: clamp(10.5px, 1.36vw, 14.5px) !important; letter-spacing: 0; padding-left: clamp(6px, 1vw, 14px) !important; padding-right: clamp(6px, 1vw, 14px) !important; }
+}
+@media (max-width: 699px) {
+  html:is([lang="es"], [lang="pt"], [lang="vi"]):not(.tt-embed) .button-row .button-style.button-style { font-size: clamp(10px, 3.15vw, 13px) !important; letter-spacing: 0; padding-left: 4px !important; padding-right: 4px !important; }
+  html[lang="es"]:not(.tt-embed) .button-row .button-style.button-style { font-size: clamp(9.5px, 2.95vw, 13px) !important; }
+  /* Home, Spanish: "Temporizador personalizado" takes some room from the button beside it */
+  html[lang="es"]:not(.tt-embed) .header-background .button-align { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+@media (max-width: 375px) {
+  html[lang="es"]:not(.tt-embed) .header-background .button-align { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 6px; }
 }

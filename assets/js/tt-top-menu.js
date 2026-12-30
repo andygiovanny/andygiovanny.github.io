@@ -1,9 +1,7 @@
 /* TomatoTimers: language and theme in the red bar (2026-12-30)
    Used by the timers in every language. Load it right after the header's two menus.
    Moves the page's own #lang-select and #theme-select into the red bar as plain icons.
-   English pages: at every size. Translated pages: desktop only for now (Andy approves
-   English first); on smaller screens they stay where the page put them.
-   Only moves elements. Looks are in tt-top-menu.css (same media query). */
+   At every size, in every language. Only moves elements. Looks are in tt-top-menu.css. */
 (function () {
   var root = document.documentElement;
   /* the footer's privacy link is added later in English: give it the page's language */
@@ -52,20 +50,14 @@
   pick.appendChild(theme);
   theme.title = en ? 'Theme' : theme.getAttribute('aria-label');
 
-  var home = document.createComment('language and theme');
-  var mq = window.matchMedia(en ? 'all' : '(min-width: 1200px) and (pointer: fine), (min-width: 1401px)');
-  box.parentNode.insertBefore(home, box);
   function place() {
-    if (mq.matches) {
-      /* Subscribe, language, theme, Support Us, account */
-      var sup = strip.querySelector('.tt-support-strip');
-      if (sup) sup.parentNode.insertBefore(box, sup); else strip.appendChild(box);
-    } else home.parentNode.insertBefore(box, home.nextSibling);
+    /* Subscribe, language, theme, Support Us, account */
+    var sup = strip.querySelector('.tt-support-strip');
+    if (sup) sup.parentNode.insertBefore(box, sup); else strip.appendChild(box);
   }
   place();
   /* tt-sync.js builds the right side of the bar later: step in between once it is there */
   if (window.MutationObserver) new MutationObserver(function (m, o) {
     if (strip.querySelector('.tt-support-strip')) { o.disconnect(); place(); }
   }).observe(strip, { childList: true, subtree: true });
-  if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
 })();
