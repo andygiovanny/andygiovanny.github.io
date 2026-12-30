@@ -732,12 +732,13 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **TRANSLATED CUSTOM TIMERS SHARE THE THEME (2026-12-30, Opus — Andy: "ok fix it first").** id, es, pt and vi saved the theme under `site-theme`; they now use `tt_theme_v1` like every timer, and still read `site-theme` when the shared key is empty, so old choices count. No stored value is changed or removed. Same bug still on the translated Streaks, Stats and Days Until (12 pages), waiting for Andy's go.
+
 - **NEW TOP AREA ON ALL 20 TRANSLATED TIMERS (2026-12-30, Opus — Andy: "you can proceed with the translation timer UI").** Same as the English timers (entries below): mode bar on the four Homes, four buttons on one desktop row, language and theme icons in the red bar with ID, ES, PT or VI, and the smaller Custom Timer mascot.
   - Other Rhythm's button is now: id "Timer & Alat", es "Timers y Más", pt "Timers e Mais", vi "Hẹn Giờ & Công Cụ". Spanish and Portuguese say "and more" because "and tools" was too long for one row. The section headings further down did not change.
   - Home's mode bar moved out of `index.html` into shared files, for all five languages: looks in `assets/css/tt-top-menu.css` (v=1.1), highlight in `assets/js/tt-mode-bar.js` (v=1.0). `tt-top-menu.js` is v=1.1 (translated tooltips). Change the top area there, not per page.
   - Longer words: es, pt and vi use slightly smaller buttons on desktop; id and es keep the mode bar two by two on every phone.
   - Checked in Chromium: all 25 timers from 360 to 1920px with no overlaps or cut words, settings and scroll buttons, Loop steps, English embeds unchanged. Not checked: Safari, live ads, signed in.
-  - **Found, not changed:** the four translated Custom Timers save the theme under `site-theme`, not `tt_theme_v1`, so the theme picked there does not carry over to other pages.
 
 - **CUSTOM TIMER MASCOT, ENGLISH ONLY (2026-12-30, Opus — Andy: "it seems a bit big the mascot?").** On windows taller than 1000px it was 360px, against 235px on 52/17 and 20-20-20. Now 235px too, so the clock and buttons sit about 130px higher there. Shorter windows, tablets, phones and embeds did not change. The translated Custom Timers got it with the entry above.
 
