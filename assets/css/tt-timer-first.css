@@ -41,6 +41,9 @@
   html:not(.tt-embed) .stage .ft-duck-wrap { width: auto; max-width: 100%; height: 100%; border-radius: 18px; }
 }
 
+/* 52/17's break duck is a video: show all of it when its box is shorter than it is wide */
+html .stage #chickVideo { object-fit: contain; }
+
 /* tablets: both ways up, and any window from 576px to 991px wide */
 @media (min-width: 576px) and (max-width: 991px),
        (min-width: 992px) and (max-width: 1199px) and (orientation: portrait),

@@ -699,6 +699,8 @@
         width: 150px !important; flex: 0 0 150px;
     }
     html.tt-embed-s .tomato-cartoon { max-height: 150px !important; }
+    /* wide mascots shrink to fit instead of running off the card or under the clock */
+    html.tt-embed-s img.tomato-cartoon.tt-mascot-anim { max-width: 170px !important; }
     html.tt-embed-s #tt-widget-core .row > .col-12 > .w-100.p-1 {
         order: 2; width: auto !important; flex: 0 0 auto; justify-content: center;
         min-width: 264px; align-items: flex-start !important; text-align: left;
@@ -3411,7 +3413,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <script src="assets/js/tt-rewards.js?v=1.13"></script>
 <script src="assets/js/ttstatpins.js?v=2.16"></script>
 <script src="assets/js/tomato.js?v=1.1"></script>
-<script src="assets/js/tt-mascot.js?v=1.22"></script>
+<script src="assets/js/tt-mascot.js?v=1.23"></script>
 <script src="/assets/js/tt-mascot-unlocks.js?v=1.22"></script>
 <script>
 /* Mascot engine v1.0 — real alpha WebP animation replaces the 2-frame SVG
