@@ -1,0 +1,26 @@
+/* The "Timers" and "Tools" card rows, for pages that do not carry these styles themselves. */
+/* cards row — canonical tt-card style, same as every other page */
+.tt-cards { max-width: 1200px; margin: 48px auto 0; padding: 0 20px; font-family: 'Baloo Tammudu', cursive, sans-serif; }
+.tt-cards-title { font-size: 1.5rem; color: var(--text); margin: 0 0 14px; }
+.tt-card-row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+               padding: 6px 4px 18px; -webkit-overflow-scrolling: touch; }
+.tt-card-row::-webkit-scrollbar { height: 8px; }
+.tt-card-row::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+.tt-card { flex: 0 0 240px; scroll-snap-align: start; background: var(--panel); border-radius: 18px;
+           overflow: hidden; text-decoration: none; border: 1px solid var(--border);
+           box-shadow: 0 3px 10px rgba(88, 36, 14, .08);
+           transition: transform .18s ease, box-shadow .18s ease; }
+.tt-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(88, 36, 14, .14); }
+.tt-card img { width: 100%; height: 170px; object-fit: contain; padding: 18px;
+               background: #FBF3E4; box-sizing: border-box; }
+.tt-card-text { padding: 12px 16px 16px; }
+.tt-card h3 { font-size: 1.05rem; color: var(--text); margin: 0 0 4px; }
+.tt-card p { font-size: .85rem; color: var(--muted); margin: 0; line-height: 1.45; }
+html.theme-dark .tt-cards-title { color: var(--accent); }
+html.theme-dark .tt-card { background: var(--panel2); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
+html.theme-dark .tt-card:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
+html.theme-dark .tt-card img { background: #1c1410; }
+html.theme-dark .tt-card h3 { color: var(--accent); }
+
+/* Support Us lays its page out in a column: keep the row inside the screen */
+.tt-cards { width: 100%; min-width: 0; box-sizing: border-box; }

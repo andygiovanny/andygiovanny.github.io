@@ -339,8 +339,9 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.9">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.0">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
+<link rel="stylesheet" href="/assets/css/tt-cards.css?v=1.0">
 </head>
 <body class="tt-open-header">
 
@@ -385,7 +386,10 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <div class="header-nav">
     <div class="button-row">
       <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
-      <a href="https://www.tomatotimers.com/vi/" target="_self" class="button-style">Đồng Hồ Pomodoro</a>
+      <a href="https://www.tomatotimers.com/vi/" target="_self" class="button-style">Hẹn Giờ Pomodoro</a>
+    </div>
+    <div class="button-row">
+      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Hẹn Giờ &amp; Công Cụ</button>
       <a href="https://www.tomatotimers.com/vi/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
     </div>
   </div>
@@ -503,6 +507,74 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <div class="faq-q">Dữ liệu của tôi ra sao nếu tôi đăng nhập?</div>
   <p class="faq-a">Khi đăng nhập bằng Google, dữ liệu TomatoTimers của bạn — công việc, thống kê, chuỗi ngày, đếm ngược, bố cục bảng và cài đặt — được đồng bộ vào kho đám mây riêng của bạn để theo bạn trên mọi thiết bị. Dữ liệu không bao giờ bị bán, chia sẻ hay dùng cho quảng cáo. Bạn có thể xóa bản đồng bộ bất cứ lúc nào từ menu tài khoản: bấm ảnh đại diện rồi chọn Delete synced data. Trình duyệt vẫn luôn giữ bản lưu cục bộ.</p>
 </div>
+
+<section id="other-rhythm" class="tt-cards" aria-label="Hẹn Giờ">
+  <h2 class="tt-cards-title">Hẹn Giờ</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/">
+      <img src="/assets/images/tomato-cartoon.svg" alt="Lin vật Tomato của hẹn giờ tập trung Pomodoro" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Hẹn Giờ Pomodoro</h3>
+        <p>Nhịp tập trung 25 phút kinh điển với giờ nghỉ ngắn và dài — hẹn giờ chính của chúng tôi cho làm việc sâu và học tập.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/52-17/">
+      <img src="/assets/images/52-17-card.png" alt="Lin vật gà con với hẹn giờ sprint và nghỉ 52/17" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Hẹn Giờ 52/17</h3>
+        <p>Làm việc tập trung 52 phút, sau đó nghỉ 17 phút để thật sự thư giãn — nhịp làm việc sâu được đo từ những người hiệu quả nhất.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/20-20-20-rule/">
+      <img src="/assets/images/1.svg" alt="Lin vật gà con Tomato của hẹn giờ nghỉ mắt 20-20-20" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Hẹn Giờ Quy Tắc 20-20-20</h3>
+        <p>Mỗi 20 phút, nhìn ra xa 6 mét trong 20 giây — nhịp nghỉ mắt nhẹ nhàng chống mỏi mắt do màn hình.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/flowtime/">
+      <img src="/assets/images/flowtime-card.png" alt="Lin vật gà con làm việc trên laptop cho hẹn giờ kỹ thuật Flowtime" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Hẹn Giờ Kỹ Thuật Flowtime</h3>
+        <p>Làm việc miễn còn hưng phấn trong khi phần nghỉ nạp dần theo thời gian thực — nhận thời gian nghỉ tương xứng với công việc bạn thật sự làm.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/custom-timer/">
+      <img src="/assets/images/custom-timer-card.png" alt="Linh vật gà con của trang Tự Tạo Hẹn Giờ" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Tự Tạo Hẹn Giờ</h3>
+        <p>Xếp chồng, đặt tên và lặp các giai đoạn của riêng bạn — hẹn giờ tự lắp từ đầu cho học tập, tập luyện hoặc interval.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="tools" class="tt-cards" aria-label="Công Cụ">
+  <h2 class="tt-cards-title">Công Cụ</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Linh vật gà con làm việc tại bàn với laptop và cà chua, công cụ Quản lý công việc" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Quản lý công việc</h3>
+        <p>Lên kế hoạch ngày của bạn với công việc, hạn chót, thẻ và lịch lặp — mở bảng Kanban đầy đủ khi cần, và bắt đầu việc trên timer chỉ bằng một cú nhấn.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/days-until/">
+      <img src="/assets/images/days-until-card.png" alt="Linh vật gà con của công cụ đếm ngược Days Until" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Days Until</h3>
+        <p>Đếm ngược trực tiếp tới những deadline quan trọng — thi cử, ra mắt, kỳ nghỉ — với biểu tượng, màu sắc và một ghim đồng hành trên các trang hẹn giờ của bạn.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/vi/streaks/">
+      <img src="/assets/images/streaks-card.png" alt="Linh vật gà con đeo kính một mắt của Streak Counter, công cụ theo dõi thói quen hằng ngày" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Streak Counter</h3>
+        <p>Trình theo dõi thói quen hằng ngày vẽ chuỗi ngày của bạn trên một tờ lịch lớn — điểm danh mỗi ngày, giữ chuỗi luôn sống và ghim chuỗi yêu thích lên bất kỳ trang hẹn giờ nào.</p>
+      </div>
+    </a>
+  </div>
+</section>
 
 <div class="site-footer">
   <div class="f-links">

@@ -956,8 +956,9 @@
     body { padding-bottom: 110px; }
   }
 </style>
-<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.9">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.0">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
+<link rel="stylesheet" href="/assets/css/tt-cards.css?v=1.0">
 </head>
 <body class="tt-open-header tt-wb-header">
 
@@ -995,9 +996,10 @@
   <div class="header-nav">
     <div class="button-row">
       <button type="button" class="button-style" onclick="ttOpenWelcome()">How It Works</button>
+      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
     </div>
     <div class="button-row">
-      <a href="https://www.tomatotimers.com/" target="_self" class="button-style">Pomodoro Timer</a>
+      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers &amp; Tools</button>
       <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
     </div>
   </div>
@@ -1248,6 +1250,74 @@
   <div class="faq-q">Do the widgets stay in sync with the timer pages?</div>
   <p class="faq-a">Yes. The widgets on the board are the same engines as the full pages, reading the same browser storage — a task you check off on the board is checked off on the timer page, and the streak you mark in the widget shows up in the streaks tracker.</p>
 </div>
+
+<section id="other-rhythm" class="tt-cards" aria-label="Timers">
+  <h2 class="tt-cards-title">Timers</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/">
+      <img src="/assets/images/tomato-cartoon.svg" alt="Tomato mascot of the Pomodoro focus timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Pomodoro Timer</h3>
+        <p>The classic 25-minute focus rhythm with short and long breaks — our main timer for deep work and study sessions.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/52-17/">
+      <img src="/assets/images/52-17-card.png" alt="Chick mascot with 52/17 sprint and rest timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>52/17 Timer</h3>
+        <p>Work 52 focused minutes, then take 17 to truly unplug — the deep-work rhythm measured from the most productive people.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/20-20-20-rule/">
+      <img src="/assets/images/1.svg" alt="Tomato chick mascot of the 20-20-20 eye break timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>20-20-20 Rule Timer</h3>
+        <p>Every 20 minutes, look 20 feet away for 20 seconds — a gentle eye-break rhythm that fights digital eye strain.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/flowtime/">
+      <img src="/assets/images/flowtime-card.png" alt="Chick mascot working at a laptop for the flowtime technique timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Flowtime Technique Timer</h3>
+        <p>Work as long as you're in flow while your break charges in real time — earn rest sized to the work you actually did.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/custom-timer/">
+      <img src="/assets/images/custom-timer-card.png" alt="Chick mascot building a custom timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Build Your Own Timer</h3>
+        <p>Stack, name and loop your own phases — a custom timer for study, workouts, classrooms or meetings.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="tools" class="tt-cards" aria-label="Tools">
+  <h2 class="tt-cards-title">Tools</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Chick mascot working at a desk with a laptop and a tomato, the Task Manager tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Task Manager</h3>
+        <p>Plan your day with to-dos, due dates, tags and repeats — open a full Kanban board when you need it, and start any task on your timer in one click.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/days-until/">
+      <img src="/assets/images/days-until-card.png" alt="Chick mascot of the Days Until deadline countdown tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Days Until Countdown</h3>
+        <p>Live countdown to the deadlines that matter — exams, launches, holidays — with icons, colors and a pin that rides along on your timer pages.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/streaks/">
+      <img src="/assets/images/streaks-card.png" alt="Chick mascot of the Streak Counter daily check-in tool" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Streak Counter</h3>
+        <p>Build a chain and don't break it — daily check-ins and count-up streaks painted across one big calendar, pinable to your timers.</p>
+      </div>
+    </a>
+  </div>
+</section>
 
 <div class="site-footer">
   <div class="f-links">

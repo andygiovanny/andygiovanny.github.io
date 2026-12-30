@@ -171,3 +171,9 @@ html:not(.tt-embed) body img#logo:not(#_), html:not(.tt-embed) body img#logoAvat
   html body #yt-promo select#theme-select, html body #yt-promo select#lang-select { min-width: 0; }
 }
 }
+
+/* Themes and Support Us: the header keeps the same middle column as the other pages */
+@media (min-width: 1200px) {
+  html:not(.tt-embed) body.tt-open-header:not(.tt-wb-header) .header { box-sizing: border-box; width: 100%; max-width: 1140px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
+  html:not(.tt-embed) body.tt-open-header:not(.tt-wb-header) .header-logo { margin-left: 20px; }
+}

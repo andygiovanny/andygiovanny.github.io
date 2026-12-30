@@ -339,8 +339,9 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.9">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.0">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
+<link rel="stylesheet" href="/assets/css/tt-cards.css?v=1.0">
 </head>
 <body class="tt-open-header">
 
@@ -386,6 +387,9 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     <div class="button-row">
       <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
       <a href="https://www.tomatotimers.com/id/" target="_self" class="button-style">Timer Pomodoro</a>
+    </div>
+    <div class="button-row">
+      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timer &amp; Alat</button>
       <a href="https://www.tomatotimers.com/id/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
     </div>
   </div>
@@ -503,6 +507,74 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
   <div class="faq-q">Apa yang terjadi dengan dataku kalau aku masuk?</div>
   <p class="faq-a">Masuk dengan Google menyinkronkan data TomatoTimers-mu — tugas, statistik timer, rentetan, hitung mundur, tata letak board, dan pengaturan — ke penyimpanan cloud pribadimu, sehingga ikut ke semua perangkat. Data tidak pernah dijual, dibagikan, atau dipakai untuk iklan. Kamu bisa menghapus salinan yang tersinkron kapan saja dari menu akun: klik avatarmu, lalu Delete synced data. Browser-mu tetap menyimpan salinan lokalnya.</p>
 </div>
+
+<section id="other-rhythm" class="tt-cards" aria-label="Timer">
+  <h2 class="tt-cards-title">Timer</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/id/">
+      <img src="/assets/images/tomato-cartoon.svg" alt="Maskot Tomato dari timer fokus Pomodoro" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer Pomodoro</h3>
+        <p>Ritme fokus 25 menit klasik dengan istirahat pendek dan panjang — timer utama kami untuk kerja fokus dan sesi belajar.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/52-17/">
+      <img src="/assets/images/52-17-card.png" alt="Maskot chick dengan timer sprint dan istirahat 52/17" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer 52/17</h3>
+        <p>Kerja fokus 52 menit, lalu istirahat 17 menit untuk benar-benar lepas — ritme kerja fokus yang diukur dari orang-orang paling produktif.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/20-20-20-rule/">
+      <img src="/assets/images/1.svg" alt="Maskot chick Tomato dari timer jeda mata 20-20-20" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer Aturan 20-20-20</h3>
+        <p>Setiap 20 menit, lihat ke jarak 20 kaki (6 meter) selama 20 detik — ritme jeda mata yang lembut dan melawan kelelahan mata digital.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/flowtime/">
+      <img src="/assets/images/flowtime-card.png" alt="Maskot chick bekerja di laptop untuk timer teknik flowtime" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer Teknik Flowtime</h3>
+        <p>Kerja selama kamu masih dalam aliran (flow) sementara istirahatmu terisi secara real time — dapatkan istirahat yang sesuai dengan kerja yang benar-benar kamu lakukan.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/custom-timer/">
+      <img src="/assets/images/custom-timer-card.png" alt="Maskot chick dari pembuat timer Bikin Timer Sendiri" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Bikin Timer Sendiri</h3>
+        <p>Susun, beri nama, dan loop fase-fasemu sendiri — timer yang kamu rakit dari nol untuk belajar, workout, atau interval.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="tools" class="tt-cards" aria-label="Alat">
+  <h2 class="tt-cards-title">Alat</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/id/tasks/">
+      <img src="/assets/images/tasks-card.png" alt="Maskot chick bekerja di meja dengan laptop dan tomat, alat Manajer Tugas" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Manajer Tugas</h3>
+        <p>Atur harimu dengan tugas, tenggat, tag, dan pengulangan — buka papan Kanban penuh saat dibutuhkan, dan mulai tugas di timer-mu dengan satu klik.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/days-until/">
+      <img src="/assets/images/days-until-card.png" alt="Maskot chick alat hitung mundur deadline Days Until" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Days Until</h3>
+        <p>Hitung mundur live ke deadline yang penting — ujian, launching, liburan — dengan ikon, warna, dan pin yang ikut tampil di halaman timermu.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/id/streaks/">
+      <img src="/assets/images/streaks-card.png" alt="Maskot chick bermonokel dari Streak Counter pelacak kebiasaan harian" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Streak Counter</h3>
+        <p>Pelacak kebiasaan harian yang menggambar streak kamu di satu kalender besar — check in setiap hari, jaga streak tetap hidup, dan sematkan streak favoritmu di halaman timer mana pun.</p>
+      </div>
+    </a>
+  </div>
+</section>
 
 <div class="site-footer">
   <div class="f-links">

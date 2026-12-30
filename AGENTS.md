@@ -732,6 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Sonnet): Same four header places on every page and language: My Workbench, Pomodoro Timer (timer pages: their settings button), Timers & Tools, Ambience Studio (Workbench: How It Works first; Ambience: Custom Ambience last). Tasks, Workbench, Themes and Support Us got the Timers and Tools card rows (assets/css/tt-cards.css). Themes and Support Us headers sit in the middle column (tt-top-menu.css v2.0).
 - 2026-12-30 (Sonnet): One logo size on every page and language (180px; 150px under 700px), set in tt-top-menu.css v1.9. Also kept the closed theme/language pills their old width in narrow computer windows after the dropdown restyle.
 - 2026-12-30 (Sonnet): All dropdown lists (theme, language, sound, sort, settings) are styled in Chrome/Edge on computers with appearance: base-select (end of tt-top-menu.css v1.7; custom theme colours in tt-custom-theme.js v1.9). Regular system font in the lists. Safari, Firefox and phones keep their native menus. A new <select> gets this automatically; if its closed box shrinks, give it a min-width there.
 - 2026-12-30 (Sonnet): Workbench and Support Us (all languages) show the light-text logo in dark theme (tt-top-menu.js v1.3).

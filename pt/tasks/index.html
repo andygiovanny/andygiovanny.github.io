@@ -818,8 +818,9 @@
       }
     </style>
 <link rel="stylesheet" href="/assets/css/tt-side-ads.css?v=1.1">
-<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.9">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.0">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
+<link rel="stylesheet" href="/assets/css/tt-cards.css?v=1.0">
 </head>
 <body>
 
@@ -866,11 +867,11 @@
   <div class="header-nav">
     <div class="button-row">
       <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
-      <a href="https://www.tomatotimers.com/pt/" target="_self" class="button-style">Cronômetro Pomodoro</a>
+      <a href="https://www.tomatotimers.com/pt/" target="_self" class="button-style">Timer Pomodoro</a>
     </div>
     <div class="button-row">
-      <a href="https://www.tomatotimers.com/pt/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio</a>
-      <a href="https://www.tomatotimers.com/pt/streaks/" target="_self" class="button-style">Streaks</a>
+      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers e Mais</button>
+      <a href="https://www.tomatotimers.com/pt/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
     </div>
   </div>
 </div>
@@ -1005,6 +1006,67 @@
   <p>Digite #etiqueta direto no título de uma tarefa (ou use a pílula + etiqueta em qualquer cartão) e a tarefa fica etiquetada. A barra lateral lista todas as etiquetas em uso — clique em uma ou mais para filtrar, ou digite #etiqueta direto na caixa de pesquisa junto com palavras para buscar em títulos, notas e subtarefas. O menu de ordenação ao lado do botão de quadro alterna entre a sua ordem manual e Prazo, Estimativa, Mais recentes, Sinalizadas primeiro, A–Z ou Cor (agrupadas como as etiquetas do Finder, com as sem cor por último). A seção Cores da barra lateral filtra por uma ou mais cores com um clique.</p>
   <h2>A minha lista de tarefas fica salva? Funciona em outros dispositivos?</h2>
   <p>Sua lista fica salva no armazenamento local deste navegador, então sobrevive a atualizações e reinícios. Ela vive apenas neste navegador — nada é enviado a um servidor.</p>
+</section>
+
+<section id="other-rhythm" class="tt-cards" aria-label="Timers">
+  <h2 class="tt-cards-title">Timers</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/">
+      <img src="/assets/images/tomato-cartoon.svg" alt="Mascote Tomato do timer de foco Pomodoro" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer Pomodoro</h3>
+        <p>O clássico ritmo de foco de 25 minutos com pausas curtas e longas — nosso timer principal para trabalho profundo e sessões de estudos.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/52-17/">
+      <img src="/assets/images/52-17-card.png" alt="Mascote pintinho com timer de sprint e descanso 52/17" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer 52/17</h3>
+        <p>Trabalhe 52 minutos focado, depois tire 17 para desconectar de verdade — o ritmo de trabalho profundo medido a partir das pessoas mais produtivas.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/20-20-20-rule/">
+      <img src="/assets/images/1.svg" alt="Mascote pintinho Tomato do timer de descanso ocular 20-20-20" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer da Regra 20-20-20</h3>
+        <p>A cada 20 minutos, olhe para 6 metros de distância por 20 segundos — um ritmo de descanso ocular suave que combate a fadiga visual digital.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/flowtime/">
+      <img src="/assets/images/flowtime-card.png" alt="Mascote pintinho trabalhando no laptop para o timer da técnica Flowtime" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Timer da Técnica Flowtime</h3>
+        <p>Trabalhe enquanto estiver no fluxo enquanto sua pausa carrega em tempo real — ganhe descanso no tamanho do trabalho que você realmente fez.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/custom-timer/">
+      <img src="/assets/images/custom-timer-card.png" alt="Mascote pintinho do criador Crie Seu Próprio Timer" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Crie Seu Próprio Timer</h3>
+        <p>Empilhe, nomeie e repita suas próprias fases — um timer que você monta do zero para estudos, treinos ou intervalos.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="tools" class="tt-cards" aria-label="Ferramentas">
+  <h2 class="tt-cards-title">Ferramentas</h2>
+  <div class="tt-card-row">
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/days-until/">
+      <img src="/assets/images/days-until-card.png" alt="Mascote de pintinho da ferramenta de contagem regressiva Days Until" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Days Until</h3>
+        <p>Contagem regressiva ao vivo para os prazos que importam — provas, lançamentos, feriados — com ícones, cores e um pin que acompanha você nas páginas de timer.</p>
+      </div>
+    </a>
+    <a class="tt-card" href="https://www.tomatotimers.com/pt/streaks/">
+      <img src="/assets/images/streaks-card.png" alt="Mascote de pintinho de monóculo do Streak Counter, rastreador de hábitos diário" loading="lazy">
+      <div class="tt-card-text">
+        <h3>Streak Counter</h3>
+        <p>Um rastreador de hábitos diário que desenha suas sequências em um grande calendário — faça check-in todos os dias, mantenha a sequência viva e fixe sua favorita em qualquer página de timer.</p>
+      </div>
+    </a>
+  </div>
 </section>
 
 <footer class="site-footer">
