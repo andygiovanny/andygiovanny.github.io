@@ -91,3 +91,22 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
   html:lang(es):not(.tt-embed) .nav-buttons-row { gap: 6px !important; }
   html:lang(es):not(.tt-embed) .nav-buttons-row > * { font-size: 12px !important; padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; }
 }
+
+/* ── Workbench and Themes (body.tt-open-header): no white header bar, the logo and pill buttons
+   sit on the page like everywhere else. Phones keep their compact header. ── */
+@media (min-width: 700px) {
+  html:not(.tt-embed) body.tt-open-header .header { position: static; background: transparent; border-bottom: 0; box-sizing: border-box; padding-top: 12px; padding-bottom: 0; }
+  html:not(.tt-embed) body.tt-open-header .header-logo { height: 54px; width: auto; margin: 0; }
+  html:not(.tt-embed) body.tt-open-header .header-nav { flex: 0 1 auto; margin-left: auto; padding-top: 0; }
+  html:not(.tt-embed) body.tt-open-header .header-nav .button-style { border-radius: 50px; border: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0;
+    font-size: 14px; line-height: 1; padding: 13px 18px 9px; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
+  html:not(.tt-embed):not(.theme-dark):not(.tt-studio-themed) body.tt-open-header .header-nav .button-style { background-color: #fff; color: #8e552b; }
+  html:not(.tt-embed):not(.theme-dark):not(.tt-studio-themed) body.tt-open-header .header-nav .button-style:hover { color: var(--accent); border-color: var(--accent); }
+}
+/* Workbench: line the header up with the board */
+@media (min-width: 700px) {
+  html:not(.tt-embed) body.tt-wb-header .header { max-width: var(--wb-w); margin: 0 auto; padding-left: 4px; padding-right: 4px; }
+}
+@media (min-width: 700px) and (max-width: 1043px) {
+  html:not(.tt-embed) body.tt-wb-header .header { padding-left: 12px; padding-right: 12px; }
+}
