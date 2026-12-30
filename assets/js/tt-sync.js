@@ -193,21 +193,40 @@
       });
     }
     /* One Tap needs third-party cookies, which Safari's ITP blocks — there the
-       prompt just never shows. Go straight to the classic popup on Safari so
-       it fires inside the click gesture (instant + not blocked by the popup
-       blocker). CriOS = iOS Chrome (WebKit too). */
+       prompt just never shows, so Safari uses the classic popup. Safari only
+       allows a popup that opens right on the click, so the SDK (and Firebase's
+       helper frame) must be loaded BEFORE that click: see warmPopup() below
+       and safariSignIn(). CriOS = iOS Chrome (WebKit too). */
     var IS_SAFARI = /Safari/.test(navigator.userAgent) &&
       !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|Android/.test(navigator.userAgent);
+    var popupWarm = false, warming = null;
     return {
+      /* Safari only: load everything the popup needs, ahead of the click */
+      popupNeedsWarm: IS_SAFARI,
+      popupReady: function () { return popupWarm; },
+      warmPopup: function () {
+        if (!warming) {
+          warming = loadSdk().then(function (s) {
+            /* resolves once Firebase has also set up its popup helper frame */
+            return s.auth.authStateReady();
+          }).then(function () { popupWarm = true; })
+            .catch(function (e) { warming = null; throw e; });
+        }
+        return warming;
+      },
       async signIn() {
         var s = await loadSdk();
+        if (IS_SAFARI) {
+          var credS = await s.authM.signInWithPopup(s.auth, new s.authM.GoogleAuthProvider());
+          return credS.user;
+        }
         var gisOk = true;
         try {
           await loadGis();
         } catch (e) {
           gisOk = false; /* GIS script blocked (ad blocker etc.) */
         }
-        if (gisOk && !IS_SAFARI) {
+        if (gisOk) {
           /* primary: GIS → ID token → Firebase credential (no firebaseapp hop) */
           var res = await requestIdToken();
           if (res && res.token) {
@@ -684,7 +703,11 @@
     paint();
     chip.addEventListener('click', async function () {
       if (!currentUid) {
-        if (!privacyAgreed()) { openPrivacy('consent', doSignIn); return; }
+        if (!privacyAgreed()) {
+          openPrivacy('consent', doSignIn);
+          warmSafari(); /* loads while the visitor reads the privacy box */
+          return;
+        }
         await doSignIn();
       } else {
         menu.classList.toggle('open');
@@ -719,7 +742,80 @@
     window.addEventListener('resize', function () {
       if (menu.classList.contains('open')) fitMenu();
     });
+    /* ── Safari: load first, then open the popup right on a click ── */
+    function safariAdapter() {
+      var a = getAdapter();
+      return a.popupNeedsWarm ? a : null;
+    }
+    function warmSafari() {
+      var a = safariAdapter();
+      if (a) a.warmPopup().catch(function () {}); /* the step below shows failures */
+    }
+    /* head start for visitors who already agreed: pointing at the button */
+    ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) {
+      chip.addEventListener(ev, function () {
+        if (!currentUid && privacyAgreed()) warmSafari();
+      }, { passive: true });
+    });
+    async function safariSignIn(a) {
+      if (!a.popupReady()) { openGoogleStep(a, false); return; }
+      chip.disabled = true;
+      try { var u = await a.signIn(); if (u) setUser(u); }
+      catch (e) { if (e && e.code === 'auth/popup-blocked') openGoogleStep(a, true); }
+      chip.disabled = false;
+    }
+    /* small box whose button is a fresh click for the popup */
+    function openGoogleStep(a, blocked) {
+      var ov = document.createElement('div');
+      ov.className = 'tt-sync-modal-ov';
+      var m = document.createElement('div');
+      m.className = 'tt-sync-modal';
+      m.style.maxWidth = '400px';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-modal', 'true');
+      m.setAttribute('aria-label', 'Sign in with Google');
+      m.innerHTML = '<h2>Sign in with Google</h2><p aria-live="polite"></p><div class="tt-sync-actions"></div>';
+      var msg = m.querySelector('p');
+      var no = document.createElement('button');
+      no.className = 'tt-sync-ghost';
+      no.textContent = 'Not now';
+      var go = document.createElement('button');
+      go.className = 'tt-sync-primary';
+      m.querySelector('.tt-sync-actions').append(no, go);
+      function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+      function esc(e) { if (e.key === 'Escape') close(); }
+      function state(text, label, busy) {
+        msg.textContent = text;
+        go.textContent = label;
+        go.disabled = busy;
+        go.style.opacity = busy ? '.6' : '';
+        go.style.cursor = busy ? 'wait' : '';
+        if (!busy && ov.isConnected) go.focus();
+      }
+      function load() {
+        state('Getting Google sign-in ready…', 'One moment…', true);
+        a.warmPopup().then(function () {
+          state('Ready. Google will open in a small window.', 'Continue with Google', false);
+        }, function () {
+          state('Google sign-in could not load. Check your connection and try again.', 'Try again', false);
+        });
+      }
+      go.addEventListener('click', function () {
+        if (!a.popupReady()) { load(); return; }
+        close();
+        safariSignIn(a);
+      });
+      no.addEventListener('click', close);
+      ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+      document.addEventListener('keydown', esc);
+      ov.appendChild(m);
+      document.body.appendChild(ov);
+      if (blocked) state('Your browser blocked the Google window. Try again, or allow pop-ups for this site.', 'Try again', false);
+      else load();
+    }
     async function doSignIn() {
+      var sa = safariAdapter();
+      if (sa) return safariSignIn(sa);
       chip.disabled = true;
       try { var u = await getAdapter().signIn(); if (u) setUser(u); } catch (e) {}
       chip.disabled = false;
