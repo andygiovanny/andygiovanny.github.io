@@ -1,0 +1,128 @@
+/* TomatoTimers: the other English pages on tablets, phones and small windows (2026-12-30)
+   Tasks, Days Until, Streaks, Stats, Reward, Ambience, Workbench, Themes and Support Us.
+   Link it last, after tt-small-screens.css, which already puts the logo and four buttons on one
+   row from 700px. Here: the same pills, two by two, on phones, and things that used to
+   stack or get cut off. Embeds (.tt-embed) are not touched. */
+
+/* ── tablets and small windows ── */
+@media (min-width: 700px) and (max-width: 1199px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) {
+  /* Workbench, Themes, Support Us */
+  html:not(.tt-embed) body.tt-open-header .header { order: 0; flex-wrap: nowrap; }
+  html:not(.tt-embed) body.tt-open-header .header-nav { flex-wrap: nowrap; gap: 6px; }
+  html:not(.tt-embed) body.tt-open-header .header-nav .button-row { flex-wrap: nowrap; }
+  html:not(.tt-embed) body.tt-open-header img#logo.header-logo:not(#_) { width: clamp(140px, 18vw, 180px) !important; height: auto !important; }
+  /* Ambience */
+  html:not(.tt-embed) .header-top-row { gap: 12px; }
+  html:not(.tt-embed) .nav-links-right .nav-buttons-row { gap: 6px !important; }
+  html:not(.tt-embed) .nav-links-right .nav-buttons-row > .pill-btn { height: 44px; box-sizing: border-box; white-space: nowrap; line-height: 1;
+    font-size: clamp(11.5px, 1.62vw, 16px); padding: 16px clamp(7px, 1.4vw, 18px) 10px; }
+}
+
+@media (min-width: 700px) and (max-width: 991px) {
+  /* Tasks: the Repeat button stays on the row; Streaks: its labels stay on one line */
+  html:not(.tt-embed) .tm-zone .add-row > #addEstimate { max-width: 112px !important; padding-left: 10px; padding-right: 4px; font-size: 12.5px; }
+  html:not(.tt-embed) .tm-zone .add-row > .quick-date, html:not(.tt-embed) .tm-zone .add-row > #addRepeatBtn { padding-left: 9px; padding-right: 9px; }
+  html:not(.tt-embed) #stats > .stat .lbl { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+}
+@media (min-width: 761px) and (max-width: 819px) {
+  html:not(.tt-embed) .tm-zone .add-row { gap: 5px; }
+  html:not(.tt-embed) .tm-zone .add-row > #addEstimate { max-width: 100px !important; }
+  html:not(.tt-embed) .tm-zone .add-row > #addDue { max-width: 132px; padding-left: 9px; padding-right: 6px; font-size: 13px; }
+  html:not(.tt-embed) .tm-zone .add-row > .quick-date { padding-left: 7px; padding-right: 7px; }
+}
+@media (min-width: 700px) and (max-width: 767px) {
+  /* Ambience: all four buttons fit, and the sound mixes stay on one line */
+  html:not(.tt-embed) .nav-links-right .nav-buttons-row { gap: 4px !important; }
+  html:not(.tt-embed) .nav-links-right .nav-buttons-row > .pill-btn { letter-spacing: 0; }
+  html:not(.tt-embed) .mode-pills-row > .mode-pill { font-size: 13px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+}
+
+/* ── phones and narrow windows: centered logo, four pills two by two ── */
+@media (max-width: 699px) {
+  html:not(.tt-embed) .header .header-left { flex: 0 0 100%; justify-content: center; padding-left: 0; }
+  html:not(.tt-embed) .header .header-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 0 0 100%; width: 100%; margin: 0; box-sizing: border-box; }
+  html:not(.tt-embed) .header .header-nav .button-row { display: contents; }
+  html:not(.tt-embed) .header .header-nav .button-style.button-style { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; margin: 0; }
+  html:not(.tt-embed) body.tt-open-header .header { position: static; gap: 10px; padding: 12px 15px 10px; background: transparent; border-bottom: 0; }
+  html:not(.tt-embed) body.tt-open-header .header-nav .button-style.button-style { border: 1px solid var(--border); border-radius: 50px; text-transform: uppercase; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
+  html:not(.tt-embed) body.tt-open-header .header-logo { margin: 0; }
+  html:not(.tt-embed):not(.theme-dark):not(.tt-studio-themed) body.tt-open-header .header-nav .button-style { background-color: #fff; color: #8e552b; }
+  /* Support Us: the grass art starts under the red bar, behind the logo and buttons, like on computers */
+  html:not(.tt-embed) body.tt-open-header:has(.hero) .header { position: relative; z-index: 2; height: 176px; margin-bottom: -176px; align-content: flex-start; }
+  html:not(.tt-embed) body.tt-open-header .hero { padding-top: 200px; }
+
+  /* Ambience: buttons and sound mixes two by two */
+  html:not(.tt-embed) .nav-links-right { align-items: stretch !important; }
+  html:not(.tt-embed) .nav-links-right .nav-buttons-row, html:not(.tt-embed) .mode-pills-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; }
+  html:not(.tt-embed) .nav-links-right .nav-buttons-row > .pill-btn, html:not(.tt-embed) .mode-pills-row > .mode-pill { width: 100%; max-width: none; height: 44px; box-sizing: border-box; justify-content: center;
+    white-space: nowrap; font-size: 13.5px; line-height: 1; padding: 16px 6px 10px; }
+  /* the whole scene fits instead of being cut off at the sides */
+  html:not(.tt-embed) .mascot-img-box { width: 100%; height: auto; }
+  html:not(.tt-embed) .mascot-img-box .mascot-video { height: auto; }
+
+  /* sounds two by two instead of one long column */
+  html:not(.tt-embed) .sound-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html:not(.tt-embed) .sound-item { padding: 16px 10px; gap: 8px; }
+  html:not(.tt-embed) .sound-icon-img { width: 64px; height: 64px; }
+  html:not(.tt-embed) .sound-meta { gap: 5px; }
+  html:not(.tt-embed) .sound-name { font-size: 14px; line-height: 1.2; }
+  html:not(.tt-embed) .badge-status { font-size: 12px; padding: 3px 7px; }
+
+  /* the text section keeps to the screen width */
+  html:not(.tt-embed) #ambience-content { width: calc(100% + 40px); }
+  html:not(.tt-embed) #ambience-content [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* Tasks: the title and view buttons share a row, the sort menu fills the next one */
+  html:not(.tt-embed) .tm-zone .tb-toolbar .sort-select { order: 1; flex: 1 1 100%; width: 100%; }
+  /* add forms: the name gets a full line, so its hint is not cut off */
+  html:not(.tt-embed) .add-form .add-row > .grow { flex: 1 1 100%; }
+  html:not(.tt-embed) .add-form .add-row > .add-btn { flex: 1 1 100%; }
+  html:not(.tt-embed) .add-form .add-row > #dotRow { flex: 1 1 auto; }
+  html:not(.tt-embed) .add-form .add-row > :is(#addEstimate, #addDue) { flex: 1 1 40%; min-width: 0; max-width: none !important; }
+  html:not(.tt-embed) .add-form .add-row > #cdDate { flex: 1 1 150px; min-width: 0; }
+  html:not(.tt-embed) .add-form .add-row > #cdTime { flex: 1 1 110px; }
+  html:not(.tt-embed) .add-form .add-row > #stStart { flex: 1 1 150px; min-width: 0; }
+  html:not(.tt-embed) .tm-zone .add-row > #dotRow { flex: 1 1 100%; }
+
+  /* Streaks: the three numbers share a row */
+  html:not(.tt-embed) #stats > .stat { flex: 1 1 28%; min-width: 0; padding-left: 6px; padding-right: 6px; }
+  html:not(.tt-embed) #stats > .stat .lbl { font-size: 11px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  html:not(.tt-embed) .cal-wrap .cal-head { flex-wrap: nowrap; }
+  html:not(.tt-embed) .cal-wrap .cal-title { font-size: 17px; white-space: nowrap; }
+  html:not(.tt-embed) .cal-wrap .cal-nav { margin-left: auto; }
+  html:not(.tt-embed) .cal-wrap .cal-nav button { padding-left: 10px; padding-right: 10px; }
+
+  /* Stats: the period buttons stay on one row */
+  html:not(.tt-embed) .hero-copy { width: 100%; }
+  html:not(.tt-embed) .hero-copy .seg-tabs { flex-wrap: nowrap; gap: 4px; }
+  html:not(.tt-embed) .hero-copy .seg-tab { flex: 1 1 auto; padding: 9px 4px 6px; font-size: clamp(11px, 3.2vw, 13px); white-space: nowrap; }
+
+  html:not(.tt-embed) .pinboard .pb-row { gap: 4px 12px; }
+  html:not(.tt-embed) .pinboard .pb-row > .pb-name { flex-basis: 100%; }
+  html:not(.tt-embed) .pinboard .pb-chips { width: 100%; flex-wrap: nowrap; gap: 4px; }
+  html:not(.tt-embed) .pinboard .pb-chip { flex: 0 1 auto; padding: 8px clamp(4px, 1.6vw, 10px) 5px; font-size: clamp(10.5px, 2.95vw, 12.5px); white-space: nowrap; }
+
+  /* Reward: the treat name fits beside the switch */
+  html:not(.tt-embed) .goal-card .goal-head { gap: 10px; }
+  html:not(.tt-embed) .goal-card .goal-name { font-size: 22px; }
+
+  /* Support Us: tip choices line up */
+  html:not(.tt-embed) .amounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not(.tt-embed) .amounts .amt-chip { text-align: center; }
+  html:not(.tt-embed) .amounts .amt-custom { grid-column: 1 / -1; }
+  html:not(.tt-embed) .amounts .amt-custom input { flex: 1 1 0; min-width: 0; width: auto; }
+
+  /* Themes: the small preview shows the mode bar two by two, like the real timer */
+  html:not(.tt-embed) .mk-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 20px; }
+}
+@media (max-width: 350px) {
+  html:not(.tt-embed) .cal-wrap .cal-head { gap: 4px; }
+  html:not(.tt-embed) .cal-wrap .cal-title { font-size: 14px; }
+  html:not(.tt-embed) .cal-wrap .cal-nav { gap: 3px; }
+  html:not(.tt-embed) .cal-wrap .cal-nav button { padding-left: 7px; padding-right: 7px; font-size: 12px; }
+}
+
+/* Support Us in dark: the fade reaches the right edge, so the text stays readable over the grass */
+@media (max-width: 1199px) {
+  html.theme-dark:not(.tt-embed) .hero::before { -webkit-mask-image: none; mask-image: none; }
+}

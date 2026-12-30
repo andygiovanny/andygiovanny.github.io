@@ -97,3 +97,7 @@
   html:not(.tt-embed) .stage:has(.ft-duck-wrap) .energy-bar { height: 10px; }
   html:not(.tt-embed) .stage .mascot-wrap:has(.ft-duck-wrap) { height: clamp(100px, calc(100vh - 588px), 230px); }
 }
+/* the smallest phones: the globe alone leaves room for the sign-in button */
+@media (max-width: 350px) {
+  html:not(.tt-embed) #yt-promo .tt-lang-theme .lang-code { display: none; }
+}
