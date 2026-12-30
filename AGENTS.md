@@ -732,9 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-31 (Opus): Custom Timer in id, es, pt, vi and ar plays saved mixes (Andy checked the English one: "So do the translation, yeah"). Same `getPresets()` as English. Also fixed there, or no mix could play: `buildSoundUrl()` looked for the sounds under `/id/ambience/audio/` and so on, which doesn't exist, so these five pages had no ambience at all, standard mixes included. It now uses `/ambience/audio/`.
+  - Checked in Chromium: a mix saved through Ambience Studio's own window plays on all five timers in all six languages (30 pages), and stays unchanged. Not checked: Safari.
+
 - 2026-12-31 (Opus): Ambience, on Andy's go. (1) The missing sounds in id, es, pt, vi and ar: Chalkboard, Barn and Restaurant on Home, Barn on 52-17, 20-20-20-rule and flowtime. (2) The English Custom Timer plays saved mixes: `getPresets()` now reads what Ambience Studio saves (slots 1 to 4, volume 0 to 100). It only reads, so saved mixes are untouched. Slots without a saved mix keep the standard one.
   - Checked in Chromium: a saved mix of the three sounds plays on all 20 translated pages. Custom Timer: a mix of 14 sounds at the right volumes, one saved slot only, nothing saved. Not checked: Safari.
-  - Open: the same Custom Timer fix in id, es, pt, vi and ar, once Andy has checked the English one.
+  - The same Custom Timer fix in the other five languages: done the same day, see above.
 
 - 2026-12-31 (Opus): Ambience sounds missing on the English timers (Andy: "you can fix that on development"). Added Chalkboard, Barn and Restaurant to the `SOUNDS` list on Home, and Barn on 52-17, 20-20-20-rule and flowtime. A saved mix with these sounds played without them there. Saved mixes are untouched.
   - Checked in Chromium, before and after: a saved mix of all three now plays all three on the four pages. Not checked: Safari.

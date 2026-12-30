@@ -3577,10 +3577,26 @@ document.addEventListener('DOMContentLoaded', function () {
   function getPresets() {
     var saved = loadJSON(PRESETS_KEY, null);
     if (Array.isArray(saved) && saved.length) return saved;
-    return DEFAULT_PRESETS.map(function (p) { return { id: p.id, name: p.name, sounds: p.sounds.map(function (s) { return { s: s.s, v: s.v }; }) }; });
+    var slots = (saved && typeof saved === 'object') ? saved : {};
+    return DEFAULT_PRESETS.map(function (p) {
+      /* Ambience Studio saves { 1..4: { name, sounds: { id: { active, vol 0-100 } } } }.
+         Read-only here: convert to this page's list. Audio files are lowercase ('Train' -> train.ogg). */
+      var mine = slots[p.id];
+      if (mine && mine.sounds && typeof mine.sounds === 'object') {
+        return {
+          id: p.id,
+          name: mine.name || p.name,
+          sounds: Object.keys(mine.sounds).filter(function (k) {
+            var c = mine.sounds[k];
+            return c && c.active && c.vol > 0;
+          }).map(function (k) { return { s: k.toLowerCase(), v: mine.sounds[k].vol / 100 }; })
+        };
+      }
+      return { id: p.id, name: p.name, sounds: p.sounds.map(function (s) { return { s: s.s, v: s.v }; }) };
+    });
   }
 
-  function buildSoundUrl(sound) { return cacheBust + '/ambience/audio/' + encodeURIComponent(sound) + '.ogg'; }
+  function buildSoundUrl(sound) { return '/ambience/audio/' + encodeURIComponent(sound) + '.ogg'; }
 
   function ensureAudio() {
     if (audioCtx) return;
