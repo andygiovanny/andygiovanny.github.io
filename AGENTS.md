@@ -732,7 +732,9 @@ Golden rules win.
 
 ## Work log (newest on top)
 
-- **TRANSLATED CUSTOM TIMERS SHARE THE THEME (2026-12-30, Opus — Andy: "ok fix it first").** id, es, pt and vi saved the theme under `site-theme`; they now use `tt_theme_v1` like every timer, and still read `site-theme` when the shared key is empty, so old choices count. No stored value is changed or removed. Same bug still on the translated Streaks, Stats and Days Until (12 pages), waiting for Andy's go.
+- **SAME THEME FIX ON TRANSLATED STREAKS, STATS AND DAYS UNTIL (2026-12-30, Sonnet — Andy: "ok fine, go fix it then").** All 12 pages save the theme under `tt_theme_v1` now and still read `site-theme` when it is empty. No stored value is changed or removed.
+
+- **TRANSLATED CUSTOM TIMERS SHARE THE THEME (2026-12-30, Opus — Andy: "ok fix it first").** id, es, pt and vi saved the theme under `site-theme`; they now use `tt_theme_v1` like every timer, and still read `site-theme` when the shared key is empty, so old choices count. No stored value is changed or removed.
 
 - **NEW TOP AREA ON ALL 20 TRANSLATED TIMERS (2026-12-30, Opus — Andy: "you can proceed with the translation timer UI").** Same as the English timers (entries below): mode bar on the four Homes, four buttons on one desktop row, language and theme icons in the red bar with ID, ES, PT or VI, and the smaller Custom Timer mascot.
   - Other Rhythm's button is now: id "Timer & Alat", es "Timers y Más", pt "Timers e Mais", vi "Hẹn Giờ & Công Cụ". Spanish and Portuguese say "and more" because "and tools" was too long for one row. The section headings further down did not change.
