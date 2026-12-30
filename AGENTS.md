@@ -732,6 +732,14 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Opus): **The other 11 Arabic pages** (Andy: "continue to do the rest of the page"): 52-17, 20-20-20-rule, flowtime, custom-timer, tasks, days-until, streaks, stats, reward, ambience, support, all under `ar/`. Built from the Indonesian pages. Arabic pages link to each other; Themes, Workbench and Dino stay English only (Andy).
+  - Menu names stay English in Arabic too, like the other languages (Andy): My Workbench, Ambience Studio.
+  - `ar` added to the language menu, hreflang tags and language scripts of these 11 pages in all five other languages, and to `sitemap.xml`. The `ar` skip from the Home entry is gone, except on `dino/`. Arabic added to `tt-supporter.js` (v1.8 on the Arabic page).
+  - `tt-rtl.css` v1.1: tool pages, pop-ups, task board, phone drawer. Stats charts and volume sliders run left to right on purpose; the Streaks and Tasks calendars run right to left. The Support Us picture is mirrored so the duck stays clear of the text.
+  - Arabic day, session and task counts follow Arabic plural rules in the page scripts. The Arabic board scrolls with negative `scrollLeft`.
+  - Checked in Chromium 320 to 1920px: layout, language switching both ways, all links, adding tasks, timers, countdowns, streaks, stats, rewards; 190px side lanes at 1200 to 1440px. Not checked: Safari, live ads, signed in, PayPal, the wording by an Arabic reader.
+  - Found, not changed (all languages): on phones the Tasks "add subtask" button sticks out of the card; the id, es, pt and vi Stats pages have no English in their language menu.
+
 - 2026-12-30 (Opus): **Arabic Home page, `ar/index.html`** (Andy picked "Home page first"). Built from the Indonesian Home, right to left (`<html lang="ar" dir="rtl">`), title and headings based on the top Arabic searches. The other 11 pages have no Arabic yet, so the Arabic Home links to the English ones.
   - Layout: new `assets/css/tt-rtl.css` (v1.0), linked last. The clock, player buttons, volume slider and the whole red bar stay left to right (the bar has English text, and its account menu measures its distance from the right side ad).
   - Font: Baloo Tammudu has no Arabic letters. `assets/fonts/baloo-bhaijaan-2-arabic-700.woff2` (Baloo Bhaijaan 2, SIL OFL) is added under the same family name for Arabic letters only, so existing rules pick it up. Keep its `font-weight: 400`, or the browser stops combining the two and digits fall back to another font.

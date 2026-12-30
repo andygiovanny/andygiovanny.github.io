@@ -43,3 +43,80 @@ html[dir="rtl"] body, html[dir="rtl"] body * { letter-spacing: 0 !important; }
 }
 html[dir="rtl"] .modal-header .close { margin: -1rem auto -1rem -1rem; }
 html[dir="rtl"] .modal { text-align: right; }
+
+/* ── the other timers and the tool pages (v1.1) ── */
+
+/* Text blocks written with text-align: left */
+html[dir="rtl"] :is(.explainer, .ct-box, .hero, .hero-copy .page-title, .hero-copy .lead, .goal-head-text, .setup-card,
+  .sb-row, .cal-chip, .cal-chips .cal-more, .kb-col-menu button, .tm-detail-toggle) { text-align: right; }
+html[dir="rtl"] .hero-copy .lead { margin-right: 0; }
+
+/* A translated sentence in the red bar keeps its full stop at the end */
+html[dir="rtl"] #yt-promo { unicode-bidi: isolate; }
+html[dir="rtl"] #yt-promo :is(a, span, p, div) { unicode-bidi: plaintext; }
+
+/* Volume sliders: louder to the right, everywhere */
+html[dir="rtl"] input[type="range"] { direction: ltr; }
+
+/* Dropdown arrows drawn as a background */
+html[dir="rtl"] select.ct-input { padding-right: 12px; padding-left: 36px; background-position: left 14px center; }
+
+/* Colored edge of a task card, on the side where the text starts */
+html[dir="rtl"] :is(.tm-edge, .kb-edge) { left: auto; right: 0; border-radius: 4px 0 0 4px; }
+html[dir="rtl"] .kb-card { padding: 8px 15px 6px 10px; }
+html[dir="rtl"] .tm-grip { padding: 2px 6px 0 0; }
+
+/* Tasks: search box, drawer on phones, board */
+html[dir="rtl"] .sb-search svg { left: auto; right: 10px; }
+html[dir="rtl"] .sb-search input { padding: 7px 29px 5px 26px; }
+html[dir="rtl"] .sb-search-x { right: auto; left: 5px; }
+@media (max-width: 900px) {
+  html[dir="rtl"] .sb { left: auto; right: 0; border-radius: 16px 0 0 16px; transform: translateX(106%); }
+  html[dir="rtl"] body.sb-drawer .sb { transform: none; }
+}
+html[dir="rtl"] .kb-col-menu { right: auto; left: 0; }
+html[dir="rtl"] .kb-fade-l { left: auto; right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+html[dir="rtl"] .kb-fade-r { right: auto; left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+
+/* Days Until: the pin sits over the picture, away from the name */
+html[dir="rtl"] .pin-flag { right: auto; left: 12px; }
+
+/* Streaks calendar: days run right to left, so a streak's line joins the other way round */
+html[dir="rtl"] .bar.cl { left: 4px; right: -3px; border-radius: 3px 0 0 3px; }
+html[dir="rtl"] .bar.cr { right: 4px; left: -3px; border-radius: 0 3px 3px 0; }
+html[dir="rtl"] .bar.cl.cr { left: -3px; right: -3px; border-radius: 0; }
+html[dir="rtl"] .cal-day > :is(.cal-more, .cal-ms) { right: auto; left: 4px; }
+html[dir="rtl"]:not(.tt-embed) .cal-wrap .cal-nav { margin-left: 0; margin-right: auto; }
+
+/* Stats: time runs left to right in the charts, as on the clocks */
+html[dir="rtl"] :is(.bars, .mini, .hm-flex, .hm-hours-wrap) { direction: ltr; }
+html[dir="rtl"] .dleg-val { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .rec-row .rec-val { text-align: left; }
+html[dir="rtl"] .faq-item summary::before { margin-right: 0; margin-left: 10px; }
+html[dir="rtl"] .rhythm-grid > div + div { border-left: none; padding-left: 0; }
+@media (min-width: 641px) {
+  html[dir="rtl"] .rhythm-grid > div + div { border-right: 1px solid var(--border); padding-right: 18px; }
+}
+
+/* Ambience: pop-ups */
+html[dir="rtl"] .modal-close { right: auto; left: 16px; }
+html[dir="rtl"] .modal-title { padding-right: 0; padding-left: 40px; }
+html[dir="rtl"] .preset-vol-val { text-align: left; }
+
+/* Support Us: full-width top picture, mirrored so the duck stays clear of the text */
+html[dir="rtl"] .hero { margin-left: 0; margin-right: calc(50% - 50vw); background: none; }
+html[dir="rtl"] .hero::before {
+  opacity: 1; transform: scaleX(-1); -webkit-mask-image: none; mask-image: none;
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--panel) 90%, transparent) 64%, transparent 88%),
+    url(/assets/images/support-hero-bg.jpg) right 35% / cover no-repeat;
+}
+@media (max-width: 1199px) {
+  html[dir="rtl"].theme-dark .hero::before {
+    background:
+      linear-gradient(color-mix(in srgb, var(--panel) 90%, transparent) 0 0),
+      url(/assets/images/support-hero-bg.jpg) right 35% / cover no-repeat;
+  }
+}
+html[dir="rtl"] .hero .hero-duck { margin-right: 0; margin-left: auto; }
+html[dir="rtl"] .opt .tag { margin-left: 0; margin-right: auto; }

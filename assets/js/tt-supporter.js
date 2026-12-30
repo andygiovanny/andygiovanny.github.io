@@ -91,6 +91,39 @@
       "Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.": "Bulanan, tahunan, atau seumur hidup — yang mana saja cocok. Masuk dulu agar status Supporter ikut akunmu di semua perangkat, bukan hanya browser ini.",
       "fail": "Ada gangguan — tidak ada yang ditagih. Muat ulang lalu coba lagi, atau kirim email agar kami bereskan:"
     },
+    ar: {
+      "Monthly": "شهري",
+      "Yearly": "سنوي",
+      "Lifetime": "مدى الحياة",
+      "$3 / month": "$3 / شهريًا",
+      "$18 / year": "$18 / سنويًا",
+      "$54 once": "$54 مرة واحدة",
+      "Subscribe": "اشترك",
+      "Get a year": "احصل على سنة",
+      "Go lifetime": "مدى الحياة",
+      "Keep us fed": "أطعم الفريق",
+      "Two months on the house": "شهران هدية منا",
+      "One duck, forever": "بطة واحدة، للأبد",
+      "The classic. Yes, a subscription — sorry — but it keeps the duck fed every month, and you can cancel anytime right from your account menu. There is literally a button.": "الخيار الكلاسيكي. نعم، إنه اشتراك، ونعتذر عن ذلك، لكنه يطعم البطة كل شهر، ويمكنك الإلغاء في أي وقت من قائمة حسابك. يوجد زر لذلك فعلًا.",
+      "One payment, a full year of Supporter. Card works — no PayPal account needed.": "دفعة واحدة وسنة كاملة كداعم. تعمل البطاقة بلا حساب PayPal.",
+      "Pay once, Supporter forever. No renewals, no reminders, no regrets. Card works — no PayPal account needed.": "ادفع مرة واحدة وكن داعمًا للأبد. بلا تجديد وبلا تذكير وبلا ندم. تعمل البطاقة بلا حساب PayPal.",
+      "best value": "أفضل قيمة",
+      "One sec — walking you over to PayPal…": "لحظة، ننقلك إلى PayPal…",
+      "Sign in with Google to subscribe": "سجّل الدخول بحساب Google للاشتراك",
+      "Sign-in uses your Google account — same as the sync button, top right.": "تسجيل الدخول يستخدم حسابك في Google، مثل زر المزامنة في أعلى الصفحة.",
+      "Welcome, Supporter 💛": "أهلًا بك أيها الداعم 💛",
+      "Payment verified — ads are off, the workbench just got wider, and the supporter mascots are yours. Thank you so much!": "تم التحقق من الدفع. اختفت الإعلانات، وأصبحت مساحة Workbench أوسع، وشخصيات الداعمين صارت لك. شكرًا جزيلًا!",
+      "Applies on this device instantly and follows your account everywhere. Refresh any timer page to see it everywhere.": "يعمل على هذا الجهاز فورًا ويرافق حسابك في كل مكان. حدّث أي صفحة مؤقت لتراه.",
+      "No worries 💛": "لا مشكلة 💛",
+      "Checkout cancelled — nothing was charged, and the duck holds no grudges. The timers are all still free, always.": "تم إلغاء الدفع. لم يُخصم أي مبلغ، والبطة ليست غاضبة. كل المؤقتات ما زالت مجانية، دائمًا.",
+      "Almost there…": "اقتربنا…",
+      "Verifying your payment with PayPal — one moment.": "نتحقق من دفعتك مع PayPal، لحظة من فضلك.",
+      "You are a Supporter 💛": "أنت داعم 💛",
+      "Ads off, wider workbench, supporter mascots — all live on your account. Thank you for keeping the duck fed.": "بلا إعلانات، ومساحة Workbench أوسع، وشخصيات الداعمين، كلها مفعّلة في حسابك. شكرًا لأنك تطعم البطة.",
+      "Pick your flavor": "اختر ما يناسبك",
+      "Monthly, yearly or lifetime — whatever fits. Sign in first so Supporter follows your account across devices, not just this browser.": "شهري أو سنوي أو مدى الحياة، كما يناسبك. سجّل الدخول أولًا ليرافقك وضع الداعم على كل أجهزتك، لا في هذا المتصفح فقط.",
+      "fail": "حدث خطأ، ولم يُخصم أي مبلغ. حدّث الصفحة وحاول مرة أخرى، أو راسلنا بالبريد لنصلح الأمر:"
+    },
     es: {
       "Monthly": "Mensual",
       "Yearly": "Anual",
@@ -191,7 +224,7 @@
       "fail": "Có trục trặc — bạn chưa bị trừ tiền. Tải lại rồi thử lại, hoặc gửi email để chúng mình xử lý:"
     }
   };
-  var L = I18N[(location.pathname.match(/^\/(id|es|pt|vi)(\/|$)/) || [])[1]] || {};
+  var L = I18N[(location.pathname.match(/^\/(id|es|pt|vi|ar)(\/|$)/) || [])[1]] || {};
   function tr(s) { return L[s] || s; }
 
   var SDK_VERSION = '13.4.0'; /* matches tt-sync's firebase SDK */

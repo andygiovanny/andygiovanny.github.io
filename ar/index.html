@@ -38,7 +38,7 @@
       "@type": "ListItem",
       "position": 2,
       "name": "Ambience Studio",
-      "item": "https://www.tomatotimers.com/ambience/"
+      "item": "https://www.tomatotimers.com/ar/ambience/"
     }
   ]
 }
@@ -1628,7 +1628,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.3">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-screens.css?v=1.2">
-<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.0">
+<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.1">
 </head>
     
     
@@ -1680,7 +1680,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         <button type="button" class="btn button-style rounded-pill"
                 onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">مؤقتات وأدوات
         </button>
-        <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.tomatotimers.com/ar/ambience/" target="_blank" rel="noopener noreferrer"
            class="btn button-style rounded-pill">Ambience Studio 🎵
         </a>
     </div>
@@ -1816,11 +1816,11 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         if (timer) clearInterval(timer);
         timer = setInterval(render, 1000);
     }
-    chip.addEventListener('click', function () { window.location.href = '/days-until/'; });
+    chip.addEventListener('click', function () { window.location.href = '/ar/days-until/'; });
     chip.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
-            window.location.href = '/days-until/';
+            window.location.href = '/ar/days-until/';
         }
     });
     window.addEventListener('storage', function (ev) { if (ev.key === KEY) show(); });
@@ -1924,11 +1924,11 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         if (s.color) chip.style.borderLeftColor = s.color;
         chip.style.display = 'inline-flex';
     }
-    chip.addEventListener('click', function () { window.location.href = '/streaks/'; });
+    chip.addEventListener('click', function () { window.location.href = '/ar/streaks/'; });
     chip.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
-            window.location.href = '/streaks/';
+            window.location.href = '/ar/streaks/';
         }
     });
     window.addEventListener('storage', function (ev) { if (ev.key === KEY) show(); });
@@ -2058,7 +2058,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   <span class="tm-filter-showing d-none" id="tm_filter_showing"><span id="tm_filter_showtxt">عرض 3 من 8</span><button type="button" class="tm-filter-x" id="tm_filter_clear" title="عرض كل المهام">×</button></span>
   <div class="tm-fpopover d-none" id="tm_fpopover" role="dialog" aria-label="تصفية المهام وترتيبها"></div>
 </div>
-<a class="tm-ft-link" id="tm_fulltasks_link" href="/tasks/" target="_self" title="وسوم ولوحة كانبان ومهام متكررة وتقويم: افتح كل المهام">
+<a class="tm-ft-link" id="tm_fulltasks_link" href="/ar/tasks/" target="_self" title="وسوم ولوحة كانبان ومهام متكررة وتقويم: افتح كل المهام">
         <span>كل المهام</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
       </a>
@@ -2688,28 +2688,28 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <section id="other-rhythm" class="tt-cards" aria-label="مؤقتات وأدوات أخرى">
   <h2 class="tt-cards-title">مؤقتات أخرى</h2>
   <div class="tt-card-row">
-    <a class="tt-card" href="https://www.tomatotimers.com/52-17/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/52-17/">
       <img src="assets/images/52-17-card.png" alt="كتكوت لطيف مع مؤقت 52/17" loading="lazy">
       <div class="tt-card-text">
         <h3>مؤقت 52/17</h3>
         <p>52 دقيقة من العمل المركّز، ثم 17 دقيقة استراحة حقيقية. إيقاع مستوحى من عادات أكثر الناس إنتاجية.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/20-20-20-rule/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/20-20-20-rule/">
       <img src="assets/images/1.svg" alt="كتكوت لطيف لمؤقت راحة العين 20-20-20" loading="lazy">
       <div class="tt-card-text">
         <h3>مؤقت قاعدة 20-20-20</h3>
         <p>كل 20 دقيقة، انظر إلى شيء يبعد 6 أمتار (20 قدمًا) لمدة 20 ثانية. استراحة لطيفة تخفف إجهاد العين من الشاشات.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/flowtime/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/flowtime/">
       <img src="assets/images/flowtime-card.png" alt="كتكوت لطيف يعمل على اللابتوب مع مؤقت Flowtime" loading="lazy">
       <div class="tt-card-text">
         <h3>مؤقت تقنية Flowtime</h3>
         <p>اعمل ما دمت في قمة تركيزك، بينما يتجمع وقت استراحتك أولًا بأول. تحصل على استراحة تناسب ما أنجزته فعلًا.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/custom-timer/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/custom-timer/">
       <img src="/assets/images/custom-timer-card.png" alt="كتكوت لطيف لأداة صنع المؤقتات" loading="lazy">
       <div class="tt-card-text">
         <h3>اصنع مؤقتك الخاص</h3>
@@ -2721,35 +2721,35 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <section id="tools" class="tt-cards" aria-label="الأدوات">
   <h2 class="tt-cards-title">الأدوات</h2>
   <div class="tt-card-row">
-        <a class="tt-card" href="/reward/">
+        <a class="tt-card" href="/ar/reward/">
       <img src="/assets/images/reward-card.png" alt="كتكوت لطيف يسترخي مع مشروب بارد، أداة كافئ نفسك" loading="lazy">
       <div class="tt-card-text">
         <h3>كافئ نفسك</h3>
         <p>حدد هدفًا من إحصاءات تركيزك واحصل على المكافأة التي تختارها. اخترها بنفسك أو دع السحب العشوائي يقرر، ثم ثبّت تقدمك على المؤقت.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/tasks/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/tasks/">
       <img src="/assets/images/tasks-card.png" alt="كتكوت لطيف يعمل على مكتب، أداة مدير المهام" loading="lazy">
       <div class="tt-card-text">
         <h3>مدير المهام</h3>
         <p>نظّم يومك بالمهام والمواعيد والوسوم والتكرار. افتح لوحة كانبان عند الحاجة، وابدأ أي مهمة على مؤقتك بضغطة واحدة.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/days-until/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/days-until/">
       <img src="/assets/images/days-until-card.png" alt="كتكوت لطيف لأداة العد التنازلي Days Until" loading="lazy">
       <div class="tt-card-text">
         <h3>Days Until</h3>
         <p>عد تنازلي مباشر للمواعيد المهمة، من الامتحانات إلى الإجازات، مع أيقونات وألوان يمكنك تثبيتها على صفحة المؤقت.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/streaks/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/streaks/">
       <img src="/assets/images/streaks-card.png" alt="كتكوت بنظارة أحادية لأداة Streak Counter" loading="lazy">
       <div class="tt-card-text">
         <h3>Streak Counter</h3>
         <p>متتبع عادات يومي يرسم سلسلة أيامك على تقويم كبير. سجّل حضورك كل يوم وحافظ على السلسلة، وثبّت سلسلتك المفضلة على أي مؤقت.</p>
       </div>
     </a>
-    <a class="tt-card" href="https://www.tomatotimers.com/stats/">
+    <a class="tt-card" href="https://www.tomatotimers.com/ar/stats/">
       <img src="/assets/images/stats-card.png" alt="كتكوت لطيف مع رسم بياني، أداة Focus Stats" loading="lazy">
       <div class="tt-card-text">
         <h3>Focus Stats</h3>
@@ -2863,7 +2863,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 
                     <hr class="ambience-divider">
                     <div class="ambience-section-title">🎵 أصوات الخلفية</div>
-                    <div class="ambience-section-desc">تعمل الأصوات أثناء تشغيل المؤقت. يمكنك تعديلها في <a href="https://www.tomatotimers.com/ambience/" target="_blank" rel="noopener">Ambience Studio</a>.</div>
+                    <div class="ambience-section-desc">تعمل الأصوات أثناء تشغيل المؤقت. يمكنك تعديلها في <a href="https://www.tomatotimers.com/ar/ambience/" target="_blank" rel="noopener">Ambience Studio</a>.</div>
                     <div class="form-group">
                         <label for="pomodoro_ambience" class="text-color">أثناء التركيز (بومودورو)</label>
                         <select id="pomodoro_ambience" class="form-control ambience-select"></select>
