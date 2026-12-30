@@ -1,0 +1,32 @@
+/* TomatoTimers: top area of the English timers (2026-12-30)
+   Desktop: language and theme are plain icons in the red bar (moved there by tt-top-menu.js),
+   and the four page buttons are one row beside the logo. Tablets, phones and Workbench
+   embeds (.tt-embed) keep their own layout. Link it after tt-timer-first.css. */
+.theme-pick { position: relative; display: inline-block; }
+.theme-sun, .lang-code { display: none; }
+
+@media (min-width: 1200px) and (pointer: fine), (min-width: 1401px) {
+  /* one line always: on the smallest laptops the sentence ends in dots instead of pushing the bar to two lines */
+  html:not(.tt-embed) #yt-promo { flex-wrap: nowrap !important; }
+  #yt-promo > div:first-child { flex: 0 1 auto; min-width: 0; }
+  #yt-promo > div:first-child > a:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* plain icons: the real menu lies invisible on top, so it opens and works as before */
+  #yt-promo .tt-lang-theme { display: flex; align-items: center; margin: 0 2px; padding: 0 !important; gap: 4px !important; flex: none; flex-wrap: nowrap !important; }
+  #yt-promo > .tt-lang-theme { margin-left: auto; }
+  #yt-promo .tt-lang-theme > span { position: relative; display: inline-flex !important; align-items: center; gap: 6px; box-sizing: border-box; height: 28px;
+    margin: 0 !important; padding: 0 7px; border-radius: 14px; color: #fff; }
+  #yt-promo .tt-lang-theme > span:hover { background: rgba(255, 255, 255, .16); }
+  #yt-promo .tt-lang-theme > span:has(select:focus-visible) { outline: 2px solid #fff; }
+  #yt-promo .tt-lang-theme svg { display: block; position: static !important; width: 17px; height: 17px; transform: none !important; color: #fff !important; }
+  #yt-promo .tt-lang-theme .lang-code { display: inline; color: #fff; font: 600 13px/28px 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+  #yt-promo .tt-lang-theme .theme-select { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 !important; opacity: 0; }
+
+  /* 52/17, 20-20-20, Flowtime and Custom Timer: logo and four buttons on one row */
+  html:not(.tt-embed) .header { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 14px; }
+  html:not(.tt-embed) .header-left { flex: 0 0 auto; padding-left: 0; }
+  html:not(.tt-embed) .header-nav { flex: 1 1 0; min-width: 0; display: flex; justify-content: flex-end; align-items: center; padding-top: 6px; }
+  html:not(.tt-embed) .header-nav .button-style { flex: none; width: auto; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
+  html:not(.tt-embed) .header-nav .button-style { font-size: 14px; padding-left: 12px; padding-right: 12px; }
+}

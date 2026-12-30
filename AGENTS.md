@@ -732,10 +732,15 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **SAME TOP AREA ON 52/17, 20-20-20, FLOWTIME AND CUSTOM TIMER, ENGLISH ONLY (2026-12-30, Opus — Andy: "scan the other timers pages? and apply the same language").** Waiting for Andy's review; translated pages unchanged.
+  - One row on desktop: My Workbench, the page's own settings button, Timers & Tools (was Other Rhythm, still scrolls to `#other-rhythm`), Ambience Studio. Settings names stay: Custom Timer, Reward Settings, Edit My Timer. Language and theme are icons in the red bar. The clock sits about 40px higher.
+  - New shared files, used by all five English timers: `assets/js/tt-top-menu.js` (moves the page's own two menus, takes the EN label from the page's `lang`) and `assets/css/tt-top-menu.css`. Home's own copy of that code was replaced by them, with the same result. No mode bar on these pages: they have one timer each.
+  - Phones and tablets: only the button order and the new name. Embeds S, M and L measured the same as before. Checked in Chromium, 390 to 1920px, light and dark. Not checked: Safari, live ads, signed in.
+
 - **HOME TOP AREA, ENGLISH ONLY: ONE MODE BAR, ONE BUTTON ROW, LANGUAGE AND THEME IN THE RED BAR (2026-12-30, Opus — Andy: "ok try prototype it then on development").** Waiting for Andy's review; translated Homes and the other timers are unchanged.
   - **Mode bar (`#modeBar`):** Pomodoro, Short Break, Long Break and Loop share one bar and the current mode is filled. In Loop, Loop is filled and the part that is on has an outline. A small script reads tomato.js's flags (`aria-pressed`, `aria-current`) and never changes the timer. Up to 425px the bar holds two by two.
   - **Buttons:** My Workbench, Custom Timer, Timers & Tools (was Other Rhythm, still scrolls to `#other-rhythm`), Ambience Studio. One row on desktop, two by two below.
-  - **Language and theme:** the same two menus move into `#yt-promo` from 1200px with a mouse, or from 1401px, as plain icons (globe with EN, sun; the real `<select>` lies invisible on top). Order: Subscribe, language, theme, Support Us, account (Andy: "that youtube is a subscribe widget", so it stays). Otherwise they stay in the header. The bar stays one line, so on the smallest laptops its sentence ends in dots. When translating, change EN to the page's language.
+  - **Language and theme:** the same two menus move into `#yt-promo` from 1200px with a mouse, or from 1401px, as plain icons (globe with EN, sun; the real `<select>` lies invisible on top). Order: Subscribe, language, theme, Support Us, account (Andy: "that youtube is a subscribe widget", so it stays). Otherwise they stay in the header. The bar stays one line, so on the smallest laptops its sentence ends in dots. The code now lives in the shared `tt-top-menu` files (entry above).
   - Custom themes color the bar through `tt-custom-theme.js` (v=1.8 on English Home only; the rule matches nothing elsewhere). Embeds keep their old layout.
   - `style.css` gives `.button-style` a 24px right margin with `!important` at desktop widths: reset it when buttons sit side by side.
   - Checked in Chromium from 360 to 1920px, light, dark, classic and Christmas, all Loop steps, embeds S, M and L. Not checked: Safari, live ads, signed in.
