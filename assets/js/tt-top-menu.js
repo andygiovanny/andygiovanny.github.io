@@ -1,7 +1,8 @@
 /* TomatoTimers: language and theme in the red bar (2026-12-30)
    Used by the timers in every language. Load it right after the header's two menus.
-   Desktop: moves the page's own #lang-select and #theme-select into the red bar as plain
-   icons. Tablets, phones and narrow windows: they stay where the page put them.
+   Moves the page's own #lang-select and #theme-select into the red bar as plain icons.
+   English pages: at every size. Translated pages: desktop only for now (Andy approves
+   English first); on smaller screens they stay where the page put them.
    Only moves elements. Looks are in tt-top-menu.css (same media query). */
 (function () {
   var root = document.documentElement;
@@ -52,7 +53,7 @@
   theme.title = en ? 'Theme' : theme.getAttribute('aria-label');
 
   var home = document.createComment('language and theme');
-  var mq = window.matchMedia('(min-width: 1200px) and (pointer: fine), (min-width: 1401px)');
+  var mq = window.matchMedia(en ? 'all' : '(min-width: 1200px) and (pointer: fine), (min-width: 1401px)');
   box.parentNode.insertBefore(home, box);
   function place() {
     if (mq.matches) {

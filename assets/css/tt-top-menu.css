@@ -1,26 +1,27 @@
 /* TomatoTimers: top area of the timers, all languages (2026-12-30)
-   Desktop: language and theme are plain icons in the red bar (moved there by tt-top-menu.js),
-   and the four page buttons are one row beside the logo. Tablets, phones and Workbench
-   embeds (.tt-embed) keep their own layout. Link it after tt-timer-first.css. */
+   Desktop, and every size on English pages: language and theme are plain icons in the red bar
+   (moved there by tt-top-menu.js). Desktop: the four page buttons are one row beside the logo.
+   Workbench embeds (.tt-embed) keep their own layout. Link it after tt-timer-first.css.
+   The five English timers on tablets and phones: tt-small-screens.css. */
 .theme-pick { position: relative; display: inline-block; }
 .theme-sun, .lang-code { display: none; }
+
+/* plain icons: the real menu lies invisible on top, so it opens and works as before */
+#yt-promo .tt-lang-theme { display: flex; align-items: center; margin: 0 2px; padding: 0 !important; gap: 4px !important; flex: none; flex-wrap: nowrap !important; }
+#yt-promo > .tt-lang-theme { margin-left: auto; }
+#yt-promo .tt-lang-theme > span { position: relative; display: inline-flex !important; align-items: center; gap: 6px; box-sizing: border-box; height: 28px;
+  margin: 0 !important; padding: 0 7px; border-radius: 14px; color: #fff; }
+#yt-promo .tt-lang-theme > span:hover { background: rgba(255, 255, 255, .16); }
+#yt-promo .tt-lang-theme > span:has(select:focus-visible) { outline: 2px solid #fff; }
+#yt-promo .tt-lang-theme svg { display: block; position: static !important; width: 17px; height: 17px; transform: none !important; color: #fff !important; }
+#yt-promo .tt-lang-theme .lang-code { display: inline; color: #fff; font: 600 13px/28px 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+#yt-promo .tt-lang-theme .theme-select { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 !important; opacity: 0; }
 
 @media (min-width: 1200px) and (pointer: fine), (min-width: 1401px) {
   /* one line always: on the smallest laptops the sentence ends in dots instead of pushing the bar to two lines */
   html:not(.tt-embed) #yt-promo { flex-wrap: nowrap !important; }
   #yt-promo > div:first-child { flex: 0 1 auto; min-width: 0; }
   #yt-promo > div:first-child > a:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* plain icons: the real menu lies invisible on top, so it opens and works as before */
-  #yt-promo .tt-lang-theme { display: flex; align-items: center; margin: 0 2px; padding: 0 !important; gap: 4px !important; flex: none; flex-wrap: nowrap !important; }
-  #yt-promo > .tt-lang-theme { margin-left: auto; }
-  #yt-promo .tt-lang-theme > span { position: relative; display: inline-flex !important; align-items: center; gap: 6px; box-sizing: border-box; height: 28px;
-    margin: 0 !important; padding: 0 7px; border-radius: 14px; color: #fff; }
-  #yt-promo .tt-lang-theme > span:hover { background: rgba(255, 255, 255, .16); }
-  #yt-promo .tt-lang-theme > span:has(select:focus-visible) { outline: 2px solid #fff; }
-  #yt-promo .tt-lang-theme svg { display: block; position: static !important; width: 17px; height: 17px; transform: none !important; color: #fff !important; }
-  #yt-promo .tt-lang-theme .lang-code { display: inline; color: #fff; font: 600 13px/28px 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
-  #yt-promo .tt-lang-theme .theme-select { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 !important; opacity: 0; }
-
   /* 52/17, 20-20-20, Flowtime and Custom Timer: logo and four buttons on one row */
   html:not(.tt-embed) .header { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 14px; }
   html:not(.tt-embed) .header-left { flex: 0 0 auto; padding-left: 0; }
@@ -189,3 +190,34 @@ html body footer.tt-foot:not(#_) .foot-note { margin-top: 8px; font-size: 12.5px
 html:is(.theme-dark) body footer.tt-foot:not(#_), body.theme-dark footer.tt-foot:not(#_) { color: #A98F6F; }
 html:is(.theme-dark) body footer.tt-foot:not(#_) a, body.theme-dark footer.tt-foot:not(#_) a { color: #E8D9B8; }
 html.tt-embed body footer.tt-foot:not(#_), html[class*="tt-embed"] body footer.tt-foot:not(#_) { display: none; }
+
+/* ── the red bar on tablets, phones and small windows (2026-12-30, English first: drop :lang(en) for the
+   translated pages, together with the size test in tt-top-menu.js). The sentence may take two lines. ── */
+@media (max-width: 1199px), (max-width: 1400px) and (pointer: coarse) {
+  html:lang(en):not(.tt-embed) #yt-promo { flex-wrap: nowrap !important; gap: 8px !important; padding: 5px 14px !important; }
+  html:lang(en):not(.tt-embed) #yt-promo > div:first-child { flex: 1 1 0; min-width: 0; gap: 10px !important; }
+  html:lang(en):not(.tt-embed) #yt-promo > div:first-child > :last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; overflow: hidden;
+    white-space: normal; font-size: 14px !important; line-height: 17px !important; top: 2px; }
+  /* the YouTube picture beside the sentence already links to the channel */
+  html:lang(en):not(.tt-embed) #yt-promo :is(.g-ytsubscribe, [id^="___ytsubscribe"]) { display: none !important; }
+  html:lang(en):not(.tt-embed) #yt-promo .tt-lang-theme.tt-lang-theme.tt-lang-theme { width: auto; margin-top: 0; justify-content: flex-start; }
+}
+@media (min-width: 700px) and (max-width: 800px) {
+  html:lang(en):not(.tt-embed) #yt-promo > div:first-child > :last-child { font-size: 12.5px !important; line-height: 16px !important; }
+}
+/* phones and narrow windows: the sentence, then one line with the icons and buttons */
+@media (max-width: 699px) {
+  html:lang(en):not(.tt-embed) #yt-promo { flex-wrap: wrap !important; row-gap: 5px !important; }
+  html:lang(en):not(.tt-embed) #yt-promo > div:first-child { flex: 1 1 100%; }
+}
+@media (max-width: 440px) {
+  html:lang(en):not(.tt-embed) #yt-promo { padding: 5px 10px !important; column-gap: 5px !important; }
+  html:lang(en):not(.tt-embed) #yt-promo .tt-lang-theme { gap: 0 !important; margin: 0; }
+  html:lang(en):not(.tt-embed) #yt-promo .tt-lang-theme > span { padding: 0 5px; }
+  html:lang(en):not(.tt-embed) #yt-promo :is(.tt-support-strip, .tt-sync-chip) { padding-left: 8px !important; padding-right: 8px !important; margin-right: 0 !important; }
+  html:lang(en):not(.tt-embed) #yt-promo :is(.tt-support-strip, .tt-sync-chip) span { font-size: 12px !important; }
+}
+@media (max-width: 375px) {
+  html:lang(en):not(.tt-embed) #yt-promo :is(.tt-support-strip, .tt-sync-chip) { padding-left: 6px !important; padding-right: 6px !important; gap: 3px !important; }
+  html:lang(en):not(.tt-embed) #yt-promo :is(.tt-support-strip, .tt-sync-chip) span { font-size: 11px !important; }
+}
