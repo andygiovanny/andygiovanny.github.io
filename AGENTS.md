@@ -732,6 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Sonnet): Translated Days Until, Streaks, Stats and Ambience (id/es/pt/vi) now have a My Workbench button where 'How it works' was, matching English (Andy approved).
 - 2026-12-30 (Sonnet): New top area copied to the 24 translated tool pages (id/es/pt/vi: Tasks, Days Until, Streaks, Stats, Reward, Ambience). Spanish at 1200-1365px gets a smaller logo and tighter Ambience buttons (tt-top-menu.css v1.3). Button sets unchanged: translated Days Until, Streaks, Stats and Ambience show 'How it works' where English shows My Workbench (open question for Andy).
 - 2026-12-30 (Sonnet): Pinned cards are centered on all 25 timers (992px and up; phones keep the two-column grid). The new top area (language and theme as plain icons in the red bar, one row of buttons) is now on English Tasks, Days Until, Streaks, Stats, Reward and Ambience Studio (tt-top-menu.css v1.2 + tt-top-menu.js; Ambience's red bar got id="yt-promo"). Translations of these six wait for approval. Checked 390 to 1920 in Chromium; not tested in Safari or with live ads.
 - **SAME THEME FIX ON TRANSLATED STREAKS, STATS AND DAYS UNTIL (2026-12-30, Sonnet — Andy: "ok fine, go fix it then").** All 12 pages save the theme under `tt_theme_v1` now and still read `site-theme` when it is empty. No stored value is changed or removed.

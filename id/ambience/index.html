@@ -1166,7 +1166,7 @@
                                 <option value="light">Tema Terang</option>
                                 <option value="dark">Tema Gelap</option>
                             </select></div>
-                        <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Ambience Kustom</button><button type="button" class="pill-btn" id="howItWorksBtn">Cara Kerjanya?</button><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timer</button></div></div>
+                        <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Ambience Kustom</button><a href="https://www.tomatotimers.com/workbench/" target="_self" class="pill-btn" style="text-decoration:none;">My Workbench</a><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timer</button></div></div>
                     </div>
 
                  <script src="/assets/js/tt-top-menu.js?v=1.1"></script>
@@ -2076,7 +2076,7 @@
     /* ─── How It Works Modal ─── */
     const howItWorksModal = document.getElementById('howItWorksModal');
 
-    document.getElementById('howItWorksBtn').addEventListener('click', () => {
+    document.getElementById('howItWorksBtn')?.addEventListener('click', () => {
         const content = document.getElementById('ambience-content');
         if (content) content.scrollIntoView({behavior: 'smooth'});
     });
