@@ -52,7 +52,7 @@
   var LANG = (function () {
     if (window.TT_REWARDS_LANG) return window.TT_REWARDS_LANG;
     try {
-      var m = (window.location && window.location.pathname || '').match(/^\/(id|es|pt|vi)(\/|$)/);
+      var m = (window.location && window.location.pathname || '').match(/^\/(id|es|pt|vi|ar)(\/|$)/);
       if (m) return m[1];
     } catch (e) {}
     return 'en';
@@ -352,6 +352,65 @@
           "pop_claim": "Nhận phần thưởng của tôi",
           "pop_later": "Để sau",
           "pop_dismiss_aria": "Đóng thông báo phần thưởng"
+      },
+      "ar": {
+          "metric_focusMin": "دقائق التركيز",
+          "metric_breakMin": "دقائق الاستراحة",
+          "metric_sessions": "جلسات التركيز",
+          "metric_breaks": "الاستراحات",
+          "metric_tasks": "المهام المكتملة",
+          "metric_days": "أيام التركيز",
+          "metric_streaks": "نقاط السلاسل",
+          "metric_task": "إكمال مهمة محددة",
+          "unit_min": "دقيقة",
+          "seed_treat1": "كوب شاي لذيذ",
+          "seed_treat2": "حلقة من مسلسلي",
+          "seed_treat3": "30 دقيقة من الألعاب",
+          "seed_goal": "أول مكافأة",
+          "title": "كافئ نفسك",
+          "sub": "حدد هدفًا واحصل على مكافأة. يُحسب التقدم من الآن، وليس من الإحصاءات القديمة.",
+          "cur_goal": "الهدف الحالي",
+          "task_met": "اكتملت المهمة، احصل على مكافأتك!",
+          "waiting": "بانتظار: ",
+          "ready_tail": " جاهزة لك!",
+          "claim_now": "أريد مكافأتي",
+          "change_goal": "تغيير الهدف",
+          "new_goal": "هدف جديد",
+          "name_ph": "اسم الهدف (مثلًا: أسبوع تركيز صباحي)",
+          "target_ph": "الهدف",
+          "no_tasks": "لا توجد مهام مفتوحة. أضف واحدة من صفحة المؤقت",
+          "the_treat": "المكافأة",
+          "pick_treat": "اختر مكافأة",
+          "draw_mode": "سحب عشوائي من مكافآتي",
+          "pool_count": "مكافآتي ({n})",
+          "remove_treat": "حذف المكافأة",
+          "add_ph": "أضف مكافأة (مثلًا: قهوة في الخارج)",
+          "add_btn": "إضافة",
+          "save_goal": "حفظ الهدف",
+          "start_goal": "ابدأ هذا الهدف",
+          "close": "إغلاق",
+          "clear": "مسح",
+          "err_target": "اكتب رقمًا للهدف.",
+          "err_task": "اختر مهمة لإكمالها.",
+          "err_pool": "أضف مكافأة أولًا.",
+          "finish_prefix": "أكمل: ",
+          "draw_title": "سحب عشوائي…",
+          "draw_sub": "نخلط مكافآتك…",
+          "claimed_title": "حصلت على المكافأة",
+          "claimed_sub": "اكتمل الهدف، وهذه المكافأة تستحقها.",
+          "free_choice": "اختيار حر: أي مكافأة تريدها",
+          "draw_mini": "اختيرت عشوائيًا من مكافآتك (حصلت على {n} حتى الآن)",
+          "pick_mini": "حصلت على {n} حتى الآن",
+          "repeat_goal": "كرر الهدف نفسه",
+          "set_new_goal": "حدد هدفًا جديدًا",
+          "set_goal": "حدد هدفًا",
+          "pop_ready": "المكافأة جاهزة: ",
+          "pop_draw": "سحب عشوائي من مكافآتك. ستبقى هنا حتى تكون مستعدًا.",
+          "pop_pick": "مكافأتك: {name}. ستبقى هنا حتى تكون مستعدًا.",
+          "pop_pick_fallback": "من مكافآتك",
+          "pop_claim": "أريد مكافأتي",
+          "pop_later": "لاحقًا",
+          "pop_dismiss_aria": "إغلاق إشعار المكافأة"
       }
   };
   function T(k) { return (STR[LANG] && STR[LANG][k]) || STR.en[k]; }
@@ -362,7 +421,8 @@
     id: { title: 'Kamu membuka {name}!', meet: 'Temui bebekmu', share: 'Bagikan', close: 'Tutup', dismiss: 'Tutup notifikasi bebek', more: '+{n} lagi' },
     es: { title: '¡Desbloqueaste {name}!', meet: 'Conoce a tu pato', share: 'Compartir', close: 'Cerrar', dismiss: 'Cerrar el aviso del pato', more: '+{n} más' },
     pt: { title: 'Você desbloqueou {name}!', meet: 'Conheça seu pato', share: 'Compartilhar', close: 'Fechar', dismiss: 'Fechar o aviso do pato', more: '+{n} mais' },
-    vi: { title: 'Bạn đã mở khóa {name}!', meet: 'Gặp vịt của bạn', share: 'Chia sẻ', close: 'Đóng', dismiss: 'Đóng thông báo vịt', more: '+{n} nữa' }
+    vi: { title: 'Bạn đã mở khóa {name}!', meet: 'Gặp vịt của bạn', share: 'Chia sẻ', close: 'Đóng', dismiss: 'Đóng thông báo vịt', more: '+{n} nữa' },
+    ar: { title: 'فتحت {name}!', meet: 'تعرّف على بطتك', share: 'مشاركة', close: 'إغلاق', dismiss: 'إغلاق إشعار البطة', more: '+{n} أخرى' }
   };
   function D(k) { return (DUCK_STR[LANG] || DUCK_STR.en)[k]; }
 
@@ -1112,7 +1172,7 @@
     if (document.getElementById('tt-share-js')) return;
     var s = document.createElement('script');
     s.id = 'tt-share-js';
-    s.src = '/assets/js/tt-share-card.js?v=1.5';
+    s.src = '/assets/js/tt-share-card.js?v=1.6';
     s.onload = function () { window.TTShareCard.open(c.id, c.item, c.entry); };
     s.onerror = function () { s.remove(); };
     document.head.appendChild(s);

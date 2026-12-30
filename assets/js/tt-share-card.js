@@ -8,7 +8,7 @@
   'use strict';
 
   /* translations (2026-12-29): the /xx/ path picks the language */
-  var LANG = (/^\/(id|es|pt|vi)(\/|$)/.exec(window.location.pathname) || [0, 'en'])[1];
+  var LANG = (/^\/(id|es|pt|vi|ar)(\/|$)/.exec(window.location.pathname) || [0, 'en'])[1];
   var STR = {
     en: { duckTitle: 'Share your duck', statsTitle: 'Share your stats', statsCardTitle: 'My focus stats', altDuck: 'Trading card for {name}', altStats: 'Trading card with your focus stats', shareDuckText: 'I unlocked {name} on tomatotimers.com', shareStatsText: 'My focus stats on tomatotimers.com', making: 'Making your card…', showTasks: 'Show my task names', share: 'Share', copy: 'Copy image', download: 'Download image', copied: 'Copied. Paste it into a chat.', shareFail: 'Sharing didn’t work. Try Download.', copyFail: 'Copying didn’t work. Try Download.', close: 'Close', timeFocused: 'Time focused', tasksFinished: 'Tasks finished', sessions: 'Sessions', dayStreak: 'Day streak', 'with': 'With {name}', unlockedBy: 'Unlocked by: {req}', moreTasks: '+ {n} more', min: 'min', h: 'h', hour: 'hour', hours: 'hours', focusMin: 'Focus {d}', breakMin: 'Take {d} of breaks', sessionsReq: 'Complete {n} focus sessions', breaks: 'Take {n} breaks', days: 'Focus on {n} different days', streak1: 'Build 1 streak (focus 2 days in a row)', streaks: 'Build {n} streaks (2 focus days in a row = 1)', streak: 'Reach a {n}-day focus streak', tasks: 'Complete {n} tasks',
       tiers: { base: 'BASE', common: 'COMMON', rare: 'RARE', epic: 'EPIC', legendary: 'LEGENDARY', supporter: 'SUPPORTER' } },
@@ -19,9 +19,12 @@
     pt: { duckTitle: 'Compartilhe seu pato', statsTitle: 'Compartilhe suas estatísticas', statsCardTitle: 'Meu foco', altDuck: 'Carta colecionável de {name}', altStats: 'Carta colecionável com suas estatísticas de foco', shareDuckText: 'Desbloqueei {name} no tomatotimers.com', shareStatsText: 'Minhas estatísticas de foco no tomatotimers.com', making: 'Criando sua carta…', showTasks: 'Mostrar os nomes das minhas tarefas', share: 'Compartilhar', copy: 'Copiar imagem', download: 'Baixar imagem', copied: 'Copiada. Cole em um chat.', shareFail: 'Não foi possível compartilhar. Tente Baixar.', copyFail: 'Não foi possível copiar. Tente Baixar.', close: 'Fechar', timeFocused: 'Tempo de foco', tasksFinished: 'Tarefas concluídas', sessions: 'Sessões', dayStreak: 'Sequência de dias', 'with': 'Com {name}', unlockedBy: 'Desbloqueado ao: {req}', moreTasks: '+ {n} mais', min: 'min', h: 'h', hour: 'hora', hours: 'horas', focusMin: 'Focar {d}', breakMin: 'Fazer {d} de pausas', sessionsReq: 'Concluir {n} sessões de foco', breaks: 'Fazer {n} pausas', days: 'Focar em {n} dias diferentes', streak1: 'Fazer 1 sequência (2 dias seguidos)', streaks: 'Fazer {n} sequências (2 dias seguidos = 1)', streak: 'Alcançar uma sequência de {n} dias', tasks: 'Concluir {n} tarefas',
       tiers: { base: 'BÁSICO', common: 'COMUM', rare: 'RARO', epic: 'ÉPICO', legendary: 'LENDÁRIO', supporter: 'SUPPORTER' } },
     vi: { duckTitle: 'Chia sẻ vịt của bạn', statsTitle: 'Chia sẻ thống kê', statsCardTitle: 'Thống kê tập trung', altDuck: 'Thẻ sưu tầm {name}', altStats: 'Thẻ sưu tầm có thống kê tập trung của bạn', shareDuckText: 'Tôi đã mở khóa {name} trên tomatotimers.com', shareStatsText: 'Thống kê tập trung của tôi trên tomatotimers.com', making: 'Đang tạo thẻ…', showTasks: 'Hiện tên việc của tôi', share: 'Chia sẻ', copy: 'Sao chép ảnh', download: 'Tải ảnh xuống', copied: 'Đã sao chép. Dán vào khung chat.', shareFail: 'Không chia sẻ được. Hãy thử Tải xuống.', copyFail: 'Không sao chép được. Hãy thử Tải xuống.', close: 'Đóng', timeFocused: 'Thời gian tập trung', tasksFinished: 'Việc đã xong', sessions: 'Phiên', dayStreak: 'Chuỗi ngày', 'with': 'Cùng {name}', unlockedBy: 'Mở khóa nhờ: {req}', moreTasks: '+ {n} việc nữa', min: 'phút', h: 'giờ', hour: 'giờ', hours: 'giờ', focusMin: 'Tập trung {d}', breakMin: 'Nghỉ {d}', sessionsReq: 'Hoàn thành {n} phiên tập trung', breaks: 'Nghỉ {n} lần', days: 'Tập trung {n} ngày khác nhau', streak1: 'Tạo 1 chuỗi (2 ngày liên tiếp)', streaks: 'Tạo {n} chuỗi (2 ngày liên tiếp = 1)', streak: 'Đạt chuỗi tập trung {n} ngày', tasks: 'Hoàn thành {n} việc',
-      tiers: { base: 'CƠ BẢN', common: 'THƯỜNG', rare: 'HIẾM', epic: 'SỬ THI', legendary: 'HUYỀN THOẠI', supporter: 'SUPPORTER' } }
+      tiers: { base: 'CƠ BẢN', common: 'THƯỜNG', rare: 'HIẾM', epic: 'SỬ THI', legendary: 'HUYỀN THOẠI', supporter: 'SUPPORTER' } },
+    ar: { duckTitle: 'شارك بطتك', statsTitle: 'شارك إحصاءاتك', statsCardTitle: 'إحصاءات تركيزي', altDuck: 'بطاقة {name}', altStats: 'بطاقة بإحصاءات تركيزك', shareDuckText: 'فتحت {name} على tomatotimers.com', shareStatsText: 'إحصاءات تركيزي على tomatotimers.com', making: 'نجهّز بطاقتك…', showTasks: 'إظهار أسماء مهامي', share: 'مشاركة', copy: 'نسخ الصورة', download: 'تنزيل الصورة', copied: 'تم النسخ. الصقها في أي محادثة.', shareFail: 'تعذرت المشاركة. جرّب التنزيل.', copyFail: 'تعذر النسخ. جرّب التنزيل.', close: 'إغلاق', timeFocused: 'وقت التركيز', tasksFinished: 'المهام المكتملة', sessions: 'الجلسات', dayStreak: 'سلسلة الأيام', 'with': 'مع {name}', unlockedBy: 'فُتحت بعد: {req}', moreTasks: '+ {n} أخرى', min: 'دقيقة', h: 'س', hour: 'ساعة', hours: 'ساعات', focusMin: 'التركيز لمدة {d}', breakMin: 'الاستراحة لمدة {d}', sessionsReq: 'إكمال جلسات تركيز: {n}', breaks: 'أخذ استراحات: {n}', days: 'أيام تركيز مختلفة: {n}', streak1: 'سلسلة واحدة (تركيز يومين متتاليين)', streaks: 'عدد السلاسل: {n} (كل يومين متتاليين = 1)', streak: 'سلسلة تركيز بعدد أيام: {n}', tasks: 'إكمال مهام: {n}',
+      tiers: { base: 'أساسية', common: 'شائعة', rare: 'نادرة', epic: 'ملحمية', legendary: 'أسطورية', supporter: 'SUPPORTER' } }
   };
   var L = STR[LANG];
+  var RTL = LANG === 'ar';   /* labels start at the right */
   function fill(text, key, value) { return text.replace('{' + key + '}', function () { return value; }); }
 
   /* the unlock requirement in the page's language */
@@ -90,6 +93,7 @@
   function drawTop(canvas, color, title, pillText) {
     var c = canvas.getContext('2d');
     canvas.width = W; canvas.height = H;
+    c.direction = RTL ? 'rtl' : 'ltr';
 
     c.fillStyle = color; roundRect(c, 0, 0, W, H, 56); c.fill();
     c.fillStyle = '#FBF3E4'; roundRect(c, 30, 30, W - 60, H - 60, 36); c.fill();
@@ -124,10 +128,10 @@
   /* label ......... value lines; returns the next baseline */
   function rows(c, y, list) {
     list.forEach(function (r) {
-      c.textAlign = 'left'; c.fillStyle = '#8C5A3E'; c.font = '600 38px ' + FONT;
-      c.fillText(fit(c, r[0], W - 420), 80, y);
-      c.textAlign = 'right'; c.fillStyle = '#58240E'; c.font = '800 46px ' + FONT;
-      c.fillText(r[1], W - 80, y);
+      c.textAlign = RTL ? 'right' : 'left'; c.fillStyle = '#8C5A3E'; c.font = '600 38px ' + FONT;
+      c.fillText(fit(c, r[0], W - 420), RTL ? W - 80 : 80, y);
+      c.textAlign = RTL ? 'left' : 'right'; c.fillStyle = '#58240E'; c.font = '800 46px ' + FONT;
+      c.fillText(r[1], RTL ? 80 : W - 80, y);
       c.fillStyle = 'rgba(140,90,62,.18)'; c.fillRect(70, y + 22, W - 140, 3);
       y += 84;
     });
@@ -158,14 +162,14 @@
     if (f.tasks.length) list.push([L.tasksFinished, String(f.tasks.length)]);
     var y = rows(c, 160 + artH + 74, list);
     if (names.length) {
-      c.textAlign = 'left'; c.fillStyle = '#58240E'; c.font = '600 34px ' + FONT;
+      c.textAlign = RTL ? 'right' : 'left'; c.fillStyle = '#58240E'; c.font = '600 34px ' + FONT;
       names.forEach(function (n) {
-        c.fillText('✓ ' + fit(c, n, W - 220), 90, y - 14);
+        c.fillText('✓ ' + fit(c, n, W - 220), RTL ? W - 90 : 90, y - 14);
         y += 46;
       });
       if (f.tasks.length > names.length) {
         c.fillStyle = '#8C5A3E';
-        c.fillText(fill(L.moreTasks, 'n', f.tasks.length - names.length), 126, y - 14);
+        c.fillText(fill(L.moreTasks, 'n', f.tasks.length - names.length), RTL ? W - 126 : 126, y - 14);
         y += 46;
       }
     }
@@ -320,7 +324,7 @@
       }, 'image/png');
     }
     var fonts = document.fonts && document.fonts.load
-      ? document.fonts.load('800 68px "Baloo Tammudu"').catch(function () {})
+      ? document.fonts.load('800 68px "Baloo Tammudu"', RTL ? 'aا' : undefined).catch(function () {})
       : null;
     /* the full-size art (first frame); the small thumbnail if it can't load */
     Promise.all([loadImage(item.file).catch(function () { return loadImage(item.thumb); }), fonts])

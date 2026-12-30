@@ -479,8 +479,8 @@ function stopTimer() {
 }
 
 // Browser tab name while the timer is used, in the page's language
-var TAB_NAME = { id: "Timer Pomodoro", es: "Temporizador Pomodoro", pt: "Timer Pomodoro", vi: "Hẹn Giờ Pomodoro" }[document.documentElement.lang] || "Pomodoro Timer";
-var DONE_TEXT = { id: "Timer selesai", es: "Temporizador terminado", pt: "Timer concluído", vi: "Hẹn giờ đã kết thúc" }[document.documentElement.lang] || "Timer Complete";
+var TAB_NAME = { id: "Timer Pomodoro", es: "Temporizador Pomodoro", pt: "Timer Pomodoro", vi: "Hẹn Giờ Pomodoro", ar: "مؤقت بومودورو" }[document.documentElement.lang] || "Pomodoro Timer";
+var DONE_TEXT = { id: "Timer selesai", es: "Temporizador terminado", pt: "Timer concluído", vi: "Hẹn giờ đã kết thúc", ar: "انتهى المؤقت" }[document.documentElement.lang] || "Timer Complete";
 
 function resetTimer() {
     // Force math to ignore gHours and just use total minutes

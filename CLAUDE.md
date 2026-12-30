@@ -31,7 +31,7 @@
 - **New ambience sounds are NEVER Studio-only:** register in `SOUNDS` on all 5 EN timer pages AND all 20 translated timer pages (paths relative on main index, root-absolute `/ambience/audio/…` on subpages; custom-timer uses `buildSoundUrl`, Studio uses preset entries with lowercase icon filenames).
 - **SEO on every new page:** unique title (~76 chars), meta description, canonical, hreflang cluster once translations exist, JSON-LD (WebApplication + BreadcrumbList + FAQPage) matching visible text verbatim. FAQ text and JSON-LD must always be updated together.
 - **Buttons:** 34px control height with inline SVG icons, never emoji for icons (days-until duck art and mascot art are images, allowed). New video cards go FIRST in the video grid (newest leads).
-- **Translations:** 4 language trees `id/ es/ pt/ vi/` (Indonesian pilot reviewed first). No generic emoji icons. House dark palette: bg `#14100c`, panel `#1f1813`/`#2a2018`, border `#3a2d20`, text `#E8D9B8`, muted `#A98F6F`, amber `#E0A458`.
+- **Translations:** 4 language trees `id/ es/ pt/ vi/` (Indonesian pilot reviewed first). Arabic (`ar/`, right to left, `assets/css/tt-rtl.css`) has the Home page only so far. No generic emoji icons. House dark palette: bg `#14100c`, panel `#1f1813`/`#2a2018`, border `#3a2d20`, text `#E8D9B8`, muted `#A98F6F`, amber `#E0A458`.
 
 ## After every completed change
 

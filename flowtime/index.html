@@ -9,7 +9,7 @@
   try {
     if (/[?&]embed=1/.test(location.search)) return; /* workbench embeds never redirect */
     var l = localStorage.getItem('tt_lang');
-    if (!l || l === 'en') return;
+    if (!l || l === 'en' || l === 'ar') return;
     if (!/^(id|es|pt|vi)$/.test(l)) { localStorage.removeItem('tt_lang'); return; }
     var p = location.pathname;
     if (/^\/(id|es|pt|vi)(\/|$)/.test(p)) return;  // already on a translation

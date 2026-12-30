@@ -5,7 +5,7 @@
 (function () {
   var root = document.documentElement;
   /* the footer's privacy link is added later in English: give it the page's language */
-  var privacy = { id: 'Privasi & data kamu', es: 'Privacidad y tus datos', pt: 'Privacidade e seus dados', vi: 'Quy\u1ec1n ri\u00eang t\u01b0 & d\u1eef li\u1ec7u' }[(root.lang || '').slice(0, 2)];
+  var privacy = { id: 'Privasi & data kamu', es: 'Privacidad y tus datos', pt: 'Privacidade e seus dados', vi: 'Quy\u1ec1n ri\u00eang t\u01b0 & d\u1eef li\u1ec7u', ar: 'الخصوصية وبياناتك' }[(root.lang || '').slice(0, 2)];
   if (privacy && window.MutationObserver) {
     var relabel = function () {
       var links = document.querySelectorAll('footer a, .site-footer a');

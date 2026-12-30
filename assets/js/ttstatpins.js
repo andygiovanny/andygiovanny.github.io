@@ -58,7 +58,7 @@
     document.head.appendChild(gst);
     function lang() {
         var l = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-        return /^(id|es|pt|vi)$/.test(l) ? l : 'en';
+        return /^(id|es|pt|vi|ar)$/.test(l) ? l : 'en';
     }
     var L = {
         en: { focus: 'Focus',  breaks: 'Breaks', tasks: 'Tasks',    sessions: 'Sessions',
@@ -90,7 +90,13 @@
               unlocking: 'Đang mở khóa', mascot: 'Linh vật', clickToUnlock: 'Nhấn để mở khóa',
               claimMascotTitle: 'Nhận linh vật đã mở khóa', unlockMascotTitle: 'Mở khóa linh vật',
               reward: 'Phần thưởng', claim: 'Nhận!', inProgress: 'Đang làm',
-              claimRewardTitle: 'Nhận phần thưởng', rewardYourself: 'Tự Thưởng Cho Mình', stats: 'Thống kê' }
+              claimRewardTitle: 'Nhận phần thưởng', rewardYourself: 'Tự Thưởng Cho Mình', stats: 'Thống kê' },
+        ar: { focus: 'التركيز', breaks: 'الاستراحات', tasks: 'المهام', sessions: 'الجلسات',
+              today: 'اليوم', week: 'هذا الأسبوع', month: 'هذا الشهر', custom: 'مخصص', all: 'كل الوقت',
+              unlocking: 'قيد الفتح', mascot: 'البطة', clickToUnlock: 'اضغط لفتحها',
+              claimMascotTitle: 'احصل على البطة التي فتحتها', unlockMascotTitle: 'افتح بطة جديدة',
+              reward: 'المكافأة', claim: 'احصل عليها!', inProgress: 'قيد التقدم',
+              claimRewardTitle: 'احصل على مكافأتك', rewardYourself: 'كافئ نفسك', stats: 'الإحصاءات' }
     };
     var T = L[lang()] || L.en;   /* chip strings (v2.14) — html lang is static per page */
     function fmtDur(sec) {

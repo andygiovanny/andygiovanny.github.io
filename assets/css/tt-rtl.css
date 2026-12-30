@@ -1,0 +1,45 @@
+/* Right-to-left pages (Arabic, 2026-12-30). Link it last in the head.
+   The Arabic letters come from Baloo Bhaijaan 2 (SIL Open Font License), the Arabic
+   sister of the site's Baloo Tammudu. Same family name, Arabic range only, so every
+   rule that asks for Baloo Tammudu gets it and digits and Latin letters stay as they are. */
+@font-face {
+  font-family: 'Baloo Tammudu';
+  font-weight: 400;   /* same as the Latin face, so the two are used together */
+  font-display: swap;
+  src: url(/assets/fonts/baloo-bhaijaan-2-arabic-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* The red bar holds English text and the account menu, which keeps clear of the
+   right side ad by measuring from the right: it stays as on the other pages. */
+#yt-promo, .tt-sync-modal { direction: ltr; }
+
+/* Clocks, player buttons and the volume slider keep their direction */
+html[dir="rtl"] :is(.timer-time, .ctrl-row, .ambience-master-pill) { direction: ltr; }
+
+/* Arrows that mean "forward" point left */
+html[dir="rtl"] .tm-ft-link svg { transform: scaleX(-1); }
+
+/* Pinned cards: text starts at the right */
+html[dir="rtl"] .pin-chip { text-align: right; }
+html[dir="rtl"] #streakChip { margin-left: 0; margin-right: 8px; }
+html[dir="rtl"] #statsPins .pin-chip { margin-left: 0; margin-right: 8px; }
+
+/* To-do list */
+html[dir="rtl"] .tm-title-row .tm-section-title { text-align: right; }
+html[dir="rtl"] .tm-card { padding: 12px 16px 12px 14px; }
+@media (min-width: 561px) { html[dir="rtl"] .tm-fpopover { left: auto; right: 0; } }
+
+/* Lists: room for the numbers and dots on the right */
+html[dir="rtl"] :is(ol, ul) { padding-left: 0 !important; padding-right: 20px; }
+
+/* Arabic letters join up: never space them out */
+html[dir="rtl"] body, html[dir="rtl"] body * { letter-spacing: 0 !important; }
+
+/* Dropdown lists and the settings window: arrow, tick and close button at the left end */
+@supports (appearance: base-select) {
+  html[dir="rtl"] select::picker-icon { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] select:not(#_) option::checkmark { margin-left: 0; margin-right: auto; }
+}
+html[dir="rtl"] .modal-header .close { margin: -1rem auto -1rem -1rem; }
+html[dir="rtl"] .modal { text-align: right; }
