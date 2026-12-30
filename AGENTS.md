@@ -732,6 +732,10 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-31 (Opus): Ambience sounds missing on the English timers (Andy: "you can fix that on development"). Added Chalkboard, Barn and Restaurant to the `SOUNDS` list on Home, and Barn on 52-17, 20-20-20-rule and flowtime. A saved mix with these sounds played without them there. Saved mixes are untouched.
+  - Checked in Chromium, before and after: a saved mix of all three now plays all three on the four pages. Not checked: Safari.
+  - Found, not fixed: the same sounds are missing on the same pages in id, es, pt, vi and ar. The Custom Timer never plays saved mixes: it expects a list, but Ambience Studio saves an object with slots 1 to 4, so it always shows the four standard mixes.
+
 - 2026-12-30 (Opus): Arabic pages, names in another language read in the right order (Andy: "Okay, fix that"): "30 minutes of gaming" showed as "minutes of gaming 30". Rewards, tasks, notes, tags, countdowns, streaks, pins and custom timers. `tt-rtl.css` v1.2 (`unicode-bidi: plaintext`), and invisible direction marks (U+2068, U+2069) around names inside Arabic sentences and in dropdowns (`option.label`, so the option text stays as it was). `tt-rewards.js` v1.15 on Arabic pages; other languages unchanged.
   - Starter rewards are saved in the language of the first visit, so someone who first came in English keeps English ones. Left alone on purpose (Andy). New Arabic visitors get Arabic ones.
   - Checked in Chromium. Not checked: Safari.
