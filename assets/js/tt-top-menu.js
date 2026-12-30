@@ -6,6 +6,18 @@
 (function () {
   var root = document.documentElement;
   if (root.classList.contains('tt-embed') || !window.matchMedia) return;
+  /* pages whose header sits on the page itself (Workbench, Themes, Support Us): light-text logo in dark theme */
+  var logo = document.getElementById('logo');
+  if (logo && document.body.classList.contains('tt-open-header') && window.MutationObserver) {
+    var paint = function () {
+      var want = root.classList.contains('theme-dark') ? 'logo-dark.svg' : 'logo.svg';
+      var src = logo.getAttribute('src') || '';
+      var next = src.replace(/logo(-dark)?\.svg/, want);
+      if (next !== src) logo.setAttribute('src', next);
+    };
+    paint();
+    new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
   var lang = document.getElementById('lang-select'), theme = document.getElementById('theme-select');
   var strip = document.getElementById('yt-promo');
   if (!theme || !strip) return;   /* Workbench and Themes have no language menu */

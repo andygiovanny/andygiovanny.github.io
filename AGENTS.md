@@ -732,6 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Sonnet): Workbench and Support Us (all languages) show the light-text logo in dark theme (tt-top-menu.js v1.3).
 - 2026-12-30 (Sonnet): Support Us (700px up): the hero art now starts right under the red bar, behind the logo and buttons (tt-top-menu.css v1.6).
 - 2026-12-30 (Sonnet): Support Us (all 5 languages) now has the red bar and no white header, like Workbench and Themes (tt-top-menu.css v1.5). Phones keep the old header below the red bar.
 - 2026-12-30 (Sonnet): Workbench and Themes lost the white header bar (700px up): one red bar, logo and pill buttons on the page (body.tt-open-header in tt-top-menu.css v1.4; tt-top-menu.js v1.2 works without a language menu). Themes got the red bar; its live preview now shows the current timer layout, with a gap between mascot and digits. Phones keep their old header.
