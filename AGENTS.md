@@ -732,6 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Sonnet): One logo size on every page and language (180px; 150px under 700px), set in tt-top-menu.css v1.9. Also kept the closed theme/language pills their old width in narrow computer windows after the dropdown restyle.
 - 2026-12-30 (Sonnet): All dropdown lists (theme, language, sound, sort, settings) are styled in Chrome/Edge on computers with appearance: base-select (end of tt-top-menu.css v1.7; custom theme colours in tt-custom-theme.js v1.9). Regular system font in the lists. Safari, Firefox and phones keep their native menus. A new <select> gets this automatically; if its closed box shrinks, give it a min-width there.
 - 2026-12-30 (Sonnet): Workbench and Support Us (all languages) show the light-text logo in dark theme (tt-top-menu.js v1.3).
 - 2026-12-30 (Sonnet): Support Us (700px up): the hero art now starts right under the red bar, behind the logo and buttons (tt-top-menu.css v1.6).

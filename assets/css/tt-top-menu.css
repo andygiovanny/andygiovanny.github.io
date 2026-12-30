@@ -87,7 +87,7 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
 
 /* Spanish on the smallest laptops: a slightly smaller logo (and tighter Ambience buttons) keeps one row */
 @media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
-  html:lang(es):not(.tt-embed) .header .header-logo { width: 200px; max-width: 200px; margin-left: 0; }
+  html:lang(es):not(.tt-embed) .header .header-logo { margin-left: 0; }
   html:lang(es):not(.tt-embed) .nav-buttons-row { gap: 6px !important; }
   html:lang(es):not(.tt-embed) .nav-buttons-row > * { font-size: 12px !important; padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; }
 }
@@ -152,5 +152,22 @@ body.tt-open-header .header #lang-select { padding-left: 34px; }
   :is(html.theme-dark, body.theme-dark) select:not(#_) option:is(:hover, :focus-visible) { background: #2a2018; }
   :is(html.theme-dark, body.theme-dark) select:not(#_) option:checked { background: #3a2d20; }
   :is(html.theme-dark, body.theme-dark) select optgroup { border-top-color: #3a2d20; }
+}
+}
+
+/* ── one logo size on every page: 180 wide on computers and tablets, 150 on phones ── */
+html:not(.tt-embed) body img#logo:not(#_), html:not(.tt-embed) body img#logoAvatar:not(#_) { width: 180px !important; max-width: 180px !important; height: auto !important; max-height: none !important; }
+@media (max-width: 699px) {
+  html:not(.tt-embed) body img#logo:not(#_), html:not(.tt-embed) body img#logoAvatar:not(#_) { width: 150px !important; max-width: 150px !important; }
+}
+
+/* narrow computer windows: the closed theme and language pills keep their old width */
+@supports (appearance: base-select) {
+@media (pointer: fine) {
+  html body select#theme-select { min-width: 226px; }
+  html body select#lang-select { min-width: 197px; }
+  html body.tt-open-header select#theme-select { min-width: 185px; }
+  html body.tt-open-header select#lang-select { min-width: 167px; }
+  html body #yt-promo select#theme-select, html body #yt-promo select#lang-select { min-width: 0; }
 }
 }
