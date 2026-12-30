@@ -84,3 +84,10 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
 @media (min-width: 992px) {
   html:not(.tt-embed) body .pin-row, html:not(.tt-embed) body .pin-host { justify-content: center !important; }
 }
+
+/* Spanish on the smallest laptops: a slightly smaller logo (and tighter Ambience buttons) keeps one row */
+@media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
+  html:lang(es):not(.tt-embed) .header .header-logo { width: 200px; max-width: 200px; margin-left: 0; }
+  html:lang(es):not(.tt-embed) .nav-buttons-row { gap: 6px !important; }
+  html:lang(es):not(.tt-embed) .nav-buttons-row > * { font-size: 12px !important; padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; }
+}
