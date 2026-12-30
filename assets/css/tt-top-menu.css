@@ -99,7 +99,7 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
   html:not(.tt-embed) body.tt-open-header .header-logo { height: 54px; width: auto; margin: 0; }
   html:not(.tt-embed) body.tt-open-header .header-nav { flex: 0 1 auto; margin-left: auto; padding-top: 0; }
   html:not(.tt-embed) body.tt-open-header .header-nav .button-style { border-radius: 50px; border: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0;
-    font-size: 14px; line-height: 1; padding: 13px 18px 9px; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
+    font-size: 16px; line-height: 1; padding: 16px 20px 10px; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
   html:not(.tt-embed):not(.theme-dark):not(.tt-studio-themed) body.tt-open-header .header-nav .button-style { background-color: #fff; color: #8e552b; }
   html:not(.tt-embed):not(.theme-dark):not(.tt-studio-themed) body.tt-open-header .header-nav .button-style:hover { color: var(--accent); border-color: var(--accent); }
 }
@@ -177,3 +177,15 @@ html:not(.tt-embed) body img#logo:not(#_), html:not(.tt-embed) body img#logoAvat
   html:not(.tt-embed) body.tt-open-header:not(.tt-wb-header) .header { box-sizing: border-box; width: 100%; max-width: 1140px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
   html:not(.tt-embed) body.tt-open-header:not(.tt-wb-header) .header-logo { margin-left: 20px; }
 }
+
+/* ── one footer on every page ── */
+html body footer.tt-foot:not(#_) { display: block; box-sizing: border-box; width: 100%; margin: 40px 0 0 !important; padding: 26px 20px 32px !important; border: 0; background: transparent; text-align: center; position: relative; z-index: 1;
+  font: 400 14px/1.6 'Baloo Tammudu', 'Segoe UI', system-ui, sans-serif; color: #8C5A3E; }
+html body footer.tt-foot:not(#_) .foot-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin: 0 0 6px; }
+html body footer.tt-foot:not(#_) a { color: #58240E; font-size: 14px; text-decoration: none; }
+html body footer.tt-foot:not(#_) a.foot-brand { font-weight: 700; }
+html body footer.tt-foot:not(#_) a.foot-ad, html body footer.tt-foot:not(#_) a[href*="email-protection"] { color: #DE4B3A; font-weight: 700; }
+html body footer.tt-foot:not(#_) .foot-note { margin-top: 8px; font-size: 12.5px; }
+html:is(.theme-dark) body footer.tt-foot:not(#_), body.theme-dark footer.tt-foot:not(#_) { color: #A98F6F; }
+html:is(.theme-dark) body footer.tt-foot:not(#_) a, body.theme-dark footer.tt-foot:not(#_) a { color: #E8D9B8; }
+html.tt-embed body footer.tt-foot:not(#_), html[class*="tt-embed"] body footer.tt-foot:not(#_) { display: none; }

@@ -5,6 +5,16 @@
    Only moves elements. Looks are in tt-top-menu.css (same media query). */
 (function () {
   var root = document.documentElement;
+  /* the footer's privacy link is added later in English: give it the page's language */
+  var privacy = { id: 'Privasi & data kamu', es: 'Privacidad y tus datos', pt: 'Privacidade e seus dados', vi: 'Quy\u1ec1n ri\u00eang t\u01b0 & d\u1eef li\u1ec7u' }[(root.lang || '').slice(0, 2)];
+  if (privacy && window.MutationObserver) {
+    var relabel = function () {
+      var links = document.querySelectorAll('footer a, .site-footer a');
+      for (var i = 0; i < links.length; i++) if (links[i].textContent === 'Privacy & your data') links[i].textContent = privacy;
+    };
+    new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', relabel);
+  }
   if (root.classList.contains('tt-embed') || !window.matchMedia) return;
   /* pages whose header sits on the page itself (Workbench, Themes, Support Us): light-text logo in dark theme */
   var logo = document.getElementById('logo');

@@ -1618,7 +1618,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
 }
 </style>
-<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.0">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.1">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
     
@@ -1694,7 +1694,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   <!-- Hidden legacy toggle: tomato.js reads it for the Classic Tomato image swaps + mascot set -->
   <input type="checkbox" id="theme-toggle" style="display:none" aria-hidden="true" tabindex="-1">
 </div>
-<script src="/assets/js/tt-top-menu.js?v=1.3"></script>
+<script src="/assets/js/tt-top-menu.js?v=1.4"></script>
 
             
 <div class="col-lg-12 text-center mt-4 mode-tabs" id="modeBar" role="group" aria-label="Modo do timer">
@@ -2881,16 +2881,16 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <script src="assets/js/jquery-confirm/dist/jquery-confirm.min.js"></script>
 <script type="text/javascript" src="https://s7.addthis.com/js/300/addthis_widget.js#pubid=ra-59bf5fb7954a0abb"></script>
     
-      <footer style="margin-top: 40px; text-align: center; color: #8C5A3E; font-size: 15px; font-weight: 400; padding-bottom: 25px; width: 100%;">
-    <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px;">
-        <span>Timer Tomate</span>
-        <span>•</span>
-        <a href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer" style="color: #DE4B3A; text-decoration: none; font-weight: 700; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1.0'">Anuncie Aqui 🎯</a>
-    </div>
-     <div>Encontrou um bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Me envie um email</a>
+      <footer class="site-footer tt-foot">
+  <div class="foot-links">
+    <a class="foot-brand" href="/pt/">Timer Tomate</a>
+    <span>&bull;</span>
+    <a class="foot-ad" href="https://optimize-tomatotimers.bsa-whitelabel.com/checkout/new" target="_blank" rel="noopener noreferrer">Anuncie Aqui 🎯</a>
+  </div>
+  <div>Encontrou um bug? <a href="/cdn-cgi/l/email-protection#35545b514c525c5a43545b5b4c535057475c545b415a755258545c591b565a58" style="color: #DE4B3A; text-decoration: none; font-weight: 700;">Me envie um email</a>
         <button type="button" id="bug-copy" onclick="(function(){var e='andygiovannyfebrianto@gmail.com';var done=function(){var b=document.getElementById('bug-copy');if(!b)return;var t=b.textContent;b.textContent='Copiado!';setTimeout(function(){b.textContent=t;},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,done);}else{var ta=document.createElement('textarea');ta.value=e;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done();})()" style="background:none;border:none;cursor:pointer;color:#8C5A3E;font-size:13px;text-decoration:underline;padding:0;font-family:inherit;">copiar</button>
     </div>
-  <div class="foot-note">Grátis para sempre — cada aba mantém seu próprio registro de sessão; sua lista de tarefas fica neste navegador até você apagá-la.</div>
+  <div class="foot-note">TomatoTimers — ferramentas de foco grátis. Grátis para sempre.</div>
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
