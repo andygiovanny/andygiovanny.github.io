@@ -29,7 +29,7 @@
      the project. */
   window.TT_FIREBASE_CONFIG = {
     apiKey: "AIzaSyCUpqb9yuyp8JLEE29NiFmBxIu40Ln7AJw",
-    authDomain: "tomato-timers-70d74.firebaseapp.com",
+    authDomain: "auth.tomatotimers.com",
     projectId: "tomato-timers-70d74",
     storageBucket: "tomato-timers-70d74.firebasestorage.app",
     messagingSenderId: "932453381008",
