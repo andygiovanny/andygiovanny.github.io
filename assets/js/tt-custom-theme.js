@@ -343,6 +343,10 @@
     /* Selects */
     R.push(PB + ' .theme-select{background:' + P.card + ' ' + arrow + ' no-repeat right 13px center!important;color:' + P.text + '!important;border-color:' + P.border + '!important;box-shadow:0 2px 6px ' + P.shadow + '!important}');
     R.push(PB + ' .theme-select option{background:' + P.card + '!important;color:' + P.text + '!important}');
+    /* the styled dropdown list (Chrome/Edge) follows the custom theme; other browsers skip these rules */
+    R.push(PB + ' select::picker(select){background:' + P.card + '!important;border-color:' + P.border + '!important}');
+    R.push(PB + ' select option{color:' + P.text + '!important}');
+    R.push(PB + ' select option:checked,' + PB + ' select option:hover{background:' + P.panel + '!important}');
     R.push(PB + ' .lang-globe{color:' + P.text + '!important}');
     R.push(PB + ' select.ct-input{background:' + P.card + '!important;color:' + P.text + '!important;border-color:' + P.border + '!important}');
 
