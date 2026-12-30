@@ -732,6 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Sonnet): Footer 'Found a bug?' on all 62 pages now opens Andy's Google Form (the Workbench widget request form), replacing the broken 'Email me' link and the 'copy' button.
 - 2026-12-30 (Sonnet): One footer on every page and language (footer.tt-foot, styled in tt-top-menu.css v2.1; privacy link label translated by tt-top-menu.js v1.4). Header buttons on Workbench, Themes and Support Us are now 16px like the rest. Found: the footer 'Email me' link points to a Cloudflare address that returns 404 on the live site; not changed yet.
 - 2026-12-30 (Sonnet): Same four header places on every page and language: My Workbench, Pomodoro Timer (timer pages: their settings button), Timers & Tools, Ambience Studio (Workbench: How It Works first; Ambience: Custom Ambience last). Tasks, Workbench, Themes and Support Us got the Timers and Tools card rows (assets/css/tt-cards.css). Themes and Support Us headers sit in the middle column (tt-top-menu.css v2.0).
 - 2026-12-30 (Sonnet): One logo size on every page and language (180px; 150px under 700px), set in tt-top-menu.css v1.9. Also kept the closed theme/language pills their old width in narrow computer windows after the dropdown restyle.
