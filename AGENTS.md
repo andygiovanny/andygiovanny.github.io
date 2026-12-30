@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **CUSTOM TIMER MASCOT, ENGLISH ONLY (2026-12-30, Opus — Andy: "it seems a bit big the mascot?").** On windows taller than 1000px it was 360px, against 235px on 52/17 and 20-20-20. Now 235px too, so the clock and buttons sit about 130px higher there. Shorter windows, tablets, phones and embeds did not change. The four translated Custom Timers still have the old size.
+
 - **SAME TOP AREA ON 52/17, 20-20-20, FLOWTIME AND CUSTOM TIMER, ENGLISH ONLY (2026-12-30, Opus — Andy: "scan the other timers pages? and apply the same language").** Waiting for Andy's review; translated pages unchanged.
   - One row on desktop: My Workbench, the page's own settings button, Timers & Tools (was Other Rhythm, still scrolls to `#other-rhythm`), Ambience Studio. Settings names stay: Custom Timer, Reward Settings, Edit My Timer. Language and theme are icons in the red bar. The clock sits about 40px higher.
   - New shared files, used by all five English timers: `assets/js/tt-top-menu.js` (moves the page's own two menus, takes the EN label from the page's `lang`) and `assets/css/tt-top-menu.css`. Home's own copy of that code was replaced by them, with the same result. No mode bar on these pages: they have one timer each.

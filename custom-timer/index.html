@@ -432,6 +432,14 @@ html.tt-embed-empty .tt-embed-plus:hover { background: var(--accent); color: #ff
     .mascot-wrap { min-height: 280px; }
     .mascot-vid { width: 250px; height: 250px; }
   }
+  /* same mascot size as 52/17 and 20-20-20 (2026-12-30); it was 360px on tall windows only */
+  @media (min-width: 641px) {
+    html:not(.tt-embed) .mascot-wrap { min-height: 235px; }
+    html:not(.tt-embed) .mascot-vid { width: 235px; height: 235px; }
+  }
+  @media (min-width: 1200px) and (min-height: 1001px) and (pointer: fine) {
+    html:not(.tt-embed) .mascot-wrap { margin-top: 16px; }
+  }
   .sec-label { display: flex; justify-content: center; align-items: baseline; gap: 14px; flex-wrap: wrap;
     font-size: 20px; color: var(--text); }
   #secName { font-size: 24px; font-weight: 700; }
