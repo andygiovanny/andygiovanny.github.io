@@ -339,8 +339,25 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.5">
+<link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
-<body>
+<body class="tt-open-header">
+
+<div id="yt-promo" class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; flex-wrap: wrap;">
+  <div class="yt-promo-left">
+    <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/images/YT.png" alt="Subscribe" style="height: 28px;"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/YT.png';}">
+    </a>
+    <a href="/themes/?tab=mascot" style="font-size: 15px; color: #fff; text-decoration: underline;" onclick="try{if(window.TTEvent)window.TTEvent('mascot_opened',{tool:'banner_click',source:'promo_banner'})}catch(e){}">New: Custom theme and unlock duck mascots by focusing! Click the mascot to start</a>
+  </div>
+  <div class="g-ytsubscribe"
+       data-channelid="UC-u-z82nVkW81veR76iFx_w"
+       data-layout="default"
+       data-count="default">
+  </div>
+</div>
 
 <div class="header">
   <div class="header-left">
@@ -349,6 +366,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://www.tomatotimers.com/assets/images/'+(document.documentElement.classList.contains('theme-dark')?'logo-dark.svg':'logo.svg');}">
     </a>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <span style="position:relative; display:inline-block;">
+    <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none;"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4A8.02 8.02 0 0 1 4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13z"/></svg>
     <select id="lang-select" class="theme-select" aria-label="Pilih bahasa" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}">
       <option value="/support/">English</option>
       <option value="/id/support/" selected>Bahasa Indonesia</option>
@@ -356,6 +375,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
       <option value="/pt/support/">Português</option>
       <option value="/vi/support/">Tiếng Việt</option>
     </select>
+    </span>
     <select id="theme-select" class="theme-select" aria-label="Pilih tema situs">
       <option value="light">Tema Terang</option>
       <option value="dark">Tema Gelap</option>
@@ -370,6 +390,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
     </div>
   </div>
 </div>
+<script src="/assets/js/tt-top-menu.js?v=1.2"></script>
 
 <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Dukung Kami</h1>
 
@@ -548,5 +569,6 @@ document.getElementById('yt-join-btn').addEventListener('click', function () {
 </script>
 
 <!-- BuySellAds loader — same as every page -->
+<script src="https://apis.google.com/js/platform.js" async defer></script>
 </body>
 </html>

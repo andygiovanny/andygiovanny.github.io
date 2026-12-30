@@ -110,3 +110,8 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
 @media (min-width: 700px) and (max-width: 1043px) {
   html:not(.tt-embed) body.tt-wb-header .header { padding-left: 12px; padding-right: 12px; }
 }
+/* Support Us: room for the globe inside the language menu where it stays in the header */
+body.tt-open-header .header #lang-select { padding-left: 34px; }
+@media (min-width: 700px) {
+  html:not(.tt-embed) body.tt-open-header:has(.hero) .header { padding-bottom: 14px; }
+}
