@@ -371,7 +371,7 @@
           "sub": "حدد هدفًا واحصل على مكافأة. يُحسب التقدم من الآن، وليس من الإحصاءات القديمة.",
           "cur_goal": "الهدف الحالي",
           "task_met": "اكتملت المهمة، احصل على مكافأتك!",
-          "waiting": "بانتظار: ",
+          "waiting": "بانتظار: \u2068",
           "ready_tail": " جاهزة لك!",
           "claim_now": "أريد مكافأتي",
           "change_goal": "تغيير الهدف",
@@ -393,7 +393,7 @@
           "err_target": "اكتب رقمًا للهدف.",
           "err_task": "اختر مهمة لإكمالها.",
           "err_pool": "أضف مكافأة أولًا.",
-          "finish_prefix": "أكمل: ",
+          "finish_prefix": "أكمل: \u2068",
           "draw_title": "سحب عشوائي…",
           "draw_sub": "نخلط مكافآتك…",
           "claimed_title": "حصلت على المكافأة",
@@ -404,9 +404,9 @@
           "repeat_goal": "كرر الهدف نفسه",
           "set_new_goal": "حدد هدفًا جديدًا",
           "set_goal": "حدد هدفًا",
-          "pop_ready": "المكافأة جاهزة: ",
+          "pop_ready": "المكافأة جاهزة: \u2068",
           "pop_draw": "سحب عشوائي من مكافآتك. ستبقى هنا حتى تكون مستعدًا.",
-          "pop_pick": "مكافأتك: {name}. ستبقى هنا حتى تكون مستعدًا.",
+          "pop_pick": "مكافأتك: \u2068{name}\u2069. ستبقى هنا حتى تكون مستعدًا.",
           "pop_pick_fallback": "من مكافآتك",
           "pop_claim": "أريد مكافأتي",
           "pop_later": "لاحقًا",
@@ -414,6 +414,10 @@
       }
   };
   function T(k) { return (STR[LANG] && STR[LANG][k]) || STR.en[k]; }
+
+  /* Arabic page: a name in another language keeps its own direction in a
+     dropdown. Display only (label), the option text is left alone. */
+  function optLabel(op, name) { if (LANG === 'ar') op.label = '\u2068' + name + '\u2069'; }
 
   /* duck unlock cards (2026-12-29: all five languages) */
   var DUCK_STR = {
@@ -946,7 +950,7 @@
         taskSel.appendChild(op0); return;
       }
       list.forEach(function (x) {
-        var op = el('option', null, x.title || '(untitled)'); op.value = x.id;
+        var op = el('option', null, x.title || '(untitled)'); op.value = x.id; optLabel(op, op.textContent);
         taskSel.appendChild(op);
       });
       if (g && g.kind === 'task' && g.taskId) taskSel.value = String(g.taskId);
@@ -974,7 +978,7 @@
     function fillPick() {
       pickSel.innerHTML = '';
       o.pool.forEach(function (r) {
-        var op = el('option', null, r.name); op.value = r.id; pickSel.appendChild(op);
+        var op = el('option', null, r.name); op.value = r.id; optLabel(op, r.name); pickSel.appendChild(op);
       });
       if (g && g.rewardId) pickSel.value = g.rewardId;
     }

@@ -397,7 +397,7 @@
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-screens.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-pages.css?v=1.1">
-<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.1">
+<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.2">
 </head>
 <body>
 
@@ -927,7 +927,7 @@ function delCd(id) {
   var removed = store.countdowns.splice(idx, 1)[0];
   save();
   renderBoard();
-  toast('تم حذف "' + removed.name + '"', 'تراجع', function () {
+  toast('تم حذف "\u2068' + removed.name + '\u2069"', 'تراجع', function () {
     store.countdowns.splice(Math.min(idx, store.countdowns.length), 0, removed);
     save();
     renderBoard();

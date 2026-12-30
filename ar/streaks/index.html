@@ -453,7 +453,7 @@
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-screens.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-pages.css?v=1.1">
-<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.1">
+<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.2">
 </head>
 <body>
 
@@ -1316,7 +1316,7 @@ function renderManage() {
       store.streaks.splice(idx, 1);
       save();
       renderAll();
-      toast('تم حذف السلسلة "' + s.name + '".', function () {
+      toast('تم حذف السلسلة "\u2068' + s.name + '\u2069".', function () {
         store.streaks.splice(Math.min(idx, store.streaks.length), 0, s);
         save();
         renderAll();

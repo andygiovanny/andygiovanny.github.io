@@ -1032,7 +1032,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.3">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-screens.css?v=1.2">
-<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.1">
+<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.2">
 </head>
 <body>
 
@@ -1796,7 +1796,7 @@ function fillPhaseSoundSel(sel, selected) {
   if (window.byoAmbience) {
     window.byoAmbience.listPresets().forEach(function (p) {
       var o = document.createElement('option');
-      o.value = String(p.id); o.textContent = p.name;
+      o.value = String(p.id); o.textContent = p.name; o.label = '\u2068' + p.name + '\u2069';
       sel.appendChild(o);
     });
   }
@@ -1881,7 +1881,7 @@ function onSectionEnd() {
     if (cfg.loop) { toast('اكتمل التسلسل، يبدأ من جديد \uD83D\uDD01'); next = 0; }
     else { finish(); return; }
   } else {
-    toast('التالي: ' + cfg.sections[next].name);
+    toast('التالي: \u2068' + cfg.sections[next].name + '\u2069');
   }
   loadSection(next);
   lastTick = Date.now();
@@ -2108,7 +2108,7 @@ function renderPicker() {
   sel.disabled = false;
   timers.forEach(function (t) {
     var o = document.createElement('option');
-    o.value = t.id; o.textContent = t.name;
+    o.value = t.id; o.textContent = t.name; o.label = '\u2068' + t.name + '\u2069';
     if (t.id === currentId) o.selected = true;
     sel.appendChild(o);
   });
@@ -2122,7 +2122,7 @@ $('timerPicker').addEventListener('change', function () {
   LS.set('byo_current', currentId);
   cfg = JSON.parse(JSON.stringify(cfgOf(t)));
   loadSection(0); renderPlayIcon();
-  toast('جارٍ تحميل \u201C' + t.name + '\u201D');
+  toast('جارٍ تحميل \u201C\u2068' + t.name + '\u2069\u201D');
 });
 $('newTimerBtn').addEventListener('click', function () { openBuilder(true); });
 $('dupTimerBtn').addEventListener('click', function () {
@@ -2137,19 +2137,19 @@ $('dupTimerBtn').addEventListener('click', function () {
   LS.set('byo_timers', timers); LS.set('byo_current', currentId);
   cfg = JSON.parse(JSON.stringify(cfgOf(copy)));
   renderPicker(); loadSection(0); renderPlayIcon();
-  toast('تم النسخ باسم \u201C' + copy.name + '\u201D');
+  toast('تم النسخ باسم \u201C\u2068' + copy.name + '\u2069\u201D');
 });
 $('delTimerBtn').addEventListener('click', function () {
   var t = currentTimer();
   if (!t) return;
-  if (!confirm('حذف المؤقت \u201C' + t.name + '\u201D؟ لا يمكن التراجع عن ذلك.')) return;
+  if (!confirm('حذف المؤقت \u201C\u2068' + t.name + '\u2069\u201D؟ لا يمكن التراجع عن ذلك.')) return;
   timers = timers.filter(function (x) { return x.id !== t.id; });
   currentId = timers.length ? timers[0].id : null;
   LS.set('byo_timers', timers); LS.set('byo_current', currentId);
   if (currentTimer()) {
     cfg = JSON.parse(JSON.stringify(cfgOf(currentTimer())));
     renderPicker(); pause(); loadSection(0); renderPlayIcon();
-    toast('تم الحذف. يظهر الآن \u201C' + currentTimer().name + '\u201D');
+    toast('تم الحذف. يظهر الآن \u201C\u2068' + currentTimer().name + '\u2069\u201D');
   } else {
     cfg = null;
     renderPicker();
@@ -3231,7 +3231,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var zeroOverlayEl, zeroTextEl, zeroInputEl;
 
     function showZeroOverlay(task) {
-        zeroTextEl.textContent = '⏱ انتهى الوقت المتوقع للمهمة "' + task.title + '". توقف المؤقت مؤقتًا. أضف وقتًا أو ضع علامة مكتملة على المهمة.';
+        zeroTextEl.textContent = '⏱ انتهى الوقت المتوقع للمهمة "\u2068' + task.title + '\u2069". توقف المؤقت مؤقتًا. أضف وقتًا أو ضع علامة مكتملة على المهمة.';
         zeroInputEl.value = '';
         zeroOverlayEl.classList.remove('d-none');
         setTimeout(function () { zeroInputEl.focus(); }, 50);
@@ -3772,7 +3772,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 </style>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/tt-rewards.js?v=1.14"></script>
+<script src="/assets/js/tt-rewards.js?v=1.15"></script>
 <script src="/assets/js/ttstatpins.js?v=2.17"></script>
 <script>
 /* Stats wiring v1 — 1s poll over the page-published state snapshot

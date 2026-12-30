@@ -732,6 +732,10 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Opus): Arabic pages, names in another language read in the right order (Andy: "Okay, fix that"): "30 minutes of gaming" showed as "minutes of gaming 30". Rewards, tasks, notes, tags, countdowns, streaks, pins and custom timers. `tt-rtl.css` v1.2 (`unicode-bidi: plaintext`), and invisible direction marks (U+2068, U+2069) around names inside Arabic sentences and in dropdowns (`option.label`, so the option text stays as it was). `tt-rewards.js` v1.15 on Arabic pages; other languages unchanged.
+  - Starter rewards are saved in the language of the first visit, so someone who first came in English keeps English ones. Left alone on purpose (Andy). New Arabic visitors get Arabic ones.
+  - Checked in Chromium. Not checked: Safari.
+
 - 2026-12-30 (Opus): Two older bugs fixed on Andy's go. (1) Tasks, all six languages: on phones the "add subtask" button no longer sticks out of the card (`min-width: 0` on the input). (2) Stats in id, es, pt and vi: the language menu has English again and lists each language once. Checked in Chromium 320 to 1366px: button inside the card, adding a subtask, switching to English. Not checked: Safari.
 
 - 2026-12-30 (Opus): **The other 11 Arabic pages** (Andy: "continue to do the rest of the page"): 52-17, 20-20-20-rule, flowtime, custom-timer, tasks, days-until, streaks, stats, reward, ambience, support, all under `ar/`. Built from the Indonesian pages. Arabic pages link to each other; Themes, Workbench and Dino stay English only (Andy).

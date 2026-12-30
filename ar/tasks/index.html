@@ -824,7 +824,7 @@
 <link rel="stylesheet" href="/assets/css/tt-cards.css?v=1.0">
 <link rel="stylesheet" href="/assets/css/tt-small-screens.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-pages.css?v=1.1">
-<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.1">
+<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.2">
 </head>
 <body>
 
@@ -1726,7 +1726,7 @@
         saveCols(cols.filter(function (x) { return x.id !== id; }));
         save();
         colEvent('delete');
-        showToast('تم حذف العمود' + (moved ? '، ونُقلت مهامه (' + moved + ') إلى ' + target.name + '.' : '.'));
+        showToast('تم حذف العمود' + (moved ? '، ونُقلت مهامه (' + moved + ') إلى \u2068' + target.name + '\u2069.' : '.'));
         render();
     }
     function matchesFilter(t) {

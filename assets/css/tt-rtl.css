@@ -120,3 +120,16 @@ html[dir="rtl"] .hero::before {
 }
 html[dir="rtl"] .hero .hero-duck { margin-right: 0; margin-left: auto; }
 html[dir="rtl"] .opt .tag { margin-left: 0; margin-right: auto; }
+
+/* Names visitors type (v1.2): each keeps the direction of its own language, so
+   "30 minutes of gaming" doesn't show as "minutes of gaming 30". It stays on the right. */
+html[dir="rtl"] :is(.pc-name, .cd-name, .cname, .mname, .sh-name, .t-name, .h-name, .h-goal, #goalName,
+  .tm-title, .tm-title-input, .tm-notes, .tm-tag, .tm-tagchip, .sub-title, .sb-label, #setupChips .chip,
+  .ttr-treat, .ttr-tcard-name, #ttr-card .ttr-pool li span, #ttr-card div:not([class]):not([id]) > div,
+  #secName, #barLeft, .kb-col-name) { unicode-bidi: plaintext; }
+html[dir="rtl"] :is(.cd-name, .mname, .t-name, .h-name, .h-goal, .tm-title, .tm-title-input, .tm-notes,
+  .sub-title, .sb-label, #ttr-card .ttr-pool li span, #ttr-card div:not([class]):not([id]) > div) { text-align: right; }
+html[dir="rtl"] :is(input:not([type]), input[type="text"], input[type="search"], textarea) { unicode-bidi: plaintext; }
+html[dir="rtl"] :is(#cdName, #stName, #treatInput, #setupTreatInput, #ttr-card :is(input[type="text"], select)) { text-align: right; }
+html[dir="rtl"] strong { unicode-bidi: plaintext; }
+html[dir="rtl"] #ttr-card div:not([class]):not([id]) > .ttr-mini { text-align: right !important; }

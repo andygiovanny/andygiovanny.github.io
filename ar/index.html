@@ -1628,7 +1628,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 <link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=2.3">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-small-screens.css?v=1.2">
-<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.1">
+<link rel="stylesheet" href="/assets/css/tt-rtl.css?v=1.2">
 </head>
     
     
@@ -3187,7 +3187,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         for (let i = 1; i <= 4; i++) {
             const opt = document.createElement('option');
             opt.value = String(i);
-            opt.textContent = (presets[i] && presets[i].name) ? presets[i].name : DEFAULT_PRESETS[i].name;
+            opt.textContent = (presets[i] && presets[i].name) ? presets[i].name : DEFAULT_PRESETS[i].name; opt.label = '\u2068' + opt.textContent + '\u2069';
             presetSel.appendChild(opt);
         }
         updatePresetSelValue();
@@ -4764,7 +4764,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     var zeroOverlayEl, zeroTextEl, zeroInputEl;
 
     function showZeroOverlay(task) {
-        zeroTextEl.textContent = '⏱ انتهى الوقت المتوقع لمهمة «' + task.title + '». توقف المؤقت مؤقتًا: أضف وقتًا أو حدد المهمة كمكتملة.';
+        zeroTextEl.textContent = '⏱ انتهى الوقت المتوقع لمهمة «\u2068' + task.title + '\u2069». توقف المؤقت مؤقتًا: أضف وقتًا أو حدد المهمة كمكتملة.';
         zeroInputEl.value = '';
         zeroOverlayEl.classList.remove('d-none');
         setTimeout(function () { zeroInputEl.focus(); }, 50);
@@ -5022,7 +5022,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 })();
 </script>
 <script src="/assets/js/ttstats.js?v=1.1"></script>
-<script src="/assets/js/tt-rewards.js?v=1.14"></script>
+<script src="/assets/js/tt-rewards.js?v=1.15"></script>
 <script src="/assets/js/ttstatpins.js?v=2.17"></script>
 <script>
 /* Stats wiring v1 — wraps tomato.js start/stop so real focus/break sessions
