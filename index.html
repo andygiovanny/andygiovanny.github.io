@@ -2113,10 +2113,10 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 </style>
 <style>
 /* Home top area (2026-12-30): the four timer modes are one bar with the current one filled,
-   the four page buttons are one row on desktop, language and theme are small buttons in the
+   the four page buttons are one row on desktop, language and theme are plain icons in the
    red bar on desktop. Workbench embeds (.tt-embed) keep their own layout. */
 .theme-pick { position: relative; display: inline-block; }
-.theme-sun { display: none; }
+.theme-sun, .lang-code { display: none; }
 
 html:not(.tt-embed) #modeBar { --bar: #fff; --bar-line: #E2D0AF; --on: #58240E; --on-text: #fff; --part: #DE4B3A; --focus: #58240E;
   display: flex; gap: 4px; box-sizing: border-box; padding: 4px;
@@ -2144,20 +2144,16 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
   html:not(.tt-embed) #yt-promo { flex-wrap: nowrap !important; }
   #yt-promo > div:first-child { flex: 0 1 auto; min-width: 0; }
   #yt-promo > div:first-child > a:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  html:not(.tt-embed) #yt-promo > .theme-toggle-wrapper { margin: 0 0 0 auto; padding: 0 !important; gap: 8px; flex: none; line-height: 0; }
-  html:not(.tt-embed) #yt-promo > .theme-toggle-wrapper + div { margin-left: 0 !important; }
-  #yt-promo > .theme-toggle-wrapper > span { margin: 0 !important; color: #fff; }
-  #yt-promo > .theme-toggle-wrapper svg { display: block; position: absolute; left: 9px !important; top: 5px !important; width: 14px; height: 14px;
-    transform: none !important; color: #fff !important; pointer-events: none; }
-  #yt-promo > .theme-toggle-wrapper .theme-select { box-sizing: border-box; height: 24px; width: 118px; field-sizing: content;
-    max-width: 140px; padding: 0 12px 0 28px !important; border: 0 !important; border-radius: 12px; box-shadow: none !important;
-    background: rgba(255, 255, 255, .16) !important; color: #fff !important; text-overflow: ellipsis;
-    font: 500 12.5px/24px 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
-  #yt-promo > .theme-toggle-wrapper .theme-select:hover { background: rgba(255, 255, 255, .28) !important; }
-  #yt-promo > .theme-toggle-wrapper .theme-select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-}
-@supports (field-sizing: content) {
-  #yt-promo > .theme-toggle-wrapper .theme-select { width: auto !important; }
+  /* plain icons: the real menu lies invisible on top, so it opens and works as before */
+  #yt-promo .theme-toggle-wrapper { margin: 0 2px; padding: 0 !important; gap: 4px; flex: none; }
+  #yt-promo > .theme-toggle-wrapper { margin-left: auto; }
+  #yt-promo .theme-toggle-wrapper > span { display: inline-flex !important; align-items: center; gap: 6px; box-sizing: border-box; height: 28px;
+    margin: 0 !important; padding: 0 7px; border-radius: 14px; color: #fff; }
+  #yt-promo .theme-toggle-wrapper > span:hover { background: rgba(255, 255, 255, .16); }
+  #yt-promo .theme-toggle-wrapper > span:has(select:focus-visible) { outline: 2px solid #fff; }
+  #yt-promo .theme-toggle-wrapper svg { display: block; position: static !important; width: 17px; height: 17px; transform: none !important; color: #fff !important; }
+  #yt-promo .theme-toggle-wrapper .lang-code { display: inline; color: #fff; font: 600 13px/28px 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+  #yt-promo .theme-toggle-wrapper .theme-select { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 !important; opacity: 0; }
 }
 /* narrower desktops: slimmer buttons so all four stay on one row beside the logo */
 @media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
@@ -2225,10 +2221,11 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
 </div>
             
             
-<div class="theme-toggle-wrapper" style="padding-left: 30px !important;">
+<div class="theme-toggle-wrapper" style="padding-left: 30px;">
   <span style="position:relative; display:inline-block; margin-right:8px;">
   <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none;"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4h3.02a8.02 8.02 0 0 1-4.22 5.4z"/></svg>
-  <select id="lang-select" class="theme-select" aria-label="Choose language" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
+  <span class="lang-code" aria-hidden="true">EN</span>
+  <select id="lang-select" class="theme-select" title="Language" aria-label="Choose language" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
     <option value="/" selected>English</option>
     <option value="/id/">Bahasa Indonesia</option>
     <option value="/es/">Español</option>
@@ -2238,7 +2235,7 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
   </span>
   <span class="theme-pick">
   <svg class="theme-sun" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></g></svg>
-  <select id="theme-select" class="theme-select" aria-label="Choose site theme">
+  <select id="theme-select" class="theme-select" title="Theme" aria-label="Choose site theme">
     <option value="light">Light Theme</option>
     <option value="dark">Dark Theme</option>
     <option value="classic">Classic Tomato</option>
@@ -2257,11 +2254,16 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
   box.parentNode.insertBefore(home, box);
   function place() {
     if (mq.matches) {
+      /* Subscribe, language, theme, Support Us, account */
       var sup = strip.querySelector('.tt-support-strip');
-      strip.insertBefore(box, sup ? sup.parentNode : null);
+      if (sup) sup.parentNode.insertBefore(box, sup); else strip.appendChild(box);
     } else home.parentNode.insertBefore(box, home.nextSibling);
   }
   place();
+  /* tt-sync.js builds the right side of the bar later: step in between once it is there */
+  if (window.MutationObserver) new MutationObserver(function (m, o) {
+    if (strip.querySelector('.tt-support-strip')) { o.disconnect(); place(); }
+  }).observe(strip, { childList: true, subtree: true });
   if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
 })();
 </script>
