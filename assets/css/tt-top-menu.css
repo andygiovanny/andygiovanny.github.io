@@ -1,4 +1,4 @@
-/* TomatoTimers: top area of the English timers (2026-12-30)
+/* TomatoTimers: top area of the timers, all languages (2026-12-30)
    Desktop: language and theme are plain icons in the red bar (moved there by tt-top-menu.js),
    and the four page buttons are one row beside the logo. Tablets, phones and Workbench
    embeds (.tt-embed) keep their own layout. Link it after tt-timer-first.css. */
@@ -29,4 +29,53 @@
 }
 @media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
   html:not(.tt-embed) .header-nav .button-style { font-size: 14px; padding-left: 12px; padding-right: 12px; }
+}
+
+/* ── Home (all languages): the four timer modes are one bar with the current one filled
+   (tt-mode-bar.js), and the four page buttons are one row on desktop ── */
+html:not(.tt-embed) #modeBar { --bar: #fff; --bar-line: #E2D0AF; --on: #58240E; --on-text: #fff; --part: #DE4B3A; --focus: #58240E;
+  display: flex; gap: 4px; box-sizing: border-box; padding: 4px;
+  flex: 0 0 calc(100% - 30px); width: calc(100% - 30px); max-width: calc(100% - 30px); margin-left: 15px; margin-right: 15px;
+  background: var(--bar); border: 1px solid var(--bar-line); border-radius: 26px; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
+body.theme-dark #modeBar { --bar: #2a2018 !important; --bar-line: #3a2d20 !important; --on: #E0A458 !important; --on-text: #14100c !important; --part: #E0A458 !important; --focus: #E8D9B8 !important; }
+body.theme-classic #modeBar { --bar: #feece5 !important; --bar-line: #feece5 !important; --on: #a34a4a !important; --part: #a34a4a !important; --focus: #58240E !important; }
+html:not(.tt-embed) #modeBar .btn { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; border: 0 !important;
+  background-color: transparent !important; box-shadow: none !important; }
+html:not(.tt-embed) #modeBar .btn[aria-current] { box-shadow: inset 0 0 0 2.5px var(--part) !important; }
+html:not(.tt-embed) #modeBar .btn[aria-pressed="true"] { background-color: var(--on) !important; color: var(--on-text) !important; }
+html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 425px) {
+  html:not(.tt-embed) #modeBar { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1200px) and (pointer: fine), (min-width: 1401px) {
+  html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { flex: 0 0 auto; width: auto; max-width: none; }
+  html:not(.tt-embed) .header-background .row.p-2 > .button-align { flex: 1 1 0; width: auto; min-width: 0; max-width: none;
+    display: flex; justify-content: flex-end; align-items: center; align-self: center; margin-top: 0; padding-top: 6px; }
+  html:not(.tt-embed) .button-row .button-style { flex: none; width: auto; margin: 0 !important; }
+  html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { margin-top: 16px !important; }
+}
+/* narrower desktops: slimmer buttons so all four stay on one row beside the logo */
+@media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
+  html:not(.tt-embed) .header-background #logo { margin-left: 0 !important; }
+  html:not(.tt-embed) .header-background .button-align .button-style { font-size: 14px !important; padding-left: 12px !important; padding-right: 12px !important; }
+}
+
+/* ── longer words: Spanish, Portuguese and Vietnamese buttons are a little smaller so all four stay on one row ── */
+@media (min-width: 1200px) and (pointer: fine), (min-width: 1401px) {
+  html:is(:lang(es), :lang(pt), :lang(vi)):not(.tt-embed) .header-nav .button-style,
+  html:is(:lang(es), :lang(pt), :lang(vi)):not(.tt-embed) .header-background .button-align .button-style { font-size: 14px !important; padding-left: 14px !important; padding-right: 14px !important; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
+  html:is(:lang(es), :lang(pt), :lang(vi)):not(.tt-embed) .header-nav .button-style,
+  html:is(:lang(es), :lang(pt), :lang(vi)):not(.tt-embed) .header-background .button-align .button-style { font-size: 13px !important; padding-left: 10px !important; padding-right: 10px !important; }
+  html:lang(es):not(.tt-embed) .header-nav .button-style,
+  html:lang(es):not(.tt-embed) .header-background .button-align .button-style { font-size: 12px !important; }
+}
+/* and their mode names stay two by two on every phone */
+@media (max-width: 575px) {
+  html:is(:lang(id), :lang(es)):not(.tt-embed) #modeBar { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 380px) {
+  html:lang(es):not(.tt-embed) #modeBar .btn { font-size: 14px !important; }
 }

@@ -2111,39 +2111,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
 }
 </style>
-<style>
-/* Home top area (2026-12-30): the four timer modes are one bar with the current one filled,
-   the four page buttons are one row on desktop, language and theme are plain icons in the
-   red bar on desktop (tt-top-menu.css and .js, shared with the other timers). Workbench embeds (.tt-embed) keep their own layout. */
-html:not(.tt-embed) #modeBar { --bar: #fff; --bar-line: #E2D0AF; --on: #58240E; --on-text: #fff; --part: #DE4B3A; --focus: #58240E;
-  display: flex; gap: 4px; box-sizing: border-box; padding: 4px;
-  flex: 0 0 calc(100% - 30px); width: calc(100% - 30px); max-width: calc(100% - 30px); margin-left: 15px; margin-right: 15px;
-  background: var(--bar); border: 1px solid var(--bar-line); border-radius: 26px; box-shadow: 0 2px 6px rgba(88, 36, 14, .06); }
-body.theme-dark #modeBar { --bar: #2a2018 !important; --bar-line: #3a2d20 !important; --on: #E0A458 !important; --on-text: #14100c !important; --part: #E0A458 !important; --focus: #E8D9B8 !important; }
-body.theme-classic #modeBar { --bar: #feece5 !important; --bar-line: #feece5 !important; --on: #a34a4a !important; --part: #a34a4a !important; --focus: #58240E !important; }
-html:not(.tt-embed) #modeBar .btn { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; border: 0 !important;
-  background-color: transparent !important; box-shadow: none !important; }
-html:not(.tt-embed) #modeBar .btn[aria-current] { box-shadow: inset 0 0 0 2.5px var(--part) !important; }
-html:not(.tt-embed) #modeBar .btn[aria-pressed="true"] { background-color: var(--on) !important; color: var(--on-text) !important; }
-html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-@media (max-width: 425px) {
-  html:not(.tt-embed) #modeBar { display: grid; grid-template-columns: 1fr 1fr; }
-}
-
-@media (min-width: 1200px) and (pointer: fine), (min-width: 1401px) {
-  html:not(.tt-embed) .header-background .row.p-2 > .logo-mobile { flex: 0 0 auto; width: auto; max-width: none; }
-  html:not(.tt-embed) .header-background .row.p-2 > .button-align { flex: 1 1 0; width: auto; min-width: 0; max-width: none;
-    display: flex; justify-content: flex-end; align-items: center; align-self: center; margin-top: 0; padding-top: 6px; }
-  html:not(.tt-embed) .button-row .button-style { flex: none; width: auto; margin: 0 !important; }
-  html:not(.tt-embed) .header-background .row.p-2 > .mode-tabs { margin-top: 16px !important; }
-}
-/* narrower desktops: slimmer buttons so all four stay on one row beside the logo */
-@media (min-width: 1200px) and (max-width: 1365px) and (pointer: fine) {
-  html:not(.tt-embed) .header-background #logo { margin-left: 0 !important; }
-  html:not(.tt-embed) .header-background .button-align .button-style { font-size: 14px !important; padding-left: 12px !important; padding-right: 12px !important; }
-}
-</style>
-<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.0">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.1">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
     
@@ -2223,7 +2191,7 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
   <!-- Hidden legacy toggle: tomato.js reads it for the Classic Tomato image swaps + mascot set -->
   <input type="checkbox" id="theme-toggle" style="display:none" aria-hidden="true" tabindex="-1">
 </div>
-<script src="/assets/js/tt-top-menu.js?v=1.0"></script>
+<script src="/assets/js/tt-top-menu.js?v=1.1"></script>
 
             
 <div class="col-lg-12 text-center mt-4 mode-tabs" id="modeBar" role="group" aria-label="Timer mode">
@@ -2232,30 +2200,7 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onLongTimer()" id="long_break_timer_button">Long break</button>
     <button type="button" class="btn button-style-1 rounded-pill" onclick="onLoopTimer()" id="loop_timer_button">Loop</button>
 </div>
-<script>
-/* Mode bar highlight: reads tomato.js's mode flags, never changes the timer.
-   Selected mode = aria-pressed. In Loop, the part that is on = aria-current. */
-(function () {
-  var ids = { focus: 'pomodoro_timer_button', short: 'short_break_timer_button', long: 'long_break_timer_button', loop: 'loop_timer_button' };
-  function set(el, name, val) {
-    if (val === null) { if (el.hasAttribute(name)) el.removeAttribute(name); }
-    else if (el.getAttribute(name) !== val) el.setAttribute(name, val);
-  }
-  function paint() {
-    var part = window.isShortCliked === true ? 'short' : window.isLongClicked === true ? 'long' : 'focus';
-    var loop = window.isLoopClicked === true;
-    for (var k in ids) {
-      var el = document.getElementById(ids[k]);
-      if (!el) continue;
-      set(el, 'aria-pressed', String(k === (loop ? 'loop' : part)));
-      set(el, 'aria-current', loop && k === part ? 'step' : null);
-    }
-  }
-  paint();
-  document.addEventListener('click', function () { setTimeout(paint, 0); });
-  setInterval(paint, 500);
-})();
-</script>
+<script src="/assets/js/tt-mode-bar.js?v=1.0"></script>
 
 <div class="col-lg-12 pin-host" style="text-align:left">
             <!-- Pinned countdown chip (days-until) — populated by the script below;

@@ -264,6 +264,14 @@
     .mascot-wrap { min-height: 280px; }
     .mascot-vid { width: 250px; height: 250px; }
   }
+  /* same mascot size as 52/17 and 20-20-20 (2026-12-30); it was 360px on tall windows only */
+  @media (min-width: 641px) {
+    html:not(.tt-embed) .mascot-wrap { min-height: 235px; }
+    html:not(.tt-embed) .mascot-vid { width: 235px; height: 235px; }
+  }
+  @media (min-width: 1200px) and (min-height: 1001px) and (pointer: fine) {
+    html:not(.tt-embed) .mascot-wrap { margin-top: 16px; }
+  }
   .sec-label { display: flex; justify-content: center; align-items: baseline; gap: 14px; flex-wrap: wrap;
     font-size: 20px; color: var(--text); }
   #secName { font-size: 24px; font-weight: 700; }
@@ -1020,6 +1028,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 }
 </style>
 <link rel="stylesheet" href="/assets/css/tt-timer-first.css?v=1.6">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.1">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
 <body>
@@ -1065,13 +1074,14 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
     </select>
     </div>
   </div>
+  <script src="/assets/js/tt-top-menu.js?v=1.1"></script>
   <div class="header-nav">
     <div class="button-row">
       <a href="https://www.tomatotimers.com/workbench/" target="_self" class="button-style">My Workbench</a>
-      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Outros Ritmos</button>
+      <button type="button" class="button-style" id="editTimerBtn">Editar Meu Timer</button>
     </div>
     <div class="button-row">
-      <button type="button" class="button-style" id="editTimerBtn">Editar Meu Timer</button>
+      <button type="button" class="button-style" onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers e Mais</button>
       <a href="https://www.tomatotimers.com/pt/ambience/" target="_blank" rel="noopener noreferrer" class="button-style">Ambience Studio 🎵</a>
     </div>
   </div>

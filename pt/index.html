@@ -1476,7 +1476,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 @media (prefers-reduced-motion:reduce){html.tt-wb-nudge a[href*="/workbench/"]{animation:none;box-shadow:0 0 0 3px rgba(222,75,58,.45)}}
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
-    <script src="/assets/js/tt-custom-theme.js?v=1.7"></script>
+    <script src="/assets/js/tt-custom-theme.js?v=1.8"></script>
 <style>
 /* Pin chips (2026-12-29): one row on wide screens, an even grid below 992px */
 html body .pin-row, html body .pin-host { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
@@ -1618,6 +1618,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   html:not(.tt-embed) #tt-widget-core .ctrl-row { margin-top: 8px; margin-bottom: 0; }
 }
 </style>
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.1">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
     
@@ -1662,19 +1663,19 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
  <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 text-right button-align">
     <div class="button-row">
         <a href="https://www.tomatotimers.com/workbench/" target="_self" class="btn button-style rounded-pill">My Workbench</a>
-        <button type="button" class="btn button-style rounded-pill"
-                onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Outros Ritmos</button>
-    </div>
-    <div class="button-row">
         <button type="button" class="btn button-style rounded-pill" data-toggle="modal"
                 data-target="#custom-timer">Timer Personalizado</button>
+    </div>
+    <div class="button-row">
+        <button type="button" class="btn button-style rounded-pill"
+                onclick="document.getElementById('other-rhythm').scrollIntoView({behavior:'smooth'})">Timers e Mais</button>
         <a href="https://www.tomatotimers.com/pt/ambience/" target="_blank" rel="noopener noreferrer"
            class="btn button-style rounded-pill">Ambience Studio 🎵</a>
     </div>
 </div>
             
             
-<div class="theme-toggle-wrapper" style="padding-left: 30px !important;">
+<div class="theme-toggle-wrapper" style="padding-left: 30px;">
   <span style="position:relative; display:inline-block; margin-right:8px;">
   <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none;"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.4A8.02 8.02 0 0 1 19.93 11zM12 4.06c.9 1.16 1.66 3.28 1.86 6.94h-3.72c.2-3.66.96-5.78 1.86-6.94zM8.29 5.6A15.7 15.7 0 0 0 7.09 11H4.07a8.02 8.02 0 0 1 4.22-5.4zM4.07 13h3.02c.1 2.08.55 3.9 1.2 5.4A8.02 8.02 0 0 1 4.07 13zM12 19.94c-.9-1.16-1.66-3.28-1.86-6.94h3.72c-.2 3.66-.96 5.78-1.86 6.94zm3.71-1.54c.65-1.5 1.1-3.32 1.2-5.4h3.02a8.02 8.02 0 0 1-4.22 5.4z"/></svg>
   <select id="lang-select" class="theme-select" aria-label="Escolher idioma" onchange="if(this.value){try{var _m=this.value.match(/^\/(id|es|pt|vi)\//);localStorage.setItem('tt_lang',_m?_m[1]:'en')}catch(e){}window.location.href=this.value}" style="padding-left:38px;">
@@ -1693,14 +1694,16 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
   <!-- Hidden legacy toggle: tomato.js reads it for the Classic Tomato image swaps + mascot set -->
   <input type="checkbox" id="theme-toggle" style="display:none" aria-hidden="true" tabindex="-1">
 </div>
+<script src="/assets/js/tt-top-menu.js?v=1.1"></script>
 
             
-<div class="col-lg-12 text-center mt-4 mode-tabs">
+<div class="col-lg-12 text-center mt-4 mode-tabs" id="modeBar" role="group" aria-label="Modo do timer">
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onPomodoroTimer()" id="pomodoro_timer_button">Pomodoro</button>
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onShortTimer()" id="short_break_timer_button">Pausa Curta</button>
     <button type="button" class="btn button-style-1 rounded-pill mr-2" onclick="onLongTimer()" id="long_break_timer_button">Pausa Longa</button>
     <button type="button" class="btn button-style-1 rounded-pill" onclick="onLoopTimer()" id="loop_timer_button">Loop</button>
 </div>
+<script src="/assets/js/tt-mode-bar.js?v=1.0"></script>
 
 <div class="col-lg-12 pin-host" style="text-align:left">
             <!-- Pinned countdown chip (days-until) — populated by the script below;

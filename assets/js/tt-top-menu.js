@@ -1,5 +1,5 @@
 /* TomatoTimers: language and theme in the red bar (2026-12-30)
-   Used by the English timers. Load it right after the header's two menus.
+   Used by the timers in every language. Load it right after the header's two menus.
    Desktop: moves the page's own #lang-select and #theme-select into the red bar as plain
    icons. Tablets, phones and narrow windows: they stay where the page put them.
    Only moves elements. Looks are in tt-top-menu.css (same media query). */
@@ -18,13 +18,14 @@
   code.setAttribute('aria-hidden', 'true');
   code.textContent = (root.lang || 'en').slice(0, 2).toUpperCase();
   lang.parentNode.insertBefore(code, lang);
-  lang.title = 'Language';
+  var en = /^en/i.test(root.lang || 'en');
+  lang.title = en ? 'Language' : lang.getAttribute('aria-label');
   var pick = document.createElement('span');
   pick.className = 'theme-pick';
   pick.innerHTML = '<svg class="theme-sun" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></g></svg>';
   box.insertBefore(pick, theme);
   pick.appendChild(theme);
-  theme.title = 'Theme';
+  theme.title = en ? 'Theme' : theme.getAttribute('aria-label');
 
   var home = document.createComment('language and theme');
   var mq = window.matchMedia('(min-width: 1200px) and (pointer: fine), (min-width: 1401px)');
