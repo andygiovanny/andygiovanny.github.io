@@ -79,3 +79,8 @@ html:not(.tt-embed) #modeBar .btn:focus-visible { outline: 3px solid var(--focus
 @media (max-width: 380px) {
   html:lang(es):not(.tt-embed) #modeBar .btn { font-size: 14px !important; }
 }
+
+/* ── pinned cards sit in the middle (below 992px they are a two-column grid) ── */
+@media (min-width: 992px) {
+  html:not(.tt-embed) body .pin-row, html:not(.tt-embed) body .pin-host { justify-content: center !important; }
+}

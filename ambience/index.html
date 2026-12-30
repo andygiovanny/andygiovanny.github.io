@@ -1308,6 +1308,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </style>
 <script>try{if(!localStorage.getItem('tt_workbench_welcome_v1'))document.documentElement.className+=' tt-wb-nudge';}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/tt-side-ads.css?v=1.1">
+<link rel="stylesheet" href="/assets/css/tt-top-menu.css?v=1.2">
 <link rel="stylesheet" href="/assets/css/tt-top-bar.css?v=1.2">
 </head>
 <body>
@@ -1368,7 +1369,7 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
 </script>
 
 <!-- YouTube Promo Banner -->
-<div class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
+<div id="yt-promo" class="tt-top-strip" style="background-color: #752222; padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 6px; margin-top: 0px; flex-wrap: wrap;">
   <div style="display: flex; align-items: center; gap: 12px;">
      <a href="https://www.youtube.com/channel/UC-u-z82nVkW81veR76iFx_w" target="_blank" rel="noopener noreferrer">
       <img src="../assets/images/YT.png" alt="Subscribe" style="height: 28px;">
@@ -1436,6 +1437,8 @@ html.tt-wb-nudge a[href*="/workbench/"]{animation:tt-wb-nudge 2.2s ease-in-out i
                             </select></div>
                         <div class="nav-buttons-row" style="display:flex; gap:16px; align-items:center;"><button type="button" class="pill-btn" id="customPresetsBtn">Custom Ambience </button><a href="https://www.tomatotimers.com/workbench/" target="_self" class="pill-btn" style="text-decoration:none;">My Workbench</a><button type="button" class="pill-btn" onclick="document.getElementById('timers-section').scrollIntoView({behavior:'smooth'})">Timers</button></div></div>
                     </div>
+
+                 <script src="/assets/js/tt-top-menu.js?v=1.1"></script>
 
                  <div class="mode-pills-row">
     <button class="mode-pill" data-preset="1" onclick="applyPreset(1)">Rainy Focus</button>

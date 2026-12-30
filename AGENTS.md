@@ -732,6 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-30 (Sonnet): Pinned cards are centered on all 25 timers (992px and up; phones keep the two-column grid). The new top area (language and theme as plain icons in the red bar, one row of buttons) is now on English Tasks, Days Until, Streaks, Stats, Reward and Ambience Studio (tt-top-menu.css v1.2 + tt-top-menu.js; Ambience's red bar got id="yt-promo"). Translations of these six wait for approval. Checked 390 to 1920 in Chromium; not tested in Safari or with live ads.
 - **SAME THEME FIX ON TRANSLATED STREAKS, STATS AND DAYS UNTIL (2026-12-30, Sonnet — Andy: "ok fine, go fix it then").** All 12 pages save the theme under `tt_theme_v1` now and still read `site-theme` when it is empty. No stored value is changed or removed.
 
 - **TRANSLATED CUSTOM TIMERS SHARE THE THEME (2026-12-30, Opus — Andy: "ok fix it first").** id, es, pt and vi saved the theme under `site-theme`; they now use `tt_theme_v1` like every timer, and still read `site-theme` when the shared key is empty, so old choices count. No stored value is changed or removed.
