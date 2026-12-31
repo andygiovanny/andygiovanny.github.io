@@ -3769,13 +3769,8 @@
     stEl('st-pomo-s').value = d.shortMin || 5;
     stEl('st-pomo-l').value = d.longMin || 15;
     var n = stRead(ST.NOTIFY_KEY) || {};
-<<<<<<< Updated upstream
     stEl(ST.CHIME.pomo[0]).value = String(parseInt(n.main, 10) || 1);
-    var a = stRead(ST.AMB_KEY) || {};
-=======
-    stEl(ST.CHIME.pomo[0]).value = String(parseInt(n.main, 10) || 7);
     var a = window.ttTimerAmbience.load('pomodoro', {});
->>>>>>> Stashed changes
     ST.AMB.pomo.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
   function savePomo() {
@@ -3797,13 +3792,8 @@
     stEl('st-f52-b').value = d.breakMin || 17;
     stEl('st-f52-e').value = d.extendMin || 5;
     var n = stRead(ST.NOTIFY_KEY) || {};
-<<<<<<< Updated upstream
     stEl(ST.CHIME.f52[0]).value = String(parseInt(n.t5217, 10) || 1);
-    var a = stRead(ST.AMB_KEY) || {};
-=======
-    stEl(ST.CHIME.f52[0]).value = String(parseInt(n.t5217, 10) || 7);
     var a = window.ttTimerAmbience.load('t5217', {});
->>>>>>> Stashed changes
     ST.AMB.f52.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
   function saveF52() {
@@ -3825,13 +3815,8 @@
     stEl('st-f20-b').value = d.breakSec || 20;
     stEl('st-f20-z').value = d.snoozeSec || 60;
     var n = stRead(ST.NOTIFY_KEY) || {};
-<<<<<<< Updated upstream
     stEl(ST.CHIME.f20[0]).value = String(parseInt(n.eye, 10) || 1);
-    var a = stRead(ST.AMB_KEY) || {};
-=======
-    stEl(ST.CHIME.f20[0]).value = String(parseInt(n.eye, 10) || 7);
     var a = window.ttTimerAmbience.load('t2020', {});
->>>>>>> Stashed changes
     ST.AMB.f20.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
   function saveF20() {
@@ -3909,13 +3894,8 @@
     stEl('st-ft-cap').value = (s.ratioCap === 0 ? 0 : (s.ratioCap || 15));
     stEl('st-ft-full').value = s.fullMin || 60;
     var n = stRead(ST.NOTIFY_KEY) || {};
-<<<<<<< Updated upstream
     stEl(ST.CHIME.ft[0]).value = String(parseInt(n.flow, 10) || 1);
-    var a = stRead(ST.AMB_KEY) || {};
-=======
-    stEl(ST.CHIME.ft[0]).value = String(parseInt(n.flow, 10) || 7);
     var a = window.ttTimerAmbience.load('flowtime', {});
->>>>>>> Stashed changes
     ST.AMB.ft.forEach(function (pair) { stEl(pair[0]).value = a[pair[1]] || '0'; });
   }
   function stFtModeUI() {
