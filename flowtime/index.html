@@ -1993,11 +1993,11 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
 
     <hr class="ct-divider">
     <div class="ct-section">🔔 Notification Sound</div>
-    <div class="ct-desc">Plays when a break starts and when it ends. Merry Christmas is the default for the season. 🎄</div>
+    <div class="ct-desc">Plays when a break starts and when it ends. Notification 1 is the default beep.</div>
     <label class="ct-label" for="ct_notify">CHIME</label>
     <div class="ct-chime-row">
       <select id="ct_notify" class="ct-input">
-        <option value="1">Notification 1 (Beep)</option>
+        <option value="1">Notification 1 (Default Beep)</option>
         <option value="2">Notification 2</option>
         <option value="3">Notification 3</option>
         <option value="4">Notification 4</option>
@@ -2317,25 +2317,14 @@ var chimeAudio = new Audio('/assets/sounds/beep.mp3');
 chimeAudio.preload = 'auto';
 chimeAudio._n = 0; // 0 forces chime() to build the right file from the saved map on first play
 function currentChime() {
-  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 7; } catch (e) { return 7; }
+  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 1; } catch (e) { return 1; }
 }
 /* same file table as the other timers: selector value -> sound file */
 var CHIME_FILES = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                     3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
                     5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3',
                     7: '/assets/sounds/merry-christmas.mp3' };
-/* seasonal one-time override (Andy 2026-12-15): everyone gets the
-   Christmas chime this season — marker makes it once-ever */
-(function () {
-  try {
-    if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
-    var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-    m.flow = 7;
-    localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
-    localStorage.setItem('tt_xmas_chime_2026', '1');
-  } catch (e) {}
-})();
-function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[7]; }
+function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[1]; }
 function beepFallback() {
   try {
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -2710,7 +2699,7 @@ function rsSave() {
   // chime preference lives in the shared notification map (same key as other timers)
   try {
     var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-    map.flow = parseInt($('ct_notify').value, 10) || 7;
+    map.flow = parseInt($('ct_notify').value, 10) || 1;
     localStorage.setItem(NOTIFY_KEY, JSON.stringify(map));
   } catch (e) {}
   rsClose();
@@ -2776,7 +2765,7 @@ $('rsResetZoe').addEventListener('click', function () {
   toast('Back to Zoe\u2019s method ↺');
 });
 $('ct_notify_test').addEventListener('click', function () {
-  var n = parseInt($('ct_notify').value, 10) || 7;
+  var n = parseInt($('ct_notify').value, 10) || 1;
   var a = new Audio(chimeFile(n));
   a.preload = 'auto';
   var p = a.play();

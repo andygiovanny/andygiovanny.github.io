@@ -732,6 +732,11 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-31 (Opus): The default timer chime is the normal beep again on the English pages (Andy: "you need to switch that back"): Home, 52-17, 20-20-20-rule, flowtime, workbench. Unset chime 7 -> 1, the texts and the "Notification 1 (Default Beep)" label are back as before Christmas, and the code that wrote chime 7 over visitors' choice (marker `tt_xmas_chime_2026`) is gone from these pages. Merry Christmas stays in the list as a choice.
+  - **Saved data untouched:** visitors who came during the season have 7 saved in `tt_notify_sounds_v1`, so they keep hearing Merry Christmas. Their earlier choice was overwritten and can't be recovered. Whether to reset them once is Andy's decision, asked the same day.
+  - **Not done yet:** id, es, pt, vi and ar still default to Merry Christmas and still write chime 7 on a first visit. Waiting for Andy's go (rule 6).
+  - Checked in Chromium on all five pages: new visitor gets the beep and nothing is written, a saved Christmas chime and a saved other chime both still play. Workbench: only the Pomodoro settings tab was opened. Not checked: Safari.
+
 - 2026-12-31 (Opus): Workbench dragging made steadier (`workbench/index.html` only). A user said widgets move around unexpectedly; Andy picked "Move once, after a pause". This replaces the live parting drag of 2026-11-27 (`previewPush` and `pushOthersDown` are gone).
   - **Rules now:** the held widget follows the cursor and a dashed outline shows where it lands. The others wait until the cursor rests (`REST_MS` 220), then make room once: straight down, only as far as needed, never swapping order (`makeRoom()`, always worked out from the saved positions). Esc puts everything back and stays in editing; a second Esc leaves it. Undo shows for 8 seconds after a move, add or size change (one step). The page scrolls near the top and bottom of the window. Adding and resizing use the same rules. Esc while adding drops the new widget.
   - **The old bug:** when two pushed widgets collided, the upper one was thrown below the lower one.

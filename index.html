@@ -3361,13 +3361,13 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
                     <hr class="ambience-divider">
                     <div class="ambience-section-title">🔔 Notification Sound</div>
                     <div class="ambience-section-desc">
-                        Pick the chime that plays when the timer finishes. Merry Christmas is the default for the season — it matches the Christmas theme. 🎄
+                        Pick the chime that plays when the timer finishes. Notification 1 is the default beep.
                     </div>
                     <div class="form-group">
                         <label for="notify_sound" class="text-color">CHIME</label>
                         <div style="display: flex; gap: 10px; align-items: center;">
                             <select id="notify_sound" class="form-control ambience-select" style="flex: 1;">
-                                <option value="1">Notification 1 (Beep)</option>
+                                <option value="1">Notification 1 (Default Beep)</option>
                                 <option value="2">Notification 2</option>
                                 <option value="3">Notification 3</option>
                                 <option value="4">Notification 4</option>
@@ -4306,25 +4306,12 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         7: 'assets/sounds/merry-christmas.mp3'
     };
 
-    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
-       users who saved another chime — gets the Christmas chime this season.
-       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
-    (function () {
-        try {
-            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
-            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-            m.main = 7;
-            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
-            localStorage.setItem('tt_xmas_chime_2026', '1');
-        } catch (e) {}
-    })();
-
     function getChime(timerId) {
         try {
             var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
             var n = parseInt(map[timerId], 10);
-            return (n >= 1 && n <= 7) ? n : 7;   /* unset → seasonal default (Merry Christmas) */
-        } catch (e) { return 7; }
+            return (n >= 1 && n <= 7) ? n : 1;
+        } catch (e) { return 1; }
     }
     function setChime(timerId, n) {
         try {
@@ -4334,7 +4321,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         } catch (e) {}
     }
     function applyChime() {
-        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[7];
+        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[1];
         try { if (typeof audio !== 'undefined' && audio) audio.src = file; } catch (e) {}
     }
 
@@ -4345,14 +4332,14 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         if (sel) sel.value = String(getChime('main'));
         if (testBtn && sel) {
             testBtn.addEventListener('click', function () {
-                var f = NOTIFY_FILES[parseInt(sel.value, 10)] || NOTIFY_FILES[7];
+                var f = NOTIFY_FILES[parseInt(sel.value, 10)] || NOTIFY_FILES[1];
                 try { var a = new Audio(f); a.play(); } catch (e) {}
             });
         }
         var saveBtn = document.getElementById('SaveSet');
         if (saveBtn && sel) {
             saveBtn.addEventListener('click', function () {
-                setChime('main', parseInt(sel.value, 10) || 7);
+                setChime('main', parseInt(sel.value, 10) || 1);
                 applyChime();
             });
         }
