@@ -732,6 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-31 (Opus): each timer has its own work and break ambience (Andy: "make ... each separate timers ... have their own rules"). English pages and Workbench only; id, es, pt, vi and ar wait for Andy's check.
+  - **How:** new `assets/js/tt-timer-ambience.js` (`ttTimerAmbience.load(timer)` / `.save(timer, s)`) is the only place these pages read or write `tt_timer_ambience_settings_v1`. New optional fields there: `t5217`, `t2020`, `flowtime`, each `{ work, break }`. Pomodoro keeps `pomodoro`, `shortBreak`, `longBreak`. The volume stays shared. The Custom Timer (`custom`) was already separate.
+  - **Saved sounds:** a timer without its own choice reads the old shared one, and opening a page writes nothing. When Pomodoro's sound changes, the others first get the sound they had, so they don't follow.
+  - Until the translations follow, those pages still share one work and one break sound, and don't see a choice made on an English page.
+  - Checked in Chromium with saved sounds, without any, the sound box, the settings window, the volume and the Workbench settings. Not checked: Safari, listening to the sound itself.
+
 - 2027-01-01 (Opus): The normal beep is the default chime again in id, es, pt, vi and ar too (Andy: "you can fix the five language also"), on Home, 52-17, 20-20-20-rule and flowtime. Same change as English, and nothing on the site writes `tt_xmas_chime_2026` any more. The labels already called Notification 1 the default.
   - **Visitors with Merry Christmas saved keep it (Andy: "Let's leave their setting alone").** Don't reset it. They can change it in the timer settings.
   - Checked in Chromium on all 20 pages: a new visitor gets the beep, saved chimes still play and stay unchanged. Not checked: Safari.

@@ -1461,6 +1461,7 @@ html.tt-embed-l .break-panel { max-width: 420px; margin-top: 6px; }
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.9"></script>
     <script src="/assets/js/tt-custom-theme.js?v=1.9"></script>
+    <script src="/assets/js/tt-timer-ambience.js?v=1.0"></script>
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
@@ -2690,7 +2691,6 @@ window.startWork = function () {
     'use strict';
 
     const PRESETS_KEY = 'tt_ambience_presets_v1';
-    const TIMER_AMBIENCE_KEY = 'tt_timer_ambience_settings_v1';
     const DEFAULT_PRESETS = {
         1: { name: 'Rainy Focus',    sounds: { rain: {active:true, vol:70}, thunder: {active:true, vol:40} } },
         2: { name: 'Cozy Cafe',      sounds: { cafe: {active:true, vol:75}, typing:  {active:true, vol:50} } },
@@ -2808,14 +2808,10 @@ window.startWork = function () {
 
     // ---- Settings ----
     function loadSettings() {
-        try {
-            const raw = localStorage.getItem(TIMER_AMBIENCE_KEY);
-            if (raw) return JSON.parse(raw);
-        } catch(e){}
-        return { pomodoro: '1', shortBreak: '2', longBreak: '3', volume: 0 };
+        return window.ttTimerAmbience.load('t5217');   // this timer's own work and break sound
     }
     function saveSettings(s) {
-        try { localStorage.setItem(TIMER_AMBIENCE_KEY, JSON.stringify(s)); } catch(e){}
+        window.ttTimerAmbience.save('t5217', s);
     }
     function getVolume() {
         const s = loadSettings();

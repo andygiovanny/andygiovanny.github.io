@@ -1394,6 +1394,7 @@ html.theme-dark .ft-log-band { background: #1f1813; }
     <script src="/assets/js/tt-events.js?v=1.0"></script>
     <script src="/assets/js/tt-sync.js?v=1.9"></script>
     <script src="/assets/js/tt-custom-theme.js?v=1.9"></script>
+    <script src="/assets/js/tt-timer-ambience.js?v=1.0"></script>
 <script>
 /* ── Workbench embed flag (?embed=1&size=s|m|l) — adds classes before paint,
    same pattern as the other timer pages. Spec: AGENTS.md "Workbench". ── */
@@ -2787,7 +2788,6 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
     'use strict';
 
     const PRESETS_KEY = 'tt_ambience_presets_v1';
-    const TIMER_AMBIENCE_KEY = 'tt_timer_ambience_settings_v1';
     const DEFAULT_PRESETS = {
         1: { name: 'Rainy Focus',    sounds: { rain: {active:true, vol:70}, thunder: {active:true, vol:40} } },
         2: { name: 'Cozy Cafe',      sounds: { cafe: {active:true, vol:75}, typing:  {active:true, vol:50} } },
@@ -2905,14 +2905,10 @@ console.log('[Flowtime] engine ready. Mode:', settings.mode, 'Bank:', fmt(bankMs
 
     // ---- Settings ----
     function loadSettings() {
-        try {
-            const raw = localStorage.getItem(TIMER_AMBIENCE_KEY);
-            if (raw) return JSON.parse(raw);
-        } catch(e){}
-        return { pomodoro: '1', shortBreak: '2', longBreak: '3', volume: 0 };
+        return window.ttTimerAmbience.load('flowtime');   // this timer's own work and break sound
     }
     function saveSettings(s) {
-        try { localStorage.setItem(TIMER_AMBIENCE_KEY, JSON.stringify(s)); } catch(e){}
+        window.ttTimerAmbience.save('flowtime', s);
     }
     function getVolume() {
         const s = loadSettings();
