@@ -2200,27 +2200,14 @@ var chimeAudio = new Audio('/assets/sounds/beep.mp3');
 chimeAudio.preload = 'auto';
 chimeAudio._n = 0; // 0 forces chime() to build the right file from the saved map on first play
 function currentChime() {
-  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 7; } catch (e) { return 1; }
+  try { return parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').flow) || 1; } catch (e) { return 1; }
 }
 /* same file table as the other timers: selector value -> sound file */
 var CHIME_FILES = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                     3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
                     5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3', 7: '/assets/sounds/merry-christmas.mp3' };
 
-    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
-       users who saved another chime — gets the Christmas chime this season.
-       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
-    (function () {
-        try {
-            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
-            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-            m.flow = 7;
-            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
-            localStorage.setItem('tt_xmas_chime_2026', '1');
-        } catch (e) {}
-    })();
-
-function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[7]; }
+function chimeFile(n) { return CHIME_FILES[n] || CHIME_FILES[1]; }
 function beepFallback() {
   try {
     var Ctx = window.AudioContext || window.webkitAudioContext;

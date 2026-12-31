@@ -732,9 +732,13 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Opus): The normal beep is the default chime again in id, es, pt, vi and ar too (Andy: "you can fix the five language also"), on Home, 52-17, 20-20-20-rule and flowtime. Same change as English, and nothing on the site writes `tt_xmas_chime_2026` any more. The labels already called Notification 1 the default.
+  - **Visitors with Merry Christmas saved keep it (Andy: "Let's leave their setting alone").** Don't reset it. They can change it in the timer settings.
+  - Checked in Chromium on all 20 pages: a new visitor gets the beep, saved chimes still play and stay unchanged. Not checked: Safari.
+
 - 2026-12-31 (Opus): The default timer chime is the normal beep again on the English pages (Andy: "you need to switch that back"): Home, 52-17, 20-20-20-rule, flowtime, workbench. Unset chime 7 -> 1, the texts and the "Notification 1 (Default Beep)" label are back as before Christmas, and the code that wrote chime 7 over visitors' choice (marker `tt_xmas_chime_2026`) is gone from these pages. Merry Christmas stays in the list as a choice.
-  - **Saved data untouched:** visitors who came during the season have 7 saved in `tt_notify_sounds_v1`, so they keep hearing Merry Christmas. Their earlier choice was overwritten and can't be recovered. Whether to reset them once is Andy's decision, asked the same day.
-  - **Not done yet:** id, es, pt, vi and ar still default to Merry Christmas and still write chime 7 on a first visit. Waiting for Andy's go (rule 6).
+  - **Saved data untouched:** visitors who came during the season have 7 saved in `tt_notify_sounds_v1`, so they keep hearing Merry Christmas. Their earlier choice was overwritten and can't be recovered. Andy decided to leave them, see above.
+  - The other five languages: done right after, see above.
   - Checked in Chromium on all five pages: new visitor gets the beep and nothing is written, a saved Christmas chime and a saved other chime both still play. Workbench: only the Pomodoro settings tab was opened. Not checked: Safari.
 
 - 2026-12-31 (Opus): Workbench dragging made steadier (`workbench/index.html` only). A user said widgets move around unexpectedly; Andy picked "Move once, after a pause". This replaces the live parting drag of 2026-11-27 (`previewPush` and `pushOthersDown` are gone).

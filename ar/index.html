@@ -3721,25 +3721,12 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         7: 'assets/sounds/merry-christmas.mp3'
     };
 
-    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
-       users who saved another chime — gets the Christmas chime this season.
-       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
-    (function () {
-        try {
-            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
-            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-            m.main = 7;
-            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
-            localStorage.setItem('tt_xmas_chime_2026', '1');
-        } catch (e) {}
-    })();
-
 
     function getChime(timerId) {
         try {
             var map = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
             var n = parseInt(map[timerId], 10);
-            return (n >= 1 && n <= 7) ? n : 7;
+            return (n >= 1 && n <= 7) ? n : 1;
         } catch (e) { return 1; }
     }
     function setChime(timerId, n) {
@@ -3750,7 +3737,7 @@ html body .pin-chip, html body #streakChip, html body #statsPins .pin-chip { mar
         } catch (e) {}
     }
     function applyChime() {
-        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[7];
+        var file = NOTIFY_FILES[getChime('main')] || NOTIFY_FILES[1];
         try { if (typeof audio !== 'undefined' && audio) audio.src = file; } catch (e) {}
     }
 

@@ -2286,7 +2286,7 @@ function playChimeFile(src) {
 function playEyeChime() {
   try {
     var map = JSON.parse(localStorage.getItem('tt_notify_sounds_v1') || '{}');
-    var n = parseInt(map.t5217) || 7;
+    var n = parseInt(map.t5217) || 1;
     var files = { 1: '/assets/sounds/beep.mp3', 2: '/assets/sounds/Notification 1.mp3',
                   3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
                   5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3', 7: '/assets/sounds/merry-christmas.mp3' };
@@ -2460,19 +2460,6 @@ window.startWork = function () {
                       3: '/assets/sounds/Notification 2.mp3', 4: '/assets/sounds/Notification 3.mp3',
                       5: '/assets/sounds/Notification 4.mp3', 6: '/assets/sounds/Notification 5.mp3', 7: '/assets/sounds/merry-christmas.mp3' };
   
-    /* seasonal one-time override (Andy 2026-12-15): EVERYONE — including
-       users who saved another chime — gets the Christmas chime this season.
-       Marker makes it once-ever; a fresh manual pick afterwards sticks. */
-    (function () {
-        try {
-            if (localStorage.getItem('tt_xmas_chime_2026') === '1') return;
-            var m = JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}');
-            m.t5217 = 7;
-            localStorage.setItem(NOTIFY_KEY, JSON.stringify(m));
-            localStorage.setItem('tt_xmas_chime_2026', '1');
-        } catch (e) {}
-    })();
-
   var overlay = document.getElementById('ctOverlay');
   if (!overlay) return;
 
@@ -2485,7 +2472,7 @@ window.startWork = function () {
     document.getElementById('ct_break').value = s.breakMin || Math.round(BREAK_S / 60);
     document.getElementById('ct_snooze').value = s.extendMin || Math.round(EXTEND_S / 60);
     var chime = 1;
-    try { chime = parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').t5217) || 7; } catch (e) {}
+    try { chime = parseInt(JSON.parse(localStorage.getItem(NOTIFY_KEY) || '{}').t5217) || 1; } catch (e) {}
     document.getElementById('ct_notify').value = String(chime);
     overlay.classList.add('open');
   }
@@ -2498,7 +2485,7 @@ window.startWork = function () {
 
   document.getElementById('ct_notify_test').addEventListener('click', function () {
     var n = document.getElementById('ct_notify').value;
-    playChimeFile(CHIME_FILES[n] || CHIME_FILES[7]);
+    playChimeFile(CHIME_FILES[n] || CHIME_FILES[1]);
   });
 
   document.getElementById('SaveSet').addEventListener('click', function () {
