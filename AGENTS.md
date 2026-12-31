@@ -732,6 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2026-12-31 (Opus): Workbench dragging made steadier (`workbench/index.html` only). A user said widgets move around unexpectedly; Andy picked "Move once, after a pause". This replaces the live parting drag of 2026-11-27 (`previewPush` and `pushOthersDown` are gone).
+  - **Rules now:** the held widget follows the cursor and a dashed outline shows where it lands. The others wait until the cursor rests (`REST_MS` 220), then make room once: straight down, only as far as needed, never swapping order (`makeRoom()`, always worked out from the saved positions). Esc puts everything back and stays in editing; a second Esc leaves it. Undo shows for 8 seconds after a move, add or size change (one step). The page scrolls near the top and bottom of the window. Adding and resizing use the same rules. Esc while adding drops the new widget.
+  - **The old bug:** when two pushed widgets collided, the upper one was thrown below the lower one.
+  - **For later changes:** one shared `drag` object, nothing is saved before the drop, no new storage keys. Pushed widgets can leave gaps, by design.
+  - Checked in Chromium, 53 checks: large, medium and small widgets, add, resize, undo, Esc, edge scroll, tablet width, phone (no dragging there, as before), Supporter's wide board, 25 random drags without overlaps, saved boards unchanged on opening. Not checked: Safari, a real tablet.
+
 - 2026-12-31 (Opus): Custom Timer in id, es, pt, vi and ar plays saved mixes (Andy checked the English one: "So do the translation, yeah"). Same `getPresets()` as English. Also fixed there, or no mix could play: `buildSoundUrl()` looked for the sounds under `/id/ambience/audio/` and so on, which doesn't exist, so these five pages had no ambience at all, standard mixes included. It now uses `/ambience/audio/`.
   - Checked in Chromium: a mix saved through Ambience Studio's own window plays on all five timers in all six languages (30 pages), and stays unchanged. Not checked: Safari.
 

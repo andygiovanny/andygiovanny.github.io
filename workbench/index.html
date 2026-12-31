@@ -225,6 +225,13 @@
   /* live-drag parting animation: the held tile is exempt (it tracks raw) */
   body.wb-editing .tile { transition: top .2s cubic-bezier(.3,.7,.3,1), left .2s cubic-bezier(.3,.7,.3,1); }
   body.wb-editing .tile.dragging { transition: none; }
+  /* where the held widget will land */
+  .drop-spot {
+    position: absolute; z-index: 40; box-sizing: border-box; pointer-events: none;
+    border: 2px dashed var(--accent); border-radius: 16px;
+    background: rgba(222, 75, 58, .08);
+    transition: top .12s ease-out, left .12s ease-out;
+  }
   .tile iframe {
     border: 0; display: block; border-radius: 16px;
     background: transparent;
@@ -742,6 +749,8 @@
     font-family: inherit; font-size: 12.5px; cursor: pointer;
   }
   .wb-toast-act:hover { background: var(--accent); color: #fff; }
+  /* Undo after a move, add or resize */
+  .wb-toast.wb-undo { padding: 8px 12px 6px 18px; white-space: nowrap; }
 
   /* premium-lapse reflow toast (batch 3, 2026-12-09): the board just tidied
      itself after the wide premium grid shrank — explain + offer actions.
@@ -952,6 +961,7 @@
     .native-fill.note:not(.note-fs-2) textarea, .sheet-search input, .ez-row input,
     .reward .rw-add input, .set-pane .st-input, .set-pane select.st-input, .pv-meta select { font-size: 16px; }
     .wb-toast, .prem-toast { width: calc(100% - 24px); bottom: 110px; }
+    .wb-toast.wb-undo { width: auto; }
     /* room under the page so the bottom ad never hides the last content */
     body { padding-bottom: 110px; }
   }
@@ -1039,6 +1049,7 @@
   <span class="edit-phone"><b>Editing mode</b> — tap − to remove a widget, then press <b>Done</b>. To move or resize widgets, open this board on a tablet or computer.</span>
 </div>
 <div class="wb-toast" id="wb-toast" role="status"></div>
+<div class="wb-toast wb-undo" id="wb-undo" role="status"><span id="wb-undo-msg"></span><button type="button" class="wb-toast-act" id="wb-undo-btn">Undo</button></div>
 
 <!-- estimate-zero dialog: any timer widget whose task estimate hits zero
      posts tt-est-zero; the board owns this dialog and replies to the widget -->
@@ -2611,88 +2622,73 @@
       item.r += 1;
     }
   }
-  /* Insert semantics (Andy's call 2026-11-27): a dropped/resized widget KEEPS
-     its spot; the widgets underneath shift down to make room, cascading.
-     Every move is strictly downward so the loop always terminates.
-     Pass 2 resolves sibling collisions (two widgets pushed to the same
-     landing spot push each other apart) — without it they deadlock. */
-  function pushOthersDown(item) {
-    var guard = 0;
-    var md = resolveDef(item);
-    if (!md) return;
-    function bottomOf(x, xd) { return x.r + xd.span[1]; }
-    while (guard++ < 800) {
-      var moved = false, i, j, o, od, a, b, da, db, lo, hi, t;
-      for (i = 0; i < state.items.length; i++) {
-        o = state.items[i];
-        if (o === item) continue;
-        od = resolveDef(o);
-        if (!od) continue;
-        if (overlaps({ c: item.c, r: item.r, span: md.span }, { c: o.c, r: o.r, span: od.span })) {
-          t = bottomOf(item, md);
-          if (t > o.r) { o.r = t; moved = true; }
-        }
-      }
-      for (i = 0; i < state.items.length; i++) {
-        for (j = i + 1; j < state.items.length; j++) {
-          a = state.items[i]; b = state.items[j];
-          if (a === item || b === item) continue;
-          da = resolveDef(a); db = resolveDef(b);
-          if (!da || !db) continue;
-          if (overlaps({ c: a.c, r: a.r, span: da.span }, { c: b.c, r: b.r, span: db.span })) {
-            lo = a.r <= b.r ? a : b;
-            hi = lo === a ? b : a;
-            t = bottomOf(hi, resolveDef(hi));
-            if (t > lo.r) { lo.r = t; moved = true; }
+  /* Making room (Andy's pick 2026-12-31, "Move once, after a pause").
+     `held` takes (c, r) and keeps it. Every widget in the way goes straight
+     down, only as far as needed. Widgets are placed top to bottom, so two
+     widgets that share a column never swap order. Always worked out from the
+     SAVED positions, so the same spot always gives the same result.
+     Changes nothing: returns { id: newR } for every other widget. */
+  function makeRoom(held, c, r) {
+    var hd = resolveDef(held), map = {};
+    if (!hd) return map;
+    var placed = [{ c: c, r: r, span: hd.span, held: true }];
+    state.items.filter(function (o) { return o !== held && resolveDef(o); })
+      .sort(function (a, b) { return a.r - b.r || a.c - b.c; })
+      .forEach(function (o) {
+        var p = { c: o.c, r: o.r, was: o.r, span: resolveDef(o).span }, again = true;
+        while (again) {
+          again = false;
+          for (var i = 0; i < placed.length; i++) {
+            var q = placed[i], bottom = q.r + q.span[1];
+            var sameCol = p.c < q.c + q.span[0] && q.c < p.c + p.span[0];
+            if (sameCol && p.r < bottom && (overlaps(p, q) || (!q.held && q.was < p.was))) { p.r = bottom; again = true; }
           }
         }
-      }
-      if (!moved) return;
-    }
-  }
-  /* Non-mutating variant for the LIVE drag preview: returns { id: newR } for
-     every OTHER item given the dragged item at (c, r). Others are measured
-     from their SAVED positions, so dragging away lets them slide back up
-     (the hole closes). Same two-pass logic as pushOthersDown. */
-  function previewPush(dragged, c, r) {
-    var md = resolveDef(dragged);
-    if (!md) return {};
-    var pos = [];
-    state.items.forEach(function (o) {
-      var od = resolveDef(o);
-      if (!od) return;
-      pos.push(o === dragged
-        ? { id: o.id, c: c, r: r, span: md.span, drag: true }
-        : { id: o.id, c: o.c, r: o.r, span: od.span, drag: false });
-    });
-    function bottomOf(p) { return p.r + p.span[1]; }
-    function hit(a, b) { return a.c < b.c + b.span[0] && b.c < a.c + a.span[0] && a.r < b.r + b.span[1] && b.r < a.r + a.span[1]; }
-    var guard = 0;
-    while (guard++ < 800) {
-      var moved = false, i, j, t, dragP = null;
-      for (i = 0; i < pos.length; i++) if (pos[i].drag) { dragP = pos[i]; break; }
-      for (i = 0; i < pos.length; i++) {
-        var p = pos[i];
-        if (p.drag) continue;
-        if (hit(dragP, p)) { t = bottomOf(dragP); if (t > p.r) { p.r = t; moved = true; } }
-      }
-      for (i = 0; i < pos.length; i++) {
-        for (j = i + 1; j < pos.length; j++) {
-          var a = pos[i], b = pos[j];
-          if (a.drag || b.drag) continue;
-          if (hit(a, b)) {
-            var lo = a.r <= b.r ? a : b, hi = lo === a ? b : a;
-            t = bottomOf(hi);
-            if (t > lo.r) { lo.r = t; moved = true; }
-          }
-        }
-      }
-      if (!moved) break;
-    }
-    var map = {};
-    pos.forEach(function (p) { if (!p.drag) map[p.id] = p.r; });
+        placed.push(p);
+        map[o.id] = p.r;
+      });
     return map;
   }
+  function commitRoom(held) {
+    var map = makeRoom(held, held.c, held.r);
+    state.items.forEach(function (o) { if (map[o.id] !== undefined) o.r = map[o.id]; });
+  }
+
+  /* one-step Undo for a move, add or resize. Any other full render() (remove,
+     clear, switching boards) retires it, so it never acts on a changed board. */
+  var undoEl = document.getElementById('wb-undo'), undoSnap = null, undoT = null;
+  function takeSnap() {
+    return { board: state.id, items: state.items.map(function (o) { return { id: o.id, c: o.c, r: o.r, s: o.s }; }) };
+  }
+  function hideUndo() {
+    undoSnap = null;
+    if (undoT) clearTimeout(undoT);
+    undoEl.classList.remove('show');
+  }
+  function showUndo(snap, msg) {
+    toastEl.classList.remove('show'); /* same place on screen */
+    undoSnap = snap;
+    document.getElementById('wb-undo-msg').textContent = msg;
+    undoEl.classList.add('show');
+    if (undoT) clearTimeout(undoT);
+    undoT = setTimeout(hideUndo, 8000);
+  }
+  document.getElementById('wb-undo-btn').addEventListener('click', function () {
+    var snap = undoSnap;
+    hideUndo();
+    if (!snap || snap.board !== state.id) return;
+    var was = {}, rebuild = false;
+    snap.items.forEach(function (x) { was[x.id] = x; });
+    state.items = state.items.filter(function (o) {
+      var x = was[o.id];
+      if (!x) { rebuild = true; return false; }   /* undoing an add */
+      if (x.s !== o.s) { o.s = x.s; rebuild = true; }
+      o.c = x.c; o.r = x.r;
+      return true;
+    });
+    save();
+    if (rebuild) render(); else settleBoard();
+  });
 
   /* ---------- rendering ---------- */
   var board = document.getElementById('board');
@@ -2744,6 +2740,11 @@
     }
     return h;
   }
+  function setBoardHeight(h) {
+    board.style.height = h + 'px';
+    /* a transform keeps the full-size layout box: hand the spare height back */
+    if (!isPhone()) board.style.margin = viewK < 1 ? '0 0 ' + (-Math.round(h * (1 - viewK))) + 'px 12px' : '';
+  }
   function layoutTiles() {
     var phone = isPhone(), vw = viewWidth(), byId = {}, i, h = 0;
     var ts = board.querySelectorAll('.tile');
@@ -2778,20 +2779,20 @@
       board.style.width = '';
       board.style.transformOrigin = '0 0';
       board.style.transform = viewK < 1 ? 'scale(' + viewK + ')' : '';
-      /* a transform keeps the full-size layout box: hand the spare height back */
-      board.style.margin = viewK < 1 ? '0 0 ' + (-Math.round(h * (1 - viewK))) + 'px 12px' : '';
     }
     /* everything fits now, so there is nothing to scroll sideways to */
     board.parentNode.style.overflowX = phone || viewK < 1 ? 'hidden' : '';
-    board.style.height = h + 'px';
+    setBoardHeight(h);
     board.style.minHeight = '';
     viewSig = (phone ? 'p' : 'b') + vw;
   }
   window.addEventListener('resize', function () {
-    if ((isPhone() ? 'p' : 'b') + viewWidth() !== viewSig) layoutTiles();
+    if ((isPhone() ? 'p' : 'b') + viewWidth() !== viewSig) { cancelDrag(); layoutTiles(); }
   });
 
   function render() {
+    cancelDrag(); /* never rebuild tiles under a held widget */
+    hideUndo();
     /* remove stale tiles */
     var tiles = board.querySelectorAll('.tile');
     for (var i = 0; i < tiles.length; i++) {
@@ -2899,105 +2900,189 @@
       el.appendChild(sz);
     }
 
-    el._ttDrag = attachDrag(el, it, d);
+    attachDrag(el, it);
     return el;
   }
 
-  /* ---------- drag with live snap ----------
+  /* ---------- drag ----------
+     Rules (Andy's pick 2026-12-31, "Move once, after a pause"):
+     - the held widget follows the cursor; the outline shows where it lands
+     - the others wait until the cursor rests, then make room once (makeRoom)
+     - dropping before the pause makes room at the drop
+     - Esc puts everything back, Undo appears after the drop
+     - near the top or bottom of the window the page scrolls
+     Nothing is saved until the drop.
      Dual-path input: pointer events AND a mouse-event fallback drive the same
      state. Safari (headed, heavy boards) can stall setPointerCapture move
      streams; the mouse path has been solid there forever. Moves are deduped
      by coordinates so a browser that fires both paths never double-steps. */
-  var dragZ = 10;
-  function attachDrag(el, it, d) {
-    var startPX = 0, startPY = 0, originC = 0, originR = 0, moved = false, active = false, lastX = null, lastY = null;
-    var liveMap = null, tileEls = null; /* drag-scoped caches */
+  var REST_MS = 220;        /* how long the cursor rests before others move */
+  var REST_PX = 6;          /* smaller wobbles still count as resting */
+  var EDGE_PX = 70;         /* page-scroll zone at the window's top and bottom */
+  var EXTRA_ROWS = 8;       /* empty rows you can drag into below everything */
+  var drag = null;          /* the one drag in progress */
 
-    function down(x, y) {
-      if (!document.body.classList.contains('wb-editing') || isPhone()) return;
-      active = true; moved = false;
-      startPX = x; startPY = y;
-      lastX = x; lastY = y;
-      originC = it.c; originR = it.r;
-      liveMap = null; tileEls = null;
-    }
-    /* iOS-style live parting: shift the other tiles in real time (animated
-       by the .tile transition) while the dragged tile keeps its raw follow */
-    function livePreview(c, r) {
-      if (!tileEls) {
-        tileEls = {};
-        var ts = board.querySelectorAll('.tile');
-        for (var i = 0; i < ts.length; i++) tileEls[ts[i].dataset.id] = ts[i];
-      }
-      liveMap = previewPush(it, c, r);
-      for (var id in liveMap) {
-        var tel = tileEls[id];
-        if (tel) tel.style.top = (liveMap[id] * HPITCH) + 'px';
-      }
-    }
-    function move(x, y) {
-      if (!active) return;
-      /* editing can vanish mid-gesture (Esc during the add-placement lift):
-         bail out instead of dragging while not editing */
-      if (!document.body.classList.contains('wb-editing')) { active = false; el.classList.remove('dragging'); return; }
-      if (x === lastX && y === lastY) return; /* duplicate from the other path */
-      lastX = x; lastY = y;
-      var dx = (x - startPX) / viewK, dy = (y - startPY) / viewK;
-      if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
-      if (!moved) { moved = true; el.classList.add('dragging'); el.style.zIndex = ++dragZ; }
-      var c = Math.round((originC * PITCH + dx) / PITCH);
-      var r = Math.round((originR * HPITCH + dy) / HPITCH);
-      c = Math.max(0, Math.min(COLS - d.span[0], c));
-      r = Math.max(0, r);
-      it.c = c; it.r = r;
-      el.style.left = (c * PITCH) + 'px';
-      el.style.top = (r * HPITCH) + 'px';
-      livePreview(c, r);
-    }
-    function up() {
-      if (!active) return;
-      active = false;
-      el.classList.remove('dragging');
-      if (!moved) { liveMap = null; tileEls = null; return; }
-      /* commit the preview exactly as shown — no snap on drop */
-      if (liveMap) {
-        for (var i = 0; i < state.items.length; i++) {
-          var o = state.items[i];
-          if (o === it) continue;
-          if (liveMap[o.id] !== undefined) o.r = liveMap[o.id];
-        }
-      }
-      liveMap = null; tileEls = null;
-      pushOthersDown(it); /* safety net — a no-op after the preview */
-      save();
-      settleBoard(); /* NOT render(): rebuilding reloads every widget iframe (flash) */
-    }
-
-    el.addEventListener('pointerdown', function (e) {
+  function attachDrag(el, it) {
+    function press(e) {
       if (e.button !== undefined && e.button !== 0) return;
-      if (active) return; /* mousedown compat event already handled this press */
-      down(e.clientX, e.clientY);
       /* preventDefault ONLY while editing (drag select/ghost-image control) —
          in normal mode it silently blocked focus on native content like the
          sticky-note textarea (Andy's "cannot type") */
-      if (document.body.classList.contains('wb-editing')) e.preventDefault();
-    });
-    el.addEventListener('mousedown', function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      if (active) return;
-      down(e.clientX, e.clientY);
-      if (document.body.classList.contains('wb-editing')) e.preventDefault();
-    });
-    /* document-level so the drag survives capture quirks and fast flicks */
-    document.addEventListener('pointermove', function (e) { move(e.clientX, e.clientY); });
-    document.addEventListener('pointerup', up);
-    document.addEventListener('pointercancel', up);
-    document.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY); });
-    document.addEventListener('mouseup', up);
-    /* handle for the iOS-style add placement (see addWidget): down() arms the
-       drag without a press, up() commits — the closure does the real work */
-    return { down: down, up: up, hasMoved: function () { return moved; } };
+      if (!document.body.classList.contains('wb-editing')) return;
+      e.preventDefault();
+      if (drag || isPhone()) return; /* mousedown compat event already handled this press */
+      startDrag(el, it, e.clientX, e.clientY, false);
+    }
+    el.addEventListener('pointerdown', press);
+    el.addEventListener('mousedown', press);
   }
+  /* placing = a freshly added widget, held without a pressed button */
+  function startDrag(el, it, x, y, placing) {
+    var b = board.getBoundingClientRect(), d = resolveDef(it), below = 0, tiles = {};
+    var ts = board.querySelectorAll('.tile');
+    for (var i = 0; i < ts.length; i++) tiles[ts[i].dataset.id] = ts[i];
+    state.items.forEach(function (o) { if (o !== it) below = Math.max(below, o.r + resolveDef(o).span[1]); });
+    drag = {
+      el: el, it: it, span: d.span, placing: placing, tiles: tiles, moved: false,
+      startX: x, startY: y, x: x, y: y, restX: x, restY: y,
+      grabX: placing ? spanW(d.span[0]) / 2 : (x - b.left) / viewK - it.c * PITCH,
+      grabY: placing ? spanH(d.span[1]) / 2 : (y - b.top) / viewK - it.r * HPITCH,
+      c: it.c, r: it.r, maxR: Math.max(below, it.r) + EXTRA_ROWS,
+      height: board.offsetHeight, snap: null, spot: null, timer: null, raf: 0
+    };
+    drag.snap = takeSnap();
+    if (placing) { /* undoing an add means the widget was never there */
+      drag.snap.items = drag.snap.items.filter(function (o) { return o.id !== it.id; });
+      lift(); follow();
+    }
+  }
+  function lift() {
+    hideUndo();
+    drag.el.classList.add('dragging');
+    var s = drag.spot = document.createElement('div');
+    s.className = 'drop-spot';
+    s.style.width = spanW(drag.span[0]) + 'px';
+    s.style.height = spanH(drag.span[1]) + 'px';
+    board.appendChild(s);
+    paintSpot();
+    drag.raf = requestAnimationFrame(edgeScroll);
+  }
+  function paintSpot() {
+    drag.spot.style.left = (drag.c * PITCH) + 'px';
+    drag.spot.style.top = (drag.r * HPITCH) + 'px';
+  }
+  /* the next grid step, but only once the widget is clearly past halfway, so
+     a hand resting on the line between two steps doesn't flicker */
+  function stepTo(raw, now) { return Math.abs(raw - now) > .6 ? Math.round(raw) : now; }
+  function follow() {
+    var b = board.getBoundingClientRect(), g = drag;
+    var left = (g.x - b.left) / viewK - g.grabX, top = Math.max(-20, (g.y - b.top) / viewK - g.grabY);
+    top = Math.min(top, g.maxR * HPITCH + 20);
+    g.el.style.left = left + 'px';
+    g.el.style.top = top + 'px';
+    if (g.moved) {
+      var c = Math.max(0, Math.min(COLS - g.span[0], stepTo(left / PITCH, g.c)));
+      var r = Math.max(0, Math.min(g.maxR, stepTo(top / HPITCH, g.r)));
+      if (c !== g.c || r !== g.r) { g.c = c; g.r = r; paintSpot(); armRest(); }
+    }
+    growBoard(Math.max(top + spanH(g.span[1]), spanH(g.r + g.span[1])));
+  }
+  function growBoard(bottomPx) {
+    if (bottomPx + 40 > drag.height) { drag.height = Math.ceil(bottomPx + 40); setBoardHeight(drag.height); }
+  }
+  function armRest() {
+    drag.restX = drag.x; drag.restY = drag.y;
+    if (drag.timer) clearTimeout(drag.timer);
+    drag.timer = setTimeout(function () { if (drag) showRoom(makeRoom(drag.it, drag.c, drag.r)); }, REST_MS);
+  }
+  function showRoom(map) {
+    var bottom = 0;
+    state.items.forEach(function (o) {
+      if (o === drag.it || map[o.id] === undefined || !drag.tiles[o.id]) return;
+      drag.tiles[o.id].style.top = (map[o.id] * HPITCH) + 'px';
+      bottom = Math.max(bottom, spanH(map[o.id] + resolveDef(o).span[1]));
+    });
+    growBoard(bottom);
+  }
+  function moveDrag(x, y) {
+    var g = drag;
+    if (!g || (x === g.x && y === g.y)) return; /* duplicate from the other path */
+    g.x = x; g.y = y;
+    if (!g.moved) {
+      if (Math.abs(x - g.startX) + Math.abs(y - g.startY) < 6) return;
+      g.moved = true;
+      if (!g.placing) lift();
+    }
+    if (Math.abs(x - g.restX) + Math.abs(y - g.restY) > REST_PX) armRest();
+    follow();
+  }
+  function edgeScroll() {
+    var g = drag;
+    if (!g) return;
+    if (g.moved) {
+      var h = window.innerHeight, over = 0;
+      /* only once the cursor heads for that edge, so grabbing a widget that
+         already sits there doesn't scroll by itself */
+      if (g.y < EDGE_PX && g.y < g.startY - 10) over = g.y - EDGE_PX;
+      else if (g.y > h - EDGE_PX && g.y > g.startY + 10) over = g.y - (h - EDGE_PX);
+      if (over) {
+        var before = window.pageYOffset;
+        window.scrollBy(0, Math.max(-EDGE_PX, Math.min(EDGE_PX, over)) / 5);
+        if (window.pageYOffset !== before) follow();
+      }
+    }
+    g.raf = requestAnimationFrame(edgeScroll);
+  }
+  function endDrag() {
+    var g = drag;
+    drag = null;
+    if (g.timer) clearTimeout(g.timer);
+    cancelAnimationFrame(g.raf);
+    if (g.spot) g.spot.remove();
+    if (g.placing) document.removeEventListener('pointerdown', endPlacing, true);
+    g.el.classList.remove('dragging', 'wb-spawn');
+    return g;
+  }
+  function dropDrag() {
+    if (!drag) return;
+    var g = endDrag();
+    if (!g.moved && !g.placing) return;
+    var stayed = !g.placing && g.c === g.it.c && g.r === g.it.r;
+    if (!stayed) {
+      g.it.c = g.c; g.it.r = g.r;
+      commitRoom(g.it);
+      save();
+    }
+    settleBoard(); /* NOT render(): rebuilding reloads every widget iframe (flash) */
+    if (!stayed) showUndo(g.snap, g.placing ? 'Widget added.' : 'Widget moved.');
+  }
+  /* put everything back as it was; a widget still being added goes away */
+  function cancelDrag() {
+    if (!drag) return;
+    var g = endDrag();
+    if (g.placing) {
+      state.items = state.items.filter(function (o) { return o !== g.it; });
+      save();
+      render();
+    } else settleBoard();
+  }
+  function endPlacing(e) {
+    var el = drag && drag.el;
+    dropDrag();
+    /* the drop press landed on the fresh tile — swallow it so it can't
+       start a NEW drag on the just-placed widget */
+    if (el && e.target && e.target.closest && e.target.closest('.tile') === el) e.stopPropagation();
+  }
+  /* document-level so the drag survives capture quirks and fast flicks */
+  function onMove(e) { moveDrag(e.clientX, e.clientY); }
+  function onUp() { if (drag && !drag.placing) dropDrag(); }
+  document.addEventListener('pointermove', onMove);
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('pointerup', onUp);
+  document.addEventListener('mouseup', onUp);
+  document.addEventListener('pointercancel', function () { if (drag && !drag.placing) cancelDrag(); });
+  /* wheel scrolling mid-drag: the widget stays under the cursor */
+  window.addEventListener('scroll', function () { if (drag && (drag.moved || drag.placing)) follow(); }, true);
 
   /* ---------- size cycling ---------- */
   var SIZE_ORDER = ['s', 'm', 'l'];
@@ -3007,12 +3092,14 @@
     var cur = it.s || 's';
     var next = SIZE_ORDER[(SIZE_ORDER.indexOf(cur) + 1) % SIZE_ORDER.length];
     if (!fam[next]) next = SIZE_ORDER[0];
+    var snap = takeSnap();
     it.s = next;
     var d = resolveDef(it);
     it.c = Math.min(it.c, COLS - d.span[0]);
-    pushOthersDown(it);
+    commitRoom(it);
     save();
     render();
+    showUndo(snap, 'Size changed.');
     if (window.TTEvent) TTEvent('workbench_widget_resize', { tool: it.kind, mode: next });
   }
 
@@ -3035,8 +3122,10 @@
       var wPx = dd.span[0] * PITCH - 12, hPx = dd.span[1] * HPITCH - 8;
       var sc = Math.round(((atX - brd.left) / viewK - wPx / 2) / PITCH);
       var sr = Math.round(((atY - brd.top) / viewK - hPx / 2) / HPITCH);
-      it.c = Math.max(0, Math.min(COLS - dd.span[0], sc));
-      it.r = Math.max(0, sr);
+      /* it starts out owning the nearest free slot: that is where a click
+         without moving leaves it, and nothing overlaps if the tab closes */
+      var home = nearestFree(dd.span[0], dd.span[1], Math.max(0, Math.min(COLS - dd.span[0], sc)), Math.max(0, sr));
+      it.c = home.c; it.r = home.r;
     } else {
       var pos = firstFree(dd.span[0], dd.span[1]);
       it.c = pos.c; it.r = pos.r;
@@ -3045,39 +3134,20 @@
     save();
     render();
     /* iOS-style placement handoff: the new tile lifts and follows the cursor;
-       the next click drops it. Reuses the tile's own drag closure — down()
-       arms it without a press, hover moves drag with live snap, and a capture-
-       phase pointerdown ends the placement BEFORE that press can start a
-       normal drag on the just-placed tile.
+       the next click drops it. Same drag as a pressed one (placing = true), and
+       a capture-phase pointerdown ends the placement BEFORE that press can
+       start a normal drag on the just-placed tile.
        Phones have no dragging: the widget is in the column already, so just
        bring it into view. */
     var newEl = board.querySelector('.tile[data-id="' + it.id + '"]');
     if (isPhone()) {
       if (newEl) newEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
     } else setEditing(true);
-    if (!isPhone() && newEl && newEl._ttDrag) {
+    if (!isPhone() && newEl) {
       newEl.classList.add('wb-spawn'); /* pop-in + held look until the drop */
-      var rc = newEl.getBoundingClientRect();
-      newEl._ttDrag.down(rc.left + rc.width / 2, rc.top + rc.height / 2);
-      var endPlace = function (e) {
-        document.removeEventListener('pointerdown', endPlace, true);
-        newEl._ttDrag.up();
-        var wasDragged = newEl._ttDrag.hasMoved();
-        newEl.classList.remove('wb-spawn');
-        if (!wasDragged) {
-          /* snap home: click-without-dragging drops at the NEAREST free slot —
-             the tile visibly "finds its place" (spawn may overlap). The CSS
-             top/left transition animates the move. */
-          var home = nearestFree(dd.span[0], dd.span[1], it.c, it.r, it);
-          it.c = home.c; it.r = home.r;
-          save();
-          settleBoard();
-        }
-        /* the drop press landed on the fresh tile — swallow it so it can't
-           start a NEW drag on the just-placed widget */
-        if (e && e.target && e.target.closest && e.target.closest('.tile') === newEl) e.stopPropagation();
-      };
-      document.addEventListener('pointerdown', endPlace, true);
+      var rc = newEl.getBoundingClientRect(), byClick = typeof atX === 'number';
+      startDrag(newEl, it, byClick ? atX : rc.left + rc.width / 2, byClick ? atY : rc.top + rc.height / 2, true);
+      document.addEventListener('pointerdown', endPlacing, true);
     }
     /* soft cap (Andy's call): never blocks, just nudges once past the
        comfort zone — jank scales with live iframes per board */
@@ -3098,6 +3168,7 @@
   function setEditing(on) {
     document.body.classList.toggle('wb-editing', on);
     btnEdit.textContent = on ? 'Done' : 'Edit Board';
+    if (!on) { cancelDrag(); hideUndo(); }
   }
   btnEdit.addEventListener('click', function () { setEditing(!document.body.classList.contains('wb-editing')); });
   document.getElementById('btn-suggest').addEventListener('click', function () {
@@ -3210,6 +3281,7 @@
       if (ezActive) { ezResolve('dismiss'); return; }
       if (brkActive && brkOverlay.classList.contains('open')) { brkHide(); return; }
       if (winActive && winOverlay.classList.contains('open')) { winHide(); return; }
+      if (drag) { cancelDrag(); return; } /* put it back, stay in editing */
       closeSheet(); setEditing(false);
     }
   });
