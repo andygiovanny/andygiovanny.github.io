@@ -732,6 +732,11 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Opus): Button text sits in the middle on all 75 pages, all six languages (Andy: "Just do everything at the same time, so it's ready to push to the master"). It sat 2 to 5px too high.
+  - Cause: Baloo Tammudu's letters sit high in their line. `assets/css/tt-button-text.css` gives the listed buttons `TT Button`, the same font with its line moved up (`assets/fonts/tt-button-*.woff2`, ascent 1367, descent 853). Widths and line heights stay the same, so buttons keep their size.
+  - **New buttons: add the class to that list and use equal top and bottom padding.** Don't add a button whose padding is already uneven to make up for the font (top menu, Ambience presets, home settings Save and Cancel): its text would sit too low.
+  - Also: the plus in Add Widget and the heart in Tip via PayPal moved up 2px.
+  - Checked before and after in Chromium: 75 pages at 1440px, English at 390px, Workbench widgets in S, M and L, dark mode on two pages; seven pages in WebKitGTK. Not checked: real Safari, signed in, live ads.
 - 2027-01-01 (Sonnet): Google sign-in in Safari without Firebase's popup (Andy: "I want that. Go."), so "Continue to the app" can't show. **Only with `?google=1`** until Andy has tried it in real Safari; English pages.
   - Google draws its own button in the sign-in box; same client and provider, so same accounts. The old button stays if Google's script is blocked.
   - Checked in Chromium with a Safari user agent and stand-in scripts. Not checked: real Safari, the real Google button, whether the Google client accepts the site's address for it.
