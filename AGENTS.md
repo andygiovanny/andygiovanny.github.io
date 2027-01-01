@@ -732,7 +732,7 @@ Golden rules win.
 
 ## Work log (newest on top)
 
-- **2027-01-01 (Jakarta):** Andy approved "go code it": Supporter and help links in the iOS account menu, locked Supporter ducks offer the plan, YouTube channel link, no tip jar or donation. Website: new English page `/help/` (the app's support link), added to the sitemap; support email not chosen yet (`SUPPORT_EMAIL` in the page is empty). iOS repo `development` 8d6626a. Still needed: server check of Apple purchases, `/privacy/` page, App Store Connect products.
+- **2027-01-01 (Jakarta):** Andy approved "go code it": Supporter and help links in the iOS account menu, locked Supporter ducks offer the plan, YouTube channel link, no tip jar or donation. Website: new English page `/help/` (the app's support link), added to the sitemap; support email added the same day (`SUPPORT_EMAIL` in the page), Andy's choice for now. iOS repo `development` 8d6626a. Still needed: server check of Apple purchases, `/privacy/` page, App Store Connect products.
 
 - 2027-01-01 (Sonnet): Sign in with Apple on the website (Andy: "go"), English pages only, in the sync script. **Off for visitors** until Apple and Firebase are set up: `APPLE_LIVE = false`; opening a page with `?apple=1` shows it for testing.
   - When on, the top button says "Sign in" and opens a box with Google and Apple. When off, nothing changes. Translated pages keep Google only.
