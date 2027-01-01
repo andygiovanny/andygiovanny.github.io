@@ -228,6 +228,32 @@
     var IS_SAFARI = /Safari/.test(navigator.userAgent) &&
       !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|Android/.test(navigator.userAgent);
     var popupWarm = false, warming = null;
+    var appleScript = null, appleReady = null;
+    var APPLE_SERVICE_ID = 'com.tomatotimers.web';
+    var APPLE_RETURN = 'https://www.tomatotimers.com/'; /* registered with Apple */
+    function loadAppleScript() {
+      if (!appleScript) {
+        appleScript = new Promise(function (res, rej) {
+          if (window.AppleID) return res();
+          var el = document.createElement('script');
+          el.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+          el.async = true;
+          el.onload = res;
+          el.onerror = function () { appleScript = null; el.remove(); rej(new Error('apple script')); };
+          document.head.appendChild(el);
+        });
+      }
+      return appleScript;
+    }
+    /* script + nonce ready ahead of the click (hashing is async) */
+    async function prepareApple() {
+      await loadAppleScript();
+      var bytes = crypto.getRandomValues(new Uint8Array(32));
+      var hex = function (a) { return Array.from(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
+      var raw = hex(bytes);
+      var hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      appleReady = { raw: raw, hashed: hex(new Uint8Array(hash)) };
+    }
     return {
       /* Safari only: load everything the popup needs, ahead of the click */
       popupNeedsWarm: IS_SAFARI,
@@ -237,6 +263,9 @@
           warming = loadSdk().then(function (s) {
             /* resolves once Firebase has also set up its popup helper frame */
             return s.auth.authStateReady();
+          }).then(function () {
+            /* a blocked Apple script must not stop Google sign-in */
+            if (APPLE_ON) return prepareApple().catch(function () {});
           }).then(function () { popupWarm = true; })
             .catch(function (e) { warming = null; throw e; });
         }
@@ -269,16 +298,36 @@
         var credP = await s.authM.signInWithPopup(s.auth, new s.authM.GoogleAuthProvider());
         return credP.user;
       },
-      /* popup only; call warmPopup() first so it opens right on the click.
-         Same address as a Google account: Firebase decides (one account per
-         address). Nothing here links or merges accounts. */
+      /* Apple's own sign-in window (Sign in with Apple JS), so Safari never
+         shows Firebase's "Continue to the app" button. Firebase gets the token
+         afterwards. Call warmPopup() first: the window must open right on the
+         click. Same address as a Google account: Firebase decides (one account
+         per address). Nothing here links or merges accounts. */
       async signInApple() {
-        var s = await loadSdk();
-        var provider = new s.authM.OAuthProvider('apple.com');
-        provider.addScope('email');
-        provider.addScope('name');
-        var cred = await s.authM.signInWithPopup(s.auth, provider);
-        return cred.user;
+        var ready = appleReady, s = sdk;
+        appleReady = null; /* one use: each attempt gets a fresh nonce */
+        if (!ready || !s) { await prepareApple().catch(function () {}); throw { code: 'apple/not-ready' }; }
+        window.AppleID.auth.init({
+          clientId: APPLE_SERVICE_ID, scope: 'name email', redirectURI: APPLE_RETURN,
+          usePopup: true, nonce: ready.hashed
+        });
+        var pending = window.AppleID.auth.signIn(); /* no await before this */
+        try {
+          var res = await pending;
+          var credential = new s.authM.OAuthProvider('apple.com').credential({
+            idToken: res.authorization.id_token, rawNonce: ready.raw
+          });
+          var cred = await s.authM.signInWithCredential(s.auth, credential);
+          /* Apple sends the name only the first time: keep it if there's none */
+          var n = res.user && res.user.name;
+          var full = n ? [n.firstName, n.lastName].filter(Boolean).join(' ') : '';
+          if (full && !cred.user.displayName) {
+            try { await s.authM.updateProfile(cred.user, { displayName: full }); } catch (e) {}
+          }
+          return cred.user;
+        } finally {
+          prepareApple().catch(function () {});
+        }
       },
       async signOut() { var s = await loadSdk(); await s.authM.signOut(s.auth); },
       async resolveAndWatch(cb) {
@@ -825,7 +874,7 @@
           chip.appendChild(img);
         }
         var who = injectChip._user || {};
-        var full = who.displayName || 'Synced';
+        var full = who.displayName || (CLEAR_ON_SIGNOUT ? 'Account' : 'Synced');
         var disp = full.split(/\s+/)[0] || full; /* first name only — Andy's call 2026-12-08, short on the strip */
         chip.appendChild(document.createTextNode(disp));
         chip.setAttribute('title', full + ' — signed in, data syncing');
@@ -1070,7 +1119,6 @@
       m.setAttribute('aria-modal', 'true');
       m.setAttribute('aria-label', 'Sign in');
       m.innerHTML = '<h2>Sign in</h2>' +
-        '<p>Use the same one as in the TomatoTimers app, so your tasks and settings show up there too.</p>' +
         '<button type="button" class="tt-sync-pick tt-sync-google">' +
         '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">' +
         '<path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/>' +
@@ -1106,12 +1154,14 @@
           close();
           if (u) setUser(u);
         }, function (e) {
-          var code = (e && e.code) || '';
-          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' ||
-              code === 'auth/user-cancelled') return;
+          /* Apple's script reports {error}, Firebase {code} */
+          var code = (e && (e.code || e.error)) || '';
+          if (code === 'popup_closed_by_user' || code === 'user_cancelled_authorize' ||
+              code === 'user_trigger_new_signin_flow') return;
           status.textContent =
             code === 'auth/account-exists-with-different-credential' ? 'You already have an account with Google here. Use Continue with Google.' :
-            code === 'auth/popup-blocked' ? 'Your browser blocked the Apple window. Try again, or allow pop-ups for this site.' :
+            code === 'popup_blocked_by_browser' ? 'Your browser blocked the Apple window. Try again, or allow pop-ups for this site.' :
+            code === 'apple/not-ready' ? 'Apple sign-in could not load. Try again, or turn off your ad blocker for this site.' :
             code === 'auth/operation-not-allowed' ? 'Sign in with Apple isn’t switched on yet.' :
             'That didn’t work. Please try again.';
         });
@@ -1235,9 +1285,13 @@
         (CLEAR_ON_SIGNOUT || !!localStorage.getItem(CLEARED_KEY));
       /* on a first meeting, "signed in here" is only marked once it synced */
       if (!firstMeeting) { try { oSet.call(localStorage, UID_KEY, u.uid); } catch (e) {} }
-      injectChip._user = { photoURL: u.photoURL || null, displayName: u.displayName || null, email: u.email || null };
+      /* signed in with Apple, the name and photo can sit only on the Google
+         side of the same account */
+      var g = (u.providerData || []).filter(function (p) { return p && p.displayName; })[0] || {};
+      var photo = u.photoURL || g.photoURL || null;
+      injectChip._user = { photoURL: photo, displayName: u.displayName || g.displayName || null, email: u.email || null };
       var chip = injectChip._chip;
-      if (chip) { chip._photo = u.photoURL || null; injectChip._paint(); }
+      if (chip) { chip._photo = photo; injectChip._paint(); }
       ga('sync_login');
       getAdapter().getRoot(u.uid).then(function (rootT) {
         if (!rootT) return baselineUpload(u.uid);

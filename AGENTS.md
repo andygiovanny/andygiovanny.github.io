@@ -732,6 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Sonnet): Apple sign-in follow-up (Andy's real test worked, and Google and Apple opened the same account). English pages, `?apple=1` still hidden.
+  - Apple now opens with Apple's own script, not Firebase's popup, so Safari's "Continue to the app" button can't appear. Needs `www.tomatotimers.com` and `https://www.tomatotimers.com/` on the Services ID; sign-in only works on that address.
+  - "Synced" in place of the name: now takes the name from the Google side of the account, else the one Apple sends the first time, else "Account".
+  - Removed the "same one as in the TomatoTimers app" line (no public app yet).
+  - Checked in Chromium with stand-in Firebase and Apple scripts. Not checked: the real Apple window, Safari.
+
 - **2027-01-01 (Jakarta):** Andy approved "go code it": Supporter and help links in the iOS account menu, locked Supporter ducks offer the plan, YouTube channel link, no tip jar or donation. Website: new English page `/help/` (the app's support link), added to the sitemap; support email added the same day (`SUPPORT_EMAIL` in the page), Andy's choice for now. iOS repo `development` 8d6626a. Still needed: server check of Apple purchases, `/privacy/` page, App Store Connect products.
 
 - 2027-01-01 (Sonnet): Sign in with Apple on the website (Andy: "go"), English pages only, in the sync script. **Off for visitors** until Apple and Firebase are set up: `APPLE_LIVE = false`; opening a page with `?apple=1` shows it for testing.
