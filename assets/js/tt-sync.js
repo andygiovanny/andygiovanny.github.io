@@ -368,8 +368,12 @@
         if (!snap.exists()) return null;
         var d = snap.data();
         var exp = d.premiumExpires;
-        if (typeof exp === 'number' && exp <= Date.now()) return null;
-        return d;
+        var expired = typeof exp === 'number' && exp <= Date.now();
+        if (d.premium === true && !expired) return d;
+        /* bought in the iPhone or iPad app: only the server writes appleUntil
+           (ms). Nothing to cancel here, that is done in Apple's settings. */
+        if (d.appleUntil > Date.now()) return { premium: true, premiumSubId: null };
+        return expired ? null : d;
       },
       async getPremium(uid) {
         /* entitlements/{uid} — server-written by the payment functions (users

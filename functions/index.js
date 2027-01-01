@@ -33,6 +33,7 @@ const { onRequest } = require('firebase-functions/v2/https');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { defineSecret, defineString } = require('firebase-functions/params');
 const admin = require('firebase-admin');
+const apple = require('./apple');
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -44,6 +45,12 @@ const PAYPAL_API = defineString('PAYPAL_API', { default: 'https://api-m.paypal.c
 const PAYPAL_PLAN_ID = defineString('PAYPAL_PLAN_ID', { default: '' });
 const GA_MP_SECRET = defineSecret('GA_MP_SECRET');
 const GA_MEASUREMENT_ID = 'G-XXWPJH9V4X';
+/* In-App Purchase key from App Store Connect (2027-01-01): the .p8 file's text and its two ids */
+const APPLE_IAP_KEY = defineSecret('APPLE_IAP_KEY');
+const APPLE_IAP_KEY_ID = defineSecret('APPLE_IAP_KEY_ID');
+const APPLE_IAP_ISSUER_ID = defineSecret('APPLE_IAP_ISSUER_ID');
+const APPLE_SECRETS = [APPLE_IAP_KEY, APPLE_IAP_KEY_ID, APPLE_IAP_ISSUER_ID];
+const appleToken = () => apple.apiToken(APPLE_IAP_KEY_ID.value().trim(), APPLE_IAP_ISSUER_ID.value().trim(), APPLE_IAP_KEY.value());
 
 /* ── pricing (locked 2026-12-16: Pomofocus parity) ── */
 const TIERS = {
@@ -427,3 +434,41 @@ exports.premiumSweep = onSchedule('every day 06:00', async () => {
   });
   await Promise.all(jobs);
 });
+
+/* ═══ claimApple — the app sends a purchase so the website counts it too ═══ */
+exports.claimApple = onRequest(
+  { secrets: APPLE_SECRETS },
+  async (req, res) => {
+    try {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method' });
+      const { idToken, transactionId } = req.body || {};
+      if (!idToken || !apple.isId(transactionId)) return res.status(400).json({ ok: false, error: 'params' });
+      const uid = (await admin.auth().verifyIdToken(idToken)).uid;
+      const info = await apple.lookUp(transactionId, appleToken());
+      if (!info) return res.status(400).json({ ok: false, error: 'not-ours' });
+      if (!(await apple.claim(db, admin.auth(), uid, info))) {
+        return res.status(409).json({ ok: false, error: 'other-account' });
+      }
+      return res.json({ ok: true, supporter: info.until > Date.now() });
+    } catch (e) {
+      console.error('claimApple', e);
+      return res.status(500).json({ ok: false, error: 'server' });
+    }
+  }
+);
+
+/* ═══ appleNotifications — App Store Server Notifications (version 2) ═══ */
+exports.appleNotifications = onRequest(
+  { secrets: APPLE_SECRETS },
+  async (req, res) => {
+    try {
+      const payload = req.body && req.body.signedPayload;
+      if (req.method !== 'POST' || !payload) return res.status(400).json({ ok: false, error: 'params' });
+      return res.json({ ok: true, result: await apple.refresh(db, payload, appleToken) });
+    } catch (e) {
+      console.error('appleNotifications', e);
+      return res.status(500).json({ ok: false, error: 'server' }); /* Apple tries again later */
+    }
+  }
+);
+
