@@ -78,11 +78,8 @@
   var CLEARED_KEY = 'tt_sync_cleared_v1';
   var OWNER_KEY = 'tt_sync_owner_v1'; /* account this browser's data belongs to */
   var CLEAR_ON_SIGNOUT = !/^\/(id|es|pt|vi|ar)(\/|$)/.test(location.pathname);
-  /* Sign in with Apple (English pages). Keep false until the Apple provider
-     is set up in Firebase. Until then only a page opened with ?apple=1 shows
-     it, for testing; everyone else sees the Google button as before. */
-  var APPLE_LIVE = false;
-  var APPLE_ON = CLEAR_ON_SIGNOUT && (APPLE_LIVE || /[?&]apple=1(&|$)/.test(location.search));
+  /* Sign in with Apple, English pages (on for everyone since 2027-01-01) */
+  var APPLE_ON = CLEAR_ON_SIGNOUT;
   var PREFIX   = /^(tt|byo)_/;
   var BLOCK    = {
     /* live leases / heartbeats — syncing these would make devices fight */

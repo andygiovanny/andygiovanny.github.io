@@ -732,6 +732,10 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Sonnet): Sign in with Apple switched on for everyone, English pages (Andy: "it worked. So we can push it live"). `?apple=1` is no longer needed. Support page wording, its FAQ data and the sign-in gate before the plans now say Google or Apple.
+  - The Apple button no longer uses Firebase's window. **Google in Safari still does**, so "Continue to the app" can still show there if Google is slow. Not changed.
+  - Translations still offer Google only.
+
 - 2027-01-01 (Sonnet): Apple sign-in follow-up (Andy's real test worked, and Google and Apple opened the same account). English pages, `?apple=1` still hidden.
   - Apple now opens with Apple's own script, not Firebase's popup, so Safari's "Continue to the app" button can't appear. Needs `www.tomatotimers.com` and `https://www.tomatotimers.com/` on the Services ID; sign-in only works on that address.
   - "Synced" in place of the name: now takes the name from the Google side of the account, else the one Apple sends the first time, else "Account".

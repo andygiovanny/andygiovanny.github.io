@@ -456,7 +456,9 @@
       var btn = document.createElement('button');
       btn.className = 'tt-signin-pill';
       btn.type = 'button';
-      btn.textContent = tr('Sign in with Google to subscribe');
+      /* English pages offer Google or Apple; translations are still Google only */
+      var en = !/^\/(id|es|pt|vi|ar)(\/|$)/.test(location.pathname);
+      btn.textContent = en ? 'Sign in to subscribe' : tr('Sign in with Google to subscribe');
       btn.addEventListener('click', function () {
         ga('supporter_click', { tool: 'supporter', source: 'signin_gate' });
         var chip = document.querySelector('.tt-sync-chip');
@@ -465,7 +467,7 @@
       gate.appendChild(btn);
       var note = document.createElement('p');
       note.className = 'tt-plan-note';
-      note.textContent = tr('Sign-in uses your Google account — same as the sync button, top right.');
+      note.textContent = en ? 'Sign in with Google or Apple — same as the Sign in button, top right.' : tr('Sign-in uses your Google account — same as the sync button, top right.');
       gate.appendChild(note);
       grid.appendChild(gate);
       return;
