@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **2027-01-02 (Jakarta):** Andy's go: Apple purchase counting is LIVE. The three `APPLE_IAP_*` secrets are saved and only `claimApple` and `appleNotifications` were deployed, from Andy's Mac (this replaces "NOT deployed" below). Apple accepted the key once the app record's Bundle ID was changed from `.web` to `com.tomatotimers.ios`. Both endpoints answer as expected. No real or test purchase tried yet; Andy still has to paste the notification URL into App Store Connect.
+
 - **2027-01-01 (Sonnet):** iOS app (`tomatotimers-ios`, `development`, 2f09d5a): added the launch app icon Andy picked (Clear glass version of the logo). No Mac build; Andy to check it in Xcode. Website unchanged.
 
 - 2027-01-01 (Sonnet): Safari's Google button switched on for everyone, English pages (Andy: "switch it on to development", after testing it). `?google=1` is no longer needed.
