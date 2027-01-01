@@ -80,6 +80,9 @@
   var CLEAR_ON_SIGNOUT = !/^\/(id|es|pt|vi|ar)(\/|$)/.test(location.pathname);
   /* Sign in with Apple, English pages (on for everyone since 2027-01-01) */
   var APPLE_ON = CLEAR_ON_SIGNOUT;
+  /* Safari: Google's own button instead of Firebase's popup (which can show
+     "Continue to the app"). Only with ?google=1 until Andy has tried it. */
+  var GOOGLE_BTN_ON = APPLE_ON && /[?&]google=1(&|$)/.test(location.search);
   var PREFIX   = /^(tt|byo)_/;
   var BLOCK    = {
     /* live leases / heartbeats — syncing these would make devices fight */
@@ -325,6 +328,24 @@
         } finally {
           prepareApple().catch(function () {});
         }
+      },
+      /* Google draws its button into el; a press opens accounts.google.com
+         directly. done(promise of the signed-in user). Same Google client and
+         provider as before, so it is the same account. */
+      async renderGoogleButton(el, width, done) {
+        var s = await loadSdk();
+        await loadGis();
+        window.google.accounts.id.initialize({
+          client_id: CFG.clientId,
+          callback: function (resp) {
+            done(s.authM.signInWithCredential(s.auth, s.authM.GoogleAuthProvider.credential(resp.credential))
+              .then(function (c) { return c.user; }));
+          }
+        });
+        window.google.accounts.id.renderButton(el, {
+          type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
+          text: 'continue_with', logo_alignment: 'center', width: width, locale: 'en'
+        });
       },
       async signOut() { var s = await loadSdk(); await s.authM.signOut(s.auth); },
       async resolveAndWatch(cb) {
@@ -1170,6 +1191,27 @@
       document.body.appendChild(ov);
       load();
       if (!gBtn.disabled) gBtn.focus();
+      if (GOOGLE_BTN_ON && a.popupNeedsWarm && a.renderGoogleButton) swapGoogleButton();
+      /* our button (Firebase popup) stays as the backup until Google's shows */
+      function swapGoogleButton() {
+        var holder = document.createElement('div');
+        holder.className = 'tt-sync-gis';
+        holder.style.cssText = 'display:flex;justify-content:center;margin-top:10px;min-height:44px;align-items:center';
+        gBtn.parentNode.insertBefore(holder, gBtn);
+        var width = Math.min(400, holder.offsetWidth || 300);
+        holder.style.display = 'none';
+        a.renderGoogleButton(holder, width, function (signing) {
+          signing.then(function (u) {
+            close();
+            if (u) setUser(u);
+          }, function () {
+            status.textContent = 'That didn’t work. Please try again.';
+          });
+        }).then(function () {
+          holder.style.display = 'flex';
+          gBtn.style.display = 'none';
+        }, function () { holder.remove(); });
+      }
     }
     async function googleSignIn() {
       var sa = safariAdapter();
