@@ -1307,10 +1307,14 @@
     var a = document.createElement('a');
     a.className = 'tt-privacy-foot';
     a.textContent = 'Privacy & your data';
-    a.setAttribute('role', 'button');
-    a.setAttribute('tabindex', '0');
-    a.addEventListener('click', function () { openPrivacy('view'); });
-    a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPrivacy('view'); } });
+    if ((document.documentElement.lang || 'en').indexOf('en') === 0) {
+      a.href = '/privacy/'; /* English has its own page; translations keep the pop-up */
+    } else {
+      a.setAttribute('role', 'button');
+      a.setAttribute('tabindex', '0');
+      a.addEventListener('click', function () { openPrivacy('view'); });
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPrivacy('view'); } });
+    }
     row.appendChild(a);
   }
 

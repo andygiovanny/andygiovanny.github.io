@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **2027-01-01 (Jakarta):** Andy approved a privacy page: new English `/privacy/` (website and app; contact goes through `/help/`), in the sitemap. The footer's "Privacy & your data" link opens it on English pages (`tt-sync.js`); translated pages and the first sign-in keep the pop-up. Update the page when data handling changes (e.g. app purchases reaching the website).
+
 - 2027-01-01 (Opus): Button text sits in the middle on all 75 pages, all six languages (Andy: "Just do everything at the same time, so it's ready to push to the master"). It sat 2 to 5px too high.
   - Cause: Baloo Tammudu's letters sit high in their line. `assets/css/tt-button-text.css` gives the listed buttons `TT Button`, the same font with its line moved up (`assets/fonts/tt-button-*.woff2`, ascent 1367, descent 853). Widths and line heights stay the same, so buttons keep their size.
   - **New buttons: add the class to that list and use equal top and bottom padding.** Don't add a button whose padding is already uneven to make up for the font (top menu, Ambience presets, home settings Save and Cancel): its text would sit too low.
