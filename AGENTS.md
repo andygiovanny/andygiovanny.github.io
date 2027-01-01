@@ -732,6 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Sonnet): Sign out clears the browser (Andy: "when they sign out ... just clear it off"). English pages only, `assets/js/tt-sync.js`; id, es, pt, vi and ar keep the old sign out until Andy checks English.
+  - **Sign out:** a confirm box, then the latest changes are uploaded, then every synced `tt_*`/`byo_*` key is removed and open tabs reload. Upload fails or offline: nothing is removed, still signed in. A session that ends by itself removes nothing. Only the running task clock and live stats stay (never synced).
+  - **Sign in:** a new account still takes the browser's data as its start. An existing account now wins on a browser that doesn't already hold its data, after "Replace what's on this device?" (only when there is something of the visitor's; Cancel stays signed out and keeps it). This replaces "newest wins" for that first meeting only.
+  - **For later changes:** clearing uses `localStorage.clear()` and puts the rest back, because `removeItem` would write deletions to the account. New keys: `tt_sync_cleared_v1`, `tt_sync_owner_v1` (both never synced). A new kind of visitor data should be added to `hasGuestData()`.
+  - Checked in Chromium with a stand-in account on the 12 English pages that were tried. Not checked: the real Google account, Firebase, Safari.
+
 - 2026-12-31 (Opus): each timer has its own work and break ambience (Andy: "make ... each separate timers ... have their own rules"). English pages and Workbench only; id, es, pt, vi and ar wait for Andy's check.
   - **How:** new `assets/js/tt-timer-ambience.js` (`ttTimerAmbience.load(timer)` / `.save(timer, s)`) is the only place these pages read or write `tt_timer_ambience_settings_v1`. New optional fields there: `t5217`, `t2020`, `flowtime`, each `{ work, break }`. Pomodoro keeps `pomodoro`, `shortBreak`, `longBreak`. The volume stays shared. The Custom Timer (`custom`) was already separate.
   - **Saved sounds:** a timer without its own choice reads the old shared one, and opening a page writes nothing. When Pomodoro's sound changes, the others first get the sound they had, so they don't follow.

@@ -16,6 +16,9 @@
    - users/{uid} root doc = sentinel that baseline already happened.
    - Firebase SDK loads lazily ONLY when needed (sign-in click, or a stored
      signed-in marker) — zero page-load cost for non-sync users.
+   - SIGN OUT (English pages) clears this browser: latest changes are uploaded
+     first (nothing is cleared if that fails), then every synced key is removed.
+     Only the Sign out button does this; a session that ends by itself doesn't.
    - Widget iframes NEVER init sync: the top-level page's wrapper + `storage`
      events catch cross-frame changes (same origin = same store).
    ───────────────────────────────────────────────────────────────────────── */
@@ -70,12 +73,18 @@
       try { window.dispatchEvent(new CustomEvent('tt-premium-change', { detail: { premium: !!p } })); } catch (e) {}
     }
   }
+  /* set when Sign out emptied this browser: tells other open tabs to reload,
+     and tells the next sign-in that the account's copy wins */
+  var CLEARED_KEY = 'tt_sync_cleared_v1';
+  var OWNER_KEY = 'tt_sync_owner_v1'; /* account this browser's data belongs to */
+  var CLEAR_ON_SIGNOUT = !/^\/(id|es|pt|vi|ar)(\/|$)/.test(location.pathname);
   var PREFIX   = /^(tt|byo)_/;
   var BLOCK    = {
     /* live leases / heartbeats — syncing these would make devices fight */
     tt_task_clock_v1: 1, tt_stats_live_v1: 1,
     /* sync's own bookkeeping */
-    tt_sync_meta_v1: 1, tt_sync_uid_v1: 1
+    tt_sync_meta_v1: 1, tt_sync_uid_v1: 1, tt_sync_cleared_v1: 1,
+    tt_sync_owner_v1: 1
   };
   var FLUSH_MS = 800;
 
@@ -104,8 +113,19 @@
   var applying = false; /* true while WE write pulled values → don't re-queue */
   var oSet = Storage.prototype.setItem;
   var oRem = Storage.prototype.removeItem;
+  var frozen = false; /* true just before a reload: this page's old copy of
+                         the data must not be written back */
+  function isFrozen(store, key) { return frozen && store === localStorage && PREFIX.test(key); }
+  function freeze() {
+    frozen = true;
+    currentUid = null;
+    adapterReady = false;
+    pending = Object.create(null);
+    if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  }
 
   Storage.prototype.setItem = function (key, val) {
+    if (isFrozen(this, key)) return;
     oSet.apply(this, arguments);
     if (this !== localStorage || applying) return;
     if (!PREFIX.test(key) || BLOCK[key]) return;
@@ -113,6 +133,7 @@
     queueKey(key, String(val));
   };
   Storage.prototype.removeItem = function (key) {
+    if (isFrozen(this, key)) return;
     oRem.apply(this, arguments);
     if (this !== localStorage || applying) return;
     if (!PREFIX.test(key) || BLOCK[key]) return;
@@ -122,7 +143,9 @@
 
   /* cross-window / iframe changes surface here (same origin, same store) */
   window.addEventListener('storage', function (e) {
-    if (applying || !e.key) return;
+    /* signed out in another tab */
+    if (e.key === CLEARED_KEY && e.newValue) { freeze(); location.reload(); return; }
+    if (frozen || applying || !e.key) return;
     if (!PREFIX.test(e.key) || BLOCK[e.key]) return;
     stampKey(e.key);
     queueKey(e.key, e.newValue === null ? null : e.newValue);
@@ -355,13 +378,89 @@
     saveMeta(m);
     if (batch.length) await getAdapter().pushBatch(uid, batch);
     await getAdapter().setRoot(uid, now);
+    markSynced(uid); /* new account: what's here is its start */
     ga('sync_baseline');
     adapterReady = true;
     flush();
   }
 
-  async function mergeFromCloud(uid) {
-    /* RETURNING ACCOUNT: per-key last-write-wins, then push local-newer keys. */
+  /* this browser now holds that account's data */
+  function markSynced(uid) {
+    try {
+      oSet.call(localStorage, UID_KEY, uid);
+      oSet.call(localStorage, OWNER_KEY, uid);
+      oRem.call(localStorage, CLEARED_KEY);
+    } catch (e) {}
+  }
+
+  /* anything the visitor made or chose? Starting examples don't count */
+  function hasGuestData() {
+    function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function own(list) {
+      return Array.isArray(list) && list.some(function (x) {
+        /* the Days Until page gives its 👋 example an ordinary id */
+        return x && String(x.id).indexOf('seed_') !== 0 && String(x.name).indexOf('👋') !== 0;
+      });
+    }
+    var tasks = read('tt_tasks_v1'), cds = read('tt_countdowns_v1'), st = read('tt_streaks_v1');
+    var stats = read('tt_stats_v1'), boards = read('tt_workbench_boards_v1'), rew = read('tt_rewards_v1');
+    var byo = read('byo_timers');
+    if (tasks && tasks.tasks && tasks.tasks.length) return true;
+    if (cds && own(cds.countdowns)) return true;
+    if (st && own(st.streaks)) return true;
+    if (stats && ((stats.s || []).length || (stats.t || []).length)) return true;
+    if (Array.isArray(byo) && byo.length) return true;
+    if (rew && (rew.enabled || rew.claims)) return true;
+    if (boards && boards.list && boards.list.some(function (b, i) {
+      return i > 1 || (b.name === 'My Board' && (b.items || []).length);
+    })) return true;
+    /* these are saved only when the visitor changes something */
+    return ['tt_pomo_minutes_v1', 'tt_5217_minutes_v1', 'tt_2020_settings_v1', 'tt_flow_settings_v1',
+      'tt_flow_log_v1', 'tt_5217_sessions_v1', 'tt_notify_sounds_v1', 'tt_timer_ambience_settings_v1',
+      'tt_ambience_presets_v1', 'tt_theme_custom_v1'].some(function (k) { return localStorage.getItem(k) != null; });
+  }
+
+  function askReplace() {
+    return new Promise(function (resolve) {
+      var ov = document.createElement('div');
+      ov.className = 'tt-sync-modal-ov';
+      var m = document.createElement('div');
+      m.className = 'tt-sync-modal';
+      m.style.maxWidth = '420px';
+      m.setAttribute('role', 'alertdialog');
+      m.setAttribute('aria-modal', 'true');
+      m.setAttribute('aria-label', "Replace what's on this device?");
+      m.innerHTML = "<h2>Replace what's on this device?</h2>" +
+        "<p>Signing in replaces the tasks and settings here with the ones in your account. This can't be undone.</p>" +
+        '<div class="tt-sync-actions"></div>';
+      var no = document.createElement('button');
+      no.className = 'tt-sync-ghost';
+      no.textContent = 'Cancel';
+      var yes = document.createElement('button');
+      yes.className = 'tt-sync-primary';
+      yes.textContent = 'Replace';
+      m.querySelector('.tt-sync-actions').append(no, yes);
+      function done(ok) { ov.remove(); document.removeEventListener('keydown', esc); resolve(ok); }
+      function esc(e) { if (e.key === 'Escape') done(false); }
+      no.addEventListener('click', function () { done(false); });
+      yes.addEventListener('click', function () { done(true); });
+      ov.addEventListener('click', function (e) { if (e.target === ov) done(false); });
+      document.addEventListener('keydown', esc);
+      ov.appendChild(m);
+      document.body.appendChild(ov);
+      no.focus();
+    });
+  }
+
+  async function signOutKeepingData() {
+    try { await getAdapter().signOut(); } catch (e) {}
+    setUser(null);
+  }
+
+  async function mergeFromCloud(uid, accountWins) {
+    /* RETURNING ACCOUNT: per-key last-write-wins, then push local-newer keys.
+       accountWins (first time this browser meets this account): the account's
+       copy replaces what is here, whatever the times say. */
     pending = Object.create(null); /* signed-out queue is stale — the merge
                                       below decides every key correctly      */
     var cloud = await getAdapter().pullAll(uid);
@@ -373,7 +472,7 @@
       Object.keys(cloud).forEach(function (k) {
         if (BLOCK[k] || !PREFIX.test(k)) return;
         var ct = cloud[k].t, lt = m[k] || (localStorage.getItem(k) == null ? 0 : Date.now());
-        if (ct >= lt) {
+        if (accountWins || ct >= lt) {
           if (cloud[k].v === null) { if (localStorage.getItem(k) != null) { oRem.call(localStorage, k); applied = true; } }
           else if (localStorage.getItem(k) !== cloud[k].v) { oSet.call(localStorage, k, cloud[k].v); applied = true; }
           m[k] = ct;
@@ -390,9 +489,116 @@
     } finally { applying = false; }
     saveMeta(m);
     if (pushBack.length) await getAdapter().pushBatch(uid, pushBack);
+    markSynced(uid);
+    if (accountWins && applied) freeze(); /* keep the old page from saving over it */
     adapterReady = true;
     flush();
     if (applied) location.reload(); /* one reload reflects the merged state; after reload cloud==local so it cannot loop */
+  }
+
+  /* ── sign out: upload what's newer here, then empty this browser ── */
+  async function uploadLatest(uid) {
+    var cloud = await getAdapter().pullAll(uid);
+    var m = loadMeta(), batch = [];
+    snapshotLocal().forEach(function (b) {
+      var c = cloud[b.key];
+      if (!c || (c.v !== b.v && b.t >= c.t)) batch.push(b);
+    });
+    Object.keys(m).forEach(function (k) { /* deletions not uploaded yet */
+      if (PREFIX.test(k) && !BLOCK[k] && localStorage.getItem(k) == null &&
+          cloud[k] && cloud[k].v !== null && m[k] > cloud[k].t) batch.push({ key: k, v: null, t: m[k] });
+    });
+    if (batch.length) {
+      await getAdapter().pushBatch(uid, batch);
+      m = loadMeta();
+      batch.forEach(function (b) { if (!m[b.key] || m[b.key] < b.t) m[b.key] = b.t; });
+      saveMeta(m);
+    }
+    if (!(await getAdapter().getRoot(uid))) await getAdapter().setRoot(uid, Date.now());
+    return batch.length;
+  }
+
+  function clearBrowser() {
+    /* clear() + put back, not removeItem: other tabs (even ones still running
+       the older script) would upload each removal as a deletion */
+    var keep = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k !== META_KEY && k !== UID_KEY && k !== CLEARED_KEY && k !== OWNER_KEY && (!PREFIX.test(k) || BLOCK[k])) {
+        keep.push([k, localStorage.getItem(k)]);
+      }
+    }
+    localStorage.clear();
+    keep.forEach(function (p) { oSet.call(localStorage, p[0], p[1]); });
+    oSet.call(localStorage, CLEARED_KEY, String(Date.now()));
+  }
+
+  async function saveThenClear() {
+    var uid = currentUid;
+    if (!uid || !adapterReady || navigator.onLine === false) throw new Error('not synced');
+    var expired = false, timer;
+    var timeout = new Promise(function (res, rej) {
+      timer = setTimeout(function () { expired = true; rej(new Error('timeout')); }, 20000);
+    });
+    await Promise.race([(async function () {
+      /* second pass picks up anything saved while the first was uploading */
+      if (await uploadLatest(uid) && !expired) await uploadLatest(uid);
+    })(), timeout]);
+    clearTimeout(timer);
+    if (currentUid !== uid) throw new Error('session changed');
+    freeze();
+    clearBrowser();
+    ga('sync_logout');
+    try { await getAdapter().signOut(); } catch (e) {}
+    location.reload();
+  }
+
+  function openSignOut() {
+    var ov = document.createElement('div');
+    ov.className = 'tt-sync-modal-ov';
+    var m = document.createElement('div');
+    m.className = 'tt-sync-modal';
+    m.style.maxWidth = '420px';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.setAttribute('aria-label', 'Sign out');
+    m.innerHTML = '<h2>Sign out?</h2>' +
+      '<p>Your tasks, notes, stats, countdowns, boards and settings will be removed from this browser. ' +
+      'They stay saved in your account and come back when you sign in again.</p>' +
+      '<p class="tt-sync-status" aria-live="polite"></p><div class="tt-sync-actions"></div>';
+    var status = m.querySelector('.tt-sync-status');
+    var no = document.createElement('button');
+    no.className = 'tt-sync-ghost';
+    no.textContent = 'Cancel';
+    var go = document.createElement('button');
+    go.className = 'tt-sync-primary';
+    go.textContent = 'Sign out';
+    m.querySelector('.tt-sync-actions').append(no, go);
+    var busy = false;
+    function close() { if (busy) return; ov.remove(); document.removeEventListener('keydown', esc); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    function setBusy(on) {
+      busy = on;
+      go.disabled = no.disabled = on;
+      go.style.opacity = no.style.opacity = on ? '.6' : '';
+      go.style.cursor = no.style.cursor = on ? 'wait' : '';
+    }
+    go.addEventListener('click', async function () {
+      setBusy(true);
+      status.textContent = 'Saving your latest changes…';
+      try { await saveThenClear(); }
+      catch (e) {
+        setBusy(false);
+        status.textContent = 'Could not save your latest changes, so nothing was removed and you are still signed in. Check your connection and try again.';
+        go.textContent = 'Try again';
+      }
+    });
+    no.addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', esc);
+    ov.appendChild(m);
+    document.body.appendChild(ov);
+    go.focus();
   }
 
   /* ── the account chip (top-right, after the theme picker) ── */
@@ -630,6 +836,7 @@
         out.textContent = 'Sign out';
         out.addEventListener('click', async function () {
           menu.classList.remove('open');
+          if (CLEAR_ON_SIGNOUT) { openSignOut(); return; }
           try { await getAdapter().signOut(); } catch (e) {}
           setUser(null); /* don't rely on the auth callback — it may not exist
                             if the session started via popup this page load   */
@@ -918,15 +1125,28 @@
     if (u && currentUid === u.uid) return; /* duplicate callback — baseline/merge already ran */
     if (u) {
       currentUid = u.uid;
-      try { oSet.call(localStorage, UID_KEY, u.uid); } catch (e) {}
+      /* a sign-in the visitor just did, on a browser that doesn't already hold
+         this account's data: the account wins (after asking, see below) */
+      var firstMeeting = !localStorage.getItem(UID_KEY) && localStorage.getItem(OWNER_KEY) !== u.uid &&
+        (CLEAR_ON_SIGNOUT || !!localStorage.getItem(CLEARED_KEY));
+      /* on a first meeting, "signed in here" is only marked once it synced */
+      if (!firstMeeting) { try { oSet.call(localStorage, UID_KEY, u.uid); } catch (e) {} }
       injectChip._user = { photoURL: u.photoURL || null, displayName: u.displayName || null, email: u.email || null };
       var chip = injectChip._chip;
       if (chip) { chip._photo = u.photoURL || null; injectChip._paint(); }
       ga('sync_login');
       getAdapter().getRoot(u.uid).then(function (rootT) {
         if (!rootT) return baselineUpload(u.uid);
-        return mergeFromCloud(u.uid);
-      }).catch(function () { adapterReady = false; });
+        if (!firstMeeting) return mergeFromCloud(u.uid);
+        if (!hasGuestData()) return mergeFromCloud(u.uid, true);
+        return askReplace().then(function (ok) {
+          return ok ? mergeFromCloud(u.uid, true) : signOutKeepingData();
+        });
+      }).catch(function () {
+        adapterReady = false;
+        /* a half-done first sign-in would leave guest data looking synced */
+        if (firstMeeting) return signOutKeepingData();
+      });
       /* premium entitlement follows the account, not the device */
       if (typeof getAdapter().getPremium === 'function') {
         getAdapter().getPremium(u.uid).then(function (p) {
