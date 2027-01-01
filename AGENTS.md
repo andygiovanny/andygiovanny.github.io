@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Sonnet): Safari's Google button switched on for everyone, English pages (Andy: "switch it on to development", after testing it). `?google=1` is no longer needed.
+
 - **2027-01-01 (Jakarta):** Andy approved counting app purchases on the website. `functions/apple.js` plus two functions, `claimApple` (the app sends a transaction id) and `appleNotifications` (Apple's renewals and refunds), write `entitlements/{uid}.appleUntil`; PayPal fields are untouched. `tt-sync.js` `getEntitlement` honours it. Safe to publish to `master` before setup. NOT deployed: needs secrets `APPLE_IAP_KEY`, `APPLE_IAP_KEY_ID`, `APPLE_IAP_ISSUER_ID` first, and deploying needs Andy's go. Deploy only after the secrets exist, or a full functions deploy will stop and ask for them. Tested with a fake Apple only.
 
 - **2027-01-01 (Jakarta):** Andy approved a privacy page: new English `/privacy/` (website and app; contact goes through `/help/`), in the sitemap. The footer's "Privacy & your data" link opens it on English pages (`tt-sync.js`); translated pages and the first sign-in keep the pop-up. Update the page when data handling changes (e.g. app purchases reaching the website).

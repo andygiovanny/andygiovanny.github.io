@@ -81,8 +81,8 @@
   /* Sign in with Apple, English pages (on for everyone since 2027-01-01) */
   var APPLE_ON = CLEAR_ON_SIGNOUT;
   /* Safari: Google's own button instead of Firebase's popup (which can show
-     "Continue to the app"). Only with ?google=1 until Andy has tried it. */
-  var GOOGLE_BTN_ON = APPLE_ON && /[?&]google=1(&|$)/.test(location.search);
+     "Continue to the app"). On for everyone since 2027-01-01. */
+  var GOOGLE_BTN_ON = APPLE_ON;
   var PREFIX   = /^(tt|byo)_/;
   var BLOCK    = {
     /* live leases / heartbeats — syncing these would make devices fight */
