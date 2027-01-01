@@ -732,6 +732,12 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- 2027-01-01 (Sonnet): Sign in with Apple on the website (Andy: "go"), English pages only, in the sync script. **Off for visitors** until Apple and Firebase are set up: `APPLE_LIVE = false`; opening a page with `?apple=1` shows it for testing.
+  - When on, the top button says "Sign in" and opens a box with Google and Apple. When off, nothing changes. Translated pages keep Google only.
+  - **Accounts:** nothing in our code links or merges. Firebase allows one account per address, so a matching address either lands in the same account or is refused with a note to use Google. Apple's "Hide My Email" gives a separate account; the existing one is not touched.
+  - When switching on: set `APPLE_LIVE = true`, and update the Google-only wording on `support/` (visible text and FAQ JSON-LD together).
+  - Checked in Chromium with a stand-in account (home, support, workbench, an Indonesian page). Not checked: a real Apple sign-in, Safari.
+
 - 2027-01-01 (Sonnet): Sign out clears the browser (Andy: "when they sign out ... just clear it off"). English pages only, `assets/js/tt-sync.js`; id, es, pt, vi and ar keep the old sign out until Andy checks English.
   - **Sign out:** a confirm box, then the latest changes are uploaded, then every synced `tt_*`/`byo_*` key is removed and open tabs reload. Upload fails or offline: nothing is removed, still signed in. A session that ends by itself removes nothing. Only the running task clock and live stats stay (never synced).
   - **Sign in:** a new account still takes the browser's data as its start. An existing account now wins on a browser that doesn't already hold its data, after "Replace what's on this device?" (only when there is something of the visitor's; Cancel stays signed out and keeps it). This replaces "newest wins" for that first meeting only.

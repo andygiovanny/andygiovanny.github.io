@@ -78,6 +78,11 @@
   var CLEARED_KEY = 'tt_sync_cleared_v1';
   var OWNER_KEY = 'tt_sync_owner_v1'; /* account this browser's data belongs to */
   var CLEAR_ON_SIGNOUT = !/^\/(id|es|pt|vi|ar)(\/|$)/.test(location.pathname);
+  /* Sign in with Apple (English pages). Keep false until the Apple provider
+     is set up in Firebase. Until then only a page opened with ?apple=1 shows
+     it, for testing; everyone else sees the Google button as before. */
+  var APPLE_LIVE = false;
+  var APPLE_ON = CLEAR_ON_SIGNOUT && (APPLE_LIVE || /[?&]apple=1(&|$)/.test(location.search));
   var PREFIX   = /^(tt|byo)_/;
   var BLOCK    = {
     /* live leases / heartbeats — syncing these would make devices fight */
@@ -263,6 +268,17 @@
         }
         var credP = await s.authM.signInWithPopup(s.auth, new s.authM.GoogleAuthProvider());
         return credP.user;
+      },
+      /* popup only; call warmPopup() first so it opens right on the click.
+         Same address as a Google account: Firebase decides (one account per
+         address). Nothing here links or merges accounts. */
+      async signInApple() {
+        var s = await loadSdk();
+        var provider = new s.authM.OAuthProvider('apple.com');
+        provider.addScope('email');
+        provider.addScope('name');
+        var cred = await s.authM.signInWithPopup(s.auth, provider);
+        return cred.user;
       },
       async signOut() { var s = await loadSdk(); await s.authM.signOut(s.auth); },
       async resolveAndWatch(cb) {
@@ -702,7 +718,15 @@
       'html.theme-dark .tt-sync-modal{background:#1f1813;color:#E8D9B8;border:1px solid #3a2d20}' +
       'html.theme-dark .tt-sync-modal h2{color:#E8D9B8}' +
       'html.theme-dark .tt-sync-modal .tt-sync-contact{border-top-color:#3a2d20;color:#A98B6F}' +
-      'html.theme-dark .tt-sync-modal .tt-sync-ghost{background:#2a2018;color:#E8D9B8}';
+      'html.theme-dark .tt-sync-modal .tt-sync-ghost{background:#2a2018;color:#E8D9B8}' +
+      /* sign-in choice (only when Apple is on): same size for both, Apple's
+         black button (white in dark mode) as its guidelines ask */
+      '.tt-sync-modal .tt-sync-pick{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:44px;margin-top:10px;padding:0 16px}' +
+      '.tt-sync-modal .tt-sync-pick:disabled{opacity:.6;cursor:wait}' +
+      '.tt-sync-modal .tt-sync-google{background:#fff;color:#3c4043;border:1px solid #dadce0}' +
+      '.tt-sync-modal .tt-sync-apple{background:#000;color:#fff;border:1px solid #000}' +
+      'html.theme-dark .tt-sync-modal .tt-sync-apple{background:#fff;color:#000;border-color:#fff}' +
+      '.tt-sync-modal .tt-sync-pick-status:empty{display:none}';
     document.head.appendChild(css);
 
     var wrap = document.createElement('span');
@@ -779,8 +803,13 @@
     else anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
 
     function paint() {
-      if (!currentUid) {
-        chip.innerHTML = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">' +
+      if (!currentUid && APPLE_ON) {
+        chip.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+          '<path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5z"/></svg>' +
+          '<span>Sign in</span>';
+        chip.setAttribute('aria-label', 'Sign in to sync your data');
+      } else if (!currentUid) {
+        chip.innerHTML = '<svg viewBox="0 0 48 48"width="18" height="18" aria-hidden="true">' +
           '<path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.654 32.657 29.223 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>' +
           '<path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>' +
           '<path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>' +
@@ -829,7 +858,7 @@
 
         var note = document.createElement('div');
         note.className = 'tt-sync-note';
-        note.textContent = 'Your data syncs to your Google account';
+        note.textContent = APPLE_ON ? 'Your data syncs to your account' : 'Your data syncs to your Google account';
         menu.appendChild(note);
 
         var out = document.createElement('button');
@@ -912,7 +941,7 @@
       if (!currentUid) {
         if (!privacyAgreed()) {
           openPrivacy('consent', doSignIn);
-          warmSafari(); /* loads while the visitor reads the privacy box */
+          warmEarly(); /* loads while the visitor reads the privacy box */
           return;
         }
         await doSignIn();
@@ -958,10 +987,16 @@
       var a = safariAdapter();
       if (a) a.warmPopup().catch(function () {}); /* the step below shows failures */
     }
+    /* with Apple on, every browser needs the popup ready before the click */
+    function warmEarly() {
+      if (!APPLE_ON) { warmSafari(); return; }
+      var a = getAdapter();
+      if (a.warmPopup) a.warmPopup().catch(function () {});
+    }
     /* head start for visitors who already agreed: pointing at the button */
     ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) {
       chip.addEventListener(ev, function () {
-        if (!currentUid && privacyAgreed()) warmSafari();
+        if (!currentUid && privacyAgreed()) warmEarly();
       }, { passive: true });
     });
     async function safariSignIn(a) {
@@ -1020,7 +1055,76 @@
       if (blocked) state('Your browser blocked the Google window. Try again, or allow pop-ups for this site.', 'Try again', false);
       else load();
     }
-    async function doSignIn() {
+    function doSignIn() {
+      return APPLE_ON ? openChooser() : googleSignIn();
+    }
+    /* Google or Apple */
+    function openChooser() {
+      var a = getAdapter();
+      var ov = document.createElement('div');
+      ov.className = 'tt-sync-modal-ov';
+      var m = document.createElement('div');
+      m.className = 'tt-sync-modal';
+      m.style.maxWidth = '360px';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-modal', 'true');
+      m.setAttribute('aria-label', 'Sign in');
+      m.innerHTML = '<h2>Sign in</h2>' +
+        '<p>Use the same one as in the TomatoTimers app, so your tasks and settings show up there too.</p>' +
+        '<button type="button" class="tt-sync-pick tt-sync-google">' +
+        '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">' +
+        '<path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/>' +
+        '<path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>' +
+        '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
+        '<path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-4z"/></svg>' +
+        'Continue with Google</button>' +
+        '<button type="button" class="tt-sync-pick tt-sync-apple">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+        '<path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>' +
+        'Continue with Apple</button>' +
+        '<p class="tt-sync-pick-status" aria-live="polite"></p>' +
+        '<div class="tt-sync-actions"><button type="button" class="tt-sync-ghost">Not now</button></div>';
+      var gBtn = m.querySelector('.tt-sync-google');
+      var aBtn = m.querySelector('.tt-sync-apple');
+      var status = m.querySelector('.tt-sync-pick-status');
+      function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+      function esc(e) { if (e.key === 'Escape') close(); }
+      function ready(on) { gBtn.disabled = aBtn.disabled = !on; }
+      function load() {
+        if (!a.warmPopup || a.popupReady()) { ready(true); return; }
+        ready(false);
+        status.textContent = 'Getting sign-in ready…';
+        a.warmPopup().then(function () { status.textContent = ''; ready(true); }, function () {
+          status.textContent = 'Sign-in could not load. Check your connection, then close this and try again.';
+        });
+      }
+      gBtn.addEventListener('click', function () { close(); googleSignIn(); });
+      aBtn.addEventListener('click', function () {
+        status.textContent = '';
+        /* no await before this: Safari only opens a popup right on the click */
+        a.signInApple().then(function (u) {
+          close();
+          if (u) setUser(u);
+        }, function (e) {
+          var code = (e && e.code) || '';
+          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' ||
+              code === 'auth/user-cancelled') return;
+          status.textContent =
+            code === 'auth/account-exists-with-different-credential' ? 'You already have an account with Google here. Use Continue with Google.' :
+            code === 'auth/popup-blocked' ? 'Your browser blocked the Apple window. Try again, or allow pop-ups for this site.' :
+            code === 'auth/operation-not-allowed' ? 'Sign in with Apple isn’t switched on yet.' :
+            'That didn’t work. Please try again.';
+        });
+      });
+      m.querySelector('.tt-sync-actions button').addEventListener('click', close);
+      ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+      document.addEventListener('keydown', esc);
+      ov.appendChild(m);
+      document.body.appendChild(ov);
+      load();
+      if (!gBtn.disabled) gBtn.focus();
+    }
+    async function googleSignIn() {
       var sa = safariAdapter();
       if (sa) return safariSignIn(sa);
       chip.disabled = true;
@@ -1053,14 +1157,14 @@
     m.innerHTML =
       '<h2>Privacy &amp; your data</h2>' +
       '<p><strong>Signing in is optional.</strong> TomatoTimers works fully without an account — your data lives in this browser either way. Sign in only if you want it to follow you across devices.</p>' +
-      '<p><strong>If you sign in with Google, we sync:</strong></p>' +
+      '<p><strong>If you sign in' + (APPLE_ON ? '' : ' with Google') + ', we sync:</strong></p>' +
       '<ul><li>your tasks and to-do list</li><li>timer stats, streaks and sessions</li>' +
       '<li>countdowns, board layouts and widget settings</li><li>timer and ambience preferences</li></ul>' +
-      '<p><strong>Where it lives:</strong> your own private storage linked to your Google account (hosted on Firebase, US datacenter). Your name and email are shown on this device only — they are never written to our database.</p>' +
+      '<p><strong>Where it lives:</strong> your own private storage linked to your ' + (APPLE_ON ? '' : 'Google ') + 'account (hosted on Firebase, US datacenter). Your name and email are shown on this device only — they are never written to our database.</p>' +
       '<p><strong>What we never do:</strong> sell your data, share it with anyone, or use it for advertising.</p>' +
       '<p><strong>Deleting:</strong> click your avatar (top right) → <em>Delete synced data</em> anytime — the cloud copy is wiped instantly and permanently. Your browser copy can be cleared in your browser settings like any site data.</p>' +
       '<p><strong>Already on every page:</strong> anonymous analytics (Google Analytics) and ads (BuySellAds) — these run regardless of sign-in and are not linked to your identity.</p>' +
-      '<p><strong>Age:</strong> TomatoTimers is not directed at children under 13, and signing in requires a Google account.</p>' +
+      '<p><strong>Age:</strong> TomatoTimers is not directed at children under 13, and signing in requires a ' + (APPLE_ON ? 'Google or Apple' : 'Google') + ' account.</p>' +
       '<div class="tt-sync-contact">Questions or data requests (access, correction, erasure): ' +
       '<a href="mailto:andygiovannyfebrianto@gmail.com">andygiovannyfebrianto@gmail.com</a></div>' +
       '<div class="tt-sync-actions"></div>';
