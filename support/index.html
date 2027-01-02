@@ -263,6 +263,8 @@
   }
   .opt-icon svg { width: 18px; height: 18px; }
   .opt h2 { font-size: 19px; margin: 0; line-height: 1.2; }
+  /* Baloo sits low in its line box, so nudge the title up to centre it on the icon */
+  .opt-head h2 { position: relative; top: 5px; }
   .opt .tag {
     margin-left: auto; font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
     color: var(--muted); border: 1px solid var(--border); border-radius: 8px;
@@ -312,6 +314,8 @@
   .soon p { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0; }
 
   .supporter-lede { margin-top: 2px; }
+  /* Keep the Timers card titles on one line (Flowtime was wrapping by a few pixels) */
+  #other-rhythm .tt-card h3 { font-size: 1rem; }
   .supporter-checks {
     list-style: none; margin: 12px 0 0; padding: 0;
     display: flex; flex-direction: column; gap: 9px;

@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **2027-01-02 (Haiku):** Support page, English only: the heart icon beside "Supporter — ad-free" now sits centred on the title (the Baloo title was sitting about 5px high, so it is nudged down; this also applies to the two other icon headings on that page). The "Flowtime Technique Timer" card title (Timers row, 240px card) was wrapping to two lines by a few pixels, so the card titles on that page are set to 16px and sit on one line. Scoped to `support/index.html` only; `tt-cards.css` unchanged. Check: open tomatotimers.com/support/ (after Andy's Pull), Supporter heading vs heart, and the Timers row.
+
 - **2027-01-02 (Jakarta):** Andy's go: Apple purchase counting is LIVE. The three `APPLE_IAP_*` secrets are saved and only `claimApple` and `appleNotifications` were deployed, from Andy's Mac (this replaces "NOT deployed" below). Apple accepted the key once the app record's Bundle ID was changed from `.web` to `com.tomatotimers.ios`. Both endpoints answer as expected. No real or test purchase tried yet; Andy still has to paste the notification URL into App Store Connect.
 
 - **2027-01-01 (Sonnet):** iOS app (`tomatotimers-ios`, `development`, 2f09d5a): added the launch app icon Andy picked (Clear glass version of the logo). No Mac build; Andy to check it in Xcode. Website unchanged.
