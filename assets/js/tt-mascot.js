@@ -125,7 +125,7 @@
       'duck-and-tomato-working':         { label: 'Working',                file: '/assets/mascots/duck-and-tomato-working.webp',         thumb: '/assets/mascots/thumbs/duck-and-tomato-working.png' },
       /* ── Arcade Series (batch 9, 2026-12-18) ── */
       'crane':          { label: 'Crane',          file: '/assets/mascots/crane.webp',          thumb: '/assets/mascots/thumbs/crane.png' },
-      'duck-and-dolls': { label: 'Duck and Dolls', file: '/assets/mascots/duck-and-dolls.webp?v=2', thumb: '/assets/mascots/thumbs/duck-and-dolls.png' },
+      'duck-and-dolls': { label: 'Duck and Dolls', file: '/assets/mascots/duck-and-dolls.webp?v=3', thumb: '/assets/mascots/thumbs/duck-and-dolls.png?v=2' },
       'losing-a-game':  { label: 'Losing a Game',  file: '/assets/mascots/losing-a-game.webp',  thumb: '/assets/mascots/thumbs/losing-a-game.png' },
       'the-king':       { label: 'The King',       file: '/assets/mascots/the-king.webp',       thumb: '/assets/mascots/thumbs/the-king.png' },
       'tired-duck':     { label: 'Tired Duck',     file: '/assets/mascots/tired-duck.webp',     thumb: '/assets/mascots/thumbs/tired-duck.png' },

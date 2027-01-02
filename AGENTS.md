@@ -732,6 +732,8 @@ Golden rules win.
 
 ## Work log (newest on top)
 
+- **2027-01-02 (Sonnet):** Duck and Dolls sits in the middle (Andy: "Maybe make it centered", then "Yes"). The right 47% of its picture was empty, so the duck stood left on every page. Cut from 900x528 to 476x528 without touching the other ducks; `duck-and-dolls.webp?v=3`, thumb `?v=2` in `tt-mascot.js`. Measured on the Pomodoro page: 1px from the center. The iOS app has the same cut picture. Check: a Supporter account with this duck picked, on the timer and in the mascot list.
+
 - **2027-01-02 (Haiku):** Support page, English only: the heart icon beside "Supporter — ad-free" now sits centred on the title (the Baloo title was sitting about 5px high, so it is nudged down; this also applies to the two other icon headings on that page). The "Flowtime Technique Timer" card title (Timers row, 240px card) was wrapping to two lines by a few pixels, so the card titles on that page are set to 16px and sit on one line. Scoped to `support/index.html` only; `tt-cards.css` unchanged. Check: open tomatotimers.com/support/ (after Andy's Pull), Supporter heading vs heart, and the Timers row.
 
 - **2027-01-02 (Jakarta):** Andy's go: Apple purchase counting is LIVE. The three `APPLE_IAP_*` secrets are saved and only `claimApple` and `appleNotifications` were deployed, from Andy's Mac (this replaces "NOT deployed" below). Apple accepted the key once the app record's Bundle ID was changed from `.web` to `com.tomatotimers.ios`. Both endpoints answer as expected. No real or test purchase tried yet; Andy still has to paste the notification URL into App Store Connect.
